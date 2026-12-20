@@ -1,5 +1,5 @@
 /* RNJoy Prep service worker: makes the app work offline after the first visit.
- * On install it reads app.html (the app) and saves every script, style and icon it uses (plus React and the fonts). The public landing page
+ * On install it reads app.html (the app) and saves every script, style and icon it uses (plus React and the fonts in fonts/). The public landing page
  * (index.html) is NOT saved up front, so a first-time visitor never downloads the whole app: it is saved only after it has been visited.
  * Each version of the app has its own folder, b/<build id>/ (scripts/build-premium.js), so files from two versions can't mix. Those files
  * never change, so the saved copy is used first. A new version is saved completely before it replaces the old one; if a file doesn't
@@ -10,7 +10,7 @@
  * When a new version takes over, every open RNJoy Prep page is told to refresh (see "updated" in js/launch.js). Pages from before this
  * system existed can't hear that, so they are reloaded directly.
  * After changing app files, bump CACHE so every device picks up a clean copy. */
-var CACHE = 'rnjoy-prep-v3222612201110';
+var CACHE = 'rnjoy-prep-v3222612201152';
 var NET_WAIT_MS = 4000;
 var CORE = ['manifest.webmanifest', 'logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon-180.png', 'images/icons-3d.webp', 'images/icons-3d-dark.webp',];
 var PAGES = ['app.html', 'cheat.html'];   /* saved together with every file they load (cheat.html: the light-only print page, Download PDF) */
@@ -32,22 +32,12 @@ self.addEventListener('install', function(ev){
     return Promise.all(PAGES.map(function(p){ return fetch(p, {cache:'no-cache'}).then(function(r){ if (!r.ok) throw new Error(p); return r.text(); }); })).then(function(html){
       var urls = [], m, re = /<(?:script|link)[^>]+(?:src|href)="([^"]+)"/g;
       var base = (/RNJOY_BASE = "([^"]+)"/.exec(html[0]) || ['', ''])[1];
-      html.forEach(function(h){ while ((m = re.exec(h))) if (!/^https:\/\/fonts\.(gstatic\.com|googleapis\.com)\/?$/.test(m[1]) && urls.indexOf(m[1]) === -1) urls.push(m[1]); });
+      html.forEach(function(h){ while ((m = re.exec(h))) if (urls.indexOf(m[1]) === -1) urls.push(m[1]); });
       CORE.forEach(function(u){ if (urls.indexOf(u) === -1) urls.push(u); });
       return Promise.all(urls.map(function(u){
-        if (/^(b|js|css|data)\//.test(u)) return must(cache, u, /^b\//.test(u) ? {} : {cache:'no-cache'});
+        if (/^(b|js|css|data|fonts)\//.test(u)) return must(cache, u, /^b\//.test(u) ? {} : {cache:'no-cache'});
         if (/cdnjs\.cloudflare\.com/.test(u)) return must(cache, u, {mode:'cors'}).catch(function(){ return fetch(u, {mode:'no-cors'}).then(function(res){ return cache.put(u, res); }); });   /* React */
-        if (!/^https?:/.test(u)) return save(cache, u, {cache:'no-cache'});
-        /* the fonts: fetched with CORS (so they can be used from the cache), or opaque if that fails */
-        return fetch(u, {mode:'cors'}).catch(function(){ return fetch(u, {mode:'no-cors'}); }).then(function(res){
-          if (!(res.ok || res.type === 'opaque')) return;
-          var font = /fonts\.googleapis\.com\/css/.test(u) && res.type !== 'opaque';
-          return (font ? res.clone().text() : Promise.resolve('')).then(function(css){
-            var files = [], f, fre = /url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g;
-            while ((f = fre.exec(css))) files.push(f[1]);
-            return Promise.all([cache.put(u, res)].concat(files.map(function(fu){ return save(cache, fu, {mode:'cors'}); })));
-          });
-        }).catch(function(){});
+        return save(cache, u, /^https?:/.test(u) ? {} : {cache:'no-cache'});
       }).concat(keepLater(cache, base))).then(function(){   /* the pages last, exactly as read above, so they always match the saved files */
         return Promise.all(html.map(function(h, i){ return cache.put(PAGES[i], new Response(h, {headers:{'Content-Type':'text/html; charset=utf-8'}})); }));
       });
@@ -83,7 +73,7 @@ self.addEventListener('fetch', function(ev){
   var req = ev.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  var ok = url.origin === location.origin || /(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(url.hostname);
+  var ok = url.origin === location.origin || /cdnjs\.cloudflare\.com$/.test(url.hostname);
   if (!ok) return;
   if (req.mode === 'navigate') {   /* the page: fresh when online (checked with the server, not the browser's 10-minute copy), saved copy when offline */
     var key = url.pathname.split('/').pop() || './';   /* '/' is the landing page, 'app.html' the app, and so on */
@@ -97,7 +87,7 @@ self.addEventListener('fetch', function(ev){
     return;
   }
   /* the other scripts, styles and content: server first (a quick "has it changed?" check), saved copy if offline or slow */
-  if (url.origin === location.origin && !/\.(png|jpe?g|webp|gif|svg|ico)$/i.test(url.pathname)) {
+  if (url.origin === location.origin && !/\.(png|jpe?g|webp|gif|svg|ico|woff2)$/i.test(url.pathname)) {
     ev.respondWith(caches.open(CACHE).then(function(cache){
       var net = fetch(req.url, {cache:'no-cache', credentials:'same-origin'}).then(function(res){ if (res.ok) cache.put(req, res.clone()); return res; });
       var slow = new Promise(function(done){ setTimeout(done, NET_WAIT_MS); }).then(function(){ return cache.match(req, {ignoreSearch:true}); });

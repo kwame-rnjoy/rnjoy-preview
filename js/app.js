@@ -284,14 +284,22 @@ function App(){
   }
   /* Priority Trainer (js/priority.js) */
   function onPrioDone(x, ok){ setData(function(d){ return bumpStreak(prioRecord(d, x, ok), 1); }); }
-  /* Think it through (js/think.js): a set left partway picks up at the next question not answered yet, also when a finished set is being done again */
+  /* Think it through (js/think.js): a set left partway picks up at the next question not answered yet. A finished set opens its list instead (ThinkSet), where one question at a time can be played again. */
   function startThink(n){
     var set = thinkSets().filter(function(s){ return s.n === n; })[0]; if (!set) return;
-    var left = thinkSpot(set, data).left, ids = left.length ? left : set.ids;
+    var ids = thinkSpot(set, data).left; if (!ids.length) { setThinkView({mode:'set', set:n}); setScreen('think'); return; }
     if (!questionsLeftToday()) { showLocked('questions', 'think', 'That’s today’s ' + FREE.questionsPerDay + ' free questions', 'Come back tomorrow for ' + FREE.questionsPerDay + ' more, or upgrade for unlimited practice.'); return; }
     setThinkView({mode:'run', set:n, ids:ids, offset:set.ids.length - ids.length, total:set.ids.length, run:Date.now()}); setScreen('thinkrun');
   }
-  function onThinkAnswer(q, rec){ onAnswer(q.topic, rec.p === 0, q.id); setData(function(d){ return thinkRecord(d, rec); }); }
+  /* a replay is only practice: nothing is counted (scores, piles, streak, today's free questions), only the newest replay is kept for the set's list */
+  function replayThink(n, id){
+    var set = thinkSets().filter(function(s){ return s.n === n; })[0]; if (!set) return;
+    setThinkView({mode:'replay', set:n, ids:[id], offset:set.ids.indexOf(id), total:set.ids.length, run:Date.now()}); setScreen('thinkrun');
+  }
+  function onThinkAnswer(q, rec){
+    if (thinkView.mode === 'replay') { setData(function(d){ return thinkRecord(d, Object.assign({}, rec, {rp:1})); }); return; }
+    onAnswer(q.topic, rec.p === 0, q.id); setData(function(d){ return thinkRecord(d, rec); });
+  }
   function onRescueDone(label, answers){
     var c = answers.filter(function(a){ return a.ok; }).length;
     var entry = {label:label, c:c, n:answers.length, date:new Date().toDateString()};
@@ -620,9 +628,9 @@ function App(){
       onExit:function(){ go(reviewRun.from); }, onGot:onGot, onReview:onReview, onRate:onRate, srs:data.srs});
   }
   else if (screen === 'practise') body = e(PractiseHome, {openThink:function(){ setThinkView({mode:'home', set:null}); go('think'); }, openPiles:function(){ openPiles('practise'); }, data:data, go:go, openDoseLessons:function(){ setDoseView(function(v){ return {id:null, run:v.run}; }); go('dosemath'); }, openExit:openExit, openReadiness:function(){ openReadiness('practise'); }, openTeas:function(){ openTeas('practise'); }, openPriority:function(){ setPrioView({set:null, id:null, run:prioView.run}); go('priority'); }});
-  else if (screen === 'thinkrun' && thinkView.ids) body = e(ThinkGate, {key:'think-' + thinkView.run, go:go, render:function(){ return e(ThinkRun, {key:'think-' + thinkView.run, list:THINK.filter(function(x){ return thinkView.ids.indexOf(x.id) !== -1; }), offset:thinkView.offset, total:thinkView.total, onAnswer:onThinkAnswer,
-    canGoOn:function(){ return questionsLeftToday() > 0; }, onFinish:function(){ setThinkView({mode:'done', set:thinkView.set}); go('think'); }, onExit:function(){ askLeave(THINK_LEAVE, function(){ setThinkView({mode:'home', set:null}); go('think'); }); }}); }});
-  else if (screen === 'think' || screen === 'thinkrun') body = e(ThinkGate, {key:'think-home', go:go, render:function(){ return e(ThinkHome, {key:'think-' + thinkView.mode, data:data, go:go, view:thinkView, setView:setThinkView, start:startThink}); }});
+  else if (screen === 'thinkrun' && thinkView.ids) body = e(ThinkGate, {key:'think-' + thinkView.run, go:go, render:function(){ return e(ThinkRun, {key:'think-' + thinkView.run, list:THINK.filter(function(x){ return thinkView.ids.indexOf(x.id) !== -1; }), offset:thinkView.offset, total:thinkView.total, replay:thinkView.mode === 'replay' ? thinkView.set : 0, onAnswer:onThinkAnswer,
+    canGoOn:function(){ return questionsLeftToday() > 0; }, onFinish:function(){ setThinkView({mode:thinkView.mode === 'replay' ? 'set' : 'done', set:thinkView.set}); go('think'); }, onExit:function(){ if (thinkView.mode === 'replay') { setThinkView({mode:'set', set:thinkView.set}); go('think'); return; } askLeave(THINK_LEAVE, function(){ setThinkView({mode:'home', set:null}); go('think'); }); }}); }});
+  else if (screen === 'think' || screen === 'thinkrun') body = e(ThinkGate, {key:'think-home', go:go, render:function(){ return e(ThinkHome, {key:'think-' + thinkView.mode, data:data, go:go, view:thinkView, setView:setThinkView, start:startThink, replay:replayThink}); }});
   else if (screen === 'priority') body = e(PriorityScreen, {data:data, go:go, view:prioView, setView:setPrioView, onDone:onPrioDone});
   else if (screen === 'mytopics') body = e(MyTopics, {data:data, go:go, startQuiz:startQuiz, setMyTopics:setMyTopics, startCards:startCards, openEli5Topic:function(id){ setEli5View(function(v){ return {id:id, back:'mytopics', run:v.run + 1}; }); go('eli5'); }});
   else if (screen === 'builder') body = e(QuizBuilder, {data:data, go:go, builder:builder, setBuilder:setBuilder, startQuiz:startQuiz});
@@ -747,7 +755,7 @@ function App(){
     if (Object.keys(held.current).length) return {title:'Leave the test?', text:'Your answers so far won’t be saved.'};
     if (screen === 'quiz' && session) return QUIZ_LEAVE;
     if (screen === 'readycheck') return READY_LEAVE;
-    if (screen === 'thinkrun') return THINK_LEAVE;
+    if (screen === 'thinkrun') return thinkView.mode === 'replay' ? null : THINK_LEAVE;
     return null;
   }, function(q, leave){ setLeaving({go:leave, title:q.title, text:q.text}); });
   useLayoutEffect(function(){ Nav.settle(); });

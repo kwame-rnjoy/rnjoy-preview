@@ -68,33 +68,39 @@ function thinkParts(x){
     segs.push({t:c[0], i:i}); at = k + c[0].length;
   });
   if (at < text.length) segs.push(text.slice(at));
+  /* punctuation that touches a clue stays on the clue's line: pre and post are the characters right before and after it, up to a space */
+  segs.forEach(function(s, k){
+    if (typeof s === 'string') return;
+    var b = segs[k - 1], n = segs[k + 1], m1 = typeof b === 'string' ? /[^\s]*$/.exec(b)[0] : '', m2 = typeof n === 'string' ? /^[^\s]*/.exec(n)[0] : '';
+    if (m1) segs[k - 1] = b.slice(0, b.length - m1.length);
+    if (m2) segs[k + 1] = n.slice(m2.length);
+    s.pre = m1; s.post = m2;
+  });
   return {segs:segs, ask:ask};
 }
 function thinkCap(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
 function thinkSets(){ return (RNJOY.THINK_SETS || []).map(function(ids, i){ return {n:i + 1, ids:ids.filter(function(id){ return Q_BY_THINK(id); })}; }).filter(function(s){ return s.ids.length; }); }
 
-/* ---------- saved records: {id, q, t (topic), at, c (clues tapped), r (rule), f (first choice), p (final choice), s (how sure 0-2), o (crossed out)} ---------- */
+/* ---------- saved records: {id, q, t (topic), at, c (clues tapped), r (rule), f (first choice), p (final choice), s (how sure 0-2), o (crossed out)} ----------
+ * rp:1 = a replay (one question of a finished set, played again from the set's list). Only the newest replay of a question is kept, it is shown in that
+ * list and nowhere else: anything that looks at how a student thinks (scores, the set's result, a profile, a week) must leave replays out. */
 function cleanThink(l){
   function ints(a, max){ return Array.isArray(a) ? a.filter(function(n){ return typeof n === 'number' && n >= 0 && n <= max; }).slice(0, max + 1) : []; }
+  var rp = {};
   return (Array.isArray(l) ? l : []).filter(function(r){ return r && typeof r === 'object' && typeof r.id === 'string' && typeof r.q === 'string' && typeof r.at === 'number' && typeof r.p === 'number' && r.p >= 0 && r.p <= 3; }).map(function(r){
-    return {id:r.id, q:r.q, t:typeof r.t === 'string' ? r.t : '', at:r.at, c:ints(r.c, 9), r:THINK_RULES[r.r] ? r.r : null, f:typeof r.f === 'number' ? r.f : r.p, p:r.p, s:r.s === 0 || r.s === 1 || r.s === 2 ? r.s : null, o:ints(r.o, 3)};
-  }).sort(function(a, b){ return b.at - a.at; }).slice(0, THINK_MAX);
+    var o = {id:r.id, q:r.q, t:typeof r.t === 'string' ? r.t : '', at:r.at, c:ints(r.c, 9), r:THINK_RULES[r.r] ? r.r : null, f:typeof r.f === 'number' ? r.f : r.p, p:r.p, s:r.s === 0 || r.s === 1 || r.s === 2 ? r.s : null, o:ints(r.o, 3)};
+    if (r.rp) o.rp = 1;
+    return o;
+  }).sort(function(a, b){ return b.at - a.at; }).filter(function(r){ if (!r.rp) return true; if (rp[r.q]) return false; rp[r.q] = 1; return true; }).slice(0, THINK_MAX);
 }
 function thinkRecord(d, rec){ return Object.assign({}, d, {thinkLog:cleanThink([rec].concat(d.thinkLog || []))}); }
-function thinkLatest(d){ var o = {}; (d.thinkLog || []).forEach(function(r){ if (!o[r.q] || r.at > o[r.q].at) o[r.q] = r; }); return o; }
-/* Where a student is in a set: done = answered this time round, left = still to answer, at = the last answer, again = doing a finished set again.
- * Read from the saved answers, so it survives closing the app, a refresh or a phone call. The first time round, a question counts as done once it has
- * any answer. After that, questions are always given in order, so this time round is the newest answers going back while the order still goes down. */
+function thinkNewest(d, replays){ var o = {}; (d.thinkLog || []).forEach(function(r){ if (!r.rp === !replays && (!o[r.q] || r.at > o[r.q].at)) o[r.q] = r; }); return o; }
+function thinkLatest(d){ return thinkNewest(d, false); }   /* each question's result (replays left out) */
+/* Where a student is in a set: done = answered, left = still to answer, at = the last answer. Read from the saved answers, so it survives closing the
+ * app, a refresh or a phone call. A set is played in order once; after that its questions are played one at a time (replays). */
 function thinkSpot(set, d){
-  var latest = thinkLatest(d), ids = set.ids, seen = ids.filter(function(id){ return latest[id]; }), done = seen, again = seen.length === ids.length;
-  var log = (d.thinkLog || []).filter(function(r){ return ids.indexOf(r.q) !== -1; }).sort(function(a, b){ return b.at - a.at; });
-  if (again) {
-    var last = ids.length, now = {};
-    log.every(function(r){ var i = ids.indexOf(r.q); if (i > last) return false; last = i; now[r.q] = 1; return true; });
-    done = ids.slice(0, ids.indexOf(log[0].q) + 1);
-    if (!done.every(function(id){ return now[id]; })) done = ids.slice();   /* answers from two devices that don't line up: the set is done */
-  }
-  return {done:done, left:ids.filter(function(id){ return done.indexOf(id) === -1; }), at:log.length ? log[0].at : 0, again:again};
+  var latest = thinkLatest(d), done = set.ids.filter(function(id){ return latest[id]; });
+  return {done:done, left:set.ids.filter(function(id){ return !latest[id]; }), at:Math.max.apply(null, [0].concat(done.map(function(id){ return latest[id].at; })))};
 }
 /* the set to offer next: the one left partway most recently, then one not started; null when every set is done */
 function thinkNextSet(d){
@@ -126,6 +132,7 @@ function ThinkBand(props){   /* the dark band with the heartbeat line, with the 
 function ThinkHome(props){
   var v = props.view, done = thinkLatest(props.data), sets = thinkSets(), next = thinkNextSet(props.data);
   if (v.mode === 'done') return e(ThinkDone, props);
+  if (v.mode === 'set') return e(ThinkSet, props);
   function row(icon, t, s){ return e('li', {key:t}, e(Icon3, {name:icon}), e('span', {className:'ti-tx'}, e('b', null, t), e('span', {className:'muted'}, s))); }
   return e(React.Fragment, null,
     e(ThinkBand, {back:function(){ props.go('practise'); }, backLabel:'Practice', eyebrow:'Practice', title:'Think it through', sub:'You know more than you think. Let’s practice how to use it.'}),
@@ -135,15 +142,33 @@ function ThinkHome(props){
         row('body-map', 'Pick the rule', 'ABCs, safety, or check first?'),
         row('strategies', 'Choose, then lock it in', 'Cross out what’s unsafe and say how sure you are.'),
         row('eli5', 'See the thinking', 'A map and a patient card show why it matters.'))),
-    e('button', {className:'btn btn-primary btn-block', onClick:function(){ props.start((next || sets[0]).n); }}, next ? (next.spot.done.length ? 'Keep going with set ' + next.n : 'Start set ' + next.n) : 'Start set 1 again'),
+    next ? e('button', {className:'btn btn-primary btn-block', onClick:function(){ props.start(next.n); }}, next.spot.done.length ? 'Keep going with set ' + next.n : 'Start set ' + next.n) :
+      e('p', {className:'panel'}, 'You’ve finished every set. Open any set to play a question again.'),
     e('p', {className:'muted'}, 'There’s no timer. You can skip to the choices any time.'),
     e('div', {className:'list'}, sets.map(function(s){
-      var spot = thinkSpot(s, props.data), n = spot.done.length, ok = s.ids.filter(function(id){ return done[id] && done[id].p === 0; }).length;
-      return e('button', {key:s.n, className:'li', onClick:function(){ props.start(s.n); }},
-        e('span', {className:'grow'}, e('b', null, 'Set ' + s.n), e('span', {className:'small muted'}, n === 0 ? s.ids.length + ' questions' : n < s.ids.length ? n + ' of ' + s.ids.length + ' done' + (spot.again ? ' this time' : '') + '. Tap to keep going.' : 'Done. ' + ok + ' of ' + s.ids.length + ' right. Tap to do it again.')),
+      var n = thinkSpot(s, props.data).done.length, ok = s.ids.filter(function(id){ return done[id] && done[id].p === 0; }).length;
+      return e('button', {key:s.n, className:'li', onClick:function(){ if (n === s.ids.length) props.setView({mode:'set', set:s.n}); else props.start(s.n); }},
+        e('span', {className:'grow'}, e('b', null, 'Set ' + s.n), e('span', {className:'small muted'}, n === 0 ? s.ids.length + ' questions' : n < s.ids.length ? n + ' of ' + s.ids.length + ' done. Tap to keep going.' : 'Done. ' + ok + ' of ' + s.ids.length + ' right. Tap to see the questions.')),
         e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
     })),
     e('p', {className:'note'}, 'All clients are fictional. For study purposes only.'));
+}
+/* A finished set: its questions with how each one went, and a tap plays one again */
+function ThinkSet(props){
+  var set = thinkSets().filter(function(s){ return s.n === props.view.set; })[0] || thinkSets()[0], latest = thinkLatest(props.data), again = thinkNewest(props.data, true);
+  var list = set.ids.map(function(id){ return THINK.filter(function(x){ return x.id === id; })[0]; }).filter(function(x){ return x && latest[x.id]; });
+  var right = list.filter(function(x){ return latest[x.id].p === 0; }).length;
+  return e(React.Fragment, null,
+    e(ThinkBand, {back:function(){ props.setView({mode:'home', set:null}); }, backLabel:'Think it through', eyebrow:'Think it through', title:'Set ' + set.n, sub:'You got ' + right + ' of ' + list.length + '. Tap any question to play it again.'}),
+    e('div', {className:'list'}, list.map(function(x, i){
+      var ok = latest[x.id].p === 0, r = again[x.id];
+      return e('button', {key:x.id, className:'li ti-row', onClick:function(){ props.replay(set.n, x.id); }},
+        e('span', {className:'ti-dot' + (ok ? '' : ' gap')}, e(ThinkLine, {name:ok ? 'ok' : 'x'})),
+        e('span', {className:'grow'}, e('b', null, (i + 1) + '. ' + x.sys), e('span', {className:'ti-peek muted'}, Q_BY_THINK(x.id).q),
+          e('span', {className:'small ti-how' + (ok ? '' : ' gap')}, (ok ? 'Right' : 'Missed') + (r ? r.p === 0 ? '. Right when you played it again.' : '. Missed when you played it again.' : ''))),
+        e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
+    })),
+    e('p', {className:'note'}, 'Playing a question again is just for practice. Your first result stays.'));
 }
 function ThinkDone(props){
   var latest = thinkLatest(props.data), set = thinkSets().filter(function(s){ return s.n === props.view.set; })[0] || thinkSets()[0];
@@ -179,7 +204,7 @@ function ThinkRun(props){
     return function(){ document.documentElement.classList.remove('ti-on'); };
   }, []);
   function next(){ if (idx + 1 >= list.length || !props.canGoOn()) props.onFinish(); else setIdx(idx + 1); }
-  return e(ThinkQuestion, {key:list[idx].id, x:list[idx], n:props.offset + idx + 1, of:props.total, last:idx + 1 >= list.length, onExit:props.onExit, onAnswer:props.onAnswer, next:next});
+  return e(ThinkQuestion, {key:list[idx].id, x:list[idx], n:props.offset + idx + 1, of:props.total, last:idx + 1 >= list.length, onExit:props.onExit, onAnswer:props.onAnswer, next:next, replay:props.replay});
 }
 var THINK_SURE = ['Guessing', 'Unsure', 'Sure'];
 var THINK_SURE_LINE = {
@@ -223,15 +248,19 @@ function ThinkQuestion(props){
   var stem = e('p', {className:'stem ti-stem' + (step === 'clues' ? ' tap' : '')}, parts.segs.map(function(s, k){
     if (typeof s === 'string') return s;
     var on = tapped.indexOf(s.i) !== -1, kind = x.clues[s.i][1];
-    if (step === 'clues') return e('button', {key:k, className:'ti-clue', 'aria-pressed':on, onClick:function(){ tap(s.i); }}, s.t);
-    if (step !== 'answer') return on ? e('mark', {key:k, className:'ti-mark hit'}, s.t) : s.t;
-    if (kind === 'key') return e('mark', {key:k, className:'ti-mark ' + (on ? 'hit' : 'miss')}, s.t, on ? null : e('span', {className:'sr-only'}, ' (a key clue to notice)'));
-    return on ? e('mark', {key:k, className:'ti-mark extra'}, s.t) : s.t;
+    if (step === 'clues') {
+      var clue = e('button', {key:k, className:'ti-clue', 'aria-pressed':on, onClick:function(){ tap(s.i); }, style:s.pre || s.post ? {maxWidth:'calc(100% - ' + (s.pre.length + s.post.length) * .62 + 'em)'} : null}, s.t);
+      return s.pre || s.post ? e('span', {key:k, className:'ti-glue'}, s.pre, clue, s.post) : clue;
+    }
+    function put(m){ return e(React.Fragment, {key:k}, s.pre, m, s.post); }
+    if (step !== 'answer') return put(on ? e('mark', {className:'ti-mark hit'}, s.t) : s.t);
+    if (kind === 'key') return put(e('mark', {className:'ti-mark ' + (on ? 'hit' : 'miss')}, s.t, on ? null : e('span', {className:'sr-only'}, ' (a key clue to notice)')));
+    return put(on ? e('mark', {className:'ti-mark extra'}, s.t) : s.t);
   }));
   var names = ['Clues', 'Rule', 'Answer'], ids = ['clues', 'rule', 'choose'];
   var head = function(extra){ return e('div', {className:'q-top'},
     e('div', {className:'row between'}, e(BackBtn, {onClick:props.onExit, label:'Quit'}),
-      step === 'answer' ? e('span', {className:'row'}, e(StarBtn, {type:'question', id:q.id}), e(ReportLink, {kind:'question', id:q.id, title:'Think it through: ' + q.q.slice(0, 100)})) : e('span', {className:'small muted num'}, 'Question ' + props.n + ' of ' + props.of)),
+      step === 'answer' ? e('span', {className:'row'}, e(StarBtn, {type:'question', id:q.id}), e(ReportLink, {kind:'question', id:q.id, title:'Think it through: ' + q.q.slice(0, 100)})) : e('span', {className:'small muted num'}, (props.replay ? 'Replay: question ' : 'Question ') + props.n + ' of ' + props.of)),
     e('div', {className:'progress-line'}, e('i', {style:{width:[0, 12, 40, 68, 100][stepN] + '%'}})),
     step === 'answer' ? null : e('ol', {className:'ti-steps'}, names.map(function(t, i){
       var cls = i + 1 < stepN ? 'done' : i + 1 === stepN ? 'now' : '';
@@ -268,7 +297,7 @@ function ThinkQuestion(props){
         }))),
       e('button', {className:'btn btn-primary btn-main', disabled:pick === -1 || sure === null, onClick:lock}, 'Lock it in')));
 
-  return e(ThinkAnswer, {x:x, q:q, head:head, order:order, tapped:tapped, rule:rule, pick:pick, first:first, sure:sure, last:props.last, next:props.next});
+  return e(ThinkAnswer, {x:x, q:q, head:head, order:order, tapped:tapped, rule:rule, pick:pick, first:first, sure:sure, last:props.last, next:props.next, replay:props.replay});
 }
 
 /* ---------- after the answer ---------- */
@@ -298,18 +327,20 @@ function ThinkAnswer(props){
         node('rule', 'Rule', !rule ? 'Skipped' : ruleOk ? THINK_RULES[rule].n : 'Look again', !rule ? 'skip' : ruleOk ? 'ok' : 'gap'),
         node('pick', 'Answer', right ? 'Right' : THINK_SKILLS[tag].err, right ? 'ok' : 'gap')),
       e('p', null, ruleLine),
-      right ? null : tag === 'fact' ? e('p', null, e('b', null, 'This one is a fact to learn. '), 'Once you know it, the choice gets easier. It’s in your Learning pile now.') :
+      right ? null : tag === 'fact' ? e('p', null, e('b', null, 'This one is a fact to learn. '), 'Once you know it, the choice gets easier. ' + (props.replay ? '' : 'It’s in your Learning pile now.')) :
         e('p', null, e('b', null, 'Skill to practice: ' + THINK_SKILLS[tag].n + '. '), THINK_SURE_LINE.wrong[props.sure])),
     e('section', {className:'panel', 'aria-labelledby':'ti-map-h'}, e('h2', {id:'ti-map-h'}, 'Reasoning map'), e(ThinkMap, {map:x.map})),
     e(ThinkCard, {x:x, pick:pick}),
     e('details', {className:'panel ti-fold'}, e('summary', null, 'Why not the other choices?', e(ThinkLine, {name:'down'})),
       e('div', {className:'ti-in'}, props.order.filter(function(i){ return i; }).map(function(i){ return e('p', {key:i}, i === pick ? e('span', {className:'ti-mine'}, 'Your pick') : null, e('b', null, q.o[i][0]), e('br'), i === pick ? 'See “Why your answer wasn’t safe” below.' : thinkCap(x.miss[i][3].replace(/^But /, ''))); }))),
-    right ? null : e(ThinkSafe, {x:x, q:q, pick:pick, rule:rule}),
-    e('button', {className:'btn btn-primary btn-block', onClick:props.next}, props.last ? 'See how this set went' : 'Next question'));
+    right ? null : e(ThinkSafe, {x:x, q:q, pick:pick, rule:rule, missed:missed, skipped:!taps.length}),
+    e('button', {className:'btn btn-primary btn-block', onClick:props.next}, props.replay ? 'Back to set ' + props.replay : props.last ? 'See how this set went' : 'Next question'));
 }
 /* After a wrong answer, right above "Next question": what would go wrong with the student's own pick, then the same four steps every time. */
 function ThinkSafe(props){
-  var x = props.x, s = x.safe, top = x.clues[s.top];
+  var x = props.x, s = x.safe, missed = props.missed;
+  /* a key clue the student missed (the most important one, if that was missed); if they found them all, the one that matters most */
+  var top = x.clues[!missed.length || missed.indexOf(s.top) !== -1 ? s.top : missed[0]];
   /* the student picked another rule that was accepted: say so here too, with the same reason the rule line above gave */
   var mine = props.rule && props.rule !== x.rule ? x.also[props.rule] : null, okToo = mine ? (/^That works too\. /.test(mine) ? (props.rule === 'maslow' ? ' also fit here. ' : ' works too here. ') : ' is a fair pick here too. ') + mine.replace(/^That(?: works too|’s fair)\. /, '') : '';
   function step(n, t, body){ return e('li', {key:n}, e('span', {className:'ti-num', 'aria-hidden':'true'}, n), e('span', {className:'ti-tx'}, e('b', null, t), body)); }
@@ -318,7 +349,7 @@ function ThinkSafe(props){
     e('p', null, s.harm[props.pick]),
     e('h3', null, 'How a nurse thinks it through'),
     e('ol', {className:'ti-think'},
-      step(1, 'The clue that matters most', e('span', null, e('mark', null, thinkCap(top[0])), ' ', top[2])),
+      step(1, missed.length ? props.skipped ? 'A key clue to notice' : 'A key clue you missed' : 'The clue that matters most', e('span', null, e('mark', null, thinkCap(top[0])), ' ', top[2])),
       step(2, 'The rule that comes first: ' + THINK_RULES[x.rule].n, e(React.Fragment, null, e('span', null, x.why.replace(/^(?:[A-Z][a-z ]+ leads?|Check first)\. /, '')), mine ? e('span', {className:'ti-also'}, e('b', null, THINK_RULES[props.rule].n), okToo) : null)),
       step(3, 'What to do instead', e('span', null, x.map.act.replace(/[.]?$/, '.'))),
       step(4, 'Remember for next time', e('span', {className:'ti-tip'}, s.tip))));

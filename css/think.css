@@ -147,3 +147,9 @@
 .ti-tip{font-weight:600;background:var(--mint);border-radius:12px;padding:10px 14px;margin-top:3px}
 .ti-mine{display:table;background:var(--amber-soft);color:var(--amber);font-size:var(--fs-small);font-weight:700;border-radius:8px;padding:2px 9px;margin-bottom:4px}
 .ti-also{margin-top:4px}.ti-think .ti-also b{font-weight:700}
+/* a clue and the punctuation that touches it: never split over two lines (the clue's own words still wrap) */
+.ti-glue{white-space:nowrap}.ti-glue .ti-clue{white-space:normal}
+/* a finished set's questions */
+.ti-row{align-items:flex-start}.ti-row .chev{align-self:center}
+.ti-row .ti-peek{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.4}
+.ti-how{font-weight:600;color:var(--teal-deep)}.ti-how.gap{color:var(--amber)}
