@@ -1,0 +1,202 @@
+/* RNJoy Prep: the cheat sheet print page (cheat.html). Light only: fixed light colors, no theme tokens, no dark mode.
+ * Every size on the sheet is in em, so one number (the sheet's font size) scales the whole sheet. js/cheat-print.js measures
+ * each sheet and picks the biggest size that still fits ONE page of both US Letter and A4 (it sets --cs-print-size).
+ * Checked for all 20 sheets at both sizes. */
+:root{color-scheme:only light;background:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#12302F;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
+
+/* Browsers that darken pages on their own (Samsung Internet's dark mode) may leave a page alone when it has its own
+ * dark-mode rules. This page's "dark mode" is simply the same light page. */
+@media (prefers-color-scheme:dark){
+  :root,html,body{color-scheme:only light;background:#fff;color:#12302F}
+  .cs-page{background:#fff}
+}
+
+/* top bar (screen only) */
+.cp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-bottom:1px solid #D3E5E1;background:#F3F8F7}
+.cp-back{color:#0A5653;font-weight:600;text-decoration:none;padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
+.cp-print{margin-left:auto;font:inherit;font-weight:700;color:#fff;background:#0E7470;border:0;border-radius:12px;padding:12px 18px;min-height:48px;cursor:pointer}
+.cp-print:hover{background:#0A5653}
+.cp-print-big{flex-basis:100%;margin-left:0;font-size:1.15rem;min-height:56px;padding:14px 20px}   /* Samsung Internet: the student taps it to print */
+.cp-help{flex-basis:100%;margin:0;font-size:.85rem;color:#526B69}
+.cp-inapp{flex-basis:100%;margin:0;padding:10px 12px;border-radius:10px;background:#FBF0D9;border-left:4px solid #935D05;color:#12302F;font-size:1rem;line-height:1.4}   /* TikTok / Instagram in-app browsers */
+.cp-samsung{flex-basis:100%;margin:0;padding:10px 12px;border-radius:10px;background:#FBF0D9;border-left:4px solid #935D05;color:#12302F;font-size:.9rem;line-height:1.4}
+.cp-msg{max-width:560px;margin:40px auto;padding:0 16px}
+.cp-msg h1{font-family:Lexend,'Source Sans 3',system-ui,sans-serif}
+#cp-sheet{max-width:8.5in;margin:0 auto;padding:16px}
+
+/* the sheet: base size 10pt; everything below is relative to it */
+.cs-page,.cs-page *{color:#12302F;background-color:transparent}
+.cs-page{background:#fff;font-size:10pt;line-height:1.3}
+.cs-head{display:flex;align-items:center;gap:1.2em;border-bottom:.3em solid #0E7470;padding-bottom:.6em;margin-bottom:.9em}
+.cs-head img{width:4em;height:4em;flex:none}
+.cs-head h1{margin:0;font-family:Lexend,'Source Sans 3',system-ui,sans-serif;font-size:1.9em;line-height:1.15;color:#12302F}
+.cs-brand{margin:0;font-size:.8em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0E7470}
+.cs-sub{margin:.2em 0 0;font-size:.95em;color:#526B69}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+.cs-box{border:.12em solid #BFE3DD;border-radius:.8em;padding:.6em .9em;background:#fff;break-inside:avoid;min-width:0}
+.cs-box.wide{grid-column:1/-1}
+.cs-box h2{margin:0 0 .3em;font-family:Lexend,'Source Sans 3',system-ui,sans-serif;font-size:1.05em;color:#0A5653}
+.cs-kv,.cs-cmp{width:100%;border-collapse:collapse;font-size:.9em}
+.cs-kv th,.cs-kv td,.cs-cmp th,.cs-cmp td{padding:.22em 0;border-bottom:.1em solid #E3EFED;vertical-align:top;text-align:left;line-height:1.25;color:#12302F}
+.cs-kv th{font-weight:600;padding-right:.9em;width:42%}
+.cs-cmp th{font-weight:700;color:#0A5653}
+.cs-cmp td:first-child,.cs-cmp th:first-child{padding-right:1.1em;width:50%}
+.cs-kv tr:last-child th,.cs-kv tr:last-child td,.cs-cmp tr:last-child td{border-bottom:0}
+.cs-list{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:.1em;font-size:.9em;line-height:1.27}
+.cs-note{margin:.45em 0 0;padding:.35em .9em;background:#FBF0D9;border-left:.35em solid #935D05;border-radius:0 .7em .7em 0;font-size:.85em;line-height:1.3;color:#12302F}
+.cs-nclex{margin:.8em 0 0;padding:.6em .9em;background:#EAF6F3;border-radius:.8em;font-size:.9em;break-inside:avoid}
+.cs-nclex b{color:#0A5653}
+.cs-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6em;border-top:.1em solid #BFE3DD;margin-top:.8em;padding-top:.5em;font-size:.8em;color:#526B69;break-inside:avoid}
+.cs-foot span{color:#526B69}
+.cs-foot b{color:#0E7470}
+
+/* Survival Guides: a longer document; every part stays whole on one page */
+.sg-doc{font-size:11pt;line-height:1.4}
+.sg-intro{margin:0 0 .9em;font-size:1.05em;line-height:1.45}
+.sg-part{border:.12em solid #BFE3DD;border-radius:.8em;padding:.7em 1em;margin:0 0 .8em;background:#fff;break-inside:avoid;page-break-inside:avoid}
+.sg-part h2{margin:0 0 .35em;font-family:Lexend,'Source Sans 3',system-ui,sans-serif;font-size:1.1em;color:#0A5653;break-after:avoid;page-break-after:avoid}
+.sg-part p{margin:0}
+.sg-doc .cs-list{font-size:1em;gap:.25em;line-height:1.4}
+.sg-doc .cs-list li{break-inside:avoid}
+.sg-doc .cs-nclex{font-size:1em;margin:.2em 0 .8em}
+.sg-tip{margin:0 0 .8em;padding:.6em .9em;border-left:.35em solid #0E7470;background:#F3F8F7;border-radius:0 .7em .7em 0;break-inside:avoid}
+.sg-tip b{color:#0A5653}
+.sg-doc .cs-head{break-after:avoid;page-break-after:avoid}
+.sg-doc .sg-intro{break-before:avoid}
+
+/* Drug Endings Made Simple (js/cheat-render.js endingsHTML): several pages. It keeps a fixed size (no fit to one page),
+ * flows from page to page, and never cuts an ending card in half; each body system heading stays with its first cards. */
+.de-doc{font-size:10pt;line-height:1.32}
+.de-warn{margin:0 0 .8em;padding:.55em .9em;background:#FBF0D9;border-left:.35em solid #935D05;border-radius:0 .7em .7em 0;break-inside:avoid}
+.de-warn b{color:#12302F}
+.de-bottom{margin:.8em 0 0;font-weight:600}
+.de-index{display:flex;flex-wrap:wrap;gap:.35em .45em;margin:0 0 .9em}
+.de-index span{border:.1em solid #BFE3DD;border-radius:999px;padding:.12em .7em;font-size:.85em;color:#0A5653}
+.de-index b{color:#526B69;font-weight:600}
+.de-group{margin:0 0 .4em}
+.de-lead{break-inside:avoid;page-break-inside:avoid}
+.de-gh{margin:.5em 0 .5em;padding:.3em .7em;font-family:Lexend,'Source Sans 3',system-ui,sans-serif;font-size:1.2em;line-height:1.2;color:#fff;background:#0E7470;border-radius:.5em;break-after:avoid;page-break-after:avoid}
+.de-doc .de-gh{color:#fff;background-color:#0E7470}
+.de-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6em;margin-bottom:.6em}
+.de-card{border:.12em solid #BFE3DD;border-radius:.8em;padding:.55em .8em .6em;background:#fff;break-inside:avoid;page-break-inside:avoid;min-width:0}
+.de-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .6em;margin:0 0 .15em}
+.de-doc .de-end{font-family:Lexend,'Source Sans 3',system-ui,sans-serif;font-size:1.75em;line-height:1.1;font-weight:600;color:#0A5653}
+.de-doc .de-cls{font-weight:700;font-size:.95em;color:#0E7470}
+.de-ex{margin:0 0 .25em;font-size:.92em;font-style:italic}
+.de-ex span{font-style:normal;font-weight:600;color:#526B69}
+.de-does{margin:0 0 .3em;font-weight:600;line-height:1.3}
+.de-checks{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:.15em;font-size:.93em;line-height:1.28}
+.de-note{margin:.4em 0 0;padding:.3em .7em;background:#EAF6F3;border-radius:.5em;font-size:.88em;line-height:1.28}
+.de-doc .de-note b,.de-gnote b{color:#0A5653}
+.de-gnote{margin:0 0 .8em;padding:.45em .8em;background:#EAF6F3;border-radius:.7em;font-size:.93em;break-inside:avoid}
+.de-doc .cs-nclex{font-size:1em}
+.de-nw{white-space:nowrap}
+.de-doc .de-wh{background-color:#935D05}
+.mw-doc .de-end{font-size:1.4em}
+.mw-ex{margin:0 0 .25em;font-size:.93em;line-height:1.3}
+.mw-parts{font-weight:700;letter-spacing:.02em;color:#0A5653}
+.mw-bar{color:#0E7470}
+.mw-doc .de-watch .de-grid{grid-template-columns:1fr 1fr}   /* look-alikes: 2 across, 10 cards in 5 full rows */
+.mw-doc .de-nw{color:inherit}   /* a word part kept whole keeps the color of the text around it */
+.de-wintro{margin:0 0 .5em;font-size:.95em;color:#526B69}
+.de-wchip{border-color:#E3C98F !important;color:#935D05 !important}
+.de-wcard{border-color:#E3C98F}
+.de-doc .de-wname{margin:0 0 .25em;font-family:Lexend,'Source Sans 3',system-ui,sans-serif;font-size:1.25em;line-height:1.15;font-weight:600;color:#935D05}
+.de-wrow{margin:0 0 .2em;font-size:.93em;line-height:1.28}
+.de-wrow b{color:#526B69}
+.de-wcheck{margin:.35em 0 0;padding:.3em .7em;background:#EAF6F3;border-radius:.5em;font-size:.93em;line-height:1.28}
+.de-doc .de-wcheck b{color:#0A5653}
+
+/* the hidden copy js/cheat-print.js measures: the printable area of the smaller page (A4 width, Letter height) */
+.cs-measure{position:absolute;left:-10000px;top:0;width:7.47in;visibility:hidden}
+
+/* narrow phone screens: one column to read (print always uses two) */
+@media screen and (max-width:560px){
+  #cp-sheet .cs-page:not(.cs-measure) .cs-grid{grid-template-columns:1fr}
+  #cp-sheet .cs-page:not(.cs-measure){font-size:11pt}
+  #cp-sheet .de-grid{grid-template-columns:1fr}
+}
+@media screen and (min-width:900px){ #cp-sheet .mw-doc .de-grid{grid-template-columns:1fr 1fr 1fr} #cp-sheet .mw-doc .de-watch .de-grid{grid-template-columns:1fr 1fr} }
+
+/* "Test yourself on this" under each sheet (js/cheat-render.js cheatTryHTML): on screen only, never in the PDF.
+   Fixed sizes in px, so the sheet's small print size doesn't shrink it. */
+.cs-page .cs-try{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:1.2em 0 .4em;padding:16px;border:1.5px solid #BFE3DD;border-radius:14px;background:#F3F8F7;font-size:16px;line-height:1.4;break-inside:avoid}
+.cs-page .cs-try h2{margin:0;font-family:Lexend,'Source Sans 3',system-ui,sans-serif;font-size:20px;font-weight:600;color:#12302F}
+.cs-page .cs-try-btn{display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#0E7470;color:#FFFFFF;font-weight:700;font-size:17px;line-height:1.3;text-align:center;text-decoration:none;overflow-wrap:anywhere}
+.cs-page .cs-try-btn:hover{background:#0A5653}
+.cs-page .cs-try-btn:focus-visible{outline:3px solid #0E7470;outline-offset:2px}
+.cs-page .cs-try-fine{margin:0;font-size:14px;color:#526B69;text-align:center}
+@media (min-width:640px){ .cs-page .cs-try{align-items:flex-start} .cs-page .cs-try-fine{text-align:left} }
+/* "Email me this cheat sheet" under the 6 free sheets (js/cheat-render.js cheatEmailHTML, js/cheat-email.js): on screen only */
+.cs-page .cs-mail{display:flex;flex-direction:column;gap:8px;margin:.6em 0 .4em;padding:16px;border:1px solid #D3E5E1;border-radius:14px;background:#FFFFFF;font-size:16px;line-height:1.4;break-inside:avoid}
+.cs-page .cs-mail h2{margin:0;font-family:Lexend,'Source Sans 3',system-ui,sans-serif;font-size:18px;font-weight:600;color:#12302F}
+.cs-page .cs-mail-form{display:flex;flex-direction:column;gap:8px;margin:0}
+.cs-page .cs-mail-lab{font-size:14px;font-weight:600;color:#12302F}
+.cs-page .cs-mail-row{display:flex;gap:8px}
+.cs-page .cs-mail-row input{flex:1;min-width:0;min-height:48px;box-sizing:border-box;padding:0 12px;border:1.5px solid #BFD3CF;border-radius:12px;background:#FFFFFF;color:#12302F;font:inherit;font-size:16px}
+.cs-page .cs-mail-row input:focus-visible{outline:3px solid #0E7470;outline-offset:1px}
+.cs-page .cs-mail-row button{flex:none;min-height:48px;padding:0 18px;border:1.5px solid #0E7470;border-radius:12px;background:#FFFFFF;color:#0E7470;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.cs-page .cs-mail-row button:disabled{opacity:.6;cursor:default}
+.cs-page .cs-mail-fine{margin:0;font-size:14px;color:#526B69}
+.cs-page .cs-mail-fine a{color:inherit}
+.cs-page .cs-mail-msg{margin:0;font-size:15px;font-weight:600;color:#12302F}
+.cs-page .cs-mail-msg:empty{display:none}
+.cs-page .cs-mail-msg.bad{color:#935D05}
+.cs-page .cs-mail-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+/* TikTok / Instagram on this page: the same "tap ••• → Open in browser" message and arrow as the landing page (css/landing.css .ia-msg) */
+.cp-msg-ia{position:fixed;inset:0;z-index:100;background:rgba(6,34,33,.55);display:flex;flex-direction:column;align-items:flex-end;padding:12px 14px 16px;font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+.cp-msg-ia[hidden]{display:none}
+.cp-msg-ia .ia-arrow{width:64px;height:64px;margin-right:2px;color:#FFFFFF;animation:ia-nudge 1.2s ease-in-out infinite}
+.cp-msg-ia .ia-arrow svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes ia-nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-4px)}}
+@media (prefers-reduced-motion:reduce){.cp-msg-ia .ia-arrow{animation:none}}
+.cp-msg-ia .ia-card{margin-top:6px;width:100%;max-width:26rem;box-sizing:border-box;background:#FFFFFF;color:#12302F;border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:16px}
+.cp-msg-ia .ia-card p{margin:0;font-size:1.15rem;line-height:1.45}
+.cp-msg-ia .ia-card button{min-height:48px;border:0;border-radius:12px;background:#0E7470;color:#FFFFFF;font:inherit;font-weight:700;font-size:1.05rem}
+
+@page{margin:.4in}
+@media print{
+  .cp-bar,.cp-samsung,.cp-inapp,.cs-measure,.cs-try,.cs-mail,.cp-msg-ia{display:none !important}
+  #cp-sheet{max-width:none;margin:0;padding:0}
+  #cp-sheet .cs-page:not(.sg-doc):not(.de-doc){font-size:var(--cs-print-size,10pt)}
+  #cp-sheet .de-doc{font-size:9.5pt}
+  .de-grid{grid-template-columns:1fr 1fr}
+  .mw-doc .de-grid{grid-template-columns:1fr 1fr 1fr}
+  .mw-doc .de-watch .de-grid{grid-template-columns:1fr 1fr}
+  .cs-grid{grid-template-columns:1fr 1fr}
+}
+
+/* On screen only: the dark band with the heartbeat line across the top of each cheat sheet, like the app's tabs (css/styles.css).
+   Not in the PDF, not on the hidden copy that is measured for the PDF's text size, and not on the Survival Guides. */
+@media screen{
+  .cs-page:not(.cs-measure):not(.sg-doc) .cs-head{align-items:flex-start;gap:12px;margin:-16px -16px 18px;padding:22px 20px 68px;border-bottom:0;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='54' fill='none' stroke='%234FC7B4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 34H40l8-9 8 9h14l5 6 9-34 10 44 7-16h49'/%3E%3C/svg%3E") repeat-x 0 calc(100% - 8px),#062F30}
+  .cs-page:not(.cs-measure):not(.sg-doc) .cs-head img{width:44px;height:44px}
+  .cs-page:not(.cs-measure):not(.sg-doc) .cs-head .cs-brand{font-size:13px;color:#A5EBDB}
+  .cs-page:not(.cs-measure):not(.sg-doc) .cs-head h1{font-size:27px;color:#FFFFFF}
+  .cs-page:not(.cs-measure):not(.sg-doc) .cs-head .cs-sub{margin:4px 0 0;font-size:16px;line-height:1.4;color:#FFFFFF}
+}
+@media screen and (min-width:816px){ .cs-page:not(.cs-measure):not(.sg-doc) .cs-head{margin:0 0 18px;border-radius:20px} }
+
+/* My Study Plan as a printout (js/plan-print.js): as many pages as it needs; a day is never cut in half. */
+.sp-doc{font-size:10pt}
+.sp-doc .sp-month{margin:.9em 0 .5em;font-family:Lexend,'Source Sans 3',system-ui,sans-serif;font-size:1.2em;font-weight:600;color:#0A5653;break-after:avoid;page-break-after:avoid}
+.sp-lead{break-inside:avoid;page-break-inside:avoid;margin-bottom:.8em}
+.sp-day{page-break-inside:avoid}
+.sp-day h2{margin:0}
+.sp-what{margin:.05em 0 .35em;font-size:.85em;color:#526B69}
+.sp-list{list-style:none;margin:0;padding:0;font-size:.92em;line-height:1.3}
+.sp-list li{display:flex;align-items:flex-start;gap:.6em;padding:.22em 0;border-top:.1em solid #E3EFED}
+.sp-tick{flex:none;width:1.15em;height:1.15em;border:.12em solid #0E7470;border-radius:.25em;font-size:1em;line-height:1;text-align:center;font-weight:700;color:#0E7470}
+.sp-t{flex:1;min-width:0}
+.sp-m{flex:none;color:#526B69;font-size:.92em}
+.sp-lock{flex:none;width:1.15em;height:1.15em;margin:0 .06em;color:#526B69}
+.sp-locked .sp-t{color:#526B69}
+.sp-locknote{display:flex;align-items:flex-start;gap:.5em;margin:.7em 0 0;font-size:.9em;color:#526B69}
+.sp-rest{margin:0;font-size:.92em}
+.sp-doc .sp-long,.sp-doc .sp-test{border-color:#0E7470;background-color:#EAF6F3}
+.sp-doc .sp-light,.sp-doc .sp-eve{background-color:#FBF7EE}
+@media print{.sp-doc{padding-right:2px}}   /* keeps the right border of each day inside the page */

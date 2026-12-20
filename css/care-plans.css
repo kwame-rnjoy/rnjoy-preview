@@ -1,0 +1,96 @@
+/* RNJoy Prep: public nursing care plan pages (care-plans/*.html, made by scripts/build-learn.js from web/care-plans.js).
+ * Loaded after css/landing.css and css/learn.css, so it uses the same colors, fonts and dark mode. Phone first. */
+.cp h3{font:600 1.08rem var(--f-display);color:var(--teal-deep);margin:14px 0 -4px}
+.cp .cp-alert{background:var(--coral-soft);border-left:5px solid var(--coral);border-radius:12px;padding:6px 18px 10px}
+.cp .cp-alert h3{color:var(--ink);margin-top:10px}
+.cp ol.cp-dx{list-style:none;padding-left:0;display:flex;flex-direction:column;gap:12px;counter-reset:dx}
+.cp ol.cp-dx li{counter-increment:dx;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.cp ol.cp-dx li strong{font:600 1.05rem var(--f-display);color:var(--teal-deep)}
+.cp ol.cp-dx li strong::before{content:counter(dx) ". "}
+.cp ol.cp-dx .k{font-weight:700}
+.cp ul.cp-int{list-style:none;padding-left:0;display:flex;flex-direction:column;gap:10px}
+.cp ul.cp-int li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.cp ul.cp-int .why{display:block;margin-top:6px;padding-left:12px;border-left:3px solid var(--teal-soft);color:var(--muted)}
+.cp ul.cp-int .why strong{color:var(--teal-deep)}
+.cp .cp-pn{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 20px 12px}
+.cp .cp-trust{color:var(--muted);font-size:.95rem}
+.cp ol.adpie{padding-left:22px;display:flex;flex-direction:column;gap:6px}
+
+/* ---------- the blank care plan template (care-plans/blank-template.html) and its links ----------
+ * The sheet is paper: fixed light colors in light and dark mode, so it looks the same on screen, printed and in the PDF.
+ * Printing shows only the sheet: two pages, each fixed at 10in tall, which fits US Letter and A4 with the .4in page margin. */
+.cp .cpt-link{background:var(--mint);border-left:5px solid var(--teal);border-radius:12px;padding:12px 18px}
+.cp .cpt-promo{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 22px;display:flex;flex-direction:column;gap:12px}
+.cp .cpt-promo h2{margin:0;font-size:1.3rem}
+.cp .cpt-promo p{margin:0}
+.cp .cpt-promo .btn,.cpt-get .btn{align-self:flex-start;text-align:center}
+.cpt-get{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cpt-get .small{flex-basis:100%;margin:0;color:var(--muted);font-size:.95rem}
+@media (max-width:519px){.cp .cpt-promo .btn,.cpt-get .btn{align-self:stretch;flex:1 1 100%}}
+.cp ol.cpt-how{padding-left:22px;display:flex;flex-direction:column;gap:10px}
+
+.cpt-sheet{--p-ink:#12302F;--p-teal:#0E7470;--p-line:#9CC5BF;--p-soft:#E3F2EF;--p-muted:#4A6764;--lh:30px;
+  color-scheme:light;color:var(--p-ink);font-family:var(--f-body);font-size:15px;line-height:1.3;display:flex;flex-direction:column;gap:18px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cpt-page{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:10px}
+.cpt-sheet *{color:inherit}
+.cpt-head{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--p-teal);padding-bottom:8px}
+.cpt-head img{width:40px;height:40px;flex:none}
+.cpt-head div{flex:1}
+.cpt-brand{margin:0;font:700 .72em var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--p-teal)}
+.cpt-title{margin:0;font:600 1.5em var(--f-display);line-height:1.1}
+.cpt-pg{margin:0;font-size:.8em;color:var(--p-muted);align-self:flex-end}
+.cpt-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 16px}
+.cpt-info .w{grid-column:1/-1}
+.cpt-f{display:flex;align-items:flex-end;gap:8px;min-height:var(--lh)}
+.cpt-f .k{font-weight:700;font-size:.85em;white-space:nowrap}
+.cpt-f .v{flex:1;border-bottom:1px solid var(--p-line);min-height:1.2em}
+.cpt-box{border:1.5px solid var(--p-line);border-radius:10px;padding:8px 12px 10px;display:flex;flex-direction:column;gap:2px;break-inside:avoid}
+.cpt-box h3{margin:0;font:600 1.1em var(--f-display);color:var(--p-teal);display:flex;align-items:center;gap:8px}
+.cpt-box h3 .n{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--p-teal);color:#fff;font-size:.8em}
+.cpt-box h4{margin:4px 0 0;font:600 .95em var(--f-display)}
+.cpt-hint{margin:0;font-size:.82em;color:var(--p-muted)}
+.cpt-lines{display:flex;flex-direction:column}
+.cpt-sheet .ln{display:block;height:var(--lh);border-bottom:1px solid var(--p-line)}
+.cpt-two{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.cpt-dx{display:flex;flex-direction:column}
+.cpt-goals{display:flex;flex-direction:column;gap:2px}
+.cpt-g{display:flex;gap:8px}
+.cpt-g>.k{font-weight:700;padding-top:calc(var(--lh) - 1.3em)}
+.cpt-g .cpt-lines{flex:1}
+.cpt-int{width:100%;border-collapse:collapse;margin-top:4px;table-layout:fixed}
+.cpt-int th{text-align:left;font:600 .9em var(--f-display);background:var(--p-soft);padding:5px 8px;border:1px solid var(--p-line)}
+.cpt-int td{height:calc(var(--lh) * 1.6);border:1px solid var(--p-line)}
+.cpt-int th:first-child{width:58%}
+.cpt-ev{margin-top:4px}
+.cpt-ck{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:var(--lh);font-size:.92em}
+.cpt-ck .k{font-weight:700;min-width:4.6em}
+.cpt-ck .cb{display:inline-block;width:1em;height:1em;border:1.5px solid var(--p-ink);border-radius:3px;margin-right:-8px;vertical-align:-2px}
+.cpt-next{margin-top:6px}
+.cpt-foot{margin:0;font-size:.75em;color:var(--p-ink);text-align:center}
+@media (max-width:599px){
+  .cpt-sheet{font-size:14px}
+  .cpt-page{padding:12px}
+  .cpt-two{grid-template-columns:1fr}
+  .cpt-int th:first-child{width:55%}
+}
+
+@page{margin:.4in}
+@media print{
+  :root,html,body{background:#fff !important;color:#12302F !important;color-scheme:light !important}
+  .skip,header.top,footer.foot{display:none !important}
+  main.wrap{max-width:none !important;padding:0 !important;margin:0 !important}
+  .cpt-doc{padding:0 !important;margin:0 !important;max-width:none !important;display:block !important}
+  .cpt-doc>*:not(.cpt-sheet){display:none !important}
+  .cpt-sheet{font-size:10.5pt;--lh:.29in;gap:0;display:block}
+  .cpt-page{height:10in;border:0;border-radius:0;box-shadow:none;padding:0;gap:.09in;overflow:hidden;break-after:page;page-break-after:always}
+  .cpt-page:last-child{break-after:auto;page-break-after:auto}
+  .cpt-head img{width:.5in;height:.5in}
+  .cpt-two{grid-template-columns:1fr 1fr}
+  .cpt-info{grid-template-columns:repeat(6,1fr)}
+  .cpt-info .cpt-f:nth-child(1),.cpt-info .cpt-f:nth-child(3){grid-column:span 2}
+  .cpt-info .w{grid-column:span 3}
+  .cpt-box.grow{flex:1}
+  .cpt-int td{height:.43in}
+  .cpt-foot{margin-top:auto}
+}

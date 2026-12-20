@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" style="color-scheme:only light;background:#fff">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<script>window.RNJOY_BASE = "b/dbf3d0f8/";
+(function(){
+  if (window.rnjoyRefresh) return;
+  var KEY = 'rnjoy.refreshes', busy = false;
+  function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); }
+  function ask(){
+    if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; }
+    if (document.getElementById('rnjoy-again')) return;
+    var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button');
+    box.id = 'rnjoy-again'; box.setAttribute('role', 'alert');
+    box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center';
+    p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.';
+    b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif';
+    b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box);
+  }
+  window.rnjoyRefresh = function(){
+    if (busy) return; busy = true;
+    var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }   /* no session storage: ask, never loop */
+    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask();
+  };
+  /* a slow connection: say so instead of showing an empty page (the app replaces this when it opens) */
+  if (window.RNJOY_BASE) setTimeout(function(){
+    var r = document.getElementById('root'); if (!r || r.firstChild) return;
+    var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…';
+    p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p);
+  }, 2000);
+  window.addEventListener('error', function(ev){
+    var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;   /* content loaded later, on its own screen: that screen says so */
+    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : '');
+    if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh();
+  }, true);
+})();
+</script>
+<!-- RNJoy Prep: the cheat sheet print page. Light-only on purpose: it loads none of the app's styles or dark theme, and
+     "only light" stops phone dark modes (Android Chrome's darkening) from changing it. Opened by Download PDF in the app
+     (js/cheat-sheets.js) as cheat.html?id=<sheet id>, and for the Survival Guides as cheat.html?id=<guide id> (sg-...).
+     cheat.html?plan=1 is the student's own study plan (js/plan-print.js).
+     It opens the print screen by itself (not in Samsung Internet, where it waits for the Save as PDF button). -->
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RNJoy Prep cheat sheet</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="b/dbf3d0f8/css/cheat-print.css">
+<link rel="stylesheet" href="b/dbf3d0f8/css/cheat-visuals.css">
+</head>
+<body><div id="test-site-banner" role="note" style="background:#7A1F0C;color:#fff;text-align:center;font:600 15px/1.35 system-ui,sans-serif;padding:8px 12px">TEST SITE, not the real RNJoy Prep.</div><style>@media print{#test-site-banner{display:none!important}}</style>
+<div class="cp-bar">
+  <a class="cp-back" id="cp-back" href="app.html">‹ Back to RNJoy Prep</a>
+  <p class="cp-samsung" id="cp-samsung" role="note" hidden>Using Samsung Internet? If this page looks dark, tap the menu (☰), then tap <b>Light sites</b>, and save the PDF.</p>
+  <p class="cp-inapp" id="cp-inapp" role="note" hidden>To save the PDF, tap <b>•••</b> and open in your browser.</p>
+  <button class="cp-print" id="cp-print" type="button" hidden>⤓ Save as PDF</button>
+  <p class="cp-help" id="cp-help" hidden>In the print screen, choose “Save as PDF” as the printer. On iPhone, tap Share, then Save to Files.</p>
+</div>
+<main id="cp-sheet"></main>
+<script>var RNJOY = {};</script>
+<script src="b/dbf3d0f8/data/cheat-public.js"></script>
+<script src="b/dbf3d0f8/js/cheat-render.js"></script>
+<script src="b/dbf3d0f8/js/cheat-visuals.js"></script>
+<script src="b/dbf3d0f8/js/tally.js"></script>
+<script src="b/dbf3d0f8/js/cheat-email.js"></script>
+<script src="b/dbf3d0f8/js/plan-print.js"></script>
+<script src="b/dbf3d0f8/js/cheat-print.js"></script>
+</body>
+</html>

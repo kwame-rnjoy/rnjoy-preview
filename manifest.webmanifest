@@ -1,0 +1,36 @@
+{
+  "name": "RNJoy Prep",
+  "short_name": "RNJoy Prep",
+  "description": "Nursing study app: flashcards, NCLEX-style questions, cases, deep dives and audio lessons. Works offline.",
+  "id": "./",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F3F8F7",
+  "theme_color": "#062F30",
+  "categories": [
+    "education",
+    "medical"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Who sees what: the installed app and anyone who has already used RNJoy Prep (or is logged in) goes straight to the app (app.html);
+     everyone else sees this page. Add ?landing to the address to view this page anyway. When accounts exist, the sign-in code saves
+     the 'rnjoy.auth.v1' key and that counts as logged in. -->
+<script>(function(){ try {
+  /* TikTok, Instagram, Facebook and other in-app browsers: never jump to the app by itself. TikTok blocks a page that moves on
+     without a tap ("TikTok can't open this page directly"), and these browsers share saved data between accounts on the same phone,
+     so a new visitor can look like a returning one. Show this page; js/landing.js offers a button for #crash-N, #drug-endings
+     and #medical-words links. (The same check is in js/landing.js and js/cheat-print.js.) */
+  if (/musical_ly|Bytedance|TikTok|trill_|Instagram|FBAN|FBAV|FB_IAB|Snapchat|LinkedInApp|Pinterest/i.test(navigator.userAgent)) { window.RNJOY_INAPP = 1; document.documentElement.className += ' inapp'; return; }
+  /* ?quiz=<key> (a shared link to a cheat sheet's "Try 10 free questions" set): in a real browser go straight to that quiz in the
+     app (never in an in-app browser: the line above has already stopped those; there the landing page runs it in a panel) */
+  var qz = /[?&]quiz=([a-z0-9-]+)/i.exec(location.search);
+  if (qz) { window.RNJOY_LEAVING = 1; location.replace('app.html?quiz=' + qz[1]); return; }
+  if (/[?&](checkout|portal)=(success|cancel|done)\b/.test(location.search)) { window.RNJOY_LEAVING = 1; location.replace('app.html' + location.search); return; }   /* a payment started in TikTok (it comes back to this page) but finished in a real browser */
+  if (/^#crash-\d+$/i.test(location.hash)) { window.RNJOY_LEAVING = 1; location.replace('app.html' + location.hash); return; }   /* video links (#crash-N) open that patient in Your Patient Is Crashing */
+  if (/^#drug-endings$/i.test(location.hash)) { window.RNJOY_LEAVING = 1; location.replace('app.html#drug-endings'); return; }   /* TikTok drug-endings videos: open the free Drug Endings Made Simple sheet */
+  if (/^#medical-words$/i.test(location.hash)) { window.RNJOY_LEAVING = 1; location.replace('app.html#medical-words'); return; }   /* TikTok: open the free Medical Words Made Simple sheet */
+  if (/[?&]landing(=|&|$)/.test(location.search)) return;
+  var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var back = !!(localStorage.getItem('rnjoy.auth.v1') || localStorage.getItem('shiftready.simple.v1') || (JSON.parse(localStorage.getItem('rnjoy.app.v1') || '{}')).noticeSeen);
+  if (app || back) { window.RNJOY_LEAVING = 1; location.replace('app.html'); }
+} catch (e) {} })();</script>
+<title>RNJoy Prep – NCLEX-RN &amp; NCLEX-PN Prep with a CAT-Style Simulator | Start Free</title>
+<meta name="description" content="Nursing school and NCLEX-RN and NCLEX-PN prep for RN and LPN/PN students: flashcards, practice questions, an NCLEX-style CAT simulator, Next Gen case studies and patient simulations. Start free, no credit card.">
+<meta name="keywords" content="NCLEX CAT simulator, NCLEX-style CAT practice exam, NCLEX-RN prep, NCLEX-PN prep, Next Gen NCLEX, nursing school study app">
+<meta name="theme-color" content="#062F30">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png" sizes="180x180">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="RNJoy Prep">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- Link previews (Facebook, iMessage, WhatsApp, X, LinkedIn). Preview image: images/og-image.png (1200×630). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RNJoy Prep">
+<meta property="og:title" content="RNJoy Prep – NCLEX-RN &amp; NCLEX-PN Prep with a CAT-Style Simulator | Start Free">
+<meta property="og:description" content="Nursing school and NCLEX-RN and NCLEX-PN prep for RN and LPN/PN students: flashcards, practice questions, an NCLEX-style CAT simulator, Next Gen case studies and patient simulations. Start free, no credit card.">
+<meta property="og:url" content="https://www.rnjoyprep.com/">
+<meta property="og:image" content="https://www.rnjoyprep.com/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RNJoy Prep logo with the words Study smarter, pass with joy, free forever and no credit card required">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RNJoy Prep – NCLEX-RN &amp; NCLEX-PN Prep with a CAT-Style Simulator | Start Free">
+<meta name="twitter:description" content="Nursing school and NCLEX-RN and NCLEX-PN prep for RN and LPN/PN students: flashcards, practice questions, an NCLEX-style CAT simulator, Next Gen case studies and patient simulations. Start free, no credit card.">
+<meta name="twitter:image" content="https://www.rnjoyprep.com/images/og-image.png">
+<meta name="twitter:image:alt" content="RNJoy Prep logo with the words Study smarter, pass with joy, free forever and no credit card required">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "RNJoy Prep",
+  "url": "https://www.rnjoyprep.com/",
+  "description": "NCLEX and nursing school prep with flashcards, practice questions, an NCLEX-style CAT simulator, Next Gen case studies and patient simulations.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (runs in a web browser; installable)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en-US",
+  "image": "https://www.rnjoyprep.com/images/og-image.png",
+  "offers": [
+    {"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "Free forever. The Foundations course, a taste of every other course and 20 practice questions a day. No credit card required."},
+    {"@type": "Offer", "name": "Monthly", "price": "9.99", "priceCurrency": "USD", "description": "Premium, billed monthly. Cancel anytime."},
+    {"@type": "Offer", "name": "Every 3 months", "price": "24.99", "priceCurrency": "USD", "description": "Premium, billed every 3 months. Cancel anytime."},
+    {"@type": "Offer", "name": "Founding Member", "price": "6.99", "priceCurrency": "USD", "description": "Premium, monthly only. Limited founding spots, and the price stays locked while the subscription stays active."}
+  ],
+  "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Nursing students and NCLEX-RN candidates"},
+  "about": ["NCLEX-RN exam preparation", "Nursing education"],
+  "featureList": ["Flashcards with spaced repetition", "NCLEX-style practice questions with rationales", "NCLEX-style CAT simulator (Computerized Adaptive Testing, 85 to 150 questions)", "Next Gen NCLEX case studies", "Patient simulations", "Dosage Math Arcade", "Personal study plan", "Works offline after your first visit"]
+}
+</script>
+<!-- Apply the saved Light / Dark choice from the app before the page draws. Otherwise the page follows the device. -->
+<script>try { var s = JSON.parse(localStorage.getItem('shiftready.simple.v1') || '{}'); if (s.theme === 'light' || s.theme === 'dark') document.documentElement.setAttribute('data-theme', s.theme); } catch (e) {}</script>
+</head>
+<body class="lp2"><div id="test-site-banner" role="note" style="background:#7A1F0C;color:#fff;text-align:center;font:600 15px/1.35 system-ui,sans-serif;padding:8px 12px">TEST SITE, not the real RNJoy Prep.</div><style>@media print{#test-site-banner{display:none!important}}</style>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="RNJoy Prep, home">
+      <img src="logo.svg" alt="" width="38" height="38">
+      <span class="brand-text"><span class="wordmark" aria-hidden="true"><span class="wm-rn">RN</span><span class="wm-joy">Joy</span> <span class="wm-prep">Prep</span></span><span class="brand-tag">Study smarter. Pass with joy.</span></span>
+    </a>
+    <nav aria-label="Account">
+      <a class="login" href="app.html?account=login" data-cta="login">Log in</a>
+      <a class="btn btn-signup" href="app.html?account=signup" data-cta="signup" data-spot="top">Sign up free</a>
+      <button type="button" class="menu-btn" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7H20M4 12H20M4 17H20"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. HERO: one main button. -->
+<section class="hero lp-hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="lp-top">
+    <!-- In-app browsers only (js/landing.js): a video link (#crash-N, #drug-endings, #medical-words) gets a button here instead of
+         an automatic jump, which TikTok blocks. #crash-1 plays Patient #1 right here in a panel (js/crash-try.js). -->
+    <a class="btn btn-primary inapp-go" id="inapp-go" href="#" hidden></a>
+    <h1 id="hero-h">Free NCLEX questions &amp; cheat sheets</h1>
+    <p class="sub">Practice questions, flashcards and patient cases for RN and LPN / PN students, with a reason for every answer.</p>
+    <!-- The two buttons sit above the question of the day, so both show on a phone's first screen without scrolling.
+         The main button (coral): 10 free questions on drug endings, no account. In a real browser it opens the app at the same set as
+         "10 questions" under Drug Endings Made Simple (app.html?quiz=medications; the app counts sheet_quiz_start).
+         In TikTok / Instagram the app can't open, so js/landing.js runs the set in its quiz panel on this page (data-sheet-quiz).
+         Taps count landing_quiz_tap (real browser) and landing_quiz_tap_inapp (js/landing.js).
+         data-spot on every sign-up button: which one was tapped (signup_tap_<spot>, js/landing.js). -->
+    <div class="cta-stack">
+      <a class="btn btn-primary btn-hero" id="hero-quiz" href="app.html?quiz=medications" data-sheet-quiz="medications" data-quiz-label="drug families and endings"><span>Try 10 free questions: <span class="nw">no sign-up</span></span></a>
+      <a class="btn btn-account" href="app.html?account=signup" data-cta="signup" data-spot="hero">Create free account</a>
+      <span class="fine">Free forever · No credit card</span>
+    </div>
+    </div>
+    <!-- Free question of the day (js/daily-q.js): one question a day from a recent TikTok video's topic, answered right here in every
+         browser, then "Try 10 more like this" and "Create free account". Empty without JavaScript. -->
+    <div class="dq" id="dq" hidden></div>
+  </div>
+</section>
+
+<!-- 2. NUMBERS (written by scripts/build-landing.js from the content files; tests/check-landing.js fails if out of date) -->
+<div class="stats-band">
+  <div class="wrap">
+    <ul class="stats" aria-label="What's inside">
+      <li><strong data-count="cards">8,000+</strong><span>flashcards</span></li>
+      <li><strong><span data-count="questions">8,200</span>+</strong><span>NCLEX-style questions</span></li>
+      <li><strong data-count="ngn">80</strong><span>Next Gen case studies</span></li>
+      <li><strong data-count="sims">80</strong><span>patient case simulations</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- 3. FEATURES: the best 9, and the full list in a panel ("See all features"). Each line says only what the feature does today. -->
+<section class="sec" id="features" aria-labelledby="feat-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="feat-h">Everything inside RNJoy Prep</h2>
+      <p class="lede">Start free. Premium unlocks every course, question, case and tool.</p>
+    </div>
+    <ul class="lp-feats">
+      <li class="lp-feat"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4h16v16H4z"/><path d="m8 12 3 3 5-6"/></svg></span><div><h3>Practice questions <span class="lp-tag t-part">Partly free</span></h3><p><span data-count="questions">8,200</span>+ NCLEX-style questions, with a reason for every option.</p></div></li>
+      <li class="lp-feat"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 8h12v12H8z"/><path d="M4 16V4h12"/></svg></span><div><h3>Flashcards <span class="lp-tag t-part">Partly free</span></h3><p>Spaced review: hard cards come back sooner, easy ones later.</p></div></li>
+      <li class="lp-feat"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 18a9 9 0 1 1 18 0"/><path d="m12 18 4.5-6"/><path d="M12 18h.01"/></svg></span><div><h3>RNJoy Practice NCLEX <span class="lp-tag t-part">Partly free</span></h3><p>An NCLEX-style CAT simulator: 85 to 150 questions.</p></div></li>
+      <li class="lp-feat"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></span><div><h3>Next Gen case studies <span class="lp-tag t-part">Partly free</span></h3><p>Read a patient chart, then answer 6 clinical judgment questions.</p></div></li>
+      <li class="lp-feat"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6.5 17v-5a5.5 5.5 0 0 1 11 0v5"/><path d="M4.5 17h15v3.5h-15z"/><path d="M12 2.5v2"/><path d="m4.6 5.6 1.4 1.4"/><path d="m19.4 5.6-1.4 1.4"/><path d="M12 9.5V14"/></svg></span><div><h3>Your Patient Is Crashing <span class="lp-tag t-part">Partly free</span></h3><p>Read the vitals and choose what you do first, in 10 seconds.</p></div></li>
+      <li class="lp-feat"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12h4l2.5-5 4 10 2.5-5h5"/></svg></span><div><h3>Patient cases <span class="lp-tag t-part">Partly free</span></h3><p>Make the call at each step and watch the vital signs respond.</p></div></li>
+      <li class="lp-feat"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9.5 18h5"/><path d="M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><div><h3>Explain It Like I’m 5 <span class="lp-tag t-part">Partly free</span></h3><p>Hard topics in plain, everyday words, then in nurse words.</p></div></li>
+      <li class="lp-feat"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 3h14v18H5z"/><path d="M8 7h8"/><path d="M8.5 12h.01"/><path d="M12 12h.01"/><path d="M15.5 12h.01"/><path d="M8.5 16h.01"/><path d="M12 16h.01"/><path d="M15.5 16h.01"/></svg></span><div><h3>Dosage Math Arcade <span class="lp-tag t-part">Partly free</span></h3><p>15 timed levels, plus a Practice mode that adapts to you.</p></div></li>
+      <li class="lp-feat"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 11h6"/><path d="M9 15h4"/></svg></span><div><h3>Clinical Prep Buddy <span class="lp-tag t-prem">Premium</span></h3><p>Pick your client’s diagnoses and medicines; get a prep sheet for clinical day.</p></div></li>
+      <li class="lp-feat lp-more"><button type="button" class="lp-all-btn" id="all-features-btn" aria-controls="all-features" aria-expanded="false"><span>See all 42 features</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- The full list: every student-facing feature, its one true line and what the Free plan includes. Opened by "See all features"
+     (js/landing.js); without JavaScript it shows as a normal section. -->
+<section class="all-features" id="all-features" aria-labelledby="af-h">
+  <div class="af-bar"><div class="wrap"><h2 id="af-h">All features</h2><button type="button" class="af-close" aria-label="Close the feature list">✕ Close</button></div></div>
+  <div class="wrap af-body">
+    <p class="lede">Free means on the Free plan. Partly free means the Free plan has some of it, and Premium has all of it.</p>
+      <h3>Study</h3>
+        <ul class="af-list">
+          <li><div class="af-top"><b>Flashcards</b><span class="lp-tag t-part">Partly free</span></div><p><span data-count="cards">8,000+</span> flashcards by course, with spaced review. <span class="af-free">Free plan: All of Foundations, and the first 20 in every other course.</span></p></li>
+          <li><div class="af-top"><b>Daily review</b><span class="lp-tag t-free">Free</span></div><p>The cards due today from every course, spaced out so they stick.</p></li>
+          <li><div class="af-top"><b>Quick Tips</b><span class="lp-tag t-part">Partly free</span></div><p>1,000 NCLEX tricks, memory hooks and safety rules you can read in 5 seconds. <span class="af-free">Free plan: The first 20.</span></p></li>
+          <li><div class="af-top"><b>Cheat Sheets</b><span class="lp-tag t-part">Partly free</span></div><p><span data-count="cheat">23</span> printable summaries of must-know topics, each with a Download PDF button. <span class="af-free">Free plan: <span data-count="cheatFree">14</span> sheets.</span></p></li>
+          <li><div class="af-top"><b>Nursing School Survival Guide</b><span class="lp-tag t-free">Free</span></div><p><span data-count="guides">10</span> practical guides, from your first clinical day to NCLEX prep.</p></li>
+          <li><div class="af-top"><b>Topic Tracks</b><span class="lp-tag t-part">Partly free</span></div><p>60 guided 5-step paths through one big topic. <span class="af-free">Free plan: One track.</span></p></li>
+          <li><div class="af-top"><b>Explain It Like I’m 5</b><span class="lp-tag t-part">Partly free</span></div><p>300 Explain It Like I’m 5 topics: plain, everyday words first, then nurse words. <span class="af-free">Free plan: 32 topics.</span></p></li>
+          <li><div class="af-top"><b>Deep dives</b><span class="lp-tag t-prem">Premium</span></div><p>231 deep dives on the hardest topics: why it happens, what the nurse does, exam traps.</p></li>
+          <li><div class="af-top"><b>Audio lessons</b><span class="lp-tag t-prem">Premium</span></div><p>95 audio lessons on high-yield topics, with a transcript and a quick check.</p></li>
+          <li><div class="af-top"><b>Audio Mode</b><span class="lp-tag t-prem">Premium</span></div><p>The app reads a course aloud: the question, a few seconds to think, then the answer.</p></li>
+          <li><div class="af-top"><b>Head-to-Toe Assessment</b><span class="lp-tag t-prem">Premium</span></div><p>A full adult assessment by body system: what to check, what’s normal and what to report.</p></li>
+          <li><div class="af-top"><b>Body Map</b><span class="lp-tag t-prem">Premium</span></div><p>Tap a body system to see common conditions, key assessments, main medicines and warning signs, then quiz yourself.</p></li>
+          <li><div class="af-top"><b>My Program</b><span class="lp-tag t-prem">Premium</span></div><p>Your courses by semester, with the cards, quizzes and cases for each.</p></li>
+          <li><div class="af-top"><b>Test-taking strategies</b><span class="lp-tag t-free">Free</span></div><p>How to think about priority, delegation, select all that apply and more, with practice quizzes.</p></li>
+          <li><div class="af-top"><b>Night-before rescue</b><span class="lp-tag t-prem">Premium</span></div><p>Exam tomorrow? A 30-minute session: must-know facts, key flashcards and a final quiz.</p></li>
+        </ul>
+      <h3>Practice</h3>
+        <ul class="af-list">
+          <li><div class="af-top"><b>Practice questions</b><span class="lp-tag t-part">Partly free</span></div><p>NCLEX-style questions with a reason for every answer option. <span class="af-free">Free plan: All of Foundations, the first 10 in every other course, 20 a day.</span></p></li>
+          <li><div class="af-top"><b>Custom Quiz Builder</b><span class="lp-tag t-free">Free</span></div><p>Pick courses, sub-topics and how many questions. <span class="af-free">Free plan: Uses the free questions.</span></p></li>
+          <li><div class="af-top"><b>Quiz me on my exam topics</b><span class="lp-tag t-part">Partly free</span></div><p>A quiz from just the topics on your school exam blueprint. <span class="af-free">Free plan: 1 quiz a day.</span></p></li>
+          <li><div class="af-top"><b>Question of the Day</b><span class="lp-tag t-free">Free</span></div><p>A new question every day, with the full rationale.</p></li>
+          <li><div class="af-top"><b>Readiness Check</b><span class="lp-tag t-part">Partly free</span></div><p>30 questions across every course: a readiness score, your weakest courses and a study plan. <span class="af-free">Free plan: One check.</span></p></li>
+          <li><div class="af-top"><b>Priority Trainer</b><span class="lp-tag t-part">Partly free</span></div><p>“Who do you see first?” drills, in an RN and an LPN / PN set. <span class="af-free">Free plan: Drills 1–5.</span></p></li>
+          <li><div class="af-top"><b>Next Gen NCLEX Case Studies</b><span class="lp-tag t-part">Partly free</span></div><p><span data-count="ngn">80</span> case studies: read a chart, then answer 6 clinical judgment questions. <span class="af-free">Free plan: 1 per course.</span></p></li>
+          <li><div class="af-top"><b>Dosage Math, Step by Step</b><span class="lp-tag t-part">Partly free</span></div><p>10 short lessons from decimals to drip rates, each with a worked example. <span class="af-free">Free plan: Lessons 1–2.</span></p></li>
+          <li><div class="af-top"><b>Dosage Math Arcade</b><span class="lp-tag t-part">Partly free</span></div><p>15 timed levels, plus an endless Practice mode that adapts to you. <span class="af-free">Free plan: Levels 1–5.</span></p></li>
+          <li><div class="af-top"><b>Exit Exam Prep</b><span class="lp-tag t-prem">Premium</span></div><p>3 timed 75-question practice exams in HESI and ATI style.</p></li>
+          <li><div class="af-top"><b>TEAS Prep</b><span class="lp-tag t-prem">Premium</span></div><p>For pre-nursing students: Reading, Math, Science and English, with a full timed test.</p></li>
+          <li><div class="af-top"><b>Results</b><span class="lp-tag t-free">Free</span></div><p>Your scores by course and sub-topic, so you can see what to study next.</p></li>
+        </ul>
+      <h3>Simulate</h3>
+        <ul class="af-list">
+          <li><div class="af-top"><b>RNJoy Practice NCLEX</b><span class="lp-tag t-part">Partly free</span></div><p>An NCLEX-style CAT simulator: 85 to 150 questions, fresh each time. <span class="af-free">Free plan: One full exam.</span></p></li>
+          <li><div class="af-top"><b>Your Patient Is Crashing</b><span class="lp-tag t-part">Partly free</span></div><p>175 Your Patient Is Crashing patients: read the vitals, choose what you do first in 10 seconds. <span class="af-free">Free plan: Patients #1–#3; Shift mode is Premium.</span></p></li>
+          <li><div class="af-top"><b>Patient cases</b><span class="lp-tag t-part">Partly free</span></div><p><span data-count="sims">80</span> simulations: your choices change how the patient does. <span class="af-free">Free plan: 1 per course, and all of Foundations.</span></p></li>
+          <li><div class="af-top"><b>Patients You Follow</b><span class="lp-tag t-part">Partly free</span></div><p>Follow 12 patients through 5 connected chapters each; your choices carry forward. <span class="af-free">Free plan: Mr. Johnson’s story.</span></p></li>
+          <li><div class="af-top"><b>Shift Mode</b><span class="lp-tag t-prem">Premium</span></div><p>Start a shift with 4 patients and pick who to see first; patients you haven’t seen can get worse.</p></li>
+          <li><div class="af-top"><b>Clinical Prep Buddy</b><span class="lp-tag t-prem">Premium</span></div><p>Pick your client’s diagnoses and medications from lists and get med cards, priority assessments, a care plan outline and likely instructor questions.</p></li>
+          <li><div class="af-top"><b>Care Plans</b><span class="lp-tag t-prem">Premium</span></div><p>6 fictional clients worked through the nursing process, then you build each plan yourself and compare.</p></li>
+          <li><div class="af-top"><b>Document</b><span class="lp-tag t-prem">Premium</span></div><p>Short charting lessons, notes with hidden charting mistakes to find, and SBAR calls to build.</p></li>
+        </ul>
+      <h3>Plan and progress</h3>
+        <ul class="af-list">
+          <li><div class="af-top"><b>My Study Plan</b><span class="lp-tag t-part">Partly free</span></div><p>Pick your test date and minutes, and get small daily tasks, a “Catch me up” button and a printable plan. <span class="af-free">Free plan: Every day of your plan, from free content.</span></p></li>
+          <li><div class="af-top"><b>Mistake Coach</b><span class="lp-tag t-prem">Premium</span></div><p>After a wrong answer, tap why you missed it, and see your most common mistake type and how to fix it.</p></li>
+          <li><div class="af-top"><b>Progress and badges</b><span class="lp-tag t-free">Free</span></div><p>Your progress by course, and badges to earn along the way.</p></li>
+          <li><div class="af-top"><b>Favorites</b><span class="lp-tag t-free">Free</span></div><p>Star flashcards, questions and cases to find them later.</p></li>
+          <li><div class="af-top"><b>Search</b><span class="lp-tag t-free">Free</span></div><p>Search every card, question, topic and case.</p></li>
+          <li><div class="af-top"><b>Works offline</b><span class="lp-tag t-free">Free</span></div><p>Works offline after your first visit: the app, practice questions and cheat sheets open without a signal.</p></li>
+          <li><div class="af-top"><b>Career</b><span class="lp-tag t-prem">Premium</span></div><p>A semester-by-semester plan for your dream job, interview practice, a resume builder and a license checklist.</p></li>
+          <li><div class="af-top"><b>Grow</b><span class="lp-tag t-prem">Premium</span></div><p>A quiz a family member can read to you, a Confidence Coach with calm breathing, and a track for internationally educated nurses.</p></li>
+        </ul>
+  </div>
+</section>
+
+<!-- 4. FREE CHEAT SHEETS. "Read sheet" opens the sheet (cheat.html); "10 questions" opens the app at the same 10 free questions as
+     "Test yourself on this" under that sheet (app.html?quiz=<key>, CHEAT_QUIZ in js/cheat-render.js). In TikTok / Instagram both
+     run in panels on this page (js/landing.js), and the tip below says how to save the PDF. -->
+<section class="sec alt" id="free-sheets" aria-labelledby="fs-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="fs-h">Free cheat sheets</h2>
+      <p class="lede">No sign-up needed. Read the sheet, then test yourself.</p>
+    </div>
+    <ul class="fs-grid">
+      <li class="fs-card"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 13 13 4.5a4.2 4.2 0 0 1 6 6L10.5 19a4.2 4.2 0 0 1-6-6z"/><path d="m8.8 8.8 6 6"/></svg></span><h3>Drug Endings Made Simple</h3>
+        <div class="fs-acts"><a class="btn btn-ghost btn-sm" href="cheat.html?id=cs-endings">Read sheet</a><a class="btn btn-ghost btn-sm" href="app.html?quiz=medications" data-row-quiz="medications" data-sheet-quiz="medications" data-quiz-label="drug families and endings">10 questions</a></div></li>
+      <li class="fs-card"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 3h6"/><path d="M10 3v13.5a2 2 0 0 0 4 0V3"/><path d="M10 10h4"/></svg></span><h3>Normal Lab Values</h3>
+        <div class="fs-acts"><a class="btn btn-ghost btn-sm" href="cheat.html?id=cs-labs">Read sheet</a><a class="btn btn-ghost btn-sm" href="app.html?quiz=labs" data-row-quiz="labs" data-sheet-quiz="labs" data-quiz-label="lab values">10 questions</a></div></li>
+      <li class="fs-card"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3v8"/><path d="M12 11c-1 0-2 1-3 1"/><path d="M12 11c1 0 2 1 3 1"/><path d="M9 7.5C6 7.5 3.5 12 3.5 17c0 2 1 3 2.5 3s3-1 3-3z"/><path d="M15 7.5c3 0 5.5 4.5 5.5 9.5 0 2-1 3-2.5 3s-3-1-3-3z"/></svg></span><h3>ABGs Step by Step</h3>
+        <div class="fs-acts"><a class="btn btn-ghost btn-sm" href="cheat.html?id=cs-abg">Read sheet</a><a class="btn btn-ghost btn-sm" href="app.html?quiz=abgs" data-row-quiz="abgs" data-sheet-quiz="abgs" data-quiz-label="ABGs">10 questions</a></div></li>
+      <li class="fs-card"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8"/></svg></span><h3>Medical Words Made Simple</h3>
+        <div class="fs-acts"><a class="btn btn-ghost btn-sm" href="cheat.html?id=cs-words">Read sheet</a><a class="btn btn-ghost btn-sm" href="app.html?quiz=medical-terms" data-row-quiz="medical-terms" data-sheet-quiz="medical-terms" data-quiz-label="medical terms and documentation">10 questions</a></div></li>
+      <li class="fs-card"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10 4a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg></span><h3>Vital Signs</h3>
+        <div class="fs-acts"><a class="btn btn-ghost btn-sm" href="cheat.html?id=cs-vitals">Read sheet</a><a class="btn btn-ghost btn-sm" href="app.html?quiz=vitals" data-row-quiz="vitals" data-sheet-quiz="vitals" data-quiz-label="vital signs">10 questions</a></div></li>
+      <li class="fs-card"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 2.5h8v19H8z"/><path d="M12 8.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/><path d="M12 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/><path d="M12 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg></span><h3>Who Comes First? Prioritization</h3>
+        <div class="fs-acts"><a class="btn btn-ghost btn-sm" href="cheat.html?id=cs-priority">Read sheet</a><a class="btn btn-ghost btn-sm" href="app.html?quiz=priority" data-row-quiz="priority" data-sheet-quiz="priority" data-quiz-label="prioritization">10 questions</a></div></li>
+      <li class="fs-card"><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20s-7.5-4.5-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.5-7.5 10-7.5 10z"/></svg></span><h3>Heart Failure: Left vs Right</h3>
+        <div class="fs-acts"><a class="btn btn-ghost btn-sm" href="cheat.html?id=cs-heartfailure">Read sheet</a><a class="btn btn-ghost btn-sm" href="app.html?quiz=heart-failure" data-row-quiz="heart-failure" data-sheet-quiz="heart-failure" data-quiz-label="heart failure">10 questions</a></div></li>
+    </ul>
+    <p class="fs-tip" id="fs-tip" role="note" hidden>To save the PDF, tap <b>•••</b> → <b>Open in browser</b>, then go to <b>Study → Cheat Sheets</b>.</p>
+  </div>
+</section>
+
+<!-- 5. NANCY. Her own words, unedited. Approved by Nancy via DM on Dec 6, 2026 (see AUDIT.md). Do not reword.
+     The page shows her first sentence; "Read her full review" shows the rest (js/landing.js). Without JavaScript all of it shows. -->
+<section class="sec" aria-label="What users say">
+  <div class="wrap">
+    <figure class="quote lp-quote" id="quote-nancy">
+      <blockquote>
+        <p><span class="q-lead">I applaud RNJoy for the affordable price of its packages.</span> <span class="q-more" id="quote-more">It tells me the welfare and success of nursing students and future nurses getting ready to sit for their NCLEX is important to this platform. My best part of the app is how everything is broken down so well, like a baby being taught. I love how detailed the case studies are and how they give you the clarity to think correctly, with no unneeded information to confuse you. It also amazes me that you can still learn without being locked into the screen, because of Audio Mode. Last but not least, I like how the app helps structure your studies: study time, how many questions to do, when to track a topic, and the study plan as a whole. Thank you, RNJoy Prep!</span></p>
+      </blockquote>
+      <figcaption>— Nancy · <button type="button" class="q-toggle" aria-controls="quote-more" aria-expanded="true" hidden>Read her full review</button></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 6. PRICING: Free vs Premium. Prices and Founding Member wording as before. -->
+<section class="sec alt" id="pricing" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="price-h">Simple pricing</h2>
+      <p class="lede">Start free. Upgrade to Premium when you want everything: every course, flashcard, question, case study and tool.</p>
+    </div>
+    <div class="lp-plans">
+      <div class="card lp-plan" id="free-plan" aria-labelledby="free-h">
+        <h3 id="free-h">Free</h3>
+        <p class="price"><strong>$0</strong><span>forever</span></p>
+        <ul class="lp-checks">
+          <li><span class="lp-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>No credit card and no time limit</li>
+          <li><span class="lp-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>The Foundations course, fully unlocked</li>
+          <li><span class="lp-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>In every other course: the first 20 flashcards and first 10 questions</li>
+          <li><span class="lp-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>20 practice questions a day</li>
+        </ul>
+        <details class="free-more">
+          <summary>Everything in the Free plan</summary>
+          <ul class="free-list">
+            <li>The Foundations course, fully unlocked</li>
+            <li>In every other course: the first 20 flashcards and first 10 questions</li>
+            <li>20 practice questions a day</li>
+            <li>1 simulation and 1 Next Gen case study per course</li>
+            <li>Dosage Math Arcade levels 1–5</li>
+            <li>Dosage Math, Step by Step: lessons 1–2</li>
+            <li>One Readiness Check</li>
+            <li>One RNJoy Practice NCLEX exam</li>
+            <li>Your Patient Is Crashing: patients #1–#3, replay them as often as you like</li>
+            <li>Question of the Day: a new question every day, with the full rationale</li>
+            <li>Priority Trainer: “Who do you see first?” drills 1–5, in the RN and the LPN / PN set</li>
+            <li>Explain It Like I’m 5: 32 topics</li>
+            <li>Cheat Sheets: <span data-count="cheatFree">14</span> sheets, including Drug Endings Made Simple and Medical Words Made Simple, each with a Download PDF button</li>
+            <li>Nursing School Survival Guide: all <span data-count="guides">10</span> guides, from your first clinical day to NCLEX prep</li>
+            <li>My Study Plan: every day up to your test date, from free content</li>
+            <li>Quiz me on my exam topics: 1 quiz a day from your exam blueprint topics</li>
+            <li>Strategy tips, Report a problem, and backup export and import</li>
+          </ul>
+        </details>
+        <a class="btn btn-ghost btn-block" href="app.html?account=signup" data-cta="signup" data-spot="pricing">Start free</a>
+      </div>
+      <div class="card lp-plan lp-prem" aria-labelledby="prem-h">
+        <h3 id="prem-h">Premium</h3>
+        <p class="lp-prem-sub">Everything in RNJoy Prep. The three plans unlock exactly the same things.</p>
+        <ul class="lp-opts">
+          <li class="plan lp-opt">
+            <div class="lp-opt-head"><b>Monthly</b><p class="price"><strong>$9.99</strong><span>/ month</span></p></div>
+            <ul><li>Billed monthly</li><li>Cancel anytime, keep access to the end of the month you paid for</li></ul>
+            <a class="btn btn-ghost btn-block" href="app.html?account=signup" data-cta="signup" data-spot="plans" data-plan="monthly">Choose Monthly</a>
+          </li>
+          <li class="plan lp-opt best">
+            <div class="lp-opt-head"><b>Every 3 months <span class="tag">Best for NCLEX</span></b><p class="price"><strong>$24.99</strong><span>/ 3 months</span><span class="save">Save 17%</span></p></div>
+            <ul><li>Billed every 3 months, about $8.33 a month</li><li>A good fit for a typical NCLEX study stretch</li><li>Cancel anytime</li></ul>
+            <a class="btn btn-primary btn-block" href="app.html?account=signup" data-cta="signup" data-spot="plans" data-plan="quarterly">Choose 3 months</a>
+          </li>
+          <li class="plan lp-opt">
+            <div class="lp-opt-head"><b>Founding Member <span class="tag soft">Limited spots</span></b><p class="price"><strong>$6.99</strong><span>/ month</span></p></div>
+            <div class="spots" id="spots"><b>Limited founding spots</b></div>
+            <ul><li>Monthly plan only, while founding spots last</li><li>Price stays locked while your subscription stays active</li><li>If you cancel, you lose the founding price</li></ul>
+            <a class="btn btn-ghost btn-block" href="app.html?account=signup" data-cta="signup" data-spot="plans" data-plan="founding" id="founding-btn">Become a Founding Member</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <p class="plans-note">Prices in US dollars.</p>
+  </div>
+</section>
+
+<!-- 7. FAQ -->
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Questions</span>
+      <h2 id="faq-h">Frequently asked questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Is it really free?</summary><div class="ans"><p>Yes. The Free plan is free forever and never runs out. It includes the Foundations course, the first 20 flashcards and first 10 questions of every other course, 20 practice questions a day, Dosage Math Arcade levels 1–5 and more. See the full list in the <a href="#free-plan">Free plan</a> box.</p></div></details>
+      <details><summary>Do I need a credit card?</summary><div class="ans"><p>No, not for the Free plan. You only enter a card if you upgrade, and payments are handled by Stripe. RNJoy Prep never sees or stores your card number.</p></div></details>
+      <details><summary>What do I get with Premium?</summary><div class="ans"><p>Everything: every flashcard, question, patient case and Next Gen case study in every course, unlimited practice questions, every Your Patient Is Crashing patient and Shift mode, and all the tools, including the Study Plan, Mistake Coach, Exit Exam Prep, TEAS Prep, deep dives and audio lessons. The three Premium plans unlock exactly the same things; only the price and billing differ.</p></div></details>
+      <details><summary>How does the Founding Member price work?</summary><div class="ans"><p>A limited number of founding members can get Premium for $6.99 a month instead of $9.99. It’s monthly only. Your price stays the same for as long as your subscription stays active. If you cancel, you lose the founding price, and subscribing again later would be at the regular price.</p></div></details>
+      <details><summary>Can I cancel anytime?</summary><div class="ans"><p>Yes. You cancel from your account, through the Stripe customer portal, and you keep access until the end of the period you’ve already paid for.</p></div></details>
+      <details><summary>What’s your refund policy?</summary><div class="ans"><p>In short: email us within 7 days of your first payment and you get a full refund. Renewals aren’t refundable, but you can cancel before the renewal date. Mistaken or double charges get fixed.</p><p>The full policy is on the <a href="refund.html">Refund policy</a> page. To ask for a refund, email <a href="mailto:hello@rnjoyprep.com">hello@rnjoyprep.com</a>.</p></div></details>
+      <details><summary>Does it work on my phone and offline?</summary><div class="ans"><p>Yes. RNJoy Prep runs in your phone’s browser, and you can add it to your Home Screen so it opens like an app.</p><p>It works offline after your first visit: open it once with a connection, and the app, practice questions and cheat sheets still open without a signal. Signing in, upgrading and emailing a cheat sheet need the internet.</p><p>Features that use your microphone, such as “Speak your answer”, need a browser that allows it, and they’re optional.</p></div></details>
+      <details><summary>Is this for NCLEX-RN or NCLEX-PN?</summary><div class="ans"><p>RNJoy Prep is built for the NCLEX-RN and RN-level nursing school courses. The exam facts, the adaptive test format and the Next Gen question types all describe the NCLEX-RN, and the courses range from anatomy and pharmacology to med-surg, mental health and leadership.</p><p>LPN and PN students can pick “LPN / PN program” or “NCLEX-PN prep” in the semester setting. Then RN-only questions (like the RN assigning work to an LPN/LVN, charge nurse assignments and nurse manager topics) are left out of quizzes and the simulator, and NCLEX-PN prep puts the courses in NCLEX-PN test plan order, with Coordinated Care first. LPN/LVN scope of practice varies by state, so follow your state’s nurse practice act and agency policy. It also includes TEAS prep for pre-nursing students.</p></div></details>
+      <details><summary>Is RNJoy Practice NCLEX a CAT simulator?</summary><div class="ans"><p>Yes. RNJoy Practice NCLEX is an NCLEX-style CAT simulator (CAT stands for Computerized Adaptive Testing). Questions get harder when you’re right and easier when you’re wrong, and the test stops anywhere from 85 to 150 questions, just like the real exam’s format.</p><p>It’s a practice tool made by RNJoy Prep, not the official NCLEX. It doesn’t use the real exam’s scoring and can’t predict your result; it shows where you’re strong and what to study next. The Free plan includes one full practice exam.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FINAL CALL TO ACTION -->
+<section class="final" aria-labelledby="final-h">
+  <div class="wrap">
+    <h2 id="final-h">Your next exam is closer than you think. Start studying free today.</h2>
+    <a class="btn btn-start" href="app.html?account=signup" data-cta="signup" data-spot="final">Start free</a>
+    <span class="fine">Free forever · No credit card required</span>
+  </div>
+</section>
+
+</main>
+
+<!-- 9. FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="./" aria-label="RNJoy Prep, home">
+        <img src="logo.svg" alt="" width="38" height="38">
+        <span class="wordmark" aria-hidden="true"><span class="wm-rn">RN</span><span class="wm-joy">Joy</span> <span class="wm-prep">Prep</span></span>
+      </a>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="learn/">Learn</a></li>
+          <li><a href="care-plans/">Care plans</a></li>
+          <li><a href="how-questions-are-made.html">How our questions are made</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="refund.html">Refund policy</a></li>
+          <li><a href="mailto:hello@rnjoyprep.com">hello@rnjoyprep.com</a></li>
+        </ul>
+      </nav>
+    </div>
+    <!-- Our profiles, footer only (each checked December 10, 2026: named RNJoy Prep, links to rnjoyprep.com). Facebook: the
+         Page's username address, facebook.com/rnjoyprep (same Page as profile.php?id=61596927047968; lists hello@rnjoyprep.com). -->
+    <ul class="social" aria-label="RNJoy Prep on social media">
+      <li><a href="https://www.tiktok.com/@rnjoyprep" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
+      <li><a href="https://www.instagram.com/rnjoyprep" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+      <li><a href="https://www.youtube.com/@rnjoyprep" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></a></li>
+      <li><a href="https://x.com/rnjoyprep" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L.1 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/></svg></a></li>
+      <li><a href="https://www.facebook.com/rnjoyprep" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a></li>
+    </ul>
+    <p class="small">A study tool. Every item is fact-checked against current US nursing references. Guidelines change, so always follow your school’s teaching and your facility’s policies. Spot a mistake? Tap ⚑ Report a problem in the app or email <a href="mailto:hello@rnjoyprep.com">hello@rnjoyprep.com</a>.</p>
+    <p class="small">Sample pharmacology, med-surg, pediatrics, maternity, mental health, fundamentals and safety, management and delegation, and infection control sets reviewed by Dian O., BSN, RN</p>
+    <p class="small">RNJoy Prep is not affiliated with or endorsed by NCSBN (the NCLEX), ATI or Elsevier (HESI). Practice scores show your progress but can’t predict your official NCLEX result. All patients and clients in the app are fictional.</p>
+  </div>
+</footer>
+
+<script src="js/daily-q.js" defer></script>   <!-- before js/landing.js, which counts its "Create free account" link -->
+<script src="js/landing.js" defer></script>
+<script src="js/tally.js"></script>
+<script>if (!window.RNJOY_LEAVING && typeof rnjoyCount === 'function') rnjoyCount('visit_landing');   /* anonymous daily tally (js/tally.js) */
+if (!window.RNJOY_LEAVING && typeof rnjoyLandingSort === 'function') rnjoyLandingSort();   /* type of browser and engaged visits: anonymous counts too */</script>
+<script src="js/site-menu.js" defer></script>
+</body>
+</html>

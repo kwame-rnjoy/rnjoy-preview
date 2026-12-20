@@ -1,0 +1,74 @@
+/* RNJoy Prep: "Save this patient" on the landing page (js/crash-try.js). Same look as the app's version (css/styles.css, .crash-…),
+   in the landing page's colors. Loaded only when the button is tapped. Motion stops with "reduce motion". */
+.ct-panel{z-index:112}   /* under the 10-question panel (115) and the "Open in browser" message (120) */
+.ct-panel [hidden]{display:none}
+.ct-panel .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ct-panel p{margin:0}
+.ct-body{gap:12px;padding-top:12px}
+.ct-mute{flex:none;width:48px;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:1.2rem;cursor:pointer}
+.ct-body [tabindex="-1"]:focus{outline:none}
+.ct-title{width:100%;min-height:min(72vh,540px);border:0;border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;cursor:pointer;background:radial-gradient(circle at 50% 45%,#3A120A,#120605 80%)}
+.ct-title-in{visibility:hidden;display:flex;flex-direction:column;align-items:center;gap:14px;font-family:var(--f-display);font-weight:600}
+.ct-title.slam{background:radial-gradient(circle at 50% 40%,#A8432A,#4A160C 75%)}
+.ct-title.slam .ct-title-in{visibility:visible;animation:ct-slam .28s cubic-bezier(.2,1.3,.4,1) both}
+.ct-title-top{font-size:clamp(1.3rem,6vw,2rem);letter-spacing:.04em;line-height:1.2}
+.ct-title-n{font-size:clamp(4rem,22vw,7rem);line-height:1}
+.ct-alert{min-height:50px;display:flex;align-items:center;border:2px solid transparent;border-radius:14px;padding:8px 14px;font:600 1.15rem/1.3 var(--f-display);letter-spacing:.02em;color:var(--coral)}
+.ct-alert.in{border-color:var(--coral);background:var(--coral-soft);animation:ct-drop .3s cubic-bezier(.2,1.2,.4,1) both,ct-shake .4s ease-in-out .3s both}
+.ct-scene{font-size:1.1rem;line-height:1.4;min-height:4.2em}
+.ct-vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ct-vital{display:flex;flex-direction:column;padding:6px 10px;border:2px solid var(--line);border-radius:14px;background:var(--surface);animation:ct-pop .3s ease-out both}
+.ct-vital b,.ct-settle b{font:600 1.15rem/1.35 var(--f-display)}
+.ct-vital.off{border-color:var(--coral);background:var(--coral-soft)}
+.ct-vital.off b{color:var(--coral)}
+.ct-vital.danger{box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 35%,transparent)}
+.ct-vk{display:block;font-size:.85rem;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.ct-vital b{white-space:nowrap}
+.ct-unit{display:block;font:600 .85rem var(--f-body);color:var(--muted);white-space:nowrap}
+.ct-ask{display:flex;flex-direction:column;gap:12px}
+.ct-q{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ct-q h2{font-size:1.35rem}
+.ct-q,.ct-timer{visibility:hidden}   /* the space is kept, so the choices don't move when the question appears */
+.ct-ask.in .ct-q,.ct-ask.in .ct-timer{visibility:visible}
+.ct-ask.in .ct-q{animation:ct-pop .3s ease-out both}
+.ct-count{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--teal);font:600 1.5rem var(--f-display);color:var(--teal-deep);opacity:.55}
+.ct-count.on{opacity:1}
+.ct-timer{height:8px;border-radius:99px;background:var(--mint);overflow:hidden}
+.ct-timer i{display:block;width:100%;height:100%;background:var(--teal)}
+.ct-ask.hurry .ct-count{border-color:var(--coral);color:var(--coral);background:var(--coral-soft)}
+.ct-ask.hurry .ct-timer i{background:var(--coral)}
+.ct-ask{gap:10px}
+.ct-ask .opts{gap:8px}
+.ia-quiz .ct-opt{min-height:52px;padding:10px 14px;align-items:center}
+.ct-opt{animation:ct-slide .3s ease-out both}
+.ct-verdict{padding:14px 16px;border-radius:14px;font:600 1.2rem/1.35 var(--f-display);border-left:5px solid}
+.ct-verdict.good{background:var(--good-soft);border-color:var(--good);animation:ct-fade .6s ease-out both}
+.ct-verdict.bad{background:var(--coral-soft);border-color:var(--coral);animation:ct-shake .45s ease-in-out both}
+.ct-settle{display:flex;align-items:center;gap:14px;padding:12px 16px;border:2px solid var(--coral);border-radius:14px;background:var(--coral-soft);transition:background .6s,border-color .6s}
+.ct-settle b,.ct-heart{color:var(--coral);transition:color .6s}
+.ct-heart{font-size:1.8rem;line-height:1;animation:ct-beat 1.2s ease-in-out infinite}
+.ct-settle.calm{border-color:var(--good);background:var(--good-soft)}
+.ct-settle.calm b{color:var(--ink)} .ct-settle.calm .ct-heart{color:var(--good)}
+.ct-why{display:flex;flex-direction:column;gap:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);animation:ct-fade .4s ease-out both}
+.ct-why p{margin-top:6px;font-size:1.08rem}
+.ct-why .eyebrow{letter-spacing:.04em;font-size:.9rem;text-transform:none;color:var(--muted)}
+.ct-why .eyebrow.good{color:var(--teal-deep)}
+.ct-rule{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:18px;text-align:center;color:#fff;background:linear-gradient(150deg,#0B5E5A,#0E7470);animation:ct-stamp .25s cubic-bezier(.2,1.3,.4,1) both}
+.ct-rule .eyebrow{color:#fff}
+.ct-rule b{font:600 clamp(1.3rem,5.5vw,1.7rem)/1.2 var(--f-display);letter-spacing:.02em}
+.ct-next{display:flex;flex-direction:column;gap:12px;padding:18px 16px;border-radius:18px;background:var(--mint);animation:ct-fade .4s ease-out both}
+.ct-next h2{font-size:1.3rem}
+.ct-fine,.ct-note{font-size:.92rem;line-height:1.45;color:var(--muted)}
+.ct-fine{text-align:center}
+.ct-again{align-self:center;min-height:48px}
+.ct-play{display:flex;flex-direction:column;gap:10px}
+.ct-quiz{align-self:center}
+@keyframes ct-slam{from{transform:scale(1.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes ct-drop{from{transform:translateY(-18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ct-shake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@keyframes ct-pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@keyframes ct-slide{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ct-fade{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ct-stamp{from{transform:scale(1.35) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes ct-beat{0%,30%,100%{transform:none}15%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.ct-panel *{animation:none!important;transition:none!important}}

@@ -1,0 +1,87 @@
+/* RNJoy Prep: start-up for the PROTECTED site (Premium protection). Only the protected app.html loads this file; the normal
+ * app.html loads every content file directly and never runs it.
+ * The protected app.html loads the public content bundle (data/rnjoy-public.js: free content, plus short "stubs" for Premium
+ * items) and lists the app's scripts in RNJOY_APP_SCRIPTS instead of loading them. This file then:
+ *   1. If the account saved on this device has Premium, takes the Premium packs saved on this device (IndexedDB) for this
+ *      content version and puts them into RNJOY, so the app sees the full content exactly as before.
+ *   2. Loads the app's scripts in order (they read RNJOY as they load).
+ * RNJOY_PACKS tells the rest of the app what happened (js/plan.js: Premium unlocks only when the packs are in;
+ * js/premium.js downloads missing packs after sign-in, and removes them from the device when the account is no longer Premium). */
+"use strict";
+var RNJOY_PACKS = {protected:true, ready:false, missing:[], error:null, stored:false};
+
+(function(){
+  var DB = 'rnjoy-premium', STORE = 'packs';
+  var P = RNJOY.PREMIUM || {packs:[], plan:{}};
+
+  /* The plan saved on this device (the same rule as planOf() in js/account.js, which isn't loaded yet). */
+  function savedPlanPremium(){
+    try {
+      var session = JSON.parse(localStorage.getItem('rnjoy.session.v1') || 'null'), p = JSON.parse(localStorage.getItem('rnjoy.profile.v1') || 'null');
+      if (!session || !p || !p.plan) return false;
+      if (p.plan === 'lifetime') return true;
+      if (p.plan !== 'premium') return false;
+      var live = ['active', 'trialing', 'past_due'].indexOf(p.subscription_status) !== -1;
+      return !p.promo_until || new Date(p.promo_until).getTime() > Date.now() || live;
+    } catch (err) { return false; }
+  }
+
+  function openDb(){
+    return new Promise(function(ok, no){
+      if (!window.indexedDB) { no(new Error('no IndexedDB')); return; }
+      var r = indexedDB.open(DB, 1);
+      r.onupgradeneeded = function(){ if (!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE, {keyPath:'id'}); };
+      r.onsuccess = function(){ ok(r.result); };
+      r.onerror = function(){ no(r.error); };
+    });
+  }
+  function allPacks(db){
+    return new Promise(function(ok, no){
+      var out = {}, r = db.transaction(STORE, 'readonly').objectStore(STORE).openCursor();
+      r.onsuccess = function(){ var c = r.result; if (c) { out[c.value.id] = c.value; c.continue(); } else ok(out); };
+      r.onerror = function(){ no(r.error); };
+    });
+  }
+
+  /* Put the packs back into the public bundle (the same steps as premiumMerge() in scripts/build-premium.js). */
+  function merge(saved){
+    var bySet = {};
+    P.packs.forEach(function(p){ var sets = saved[p.id].sets; Object.keys(sets).forEach(function(set){
+      bySet[set] = bySet[set] || {}; var items = sets[set]; Object.keys(items).forEach(function(k){ bySet[set][k] = items[k]; }); }); });
+    Object.keys(bySet).forEach(function(set){
+      var plan = P.plan[set] || {}, items = bySet[set], v = RNJOY[set];
+      function put(x){ return x && x.$p && items[String(x[plan.key])] !== undefined ? items[String(x[plan.key])] : x; }
+      if (plan.mode === 'premium') RNJOY[set] = items.$all;
+      else if (plan.mode === 'split') RNJOY[set] = v.map(put);
+      else if (plan.mode === 'splitLists') Object.keys(v).forEach(function(l){ v[l] = v[l].map(put); });
+      else if (plan.mode === 'splitMap') Object.keys(items).forEach(function(k){ v[k] = items[k]; });
+    });
+  }
+
+  function start(){
+    /* RNJOY_BASE: this version's own folder (scripts/build-premium.js). The last file opens the app, so it waits until every other
+       file has arrived: a half-loaded app never starts (scripts/page-guard.js refreshes the page instead). The refresh count starts again only
+       here, on a page of this version: an older saved page must not clear it, or it would refresh forever. */
+    var list = (window.RNJOY_APP_SCRIPTS || []).slice(), last = list.pop(), left = list.length, base = window.RNJOY_BASE || '';
+    function add(src, done){ var s = document.createElement('script'); s.src = base + src; s.async = false; s.onload = done; document.body.appendChild(s); }
+    function open(){ add(last, function(){ if (base) try { sessionStorage.removeItem('rnjoy.refreshes'); } catch (err) {} }); }
+    if (!left) open();
+    list.forEach(function(src){ add(src, function(){ if (!--left) open(); }); });
+  }
+
+  if (!savedPlanPremium()) {
+    /* Not Premium on this device: start straight away. Premium packs left from an earlier Premium account are removed. */
+    RNJOY_PACKS.missing = P.packs.map(function(p){ return p.id; });
+    start();
+    openDb().then(function(db){ db.transaction(STORE, 'readwrite').objectStore(STORE).clear(); }).catch(function(){});
+    return;
+  }
+  openDb().then(allPacks).then(function(saved){
+    RNJOY_PACKS.stored = Object.keys(saved).length > 0;
+    RNJOY_PACKS.missing = P.packs.filter(function(p){ var s = saved[p.id]; return !s || s.hash !== p.hash; }).map(function(p){ return p.id; });
+    if (!RNJOY_PACKS.missing.length) { merge(saved); RNJOY_PACKS.ready = true; }
+  }).catch(function(err){
+    RNJOY_PACKS.error = String(err && err.message || err);
+    RNJOY_PACKS.missing = P.packs.map(function(p){ return p.id; });
+  }).then(start);
+})();

@@ -1,0 +1,72 @@
+/* RNJoy Prep: public "Explained Simply" pages (learn/*.html, made by scripts/build-learn.js). Loaded after css/landing.css,
+ * so it uses the same colors, fonts and dark mode. */
+.learn .crumbs{display:flex;flex-wrap:wrap;gap:6px;font-size:.95rem;color:var(--muted)}
+.learn .crumbs a{color:var(--teal-deep);text-underline-offset:4px}
+.learn .eyebrow{margin-bottom:-8px}
+.learn .big{font-size:1.2rem;line-height:1.5;background:var(--mint);border-left:5px solid var(--teal);border-radius:12px;padding:16px 20px}
+.learn .big strong{display:block;font:600 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:4px}
+.learn .memory{background:var(--amber-soft);border-left:5px solid var(--amber);border-radius:12px;padding:14px 18px}
+.learn .cta{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.learn .cta h2{margin-top:0}
+.learn .cta .btn{align-self:flex-start;text-align:center}
+@media (max-width:519px){.learn .cta .btn{align-self:stretch}}
+.learn .cta .small{color:var(--muted);font-size:.95rem}
+.learn .fade{position:relative;max-height:9.5em;overflow:hidden}
+.learn .fade::after{content:"";position:absolute;inset:auto 0 0 0;height:4.5em;background:linear-gradient(to bottom,transparent,var(--bg))}
+.learn ul.links{list-style:none;padding-left:0;display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.learn ul.links li+li{border-top:1px solid var(--line)}
+.learn ul.links a{display:flex;flex-direction:column;gap:2px;padding:12px 16px;min-height:44px;text-decoration:none;color:var(--ink)}
+.learn ul.links a:hover{background:var(--mint)}
+.learn ul.links .t{font:600 1.02rem var(--f-display);color:var(--teal-deep)}
+.learn ul.links .d{font-size:.95rem;color:var(--muted)}
+.learn .pill{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:var(--good-soft);color:var(--good);font:600 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;vertical-align:2px}
+.learn .toc{display:flex;flex-wrap:wrap;gap:8px}
+.learn .toc a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.95rem}
+.learn .toc a:hover{border-color:var(--teal);color:var(--teal-deep)}
+.learn h2[id]{scroll-margin-top:84px}
+.learn .back{font-weight:600}
+/* Extra public sections (a topic's web part): the drawing and the NCLEX tips box */
+.learn .diagram{margin:4px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.learn .diagram svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.learn .diagram text{font:600 18px var(--f-body);fill:var(--ink)}
+.learn .diagram text.sm{font-weight:400;font-size:14px;fill:var(--muted)}
+.learn .diagram .lv{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 6}
+.learn .diagram .fl{stroke:var(--muted);stroke-width:4}
+.learn .diagram .bl{fill:var(--amber-soft);stroke:var(--amber);stroke-width:3}
+.learn .diagram .ba{fill:var(--teal-soft);stroke:var(--teal);stroke-width:3}
+.learn .diagram .tb{fill:none;stroke:var(--teal);stroke-width:6;stroke-linecap:round}
+.learn .diagram .bg{fill:var(--surface);stroke:var(--teal);stroke-width:3}
+.learn .diagram .ur{fill:var(--amber-soft);stroke:none}
+.learn .diagram .ar{fill:none;stroke:var(--teal-deep);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.learn .diagram figcaption{margin-top:10px;color:var(--muted);font-size:.98rem;text-align:center}
+.learn .tips{background:var(--mint);border:1px solid var(--teal-soft);border-radius:16px;padding:6px 22px 18px}
+.learn .tips h2{margin-top:14px}
+.learn .tips .memory{margin-bottom:0}
+.learn .diagram .ld{stroke:var(--muted);stroke-width:1.5}
+.learn .diagram svg{max-width:560px}
+/* Free topic guides (web/topic-pages.js): comparison tables and practice questions */
+.learn .tbl{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.learn table{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.45}
+.learn caption{text-align:left;padding:12px 16px;font:600 1rem var(--f-display);color:var(--teal-deep)}
+.learn .tbl th,.learn .tbl td{text-align:left;vertical-align:top;padding:11px 16px;border-top:1px solid var(--line);overflow-wrap:break-word}
+.learn .tbl thead th,.learn .tbl thead td{background:var(--mint);font:600 .95rem var(--f-display);color:var(--ink)}
+.learn .tbl tbody th{font-weight:700;width:27%}
+@media (max-width:640px){
+  .learn .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .learn .tbl table,.learn .tbl tbody,.learn .tbl tr,.learn .tbl tbody th,.learn .tbl tbody td,.learn .tbl caption{display:block;width:auto}
+  .learn .tbl tbody tr{border-top:1px solid var(--line);padding:12px 16px}
+  .learn .tbl tbody th{border:0;padding:0 0 4px;font:600 1.05rem var(--f-display);color:var(--teal-deep)}
+  .learn .tbl tbody td{border:0;padding:4px 0}
+  .learn .tbl tbody td::before{content:attr(data-h) ": ";font-weight:700}
+}
+.learn ol:not([class]){list-style:decimal;padding-left:1.6em;display:flex;flex-direction:column;gap:8px}
+.learn ol:not([class]) li{padding-left:4px}
+.learn ol:not([class]) li::marker{font-weight:700;color:var(--teal-deep)}
+.learn .pq ol:not([class]){list-style:upper-alpha}
+.learn .pq{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.learn .pq h3,.learn .pq p,.learn .pq ol,.learn .pq ul{margin:0}
+.learn .pq h3{font:600 1rem var(--f-display);color:var(--teal-deep)}
+.learn .pq ul li+li{margin-top:6px}
+.learn .pq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--teal-deep);text-decoration:underline;text-underline-offset:4px}
+.learn .pq details[open]{display:block}
+.learn .pq details p{margin-bottom:10px}

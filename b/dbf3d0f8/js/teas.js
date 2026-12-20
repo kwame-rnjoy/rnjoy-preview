@@ -1,0 +1,230 @@
+/* RNJoy Prep: TEAS Prep for pre-nursing students: study notes, flashcards and practice questions for the four
+ * TEAS 7 sections, timed sections, and a full timed practice test. Scores are saved in d.teas and shown in Progress.
+ * Original practice material, not affiliated with ATI. */
+"use strict";
+
+/* ================= TEAS PREP ================= */
+var TEAS_NOTE = 'Practice only, not affiliated with ATI. TEAS is a trademark of its owner. Questions are original and written for RNJoy Prep.';
+/* The real section lengths of the TEAS 7. */
+/* Section sizes and times match ATI’s official TEAS (Version 7) page, checked December 4, 2026:
+ * https://www.atitesting.com/teas/exam-details (170 questions, 209 minutes; 150 scored + 20 unscored pretest,
+ * https://help.atitesting.com/what-is-on-the-ati-teas-version-7/). Recheck there if ATI changes the test. */
+var TEAS_SECTIONS = [
+  {id:'read', name:'Reading', icon:'📖', n:45, mins:55, blurb:'Main ideas, inferences, author’s purpose and reading graphics'},
+  {id:'math', name:'Math', icon:'➗', n:38, mins:57, blurb:'Fractions, decimals, percentages, ratios, conversions, algebra and charts'},
+  {id:'sci', name:'Science', icon:'🔬', n:50, mins:60, blurb:'Anatomy and physiology, biology, chemistry and scientific reasoning'},
+  {id:'eng', name:'English and Language Usage', icon:'✍️', n:37, mins:37, blurb:'Grammar, punctuation, spelling, sentence structure and vocabulary'}
+];
+var TEAS_SEC = {};
+TEAS_SECTIONS.forEach(function(s){ TEAS_SEC[s.id] = s; });
+var TEAS_QUIZ_N = 10;
+function teasTopic(id){ return 'teas-' + id; }
+
+/* Content (data/teas/*.js): questions get a topic and their passage text; cards get a deck. Each section also gets
+ * a DECK entry so quizzes and flashcards can show its name (it isn't added to DECKS, so other features skip it). */
+var TEAS = {};
+TEAS_SECTIONS.forEach(function(s){
+  var c = (RNJOY.TEAS || {})[s.id] || {}, passages = c.passages || {};
+  DECK[teasTopic(s.id)] = {id:teasTopic(s.id), name:'TEAS ' + s.name};
+  TEAS[s.id] = {
+    notes:c.notes || [],
+    cards:(c.cards || []).map(function(x){ return {id:x.id, deck:teasTopic(s.id), front:x.front, back:x.back}; }),
+    questions:(c.questions || []).filter(function(q){ return q.o && q.o.length >= 2; }).map(function(q){
+      return {id:q.id, topic:teasTopic(s.id), skill:q.skill, q:q.q, o:q.o, passage:q.p ? passages[q.p] || null : null, pid:q.p || null};
+    })
+  };
+});
+/* Questions for a section, in a random order but keeping questions on the same passage together. */
+function teasDraw(sec, n){
+  var groups = {}, order = [];
+  shuffle(TEAS[sec].questions).forEach(function(q){ var k = q.pid || q.id; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(q); });
+  var out = [];
+  order.forEach(function(k){ groups[k].forEach(function(q){ out.push(q); }); });
+  return n ? out.slice(0, n) : out;
+}
+function teasTestQuestions(sec){ return teasDraw(sec, TEAS_SEC[sec].n); }
+function teasScore(answers){ var c = answers.filter(function(a){ return a.ok; }).length; return {c:c, n:answers.length}; }
+function teasBand(p){ return p >= 80 ? {tone:'good', name:'Strong'} : p >= 65 ? {tone:'good', name:'Solid'} : p >= 50 ? {tone:'amber', name:'Developing'} : {tone:'bad', name:'Keep building'}; }   /* our own practice bands, not official TEAS levels */
+function teasOverall(rec){
+  var c = 0, n = 0;
+  Object.keys(rec.secs || {}).forEach(function(k){ c += rec.secs[k].c; n += rec.secs[k].n; });
+  return {c:c, n:n, pct:pct(c, n)};
+}
+
+function TeasNoteBox(){ return e('p', {className:'guide-note small', role:'note'}, e('span', {'aria-hidden':'true'}, 'ⓘ'), e('span', null, TEAS_NOTE)); }
+
+/* Home and Practice: the entry tile. */
+function TeasTile(props){
+  return e('button', {className:'arcade-entry', onClick:props.onClick},
+    e(Icon3, {name:'teas'}),
+    e('span', {className:'grow-text'}, e('b', null, 'TEAS Prep', ' ', lockMark(featureLocked('teas'))), e('span', {className:'small muted'}, 'For pre-nursing: notes, cards and a timed test')),
+    e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
+}
+
+function TeasHome(props){
+  var d = props.data, t = d.teas || {}, tests = (t.tests || []).filter(function(r){ return r.full; }), last = tests[0];
+  var ts = d.topicStats || {};
+  return e(React.Fragment, null,
+    e(BackBtn, {onClick:function(){ props.go(props.back || 'home'); }, label:props.back === 'practise' ? 'Practice' : props.back === 'learn' ? 'Study' : 'Home'}),
+    e(Heading, {eyebrow:'TEAS Prep', title:'Get ready for the TEAS', sub:'Study notes, flashcards and practice questions for the four sections of the TEAS 7 entrance exam, plus a full timed practice test.'}),
+    e(TeasNoteBox),
+    e('div', {className:'list'}, TEAS_SECTIONS.map(function(s){
+      var st = ts[teasTopic(s.id)], m = TEAS[s.id].cards.filter(function(c){ return (t.mastered || {})[c.id]; }).length;
+      return e('button', {key:s.id, className:'li', onClick:function(){ props.setView({view:'section', sec:s.id}); }},
+        e('span', {className:'arcade-icon', 'aria-hidden':'true'}, s.icon),
+        e('span', {className:'grow'},
+          e('span', {className:'row between'}, e('b', null, s.name), e('span', {className:'small muted num'}, st && st.a ? pct(st.c, st.a) + '% correct' : 'Not started')),
+          e('span', {className:'small muted'}, s.blurb),
+          e('span', {className:'small muted num'}, TEAS[s.id].questions.length + ' questions · ' + TEAS[s.id].cards.length + ' flashcards (' + m + ' known) · test: ' + s.n + ' in ' + s.mins + ' min')),
+        e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
+    })),
+    e('div', {className:'panel'},
+      e('h2', {style:{margin:0}}, 'Full practice test'),
+      e('p', null, 'All four sections, timed like the real test: ' + TEAS_SECTIONS.map(function(s){ return s.name + ' ' + s.n + ' questions in ' + s.mins + ' minutes'; }).join(', ') + '. About 3 hours 30 minutes in all.'),
+      e('p', {className:'small muted'}, 'Answers are shown at the end, with a score for each section and a full review. You can take a short break between sections. Stay on the test screen: leaving it ends the test.'),
+      last ? e('p', {className:'small'}, 'Last test: ' + teasOverall(last).pct + '% · ' + last.date) : null,
+      e('button', {className:'btn btn-primary btn-block', onClick:props.startTest}, last ? 'Take another practice test' : 'Start the practice test')),
+    (t.tests || []).length ? e('p', {className:'small muted'}, 'Your TEAS scores are in Me · Progress.') : null,
+    e('p', {className:'note'}, 'Every item is fact-checked. Check your school’s TEAS requirements and the official test details before you book.'));
+}
+
+function TeasSection(props){
+  var s = TEAS_SEC[props.sec], c = TEAS[props.sec], d = props.data, st = (d.topicStats || {})[teasTopic(s.id)];
+  var so = useState(-1); var open = so[0], setOpen = so[1];
+  var m = c.cards.filter(function(x){ return ((d.teas || {}).mastered || {})[x.id]; }).length;
+  var best = ((d.teas || {}).tests || []).filter(function(r){ return r.secs && r.secs[s.id]; })[0];
+  var label = 'TEAS ' + s.name;
+  return e(React.Fragment, null,
+    e(BackBtn, {onClick:function(){ props.setView({view:'home'}); }, label:'TEAS Prep'}),
+    e(Heading, {eyebrow:'TEAS Prep · ' + s.name, title:s.icon + ' ' + s.name, sub:s.blurb + '. On the test: ' + s.n + ' questions in ' + s.mins + ' minutes.'}),
+    e('div', {className:'stats num'},
+      e('div', {className:'stat'}, e('b', null, st && st.a ? pct(st.c, st.a) + '%' : '–'), e('span', null, 'practice accuracy')),
+      e('div', {className:'stat'}, e('b', null, m + '/' + c.cards.length), e('span', null, 'cards known')),
+      e('div', {className:'stat'}, e('b', null, best ? pct(best.secs[s.id].c, best.secs[s.id].n) + '%' : '–'), e('span', null, 'last timed score'))),
+    e('div', {className:'tool-grid'},
+      e('button', {className:'tool', onClick:function(){ props.startCards(s.id); }}, e('span', {className:'tool-ic', 'aria-hidden':'true'}, '🃏'),
+        e('span', {className:'tool-text'}, e('b', null, 'Flashcards'), e('span', {className:'small muted'}, c.cards.length + ' cards'))),
+      e('button', {className:'tool', onClick:function(){ props.startQuiz('teas', [s.id], label + ' · practice', TEAS_QUIZ_N); }}, e('span', {className:'tool-ic', 'aria-hidden':'true'}, '✎'),
+        e('span', {className:'tool-text'}, e('b', null, 'Practice quiz'), e('span', {className:'small muted'}, TEAS_QUIZ_N + ' questions, answers as you go'))),
+      e('button', {className:'tool', onClick:function(){ props.startQuiz('teas', [s.id], label + ' · timed section', s.n, {exam:true, secs:s.mins * 60, name:label}); }}, e('span', {className:'tool-ic', 'aria-hidden':'true'}, '⏱'),
+        e('span', {className:'tool-text'}, e('b', null, 'Timed section'), e('span', {className:'small muted'}, Math.min(s.n, c.questions.length) + ' questions in ' + s.mins + ' minutes')))),
+    e('h2', null, 'Study notes'),
+    e('div', {className:'stack', style:{gap:'8px'}}, c.notes.map(function(n, i){
+      var isOpen = open === i;
+      return e('div', {key:'n' + i, className:'panel h2t-sys'},
+        e('button', {className:'h2t-head', 'aria-expanded':isOpen, onClick:function(){ setOpen(isOpen ? -1 : i); }},
+          e('span', {className:'grow-text'}, e('b', null, n.h)),
+          e('span', {className:'chev' + (isOpen ? ' open' : ''), 'aria-hidden':'true'}, '›')),
+        isOpen ? e('div', {className:'stack h2t-body'}, e('p', {style:{margin:0}}, n.p),
+          n.tips && n.tips.length ? e('ul', {className:'debrief'}, n.tips.map(function(x, j){ return e('li', {key:j}, x); })) : null) : null);
+    })),
+    s.id === 'math' ? e('p', {className:'small muted'}, 'More conversion and dosage practice: Practice · Dosage Math Arcade.') : null,
+    s.id === 'sci' ? e('p', {className:'small muted'}, 'More anatomy and physiology: the Anatomy & Physiology course in Study.') : null,
+    e(TeasNoteBox),
+    e('p', {className:'note'}, 'Every item is fact-checked.'));
+}
+
+/* The full practice test: the four sections in order, each with its own timer, a break screen between them,
+ * then a score per section and a review. Reuses the Quiz Builder's Exam mode for each section. */
+function TeasTest(props){
+  var sv = useState(function(){ return {si:0, started:false, key:String(Date.now()), qs:TEAS_SECTIONS.map(function(s){ return teasTestQuestions(s.id); }), res:{}}; });
+  var st = sv[0], setSt = sv[1];
+  var test = useTestHold(st.si < TEAS_SECTIONS.length, props.onQuit);   /* held until the results show */
+  function quit(){ test.ask(props.onQuit); }
+  if (st.si >= TEAS_SECTIONS.length) return e(TeasResults, {result:st, onBack:props.onQuit, onRetake:props.onRetake});
+  var s = TEAS_SEC[TEAS_SECTIONS[st.si].id], qs = st.qs[st.si];
+  if (!st.started) return e(React.Fragment, null,
+    e(BackBtn, {onClick:quit, label:'Leave test'}),
+    e('span', {className:'eyebrow'}, 'TEAS practice test · Section ' + (st.si + 1) + ' of ' + TEAS_SECTIONS.length),
+    e('h1', null, s.icon + ' ' + s.name),
+    e('div', {className:'panel'},
+      e('p', null, qs.length + ' questions · ' + s.mins + ' minutes'),
+      e('p', {className:'small muted'}, 'The timer starts when you press Start. Answers are shown at the end of the whole test. You can go back within this section until time runs out.'),
+      st.si > 0 ? e('p', {className:'small'}, '✓ ' + TEAS_SEC[TEAS_SECTIONS[st.si - 1].id].name + ' is done. Take a short break if you need one.') : null),
+    e('button', {className:'btn btn-primary btn-block', onClick:function(){ setSt(Object.assign({}, st, {started:true})); }}, 'Start ' + s.name),
+    e(TeasNoteBox));
+  return e(ExamQuiz, {key:st.key + '-' + st.si, session:{questions:qs, key:st.key, opts:{exam:true, secs:s.mins * 60, name:'TEAS ' + s.name}},
+    onAnswer:props.onAnswer, onExit:props.onQuit,   /* Exam mode asks before leaving */
+    onFinish:function(answers){
+      var res = Object.assign({}, st.res); res[s.id] = answers;
+      var next = Object.assign({}, st, {si:st.si + 1, started:false, res:res});
+      setSt(next);
+      if (next.si >= TEAS_SECTIONS.length) props.onDone(next.res);
+      try { window.scrollTo(0, 0); } catch (err) {}
+    }});
+}
+
+function TeasResults(props){
+  var res = props.result.res, seed = +props.result.key % 100000;
+  var so = useState(null); var open = so[0], setOpen = so[1];
+  var sm = useState(false); var onlyMissed = sm[0], setOnlyMissed = sm[1];
+  var secs = TEAS_SECTIONS.map(function(s){ var sc = teasScore(res[s.id] || []); return {s:s, c:sc.c, n:sc.n, pct:pct(sc.c, sc.n)}; });
+  var c = secs.reduce(function(a, x){ return a + x.c; }, 0), n = secs.reduce(function(a, x){ return a + x.n; }, 0), p = pct(c, n), band = teasBand(p);
+  var shown = open ? (res[open] || []).map(function(a, i){ return Object.assign({k:i + 1}, a); }).filter(function(a){ return !onlyMissed || !a.ok; }) : [];
+  return e(React.Fragment, null,
+    e(BackBtn, {onClick:props.onBack, label:'TEAS Prep'}),
+    e('div', {className:'panel'},
+      e('span', {className:'eyebrow'}, 'TEAS practice test · Results'),
+      e('div', {className:'row between'}, e('div', {className:'big num'}, p + '%'), e('span', {className:'pill ' + band.tone}, band.name)),
+      e('p', {className:'muted num'}, c + ' of ' + n + ' correct'),
+      e('p', {className:'small muted'}, 'This is a practice score, not an official TEAS score or prediction. Schools set their own required scores.')),
+    e('h2', null, 'Score by section'),
+    e('div', {className:'panel'}, secs.map(function(x){
+      return e('div', {key:x.s.id, className:'toprow'}, e('span', null, x.s.icon + ' ' + x.s.name), e('span', {className:'small muted num'}, x.c + '/' + x.n + ' · ' + x.pct + '%'),
+        e(Bar, {value:x.pct, tone:x.pct >= 65 ? 'good' : x.pct >= 50 ? '' : 'amber'}));
+    })),
+    e('h2', null, 'Review your answers'),
+    e('div', {className:'chips', role:'group', 'aria-label':'Section to review'}, secs.map(function(x){
+      return e('button', {key:x.s.id, className:'chip', 'aria-pressed':open === x.s.id, onClick:function(){ setOpen(open === x.s.id ? null : x.s.id); }}, x.s.name + ' (' + (x.n - x.c) + ' missed)');
+    })),
+    open ? e('label', {className:'check-item check-toggle' + (onlyMissed ? ' on' : '')},
+      e('input', {type:'checkbox', checked:onlyMissed, onChange:function(){ setOnlyMissed(!onlyMissed); }}), e('span', null, 'Show only the questions I missed')) : e('p', {className:'small muted'}, 'Pick a section to see every question with the correct answer and the reason for each option.'),
+    shown.map(function(a){
+      var it = examItem(a.q);
+      return e('div', {key:a.q.id, className:'panel ready-review'},
+        e('div', {className:'row between'}, e('span', {className:'pill'}, 'Q' + a.k + (a.q.skill ? ' · ' + a.q.skill : '')), e('span', {className:'pill ' + (a.ok ? 'good' : 'bad')}, a.ok ? '✓ Correct' : a.a ? '✕ Missed' : 'Not answered')),
+        a.q.passage ? e(Passage, {text:a.q.passage}) : null,
+        e('p', {className:'stem'}, a.q.q),
+        e(ExitItem, {it:it, a:a.a || {}, set:function(){}, seed:seed, done:true}));
+    }),
+    open && !shown.length ? e('p', {className:'muted'}, 'No missed questions in this section. Great work.') : null,
+    e('div', {className:'btn-pair'},
+      e('button', {className:'btn btn-ghost', onClick:props.onBack}, 'TEAS Prep'),
+      e('button', {className:'btn btn-primary', onClick:props.onRetake}, 'New practice test')),
+    e(TeasNoteBox),
+    e('p', {className:'note'}, 'Every item is fact-checked.'));
+}
+
+/* The TEAS screen: home, a section, or the full test. */
+function TeasPrep(props){
+  var v = props.view, setView = function(x){ props.setView(x); try { window.scrollTo(0, 0); } catch (err) {} };
+  if (v.view === 'test') return e(TeasTest, {key:'test-' + v.run, onAnswer:props.onAnswer, onDone:props.onTestDone,
+    onQuit:function(){ setView({view:'home'}); }, onRetake:function(){ setView({view:'test', run:Date.now()}); }});
+  if (v.view === 'section' && TEAS_SEC[v.sec]) return e(TeasSection, {sec:v.sec, data:props.data, setView:setView, startQuiz:props.startQuiz, startCards:props.startCards});
+  return e(TeasHome, {data:props.data, go:props.go, back:props.back, setView:setView, startTest:function(){ setView({view:'test', run:Date.now()}); }});
+}
+
+/* Me · Progress: TEAS scores. */
+function TeasProgress(props){
+  var d = props.data, t = d.teas || {}, tests = t.tests || [], ts = d.topicStats || {};
+  var any = tests.length || TEAS_SECTIONS.some(function(s){ var x = ts[teasTopic(s.id)]; return x && x.a; }) || Object.keys(t.mastered || {}).length;
+  if (!any) return null;
+  var full = tests.filter(function(r){ return r.full; });
+  return e('div', {className:'stack'},
+    e('h2', null, 'TEAS Prep'),
+    e('div', {className:'panel'}, TEAS_SECTIONS.map(function(s){
+      var x = ts[teasTopic(s.id)], m = TEAS[s.id].cards.filter(function(c){ return (t.mastered || {})[c.id]; }).length, p = x && x.a ? pct(x.c, x.a) : 0;
+      return e('div', {key:s.id, className:'toprow'}, e('span', null, s.icon + ' ' + s.name),
+        e('span', {className:'small muted num'}, (x && x.a ? p + '% of ' + x.a + ' answered' : 'No questions yet') + ' · ' + m + '/' + TEAS[s.id].cards.length + ' cards'),
+        e(Bar, {value:p, tone:x && x.a ? (p >= 65 ? 'good' : p >= 50 ? '' : 'amber') : ''}));
+    })),
+    tests.length ? e('div', {className:'list'}, tests.slice(0, 10).map(function(r, k){
+      var o = teasOverall(r);
+      return e('div', {key:'t' + k, className:'li review'}, e('span', {className:'grow'},
+        e('span', {className:'row between'}, e('b', null, (r.full ? 'Full practice test' : 'Timed ' + TEAS_SEC[Object.keys(r.secs)[0]].name) + ' · ' + r.date), e('span', {className:'num'}, o.c + '/' + o.n + ' · ' + o.pct + '%')),
+        r.full ? e('span', {className:'small muted num'}, TEAS_SECTIONS.map(function(s){ var x = r.secs[s.id]; return x ? s.name.split(' ')[0] + ' ' + pct(x.c, x.n) + '%' : null; }).filter(Boolean).join(' · ')) : null));
+    })) : null,
+    full.length > 1 ? e('p', {className:'small'}, (function(){ var ch = teasOverall(full[0]).pct - teasOverall(full[1]).pct; return ch > 0 ? 'Up ' + ch + ' points since your previous full test.' : ch < 0 ? 'Down ' + (-ch) + ' points since your previous full test.' : 'The same as your previous full test.'; })()) : null,
+    e('button', {className:'btn btn-ghost btn-block', onClick:props.openTeas}, 'Open TEAS Prep'),
+    e('p', {className:'small muted'}, TEAS_NOTE));
+}

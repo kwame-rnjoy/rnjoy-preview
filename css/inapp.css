@@ -1,0 +1,54 @@
+/* RNJoy Prep inside TikTok, Instagram, Facebook and other apps' browsers (js/inapp.js): the sign-up / log-in panel on the landing page,
+   the short messages, the "Opening" screen and the page reader. Loaded only there. The colors come from css/landing.css on the landing
+   page and css/styles.css once the app is open, so light and dark mode both work. */
+.ih{position:fixed;inset:0;z-index:118;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--bg);color:var(--ink);font-family:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;font-size:1.0625rem;line-height:1.5}
+.ih[hidden],.ih [hidden]{display:none!important}
+.ih *{box-sizing:border-box}
+html.ih-open,html.ih-open body{overflow:hidden}
+.ih-bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:var(--deep);color:var(--on-deep)}
+.ih-bar p{flex:1;min-width:0;margin:0;font:600 1rem/1.25 "Lexend",system-ui,sans-serif}
+.ih-close{flex:none;min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:var(--on-deep);font:700 1rem "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.ih-body{max-width:30rem;margin:0 auto;padding:18px 18px calc(36px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+.ih-body h2{margin:0;font:600 1.5rem/1.25 "Lexend",system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em}
+.ih-body h2:focus{outline:none}
+.ih-body p{margin:0}
+.ih-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--mint)}
+.ih-seg button{min-height:44px;border:0;border-radius:11px;background:none;color:var(--ink);font:600 1rem "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.ih-seg button[aria-pressed="true"]{background:var(--teal);color:var(--on-teal)}
+.ih form{display:flex;flex-direction:column;gap:14px;margin:0}
+.ih-field{display:flex;flex-direction:column;gap:5px}
+.ih-field label{font-weight:700}
+.ih-field input{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--muted);border-radius:12px;background:var(--surface);color:var(--ink);font:400 1.0625rem "Source Sans 3",system-ui,sans-serif}   /* over 16px, so iPhones don't zoom in */
+.ih-field input:focus{outline:3px solid var(--teal);outline-offset:1px}
+.ih-pw{position:relative}
+.ih-pw input{padding-right:76px}
+.ih-show{position:absolute;right:4px;top:4px;min-width:64px;min-height:44px;border:0;background:none;color:var(--teal-deep);font:700 1rem "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.ih-check{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:4px 0;cursor:pointer}
+.ih-check input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--teal)}
+.ih-small{font-size:.95rem;line-height:1.45;color:var(--muted)}
+.ih-small a{color:var(--teal-deep)}
+.ih-btn{display:block;width:100%;min-height:54px;padding:13px 18px;border:2px solid transparent;border-radius:14px;background:var(--cta);color:var(--on-cta);font:600 1.08rem/1.3 "Lexend",system-ui,sans-serif;text-align:center;cursor:pointer}
+.ih-btn:disabled{opacity:.6;cursor:default}
+.ih-btn.ghost{background:var(--surface);color:var(--teal-deep);border-color:var(--teal)}
+.ih-link{align-self:center;min-height:44px;padding:8px 10px;border:0;background:none;color:var(--teal-deep);font:600 1rem/1.35 "Source Sans 3",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ih-link.sm{font-size:.92rem;font-weight:400;color:var(--muted)}
+.ih-msg{padding:12px 14px;border-radius:12px;border-left:5px solid var(--good);background:var(--good-soft);color:var(--ink);font-weight:600}
+.ih-msg.bad{border-color:var(--coral);background:var(--coral-soft,var(--surface))}
+.ih button:focus-visible,.ih a:focus-visible,.ih-check input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.ih-bar .ih-close:focus-visible{outline-color:var(--glow)}
+.ih-body .doc{font-size:1rem}
+.ih-body .doc h1{font-size:1.6rem}
+.ih-check-mail{display:flex;flex-direction:column;gap:14px}
+.ih-check-mail .ih-btn,.ih-mail{overflow-wrap:anywhere}
+.ih-mail{font-size:1.2rem;line-height:1.45}
+/* short message over the page */
+.ih-say{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,34,33,.6)}
+.ih-say > div{width:100%;max-width:26rem;padding:20px;border-radius:18px;background:var(--surface);color:var(--ink);display:flex;flex-direction:column;gap:16px;font:400 1.1rem/1.45 "Source Sans 3",system-ui,sans-serif}
+.ih-say p{margin:0}
+/* the app is starting */
+.ih-splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:var(--deep);color:var(--on-deep);font:600 1.2rem/1.4 "Lexend",system-ui,sans-serif}
+.ih-splash img{width:72px;height:72px;border-radius:18px}
+.ih-splash p{margin:0}
+.ih-track{width:min(240px,70vw);height:8px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.18)}
+.ih-track i{display:block;width:4%;height:100%;border-radius:99px;background:var(--glow);transition:width .3s}
+@media (prefers-reduced-motion:reduce){.ih-track i{transition:none}}

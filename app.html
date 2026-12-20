@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<script>window.RNJOY_BASE = "b/dbf3d0f8/";
+(function(){
+  if (window.rnjoyRefresh) return;
+  var KEY = 'rnjoy.refreshes', busy = false;
+  function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); }
+  function ask(){
+    if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; }
+    if (document.getElementById('rnjoy-again')) return;
+    var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button');
+    box.id = 'rnjoy-again'; box.setAttribute('role', 'alert');
+    box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center';
+    p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.';
+    b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif';
+    b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box);
+  }
+  window.rnjoyRefresh = function(){
+    if (busy) return; busy = true;
+    var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }   /* no session storage: ask, never loop */
+    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask();
+  };
+  /* a slow connection: say so instead of showing an empty page (the app replaces this when it opens) */
+  if (window.RNJOY_BASE) setTimeout(function(){
+    var r = document.getElementById('root'); if (!r || r.firstChild) return;
+    var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…';
+    p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p);
+  }, 2000);
+  window.addEventListener('error', function(ev){
+    var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;   /* content loaded later, on its own screen: that screen says so */
+    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : '');
+    if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh();
+  }, true);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- RNJoy Prep: the app. The public landing page is index.html, which sends returning visitors and the installed app here. See README.md. -->
+<title>RNJoy Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Lexend:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="b/dbf3d0f8/css/styles.css">
+<link rel="stylesheet" href="b/dbf3d0f8/css/cheat-visuals.css">
+<link rel="stylesheet" href="b/dbf3d0f8/css/think.css">
+<!-- App icon: logo.svg (the source), with PNG versions in icons/ for phones and older browsers -->
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png" sizes="180x180">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#062F30">
+<meta name="apple-mobile-web-app-title" content="RNJoy Prep">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="RNJoy Prep: NCLEX and nursing school study app with flashcards, practice questions, Next Gen case studies and patient simulations.">
+<!-- The public page (title, description, link previews, structured data) lives in index.html. This is the app itself, so search engines are asked to skip it. -->
+<!-- Apply the saved Light / Dark choice before the page draws, so it doesn't flash. Auto (no attribute) follows the device. -->
+<script>try { var s = JSON.parse(localStorage.getItem('shiftready.simple.v1') || '{}'); if (s.theme === 'light' || s.theme === 'dark') document.documentElement.setAttribute('data-theme', s.theme); } catch (e) {}</script>
+</head>
+<body><div id="test-site-banner" role="note" style="background:#7A1F0C;color:#fff;text-align:center;font:600 15px/1.35 system-ui,sans-serif;padding:8px 12px">TEST SITE, not the real RNJoy Prep.</div><style>@media print{#test-site-banner{display:none!important}}</style>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+
+<!-- 1. Content: everything students study. Add new content in these files. -->
+<script>var RNJOY = {};</script>
+<script src="b/dbf3d0f8/data/rnjoy-public.js"></script>
+<link rel="prefetch" href="b/dbf3d0f8/data/cheat-public.js">
+<!-- Pharmacology deep dive: more cards and questions, including Next Gen, for each Pharm sub-topic -->
+<!-- Med-Surg deep dive: more cards and questions, including Next Gen, for each Med-Surg sub-topic -->
+<!-- Pathophysiology deep dive: more cards and questions, including Next Gen, for each Patho sub-topic -->
+<!-- Health Assessment deep dive: more cards and questions, including Next Gen, for each Assessment sub-topic -->
+<!-- Fundamentals deep dive: more cards and questions, including Next Gen, for each Foundations sub-topic -->
+<!-- Anatomy & Physiology deep dive: more cards and questions for each A&P sub-topic -->
+<!-- Maternity deep dive: more cards and questions, including Next Gen, for each OB sub-topic -->
+<!-- Pediatrics deep dive: more cards and questions, including Next Gen, for each Peds sub-topic -->
+<!-- Mental Health deep dive: more cards and questions, including Next Gen, for each MH sub-topic -->
+<!-- Critical Care deep dive: more cards and questions, including Next Gen, for each Crit sub-topic -->
+<!-- Gerontology, Community, Leadership and Law deep dives: more cards and questions, including Next Gen, for each sub-topic -->
+<!-- Nutrition, Professional, Research, Complex Adult Health and NCLEX deep dives: more cards and questions, including Next Gen, for each sub-topic -->
+<!-- 140 extra flashcards (one per sub-topic, plus a second for Pharmacology, Med-Surg and Critical Care) -->
+<!-- Clinical Prep Buddy: medication and diagnosis lists for prep sheets -->
+<!-- Your Patient Is Crashing: patients #1, #2 … (match the video episodes) and the episode video links -->
+<!-- Deep dives: 10 per course -->
+<!-- Topic Track gaps (November 10, 2026): cards, questions and deep dives, loaded after the other deep dives -->
+<!-- Audio lessons: 5 per course -->
+<!-- TEAS Prep for pre-nursing students: original practice material, not affiliated with ATI -->
+<!-- Loaded only when a student opens Think it through (js/think.js thinkLoad). Listed here so the build and the tests still find it:  -->
+
+<!-- 2. App code: one file per section. Keep this order; app.js must be last. -->
+<link rel="preload" as="script" href="b/dbf3d0f8/js/core.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/nav.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/semester.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/practice-nclex-engine.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/features.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/launch.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/home.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/boost.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/learn.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/review.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/learning.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/strategy.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/study.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/practise.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/mytopics.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/progress.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/simulator.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/documentation.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/dosage-arcade.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/dosage-practice.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/dosage-lessons.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/shift-mode.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/grow.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/rescue.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/body-map.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/stories.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/badges.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/ngn.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/program.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/favorites.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/exit.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/career.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/audio.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/audio-lessons.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/deep-dives.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/planner.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/prep.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/coach.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/readiness.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/study-plan.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/areas.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/plan-screen.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/practice-nclex.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/head-to-toe.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/care-plans.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/teas.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/me.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/reset.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/tour.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/account.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/sync.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/reminder.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/plan.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/premium.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/eli5.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/crashing.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/tracks.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/units.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/tips.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/qotd.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/priority.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/think.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/cheat-render.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/cheat-visuals.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/topic-figs.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/cheat-email.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/cheat-sheets.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/tally.js">
+<link rel="preload" as="script" href="b/dbf3d0f8/js/app.js">
+<script>var RNJOY_APP_SCRIPTS = ["js/core.js","js/nav.js","js/semester.js","js/practice-nclex-engine.js","js/features.js","js/launch.js","js/home.js","js/boost.js","js/learn.js","js/review.js","js/learning.js","js/strategy.js","js/study.js","js/practise.js","js/mytopics.js","js/progress.js","js/simulator.js","js/documentation.js","js/dosage-arcade.js","js/dosage-practice.js","js/dosage-lessons.js","js/shift-mode.js","js/grow.js","js/rescue.js","js/body-map.js","js/stories.js","js/badges.js","js/ngn.js","js/program.js","js/favorites.js","js/exit.js","js/career.js","js/audio.js","js/audio-lessons.js","js/deep-dives.js","js/planner.js","js/prep.js","js/coach.js","js/readiness.js","js/study-plan.js","js/areas.js","js/plan-screen.js","js/practice-nclex.js","js/head-to-toe.js","js/care-plans.js","js/teas.js","js/me.js","js/reset.js","js/tour.js","js/account.js","js/sync.js","js/reminder.js","js/plan.js","js/premium.js","js/eli5.js","js/crashing.js","js/tracks.js","js/units.js","js/tips.js","js/qotd.js","js/priority.js","js/think.js","js/cheat-render.js","js/cheat-visuals.js","js/topic-figs.js","js/cheat-email.js","js/cheat-sheets.js","js/tally.js","js/app.js"];</script>
+<script src="b/dbf3d0f8/js/premium-boot.js"></script>
+</body>
+</html>

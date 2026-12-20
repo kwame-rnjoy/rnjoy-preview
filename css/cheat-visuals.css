@@ -1,0 +1,146 @@
+/* RNJoy Prep: cheat sheet visuals (js/cheat-visuals.js): the Key takeaway line, and See it (one labeled diagram and one table).
+ * Loaded by the app (app.html, after css/styles.css), the print page (cheat.html, after css/cheat-print.css) and the landing page
+ * panel (js/landing.js). Colors come from --v-* below: fixed light colors here (the print page is light only); the app sets them to
+ * its theme tokens (css/styles.css, .cs-screen), so the visuals follow light and dark mode there. Print is always light.
+ * Animation: only after js/cheat-visuals.js cheatVisWatch() marks a diagram (.csv-pre, then .csv-on when it scrolls into view),
+ * only with prefers-reduced-motion: no-preference, and never in print. Without it every diagram is simply shown finished. */
+.cs-page{--v-teal:#0E7470;--v-deep:#0A5653;--v-soft:#BFE3DD;--v-mint:#EAF6F3;--v-amber:#935D05;
+  --v-amber-soft:#FBF0D9;--v-ink:#12302F;--v-muted:#526B69;--v-surface:#FFFFFF;--v-line:#E3EFED;--v-on-teal:#FFFFFF;
+  --v-display:Lexend,'Source Sans 3',system-ui,sans-serif}
+
+/* Key takeaway: one line under the title */
+.cs-page .cs-take{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15em .7em;margin:0 0 .8em;padding:.5em .9em;border:.12em solid var(--v-teal);
+  border-left-width:.4em;border-radius:.4em .8em .8em .4em;background:var(--v-mint);color:var(--v-ink);line-height:1.3;break-inside:avoid}
+.cs-page .cs-take b{flex:none;font-family:var(--v-display);font-size:.78em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--v-deep)}
+.cs-page .cs-take span{flex:1 1 16em;font-weight:600;font-size:1.02em;color:var(--v-ink)}
+
+/* See it: the diagram and the table */
+.cs-page .cs-vis{margin:.9em 0 0;padding:.8em .9em .9em;border:.12em solid var(--v-soft);border-radius:.8em;background:var(--v-surface)}
+.cs-page .cs-vis-h{margin:0 0 .6em;font-family:var(--v-display);font-size:1.15em;line-height:1.2;color:var(--v-ink)}
+.cs-page .cs-vis-h span{display:inline-block;margin-right:.35em;padding:.05em .55em;border-radius:999px;background:var(--v-teal);color:var(--v-on-teal);font-size:.8em;vertical-align:.08em}
+.cs-page .csv-body{display:flex;flex-direction:column;gap:1em}
+.cs-page .csv-fig{margin:0;break-inside:avoid;page-break-inside:avoid}
+.cs-page .csv-fig figcaption,.cs-page .csv-tab h3{margin:0 0 .45em;font-family:var(--v-display);font-size:1em;font-weight:600;color:var(--v-deep)}
+.cs-page .csv-svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;overflow:visible;font-family:inherit}
+.cs-page .csv-tab{break-inside:avoid;page-break-inside:avoid;min-width:0}
+.cs-page .csv-scroll{overflow-x:auto}
+.cs-page .cs-vtab{width:100%;border-collapse:separate;border-spacing:0;font-size:.92em;line-height:1.3;border:.1em solid var(--v-soft);border-radius:.6em;overflow:hidden}
+.cs-page .cs-vtab th,.cs-page .cs-vtab td{padding:.4em .55em;text-align:left;vertical-align:top;border-bottom:.1em solid var(--v-line);color:var(--v-ink)}
+.cs-page .cs-vtab thead th{background:var(--v-teal);color:var(--v-on-teal);font-weight:700;border-bottom:0}
+.cs-page .cs-vtab tbody th{font-weight:700;color:var(--v-deep);background:var(--v-mint)}
+/* a one-word row label (-ectomy, hyper-) never splits at its dash */
+.cs-page .cs-vtab .csv-nw{white-space:nowrap}
+.cs-page .cs-vtab tr:last-child th,.cs-page .cs-vtab tr:last-child td{border-bottom:0}
+.cs-page .cs-vtab.csv-4{font-size:.86em}
+@media screen and (max-width:420px){ .cs-page .cs-vtab{font-size:.86em} .cs-page .cs-vtab th,.cs-page .cs-vtab td{padding:.38em .4em} }
+.cs-page .cs-vtab td + td,.cs-page .cs-vtab th + td{border-left:.1em solid var(--v-line)}
+
+/* SVG pieces. The problem (.hot, .csv-hot*, .csv-tc, .csv-badge) is amber, the warning color; coral is only for the one main button */
+.csv-svg text{font-family:inherit}
+.csv-svg .csv-t{fill:var(--v-ink)}
+.csv-svg .csv-tb{fill:var(--v-ink);font-weight:700}
+.csv-svg .csv-th{fill:var(--v-deep);font-weight:700}
+.csv-svg .csv-tm{fill:var(--v-muted)}
+.csv-svg .csv-tw{fill:var(--v-on-teal);font-weight:700}
+.csv-svg .csv-tw.csv-light{font-weight:400}
+.csv-svg .csv-tc{fill:var(--v-amber);font-weight:700}
+.csv-svg .csv-word{font-family:var(--v-display);letter-spacing:.02em}
+.csv-svg .csv-ln{fill:none;stroke:var(--v-teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.csv-svg .csv-ln.strong{stroke:var(--v-deep);stroke-width:2.4}
+.csv-svg .csv-ln.hot{stroke:var(--v-amber);stroke-width:2.4}
+.csv-svg .csv-ln.csv-thick{stroke-width:4.5}
+.csv-svg .csv-ln.csv-tick{stroke:var(--v-ink);stroke-width:2}
+.csv-svg .csv-ln.csv-beam{stroke:var(--v-deep);stroke-width:4}
+.csv-svg .csv-ln.csv-fulcrum{stroke:var(--v-deep);fill:var(--v-soft);stroke-width:2}
+.csv-svg .csv-ln.csv-rule,.csv-svg .csv-ln.csv-axis{stroke:var(--v-soft);stroke-width:1.5}
+.csv-svg .csv-ln.csv-axis{stroke:var(--v-muted)}
+.csv-svg .csv-ln.csv-pipe{stroke:var(--v-soft);stroke-width:10}
+.csv-svg .csv-pipewide{fill:none;stroke:var(--v-soft);stroke-width:24;stroke-linecap:round}
+.csv-svg .csv-ln.csv-lead{stroke:var(--v-muted);stroke-width:1.2}
+.csv-svg .csv-ln.csv-dash{stroke:var(--v-muted);stroke-width:1.2;stroke-dasharray:.025 .025}
+.csv-svg .csv-ln.csv-dash2{stroke-dasharray:.03 .03}
+.csv-svg .csv-ln.csv-faint{stroke:var(--v-soft);stroke-width:2}
+.csv-svg .csv-ln.csv-faded{opacity:.45}
+.csv-svg .csv-ln.csv-bed{stroke:var(--v-muted);stroke-width:3}
+.csv-svg .csv-box{fill:var(--v-surface);stroke:var(--v-soft);stroke-width:1.5}
+.csv-svg .csv-mintc{fill:var(--v-mint);stroke:var(--v-teal);stroke-width:1.5}
+.csv-svg .csv-teal{fill:var(--v-teal)}
+.csv-svg .csv-tealsoft{fill:var(--v-soft)}
+.csv-svg .csv-tealsoftbox{fill:var(--v-mint);stroke:var(--v-deep);stroke-width:1.5}
+.csv-svg .csv-hotbox{fill:var(--v-amber-soft);stroke:var(--v-amber);stroke-width:1.3}
+.csv-svg .csv-hotfill{fill:var(--v-amber)}
+.csv-svg .csv-soft{opacity:.3}
+.csv-svg .csv-heart{fill:var(--v-on-teal)}
+.csv-svg .csv-drop{fill:var(--v-teal)}
+.csv-svg .csv-dot{fill:var(--v-ink)}
+.csv-svg .csv-badge{fill:var(--v-amber)}
+.csv-svg .csv-headc{fill:var(--v-surface);stroke:var(--v-deep);stroke-width:2.4}
+.csv-svg .csv-gz0{fill:var(--v-soft)}
+/* worse = stronger amber, in light and dark mode */
+.csv-svg .csv-gz1{fill:var(--v-amber);fill-opacity:.35}
+.csv-svg .csv-gz2{fill:var(--v-amber);fill-opacity:.65}
+.csv-svg .csv-gz3{fill:var(--v-amber)}
+
+/* animation: lines draw in and parts fade in, one after another (--d is each piece's place in the order) */
+@media (prefers-reduced-motion:no-preference){
+  .csv-pre:not(.csv-on) .csv-draw{stroke-dasharray:1 1;stroke-dashoffset:1}
+  .csv-pre:not(.csv-on) .csv-in{opacity:0}
+  .csv-on .csv-draw{stroke-dasharray:1 1;animation:csv-draw .7s ease-out both;animation-delay:calc(var(--d, 0) * .16s)}
+  .csv-on .csv-in{animation:csv-in .45s ease-out both;animation-delay:calc(var(--d, 0) * .16s)}
+  .csv-on .csv-ln.csv-dash.csv-draw,.csv-on .csv-ln.csv-dash2.csv-draw{stroke-dasharray:none;animation-name:csv-in}
+}
+@keyframes csv-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes csv-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){ .csv-draw,.csv-in{animation:none !important} }
+
+/* narrow phones: the takeaway label sits on its own line */
+@media screen and (max-width:420px){ .cs-page .cs-take{flex-direction:column;gap:.1em} .cs-page .cs-take span{flex:none} }
+
+/* print: a clean, still picture; on the one-page sheets See it is page 2, so page 1 stays the same sheet as before */
+@media print{
+  .cs-page{--v-teal:#0E7470;--v-deep:#0A5653;--v-soft:#BFE3DD;--v-mint:#EAF6F3;--v-amber:#935D05;--v-amber-soft:#FBF0D9;--v-ink:#12302F;--v-muted:#526B69;
+    --v-surface:#FFFFFF;--v-line:#E3EFED;--v-on-teal:#FFFFFF;--v-display:Lexend,'Source Sans 3',system-ui,sans-serif}
+  .csv-draw,.csv-in{animation:none !important;opacity:1 !important;stroke-dashoffset:0 !important}
+  .csv-ln.csv-draw:not(.csv-dash):not(.csv-dash2){stroke-dasharray:none !important}
+  .cs-page:not(.de-doc):not(.sg-doc) .cs-vis{break-before:page;page-break-before:always;font-size:10pt;margin:0;border:0;padding:0}
+  .cs-page:not(.de-doc) .cs-vis-h{font-size:1.5em;padding-bottom:.4em;border-bottom:.2em solid #0E7470;margin-bottom:.8em}
+  .cs-page .csv-svg{max-width:4.9in}
+  .cs-page .cs-vtab,.cs-page .cs-vtab.csv-4{font-size:1em}
+  .cs-page:not(.de-doc) .csv-fig figcaption,.cs-page:not(.de-doc) .csv-tab h3{font-size:1.2em}
+  .cs-page .csv-scroll{overflow:visible}
+  .de-doc .cs-vis{break-inside:auto}
+  .de-doc .csv-svg{max-width:4.4in}
+}
+
+/* ---------- topic pictures in the app (js/topic-figs.js): after an answer, on a flashcard's back, Explain It, cheat sheets ---------- */
+.topic-fig{--v-teal:var(--teal);--v-deep:var(--teal-deep);--v-soft:var(--teal-soft);--v-mint:var(--mint);   /* the problem is amber, the warning color: coral is only for the one main button */
+  --v-amber:var(--amber);--v-amber-soft:var(--amber-soft);--v-ink:var(--ink);--v-muted:var(--muted);--v-surface:var(--surface);--v-line:var(--line);--v-on-teal:var(--on-teal);--v-display:var(--f-display);
+  display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4);border-radius:var(--r-card);background:var(--surface);box-shadow:var(--shadow)}
+.topic-fig .tf-take{margin:0;color:var(--ink)}
+.topic-fig .tf-take b{color:var(--teal-deep)}
+.topic-fig.small .tf-take{font-size:var(--fs-small)}
+.topic-fig .csv-fig{margin:0}
+.topic-fig .csv-fig figcaption{margin:0 0 var(--s2);font-family:var(--f-display);font-size:var(--fs-card);font-weight:700;color:var(--ink);text-align:center}
+.topic-fig .csv-svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;overflow:visible;font-family:var(--f-body)}
+.csv-svg .tf-bold{stroke-width:2.4}
+.csv-svg .csv-ln.tf-arrow{stroke-width:3.4}
+.csv-svg .csv-ln.tf-wall{stroke-width:4}
+.csv-svg .csv-ln.tf-trace{stroke-width:2.6}
+.csv-svg .csv-ln.tf-hose{stroke:var(--v-soft);stroke-width:22;stroke-linecap:butt}
+.csv-svg .csv-ln.tf-hose.tf-dry{stroke:var(--v-line)}
+.csv-svg .csv-ln.tf-vein{stroke:var(--v-teal);stroke-width:5}
+.csv-svg .csv-ln.tf-mesh{stroke-width:4;stroke-dasharray:6 5;stroke-linecap:butt}
+.csv-svg .tf-sugar{fill:#E9B451;stroke:var(--v-ink);stroke-width:1}
+.csv-svg .tf-door{fill:var(--v-amber-soft);stroke:var(--v-amber);stroke-width:2.2}
+.csv-svg .tf-starved{fill:none;stroke:var(--v-muted);stroke-width:2;stroke-dasharray:3.5 3}
+.csv-svg .tf-cell{fill:var(--v-surface);stroke:var(--v-deep);stroke-width:2.2}
+.csv-svg .tf-waste{fill:var(--v-amber)}
+.csv-svg .tf-urine{fill:#E9B451;opacity:.55}
+.csv-svg .tf-air{fill:var(--v-teal)}
+.csv-svg .tf-lumen{fill:var(--v-mint)}
+.csv-svg .tf-water{fill:var(--v-teal);opacity:.75}
+@media print{ .topic-fig{box-shadow:none;break-inside:avoid} }
+/* the pipes and hoses: see-through teal, so they show up in dark mode too */
+.topic-fig .csv-svg .csv-ln.csv-pipe,.topic-fig .csv-svg .csv-pipewide,.topic-fig .csv-svg .csv-ln.tf-hose{stroke:var(--v-teal);stroke-opacity:.35}
+.topic-fig .csv-svg .csv-ln.tf-hose.tf-dry{stroke:var(--v-muted);stroke-opacity:.22}
+.csv-svg .csv-ln.tf-thickwall{stroke-width:7;stroke-linecap:butt}

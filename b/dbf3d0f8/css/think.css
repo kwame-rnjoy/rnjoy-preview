@@ -1,0 +1,148 @@
+/* RNJoy Prep: Think it through (js/think.js). Only the new pieces; everything else is css/styles.css. */
+.ti-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;margin:0;padding:0}
+.ti-steps li{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-small);font-weight:600;color:var(--on-deep-muted)}
+.ti-steps li::before{content:'';height:4px;border-radius:9px;background:rgba(255,255,255,.16)}
+.ti-steps li.done::before,.ti-steps li.now::before{background:var(--glow)}
+.ti-steps li.now{color:var(--on-deep)}
+.q-top .progress-line{height:54px}
+.q-top .ti-stem{font-family:var(--f-display);font-size:1.25rem;font-weight:600;letter-spacing:-.01em;line-height:1.4;margin:0}
+.ti-stem.tap{line-height:52px}
+.ti-ask{font-family:var(--f-display);font-weight:600;font-size:1.25rem;line-height:1.35;margin:0}
+/* a clue phrase: every phrase looks the same before the answer, so the look never gives a key clue away */
+.ti-clue{font:inherit;letter-spacing:inherit;color:inherit;background:rgba(255,255,255,.07);border:0;border-radius:10px;padding:7px 9px;margin:0;line-height:1.3;min-height:44px;
+  display:inline-block;vertical-align:baseline;box-shadow:inset 0 0 0 1.5px rgba(165,235,219,.28);-webkit-tap-highlight-color:transparent;text-align:left}
+.ti-clue[aria-pressed="true"]{background:var(--glow);color:#062F30;box-shadow:0 0 0 3px rgba(165,235,219,.25),0 0 24px rgba(165,235,219,.55)}
+.ti-mark{border-radius:6px;padding:1px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ti-mark.hit{background:var(--glow);color:#062F30}
+.ti-mark.miss{background:none;box-shadow:inset 0 0 0 2px #E9B451;color:#FBE3B3}
+.ti-mark.extra{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px rgba(165,235,219,.4)}
+.ti-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:var(--fs-small);color:var(--on-deep-muted)}
+.ti-legend span{display:inline-flex;align-items:center;gap:7px}
+.ti-legend i{width:16px;height:12px;border-radius:4px;background:var(--glow)}
+.ti-legend i.m{background:none;box-shadow:inset 0 0 0 2px #E9B451}
+/* the bar at the bottom: one coral button, always in reach of a thumb */
+.ti-dock{position:sticky;bottom:0;z-index:5;margin:auto calc(-1*var(--s4)) 0;padding:14px var(--s4) calc(16px + env(safe-area-inset-bottom,0px));background:var(--surface);border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(6,47,48,.12);display:flex;flex-direction:column;gap:12px}
+.ti-dock .btn-main{width:100%}
+.ti-say{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:24px}
+.ti-say b{font-family:var(--f-display);font-weight:600}
+.ti-dots{display:flex;gap:6px}.ti-dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.ti-dots i.on{background:var(--teal)}
+.ti-sub{display:flex;flex-direction:column;gap:4px}
+/* rules */
+.ti-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ti-rule{background:var(--surface);border:2px solid var(--edge);border-radius:18px;box-shadow:var(--shadow);padding:12px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-height:126px;color:var(--ink)}
+.ti-rule b{font-family:var(--f-display);font-weight:600;font-size:1rem;line-height:1.2}
+.ti-rule span.small{line-height:1.25;color:var(--muted)}
+.ti-rule[aria-pressed="true"]{border-color:var(--teal);background:var(--mint)}
+.ti-rule.wide{grid-column:1/-1;flex-direction:row;text-align:left;min-height:76px;padding:10px 16px;gap:14px}
+.ti-ic{width:56px;height:56px;flex:none;display:block}
+/* choices with cross-out */
+.ti-opt{display:flex;align-items:stretch;background:var(--surface);border:2px solid var(--edge);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.ti-opt .ti-pick{flex:1;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:14px 4px 14px 14px;min-height:64px;color:var(--ink)}
+.ti-opt .ti-x{flex:none;width:54px;border:0;background:none;color:var(--muted);display:grid;place-items:center}
+.ti-opt .ti-x svg{width:30px;height:30px}
+.ti-opt.on{border-color:var(--teal);background:var(--mint)}
+.ti-opt.on .letter{background:var(--teal);color:var(--on-teal)}
+.ti-opt.off{background:transparent;box-shadow:none;border:2px dashed var(--line)}
+.ti-opt.off .ti-pick{color:var(--muted)}.ti-opt.off .ti-pick span:last-child{text-decoration:line-through}
+.ti-opt.off .ti-x{color:var(--teal)}
+.ti-conf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ti-conf button{min-height:52px;border:2px solid var(--line);background:var(--surface);border-radius:14px;font-family:var(--f-display);font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;padding:4px}
+.ti-conf button[aria-pressed="true"]{border-color:var(--teal);background:var(--mint)}
+.ti-bars{display:flex;align-items:flex-end;gap:2px;height:16px}.ti-bars i{width:4px;border-radius:2px;background:var(--line)}.ti-bars i.on{background:var(--teal)}
+.ti-bars i:nth-child(1){height:6px}.ti-bars i:nth-child(2){height:11px}.ti-bars i:nth-child(3){height:16px}
+/* the correction */
+.ti-fix{gap:14px}
+.ti-fix p{text-wrap:pretty}
+.ti-chose{background:var(--bg);border-radius:12px;padding:10px 14px}
+.ti-path{display:grid;grid-template-columns:repeat(3,1fr);position:relative;gap:6px}
+.ti-node{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;position:relative;font-size:var(--fs-small);line-height:1.25}
+.ti-dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--teal-deep);position:relative;z-index:1}
+.ti-dot.gap{background:var(--amber-soft);color:var(--amber);box-shadow:inset 0 0 0 2px var(--amber)}
+.ti-dot svg{width:22px;height:22px}
+.ti-node:not(:last-child)::after{content:'';position:absolute;top:21px;left:calc(50% + 26px);right:calc(-50% + 20px);height:2px;background:var(--line)}
+.ti-node b{font-family:var(--f-display);font-weight:600;font-size:1rem}
+/* reasoning map */
+.ti-map{display:flex;flex-direction:column;align-items:stretch}
+.ti-box{border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.ti-box .k{font-size:var(--fs-small);font-weight:700}
+.ti-box>b{font-family:var(--f-display);font-size:var(--fs-card);font-weight:600;line-height:1.35}
+.ti-box.c{background:var(--amber-soft);box-shadow:inset 0 0 0 1.5px var(--amber)}.ti-box.c .k{color:var(--amber)}
+.ti-box.b{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line)}.ti-box.b .k{color:var(--teal-deep)}
+.ti-box.a{background:var(--teal);color:var(--on-teal)}
+.ti-arrow{width:26px;height:34px;align-self:center;flex:none}
+.ti-arrow path{fill:none;stroke:var(--teal);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ti-art{width:100%;height:auto;display:block}
+.ti-art text{font-family:var(--f-body);font-size:14px;fill:var(--ink)}
+.ti-art .am{fill:var(--amber);font-weight:700}.ti-art .te{fill:var(--teal-deep);font-weight:700}
+.ti-art .l{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ti-art .l.h{stroke:var(--amber)}.ti-art .l.f{stroke:var(--teal-soft)}
+.ti-art .s{fill:var(--mint);stroke:var(--teal);stroke-width:2.2;stroke-linejoin:round}
+.ti-art .s.h{fill:var(--amber-soft);stroke:var(--amber)}
+.ti-dot.skip{background:var(--bg);color:var(--muted)}
+.ti-skip{align-self:center;margin:-6px 0 -10px;min-height:44px}
+/* patient card: Safer is always on the left and Worse on the right */
+.ti-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);padding:4px;border-radius:14px}
+.ti-seg button{min-height:44px;border:0;border-radius:11px;background:none;font-family:var(--f-display);font-weight:600;color:var(--muted);padding:4px 6px}
+.ti-seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.ti-quote{font-weight:600}
+.ti-vitals{display:flex;flex-direction:column;gap:18px}
+.ti-vital{display:flex;flex-direction:column;gap:6px}
+.ti-vt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px}.ti-vt b{font-family:var(--f-display);font-weight:600}
+.ti-scale{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;font-size:var(--fs-small);font-weight:600}
+.ti-scale>span:first-child{color:var(--teal-deep)}.ti-scale>span:last-child{color:var(--amber)}
+.ti-track{position:relative;height:12px;margin:8px 0;border-radius:9px;background:linear-gradient(90deg,var(--teal-soft),var(--amber-soft));box-shadow:inset 0 0 0 1px var(--line)}
+.ti-track u{position:absolute;top:3px;height:6px;border-radius:6px;background:var(--teal)}
+.ti-track s,.ti-track i,.ti-ring{box-sizing:border-box;border-radius:50%}
+.ti-track s{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;background:var(--surface);border:3px solid var(--muted)}
+.ti-track i{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;background:var(--teal);border:3px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.ti-vital.dn .ti-track u,.ti-vital.dn .ti-track i{background:var(--amber)}
+.ti-ring{display:inline-block;width:14px;height:14px;border:3px solid var(--muted);vertical-align:-2px}
+.ti-now{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:600;color:var(--teal-deep)}
+.ti-now svg{width:20px;height:20px;flex:none}.ti-vital.dn .ti-now{color:var(--amber)}
+.ti-status{border-radius:14px;padding:12px 14px;background:var(--mint)}.ti-status.dn{background:var(--amber-soft)}
+.ti-fold{display:block;padding:0}.ti-fold summary svg{width:24px;height:24px;flex:none;color:var(--muted)}.ti-fold[open] summary svg{transform:rotate(180deg)}
+.ti-fold summary{list-style:none;cursor:pointer;padding:16px 20px;min-height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;font-family:var(--f-display);font-weight:600}
+.ti-fold summary::-webkit-details-marker{display:none}
+.ti-fold .ti-in{padding:0 20px 18px;display:flex;flex-direction:column;gap:14px}
+.ti-ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
+.ti-ol li{display:flex;gap:14px;align-items:center}
+/* motion: gentle, once, and only when the device allows it. Without it the finished picture is simply there. */
+@media (prefers-reduced-motion:no-preference){
+ .ti-clue{transition:background-color .25s,box-shadow .35s,color .2s}
+ .ti-track i{transition:left 1s cubic-bezier(.3,.7,.3,1),background-color .4s}
+ .ti-track u{transition:left 1s cubic-bezier(.3,.7,.3,1),width 1s cubic-bezier(.3,.7,.3,1),background-color .4s}
+ .ti-map.wait>*{opacity:0}
+ .ti-map.play>*{animation:ti-in .5s ease-out both}
+ .ti-map.play>:nth-child(2){animation-delay:.35s}.ti-map.play>:nth-child(3){animation-delay:.6s}
+ .ti-map.play>:nth-child(4){animation-delay:1.1s}.ti-map.play>:nth-child(5){animation-delay:1.35s}
+ .ti-map.play .ti-arrow path{stroke-dasharray:60;animation:ti-draw .5s ease-out both;animation-delay:.5s}
+ .ti-map.play>:nth-child(4) path{animation-delay:1.25s}
+ .ti-mark.miss{animation:ti-ring 1s ease-out both .3s}
+ @keyframes ti-in{from{opacity:0;transform:translateY(6px)}}
+ @keyframes ti-draw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+ @keyframes ti-ring{from{box-shadow:inset 0 0 0 2px transparent}}
+}
+/* while a set is open: no tab bar on phones, and the bar with the one button sits at the bottom */
+.ti-on .wrap{min-height:100vh;min-height:100dvh;padding-bottom:40px;box-sizing:border-box}
+.ti-on .wrap:has(.ti-dock){padding-bottom:0}
+@media (max-width:959px){.ti-on .nav{display:none}}
+.ti-tx{display:flex;flex-direction:column;min-width:0}
+.ti-rule .ti-tx{align-items:center;gap:2px}.ti-rule.wide .ti-tx{align-items:flex-start}
+.ti-opts{display:flex;flex-direction:column;gap:10px}
+.ti-steps li button,.ti-steps li span{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;min-height:44px;margin:-8px 0 -10px;display:flex;align-items:center}
+.ti-steps li button{text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ti-line{border-left:4px solid var(--teal-soft);padding-left:12px}.ti-line.go{border-color:var(--teal)}
+.ti-best{display:flex;gap:10px;align-items:flex-start;background:var(--good-soft);border-radius:12px;padding:12px 14px}.ti-best svg{width:22px;height:22px;flex:none;color:var(--good);margin-top:2px}
+.q-top .ti-why-miss{color:#FBE3B3}
+.ti-recap{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}.ti-recap li{display:flex;gap:14px;align-items:center}
+#ti-h:focus{outline:none}
+.ti-art .u{fill:var(--surface);stroke:var(--muted);stroke-width:2.2}.ti-art .u.h{fill:var(--amber-soft);stroke:var(--amber)}
+.wrap > .ti-band:first-child{padding-top:var(--s4)}.ti-band .back-btn{color:var(--glow);align-self:flex-start}.ti-band .back-btn:active:not(:disabled){color:var(--on-deep)}
+/* after a wrong answer: why the pick wasn't safe, then the nurse's four steps */
+.ti-safe h3{margin:4px 0 0;font-family:var(--f-display);font-weight:600;font-size:1.125rem}
+.ti-think{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.ti-think li{display:flex;gap:12px;align-items:flex-start}.ti-think .ti-tx{gap:3px;flex:1}
+.ti-num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--teal-deep);font-family:var(--f-display);font-weight:700}
+.ti-think mark{background:var(--amber-soft);color:var(--ink);font-weight:600;border-radius:6px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ti-tip{font-weight:600;background:var(--mint);border-radius:12px;padding:10px 14px;margin-top:3px}
+.ti-mine{display:table;background:var(--amber-soft);color:var(--amber);font-size:var(--fs-small);font-weight:700;border-radius:8px;padding:2px 9px;margin-bottom:4px}
