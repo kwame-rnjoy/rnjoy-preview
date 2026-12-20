@@ -84,7 +84,7 @@ function freeDay(){
   try { var s = JSON.parse(localStorage.getItem(FREE_DAY_KEY) || 'null'); if (s && s.day === today() && typeof s.n === 'number') return s; } catch (err) {}
   return {day:today(), n:0};
 }
-function questionsLeftToday(){ return isPremium() ? Infinity : Math.max(0, FREE.questionsPerDay - freeDay().n); }
+function questionsLeftToday(){ return Infinity; }   /* test copy: no daily limit */
 function countQuestionAnswered(){
   if (isPremium()) return;
   var s = freeDay(); s.n++;
