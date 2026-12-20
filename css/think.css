@@ -146,3 +146,4 @@
 .ti-think mark{background:var(--amber-soft);color:var(--ink);font-weight:600;border-radius:6px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .ti-tip{font-weight:600;background:var(--mint);border-radius:12px;padding:10px 14px;margin-top:3px}
 .ti-mine{display:table;background:var(--amber-soft);color:var(--amber);font-size:var(--fs-small);font-weight:700;border-radius:8px;padding:2px 9px;margin-bottom:4px}
+.ti-also{margin-top:4px}.ti-think .ti-also b{font-weight:700}

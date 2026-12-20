@@ -303,13 +303,15 @@ function ThinkAnswer(props){
     e('section', {className:'panel', 'aria-labelledby':'ti-map-h'}, e('h2', {id:'ti-map-h'}, 'Reasoning map'), e(ThinkMap, {map:x.map})),
     e(ThinkCard, {x:x, pick:pick}),
     e('details', {className:'panel ti-fold'}, e('summary', null, 'Why not the other choices?', e(ThinkLine, {name:'down'})),
-      e('div', {className:'ti-in'}, props.order.filter(function(i){ return i; }).map(function(i){ return e('p', {key:i}, i === pick ? e('span', {className:'ti-mine'}, 'Your pick') : null, e('b', null, q.o[i][0]), e('br'), thinkCap(x.miss[i][3].replace(/^But /, ''))); }))),
-    right ? null : e(ThinkSafe, {x:x, q:q, pick:pick}),
+      e('div', {className:'ti-in'}, props.order.filter(function(i){ return i; }).map(function(i){ return e('p', {key:i}, i === pick ? e('span', {className:'ti-mine'}, 'Your pick') : null, e('b', null, q.o[i][0]), e('br'), i === pick ? 'See “Why your answer wasn’t safe” below.' : thinkCap(x.miss[i][3].replace(/^But /, ''))); }))),
+    right ? null : e(ThinkSafe, {x:x, q:q, pick:pick, rule:rule}),
     e('button', {className:'btn btn-primary btn-block', onClick:props.next}, props.last ? 'See how this set went' : 'Next question'));
 }
 /* After a wrong answer, right above "Next question": what would go wrong with the student's own pick, then the same four steps every time. */
 function ThinkSafe(props){
   var x = props.x, s = x.safe, top = x.clues[s.top];
+  /* the student picked another rule that was accepted: say so here too, with the same reason the rule line above gave */
+  var mine = props.rule && props.rule !== x.rule ? x.also[props.rule] : null, okToo = mine ? (/^That works too\. /.test(mine) ? (props.rule === 'maslow' ? ' also fit here. ' : ' works too here. ') : ' is a fair pick here too. ') + mine.replace(/^That(?: works too|’s fair)\. /, '') : '';
   function step(n, t, body){ return e('li', {key:n}, e('span', {className:'ti-num', 'aria-hidden':'true'}, n), e('span', {className:'ti-tx'}, e('b', null, t), body)); }
   return e('section', {className:'panel ti-safe', 'aria-labelledby':'ti-safe-h'}, e('h2', {id:'ti-safe-h'}, 'Why your answer wasn’t safe'),
     e('p', {className:'ti-chose'}, e('span', {className:'muted'}, 'You picked: '), props.q.o[props.pick][0]),
@@ -317,7 +319,7 @@ function ThinkSafe(props){
     e('h3', null, 'How a nurse thinks it through'),
     e('ol', {className:'ti-think'},
       step(1, 'The clue that matters most', e('span', null, e('mark', null, thinkCap(top[0])), ' ', top[2])),
-      step(2, 'The rule that comes first: ' + THINK_RULES[x.rule].n, e('span', null, x.why)),
+      step(2, 'The rule that comes first: ' + THINK_RULES[x.rule].n, e(React.Fragment, null, e('span', null, x.why.replace(/^(?:[A-Z][a-z ]+ leads?|Check first)\. /, '')), mine ? e('span', {className:'ti-also'}, e('b', null, THINK_RULES[props.rule].n), okToo) : null)),
       step(3, 'What to do instead', e('span', null, x.map.act.replace(/[.]?$/, '.'))),
       step(4, 'Remember for next time', e('span', {className:'ti-tip'}, s.tip))));
 }
