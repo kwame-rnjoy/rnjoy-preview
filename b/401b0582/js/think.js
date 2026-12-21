@@ -270,13 +270,13 @@ function ThinkQuestion(props){
   function title(t, s){ return e('div', {className:'ti-sub'}, e('h2', {id:'ti-h', tabIndex:-1}, t), s ? e('p', {className:'muted'}, s) : null); }
   var skip = e('button', {className:'link-btn ti-skip', onClick:function(){ setStep('choose'); }}, 'Skip to the choices');
 
-  if (step === 'clues') return e(React.Fragment, null, head(), title('Tap the clues that matter most', 'Pick 2 or 3. What in this story worries you?'),
+  if (step === 'clues') return e(React.Fragment, null, head(), title('What puts this client at risk?', 'Tap 2 or 3 clues.'),
     e('div', {className:'ti-dock'},
       e('div', {className:'ti-say', role:'status'}, e('b', null, msg || (tapped.length ? tapped.length + (tapped.length === 1 ? ' clue picked' : ' clues picked') : 'No clues picked yet')),
         e('span', {className:'ti-dots', 'aria-hidden':'true'}, [0, 1, 2].map(function(i){ return e('i', {key:i, className:i < tapped.length ? 'on' : ''}); }))),
       e('button', {className:'btn btn-primary btn-main', disabled:tapped.length < 2, onClick:function(){ setStep('rule'); }}, 'Next: pick the rule'), skip));
 
-  if (step === 'rule') return e(React.Fragment, null, head(), title('Which rule comes first here?', 'Pick the one that fits best. More than one can lead to the right answer.'),
+  if (step === 'rule') return e(React.Fragment, null, head(), title('Which rule comes first here?', 'Pick the one that fits best. If another one works too, we’ll tell you.'),
     e('div', {className:'ti-rules', role:'group', 'aria-labelledby':'ti-h'}, Object.keys(THINK_RULES).map(function(k){
       var r = THINK_RULES[k];
       return e('button', {key:k, className:'ti-rule' + (k === 'check' ? ' wide' : ''), 'aria-pressed':rule === k, onClick:function(){ setRule(k); }}, e(ThinkRuleIcon, {rule:k}), e('span', {className:'ti-tx'}, e('b', null, r.n), e('span', {className:'small muted'}, r.s)));
