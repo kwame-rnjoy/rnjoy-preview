@@ -266,7 +266,9 @@ function ThinkQuestion(props){
       var cls = i + 1 < stepN ? 'done' : i + 1 === stepN ? 'now' : '';
       return e('li', {key:t, className:cls, 'aria-current':cls === 'now' ? 'step' : null}, cls === 'done' ? e('button', {onClick:function(){ setStep(ids[i]); }, 'aria-label':'Back to ' + t}, t) : e('span', null, t));
     })),
-    stem, step === 'answer' ? null : e('p', {className:'ti-ask'}, parts.ask), extra || null); };
+    stem, step === 'answer' ? null : step === 'choose' ? e('p', {className:'ti-ask'}, parts.ask) :
+      /* on the Clues and Rule steps the case's question is faded, so it doesn't read as a second instruction; it is bold again on the Answer step */
+      e('p', {className:'ti-ask later'}, e('span', {className:'ti-later'}, 'You’ll answer this at the end.'), ' ', e('span', {className:'ti-ask-q'}, parts.ask)), extra || null); };
   function title(t, s){ return e('div', {className:'ti-sub'}, e('h2', {id:'ti-h', tabIndex:-1}, t), s ? e('p', {className:'muted'}, s) : null); }
   var skip = e('button', {className:'link-btn ti-skip', onClick:function(){ setStep('choose'); }}, 'Skip to the choices');
 
