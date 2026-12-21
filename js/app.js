@@ -135,7 +135,14 @@ function App(){
   var sks = useState(false); var skipped = sks[0], setSkipped = sks[1];
   function skipAccount(forgetPlan){ if (forgetPlan) Account.dropPlan(); setSkipped(true); go('home'); }
   function openAccount(start){ setAccountStart(start || null); setScreen('account'); }
-  useEffect(function(){ var o = Account.takeOpen(); if (o && o !== 'home') { setAccountStart(o); setScreen('account'); } }, []);
+  /* Opens on Think it through for app.html?think (the landing page banner and /think-it-through/; read once and removed from the address)
+   * and for the in-app browser's open-at 'think' (js/inapp.js, from the banner in TikTok or Instagram). */
+  useEffect(function(){
+    var o = Account.takeOpen(), think = o === 'think';
+    try { if (/[?&]think(=|&|$)/.test(location.search)) { think = true; history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])think(=[^&]*)?&?/, '$1').replace(/[?&]$/, '') + location.hash); } } catch (err) {}
+    if (o && o !== 'home' && o !== 'think') { setAccountStart(o); setScreen('account'); return; }
+    if (think) { setThinkView({mode:'home', set:null}); setScreen('think'); }
+  }, []);
   /* Just logged in or signed up on the Account screen: go to Home (their synced progress shows there). Account stays open only
    * to choose a new password or to finish upgrading to a plan picked before signing up. */
   var wasIn = useRef(!!acctNow.session);

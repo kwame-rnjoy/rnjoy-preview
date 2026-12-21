@@ -70,3 +70,9 @@
 .learn .pq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--teal-deep);text-decoration:underline;text-underline-offset:4px}
 .learn .pq details[open]{display:block}
 .learn .pq details p{margin-bottom:10px}
+
+/* Think it through page (think-it-through/index.html): the start button is the page's one coral (--cta) button */
+.learn .cta .btn-cta,.learn .cta .btn-cta:hover{background:var(--cta);color:var(--on-cta);box-shadow:none}
+.learn .cta .btn-cta:hover{background:var(--cta-press)}
+.learn .pq .case{font-size:1.08rem}
+.learn .pq h3+p{margin-top:4px}

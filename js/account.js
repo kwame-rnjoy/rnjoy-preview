@@ -285,7 +285,7 @@ var Account = (function(){
     wantsPlan:wantsPlan,
     dropPlan:function(){ try { sessionStorage.removeItem(ACCOUNT_KEYS.wantPlan); } catch (err) {} },   /* "Skip for now": forget a plan picked on the landing page */
     takeOpen:function(){ var o = openOnLoad; openOnLoad = null; return o; },
-    openAt:function(o){ openOnLoad = o; },   /* js/inapp.js: the screen the app opens on ('signup', 'login', 'account' or 'home') */
+    openAt:function(o){ openOnLoad = o; },   /* js/inapp.js: the screen the app opens on ('signup', 'login', 'account', 'home' or 'think') */
     clearNotice:function(){ if (state.notice) set({notice:null}); },
     setNotice:function(n){ set({notice:n, waitingForPremium:false}); },
     signedIn:function(){ return !!state.session; },

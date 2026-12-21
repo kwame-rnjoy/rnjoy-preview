@@ -395,6 +395,12 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
         openQuiz(tapKey, a.getAttribute('data-quiz-label'));
         return;
       }
+      /* the Think it through banner: the app opens right here, on Think it through (TikTok blocks a move to app.html) */
+      if (a.hasAttribute('data-think')) {
+        ev.preventDefault();
+        formLoad().then(function(){ return rnjoyInapp.app('think'); }).catch(function(){ showMsg('', 'Think it through didn’t open. Check your connection and tap again.'); });
+        return;
+      }
       if (!/\/app\.html$/.test(url.pathname)) return;
       ev.preventDefault();
       var m2 = /^#crash-(\d+)$/i.exec(url.hash);

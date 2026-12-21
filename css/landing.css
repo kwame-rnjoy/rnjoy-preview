@@ -647,3 +647,17 @@ html.ia-sheet-open,html.ia-sheet-open body{overflow:hidden}
 .fs-card:nth-child(9n+2) .lp-ic,.fs-card:nth-child(9n+4) .lp-ic,.fs-card:nth-child(9n) .lp-ic{color:var(--tile-sand-ink)}
 }
 }
+
+/* ===== Think it through banner (index.html, at the top of the page). Coral only on its button. ===== */
+.tit-band{background:var(--surface);border-bottom:1px solid var(--line)}
+.tit-band .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding-block:12px}
+.tit-band p{margin:0;flex:1 1 260px;font-size:1rem;line-height:1.45;color:var(--ink)}
+.tit-band p a{color:var(--teal);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.tit-band .tit-go,.tit-band .tit-go:hover{background:var(--cta);color:var(--on-cta);min-height:48px;padding:10px 24px;font-weight:700;box-shadow:none}
+.tit-band .tit-go:hover{background:var(--cta-press)}
+.tit-band .tit-go:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (max-width:519px){.tit-band .tit-go{flex:1 1 100%}}
+/* While the Think it through banner is on the page, its "Try it free" is the one coral button (Kwame, December 20, 2026):
+   the hero's main button and the question of the day's "Try 10 more" turn mint, like the hero button after the question is answered. */
+:root:not(.x) .tit-band ~ .hero .btn-hero,:root:not(.x) .tit-band ~ .hero .btn-hero:hover,:root:not(.x) .tit-band ~ .hero .dq-more.btn-primary{background:var(--glow);color:#062F30;box-shadow:none}
+:root:not(.x) .tit-band ~ .hero .btn-hero:hover,:root:not(.x) .tit-band ~ .hero .dq-more.btn-primary:hover{background:#C9F5EA;color:#062F30}
