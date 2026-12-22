@@ -64,7 +64,10 @@ var RNJOY_PACKS = {protected:true, ready:false, missing:[], error:null, stored:f
        here, on a page of this version: an older saved page must not clear it, or it would refresh forever. */
     var list = (window.RNJOY_APP_SCRIPTS || []).slice(), last = list.pop(), left = list.length, base = window.RNJOY_BASE || '';
     function add(src, done){ var s = document.createElement('script'); s.src = base + src; s.async = false; s.onload = done; document.body.appendChild(s); }
-    function open(){ add(last, function(){ if (base) try { sessionStorage.removeItem('rnjoy.refreshes'); } catch (err) {} }); }
+    function open(){
+      if (!window.React || !window.ReactDOM) { if (window.rnjoyRefresh) window.rnjoyRefresh(); return; }   /* React (react/) didn't arrive: the same refresh, at most twice, then "Try again" */
+      add(last, function(){ if (base) try { sessionStorage.removeItem('rnjoy.refreshes'); } catch (err) {} });
+    }
     if (!left) open();
     list.forEach(function(src){ add(src, function(){ if (!--left) open(); }); });
   }

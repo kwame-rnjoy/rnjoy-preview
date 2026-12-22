@@ -1,16 +1,17 @@
 /* RNJoy Prep service worker: makes the app work offline after the first visit.
- * On install it reads app.html (the app) and saves every script, style and icon it uses (plus React and the fonts in fonts/). The public landing page
+ * On install it reads app.html (the app) and saves every script, style and icon it uses (plus React in react/ and the fonts in fonts/). The public landing page
  * (index.html) is NOT saved up front, so a first-time visitor never downloads the whole app: it is saved only after it has been visited.
  * Each version of the app has its own folder, b/<build id>/ (scripts/build-premium.js), so files from two versions can't mix. Those files
  * never change, so the saved copy is used first. A new version is saved completely before it replaces the old one; if a file doesn't
  * arrive, the old version stays and the browser tries again later. app.html is always asked from the server first; the saved one,
  * which belongs to the saved files, is used offline.
  * The other pages' scripts and styles: the server first, the saved copy offline or if the server takes longer than NET_WAIT_MS. Images,
- * icons, React and the fonts come from the saved copy (they rarely change) and are refreshed in the background.
+ * icons and the fonts come from the saved copy (they rarely change) and are refreshed in the background. React's files never change (the
+ * version is in their names), so the saved copy is used first, like b/.
  * When a new version takes over, every open RNJoy Prep page is told to refresh (see "updated" in js/launch.js). Pages from before this
  * system existed can't hear that, so they are reloaded directly.
  * After changing app files, bump CACHE so every device picks up a clean copy. */
-var CACHE = 'rnjoy-prep-v3252612220918';
+var CACHE = 'rnjoy-prep-v3262612220944';
 var NET_WAIT_MS = 4000;
 var CORE = ['manifest.webmanifest', 'logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon-180.png', 'images/icons-3d.webp', 'images/icons-3d-dark.webp',];
 var PAGES = ['app.html', 'cheat.html'];   /* saved together with every file they load (cheat.html: the light-only print page, Download PDF) */
@@ -35,8 +36,7 @@ self.addEventListener('install', function(ev){
       html.forEach(function(h){ while ((m = re.exec(h))) if (urls.indexOf(m[1]) === -1) urls.push(m[1]); });
       CORE.forEach(function(u){ if (urls.indexOf(u) === -1) urls.push(u); });
       return Promise.all(urls.map(function(u){
-        if (/^(b|js|css|data|fonts)\//.test(u)) return must(cache, u, /^b\//.test(u) ? {} : {cache:'no-cache'});
-        if (/cdnjs\.cloudflare\.com/.test(u)) return must(cache, u, {mode:'cors'}).catch(function(){ return fetch(u, {mode:'no-cors'}).then(function(res){ return cache.put(u, res); }); });   /* React */
+        if (/^(b|js|css|data|fonts|react)\//.test(u)) return must(cache, u, /^b\//.test(u) ? {} : {cache:'no-cache'});
         return save(cache, u, /^https?:/.test(u) ? {} : {cache:'no-cache'});
       }).concat(keepLater(cache, base))).then(function(){   /* the pages last, exactly as read above, so they always match the saved files */
         return Promise.all(html.map(function(h, i){ return cache.put(PAGES[i], new Response(h, {headers:{'Content-Type':'text/html; charset=utf-8'}})); }));
@@ -73,16 +73,15 @@ self.addEventListener('fetch', function(ev){
   var req = ev.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  var ok = url.origin === location.origin || /cdnjs\.cloudflare\.com$/.test(url.hostname);
-  if (!ok) return;
+  if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {   /* the page: fresh when online (checked with the server, not the browser's 10-minute copy), saved copy when offline */
     var key = url.pathname.split('/').pop() || './';   /* '/' is the landing page, 'app.html' the app, and so on */
     ev.respondWith(fetch(req.url, {cache:'no-cache', credentials:'same-origin'}).then(function(res){ if (res.ok && PAGES.indexOf(key) === -1) { var c = res.clone(); caches.open(CACHE).then(function(cache){ cache.put(key, c); }); } return res; })
       .catch(function(){ return caches.match(key).then(function(r){ return r || caches.match('app.html'); }); }));
     return;
   }
-  /* this version's own folder: the saved copy, or the server (a newer page than the saved one, before its version is installed) */
-  if (url.origin === location.origin && /\/b\/[0-9a-f]{8}\//.test(url.pathname)) {
+  /* this version's own folder, and React: the saved copy, or the server (a newer page than the saved one, before its version is installed) */
+  if (url.origin === location.origin && /\/(b\/[0-9a-f]{8}|react)\//.test(url.pathname)) {
     ev.respondWith(caches.open(CACHE).then(function(cache){ return cache.match(req, {ignoreSearch:true}); }).then(function(hit){ return hit || fetch(req); }));
     return;
   }
