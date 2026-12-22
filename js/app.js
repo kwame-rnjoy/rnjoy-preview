@@ -309,6 +309,7 @@ function App(){
     if (!questionsLeftToday()) { showLocked('questions', 'think', 'That’s today’s ' + FREE.questionsPerDay + ' free questions', 'Come back tomorrow for ' + FREE.questionsPerDay + ' more, or upgrade for unlimited practice.'); return; }
     var l = thinkTaskCases(data, skill, task ? task.n : 1), seen = {}; if (!l.length) { setThinkView({mode:'home', set:null}); setScreen('think'); return; }
     l.forEach(function(c){ if (c.seen) seen[c.id] = 1; });
+    if (!task) countWhere('think_retest_start');   /* anonymous daily tally (js/tally.js) */
     setThinkView({mode:'retest', skill:skill, ids:l.map(function(c){ return c.id; }), seen:seen, ret:ret || {mode:'home', set:null}, plan:task ? task.plan : null, run:Date.now()}); setScreen('thinkrun');
   }
   function thinkBack(ret){ if (ret && ret.screen) { go(ret.screen); return; } setThinkView(ret || {mode:'home', set:null}); go('think'); }
@@ -320,6 +321,8 @@ function App(){
       if (v.plan) onPlanTick(v.plan.date, v.plan.key, true);
       setThinkView({mode:'retested', skill:v.skill, ids:v.ids, ret:v.ret, plan:v.plan, run:v.run}); go('think'); return;
     }
+    var set = thinkSets().filter(function(s){ return s.n === v.set; })[0];
+    if (set && !thinkSpot(set, data).left.length) countWhere('think_set_finish');   /* not when the day's free questions ran out partway */
     setThinkView({mode:'done', set:v.set}); go('think');
   }
   function thinkQuit(){

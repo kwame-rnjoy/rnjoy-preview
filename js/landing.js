@@ -479,6 +479,8 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
     window.addEventListener('popstate', function(){ if (!(history.state && history.state.rnjoyFeatures === mark)) close(true); });
     document.addEventListener('keydown', function(ev){ if ((ev.key === 'Escape' || ev.key === 'Esc') && !box.hidden) close(false); });
   })();
+  /* the Think it through banner: "Try it free" and "How it works" */
+  $$('.tit-band a').forEach(function(a){ a.addEventListener('click', function(){ count(a.hasAttribute('data-think') ? 'landing_think_tap' : 'landing_think_how'); }); });
   /* every sign-up button on this page (Start free, Create free account, the plan buttons): landing_signup_tap, or
      landing_signup_tap_inapp in an app's browser, where the tap opens the form on this page (js/inapp.js). Each tap also counts its
      spot (data-spot): signup_tap_top, _hero, _dailyq, _pricing, _plans or _final; the quiz end and the patient's end count their own. */

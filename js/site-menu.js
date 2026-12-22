@@ -17,6 +17,7 @@
     if (typeof rnjoyCount !== 'function' || typeof rnjoyVisitSource !== 'function' || rnjoyVisitSource(ua, navigator.webdriver === true) === 'bot') return;
     rnjoyCount(name + (INAPP ? '_inapp' : ''));
   }
+  if (/\/think-it-through\/(?:index\.html)?$/.test(location.pathname)) count('visit_think_page');   /* the public Think it through page opened */
   /* [count name, label, small note, link, only in the app] */
   var ITEMS = [
     ['menu_quiz', 'Try 10 free questions', 'no sign-up', INAPP && !LANDING ? '/?landing#menu-quiz' : '/app.html?quiz=medications'],

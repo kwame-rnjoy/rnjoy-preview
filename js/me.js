@@ -4,11 +4,12 @@
 /* ================= ME ================= */
 /* The first thing on Me while signed out. Its Sign in button is the only coral one on the screen. */
 function SignInCard(props){
+  useEffect(function(){ formCount('me_card_shown' + (IN_APP ? '_inapp' : '')); }, []);   /* anonymous, once per browser tab (js/account.js) */
   return e('section', {className:'panel signin-card', 'aria-labelledby':'signin-h'},
     e('h2', {id:'signin-h'}, 'Save your progress'),
     e('p', null, 'Sign in or create a free account to keep your progress on any device.'),
-    e('button', {className:'btn btn-primary btn-main btn-block', onClick:function(){ props.open('login'); }}, 'Sign in'),
-    e('button', {className:'link-btn', onClick:function(){ props.open('signup'); }}, 'Create free account'));
+    e('button', {className:'btn btn-primary btn-main btn-block', onClick:function(){ countWhere('me_card_signin'); props.open('login'); }}, 'Sign in'),
+    e('button', {className:'link-btn', onClick:function(){ countWhere('me_card_signup'); props.open('signup'); }}, 'Create free account'));
 }
 function MeHome(props){
   var d = props.data;

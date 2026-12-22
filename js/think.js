@@ -210,6 +210,14 @@ function ThinkDone(props){
 }
 
 /* ---------- one set: 5 questions ---------- */
+/* Anonymous counts (js/tally.js): a case opened, and its answer locked in. A case opened again before it is answered (Quit, then back)
+ * counts as started only once each time the app is opened. */
+var thinkOpened = {};
+function thinkCount(what, id){
+  if (what === 'start' && thinkOpened[id]) return;
+  thinkOpened[id] = what === 'start';
+  countWhere('think_case_' + what);
+}
 function ThinkRun(props){
   var list = props.list;
   var s1 = useState(0); var idx = s1[0], setIdx = s1[1];
@@ -237,6 +245,7 @@ function ThinkQuestion(props){
   var h = useState(null); var sure = h[0], setSure = h[1];
   var m = useState(''); var msg = m[0], setMsg = m[1];
   var started = useRef(false), locked = useRef(false);
+  useEffect(function(){ if (!props.replay) thinkCount('start', x.id); }, []);
   useLayoutEffect(function(){   /* each step starts at the top, and screen readers hear its heading */
     try { window.scrollTo(0, 0); } catch (err) {}
     if (started.current) { var el = document.getElementById('ti-h'); if (el) el.focus({preventScroll:true}); }
@@ -255,6 +264,7 @@ function ThinkQuestion(props){
     if (locked.current || pick === -1 || sure === null) return;
     locked.current = true;
     var at = Date.now();
+    if (!props.replay) thinkCount('finish', x.id);
     props.onAnswer(q, {id:'ti-' + at.toString(36) + Math.random().toString(36).slice(2, 5), q:x.id, t:q.topic, at:at, c:tapped, r:rule, f:first, p:pick, s:sure, o:off});
     setStep('answer');
   }

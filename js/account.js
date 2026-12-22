@@ -480,6 +480,9 @@ function formCount(name){
   if (typeof rnjoyCount === 'function') rnjoyCount(name);
 }
 
+/* The same kind of count, every time, with _inapp added inside TikTok, Instagram or another app's browser. */
+function countWhere(name){ if (typeof rnjoyCount === 'function') rnjoyCount(name + (IN_APP ? '_inapp' : '')); }
+
 /* Sign up / Log in / Forgot password, for someone who isn't signed in. */
 function AccountSignedOut(props){
   var online = props.online;

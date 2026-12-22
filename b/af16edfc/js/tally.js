@@ -35,6 +35,14 @@
  *    study_plan_created / study_plan_task / study_plan_catchup: My Study Plan built for the first time on this device, a task checked
  *    off (by hand or by finishing it), and "Catch me up" tapped (js/app.js).
  *
+ *    Think it through: landing_think_tap / landing_think_how: "Try it free" and "How it works" on the landing page's banner
+ *    (js/landing.js). visit_think_page: /think-it-through/ opened, likely bots left out (js/site-menu.js).
+ *    think_case_start / think_case_finish: a case opened, and its answer locked in; retests included, replays never (js/think.js).
+ *    think_set_finish: the last unanswered case of a set of 5 done. think_retest_start: a retest opened with a Retest button; a Study Plan
+ *    task isn't one (js/app.js).
+ *    me_card_shown / me_card_signin / me_card_signup: the "Save your progress" card on Me shown while signed out (at most once per browser
+ *    tab), and its two buttons (js/me.js). Each of these ten with _inapp in an app's browser.
+ *
  * 2. Cloudflare Web Analytics (visitor graphs: visits, where people come from, phone or computer). Cookie-free.
  *    Off until RNJOY_STATS.cfToken is filled in with the site token from the Cloudflare dashboard (public by design).
  *
@@ -86,7 +94,7 @@ function rnjoyStatsOn(){
 function rnjoyCount(event){
   try {
     if (!rnjoyStatsOn() || navigator.onLine === false) return;
-    if (!/^(visit_landing|visit_app|pdf_cheat_sheet|pdf_drug_endings|pdf_medical_words|pdf_survival_guide|quiz_finished|cheat_open|cheat_open_inapp|sheet_quiz_tap|sheet_quiz_tap_inapp|sheet_quiz_start|sheet_quiz_finish|landing_quiz_tap|landing_quiz_tap_inapp|landing_signup_tap|landing_signup_tap_inapp|signup_tap_(?:top|hero|dailyq|quizend|pricing|plans|patient|final)(?:_inapp)?|landing_src_tiktok|landing_src_meta|landing_src_browser|landing_src_bot|landing_engaged|landing_crash_start|landing_crash_start_inapp|landing_crash_finish|landing_crash_finish_inapp|landing_(?:more_tap|more_finish|crash_p[23]_tap|features_tap)(?:_inapp)?|daily_q_(?:shown|answered|correct|more_tap)(?:_inapp)?|signup_form_shown|signup_form_skip|signup_form_created|signup_form_created_inapp|menu_(?:open|start|quiz|patient|cheats|pricing|login)(?:_inapp)?|menu_(?:qotd|readiness|guide)|study_plan_(?:created|task|catchup)|premium_ready|premium_resumed|premium_failed_(?:interrupted|network|server|missing|notpremium|signin|storage))$/.test(event)) return;
+    if (!/^(visit_landing|visit_app|pdf_cheat_sheet|pdf_drug_endings|pdf_medical_words|pdf_survival_guide|quiz_finished|cheat_open|cheat_open_inapp|sheet_quiz_tap|sheet_quiz_tap_inapp|sheet_quiz_start|sheet_quiz_finish|landing_quiz_tap|landing_quiz_tap_inapp|landing_signup_tap|landing_signup_tap_inapp|signup_tap_(?:top|hero|dailyq|quizend|pricing|plans|patient|final)(?:_inapp)?|landing_src_tiktok|landing_src_meta|landing_src_browser|landing_src_bot|landing_engaged|landing_crash_start|landing_crash_start_inapp|landing_crash_finish|landing_crash_finish_inapp|landing_(?:more_tap|more_finish|crash_p[23]_tap|features_tap)(?:_inapp)?|daily_q_(?:shown|answered|correct|more_tap)(?:_inapp)?|signup_form_shown|signup_form_skip|signup_form_created|signup_form_created_inapp|menu_(?:open|start|quiz|patient|cheats|pricing|login)(?:_inapp)?|menu_(?:qotd|readiness|guide)|study_plan_(?:created|task|catchup)|(?:landing_think_(?:tap|how)|visit_think_page|think_(?:case_start|case_finish|set_finish|retest_start)|me_card_(?:shown|signin|signup))(?:_inapp)?|premium_ready|premium_resumed|premium_failed_(?:interrupted|network|server|missing|notpremium|signin|storage))$/.test(event)) return;
     fetch(RNJOY_STATS.url + '/rest/v1/rpc/count_event', {
       method:'POST', keepalive:true, credentials:'omit', cache:'no-store',
       headers:{apikey:RNJOY_STATS.key, 'Content-Type':'application/json'},
