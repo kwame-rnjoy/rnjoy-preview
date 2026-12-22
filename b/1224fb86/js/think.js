@@ -7,10 +7,10 @@
 var THINK_MAX = 300;
 var THINK_SKILLS = {
   clue:{n:'Spot the urgent clue', err:'Missed the most urgent clue', tip:'Before you choose, ask: which clue could hurt this client soonest?'},
-  waited:{n:'Know when to act', err:'Waited when it was time to act', tip:'If the clues already show danger, act first. Then keep checking.'},
-  before:{n:'Check before you act', err:'Acted before checking', tip:'When a number or a monitor doesn’t match the client, check the client first.'},
+  waited:{n:'Know when to act', err:'Waited when it was time to act', tip:'If the client shows a clear danger sign, start safe care and call for help right away. Don’t wait for more signs.'},
+  before:{n:'Check before you act', err:'Acted before checking', tip:'When a reading doesn’t fit how the client looks, check the client for distress. If there’s none, recheck the reading before you act on it.'},
   normal:{n:'Tell normal from danger', err:'Took a danger sign for normal', tip:'Ask: is this new, and would I expect it? If it’s new or not expected, treat it as a warning.'},
-  sign:{n:'Treat the cause', err:'Treated the sign, not the cause', tip:'Ask: what is causing this sign? Will my choice help with that, or only cover up the sign?'},
+  sign:{n:'Treat the cause', err:'Treated the sign, not the cause', tip:'Ask: what is causing this sign? When you can, pick the step that helps with the cause.'},
   role:{n:'Stay safe and in your role', err:'Took an unsafe step or stepped outside the nurse’s role', tip:'Ask: is the client safe, and does this step need an order I don’t have?'},
   fact:{n:'A fact to learn', err:'A fact to learn', tip:''}
 };
@@ -99,7 +99,8 @@ function cleanThink(l){
   return out.slice(0, THINK_MAX);
 }
 function thinkRecord(d, rec){ return Object.assign({}, d, {thinkLog:cleanThink([rec].concat(d.thinkLog || []))}); }
-function thinkNewest(d, replays){ var o = {}; (d.thinkLog || []).forEach(function(r){ if (!r.rp === !replays && !(r.rp && r.rt) && (!o[r.q] || r.at > o[r.q].at)) o[r.q] = r; }); return o; }
+/* one record a question: the first try (the oldest, when a case was saved twice, for example on two devices), or with replays the newest replay */
+function thinkNewest(d, replays){ var o = {}; (d.thinkLog || []).forEach(function(r){ if (!r.rp === !replays && !(r.rp && r.rt) && (!o[r.q] || (replays ? r.at > o[r.q].at : r.at < o[r.q].at))) o[r.q] = r; }); return o; }
 function thinkLatest(d){ return thinkNewest(d, false); }   /* each question's result (replays left out) */
 /* Where a student is in a set: done = answered, left = still to answer, at = the last answer. Read from the saved answers, so it survives closing the
  * app, a refresh or a phone call. A set is played in order once; after that its questions are played one at a time (replays). */

@@ -36,7 +36,12 @@ function thinkSys(id){ return thinkTags(id)[0]; }
 function thinkSysName(s){ return (RNJOY.THINK_SYSTEMS || {})[s] || 'Another case'; }
 function thinkSlip(r){ return r.p ? thinkTags(r.q)[r.p] || null : null; }           /* the label of the choice this student picked, or null when right */
 function thinkHas(id, skill){ return thinkTags(id).indexOf(skill, 1) !== -1; }
-function thinkReal(d){ return (d.thinkLog || []).filter(function(r){ return !r.rp && (RNJOY.THINK_TAGS || {})[r.q]; }); }   /* newest first; no replays */
+/* The first try at each case, newest first: no replays, and each case once. A case can have two saved answers that aren't replays (answered on two devices
+ * before they synced, or in an early test version); only the oldest one is the first try. Everything that counts answers starts here. */
+function thinkReal(d){
+  var first = {}; (d.thinkLog || []).forEach(function(r){ if (!r.rp && (!first[r.q] || r.at < first[r.q].at)) first[r.q] = r; });
+  return (d.thinkLog || []).filter(function(r){ return first[r.q] === r && (RNJOY.THINK_TAGS || {})[r.q]; });
+}
 
 /* {n: chances, miss: misses in the newest 10, level: 0 not enough, 1 focus, 2 getting there, 3 strong} */
 function thinkSkill(d, skill){
@@ -62,7 +67,7 @@ function thinkPattern(d){
 /* Where one skill is, counted from its newest miss: open (right in fewer than 2 other body systems since), cleared, check (a week later: one more), kept.
  * none = never missed. from = the system of that miss; ok = the systems got right since, in order. */
 function thinkRetest(d, skill){
-  var log = (d.thinkLog || []).filter(function(r){ return (RNJOY.THINK_TAGS || {})[r.q] && (!r.rp || r.rt === skill); });
+  var real = thinkReal(d), log = (d.thinkLog || []).filter(function(r){ return (RNJOY.THINK_TAGS || {})[r.q] && (r.rt === skill || real.indexOf(r) !== -1); });
   var last = log.filter(function(r){ return thinkSlip(r) === skill; })[0];
   if (!last) return {state:'none', ok:[]};
   var from = thinkSys(last.q), ok = [], at = 0, kept = false, out = {from:from, missed:last.at, ok:ok};
@@ -205,10 +210,10 @@ function ThinkFlower(props){   /* one petal a skill: the longer the petal, the s
     }), e('circle', {cx:150, cy:150, r:9, fill:'#F3FAF7'}));
 }
 function ThinkSplit(props){   /* judgment and facts, as one bar */
-  var w = props.week, thin = props.thin;
+  var w = props.week;
   if (!w.judgment && !w.facts) return null;
-  return e('div', {className:'ti-split' + (thin ? ' thin' : ''), role:'img', 'aria-label':w.judgment + ' about judgment, ' + w.facts + ' about facts'},
-    w.judgment ? e('span', {className:'j', style:{flex:w.judgment}}, thin ? null : w.judgment) : null, w.facts ? e('span', {className:'k', style:{flex:w.facts}}, thin ? null : w.facts) : null);
+  return e('div', {className:'ti-split', role:'img', 'aria-label':w.judgment + ' about judgment, ' + w.facts + ' about facts'},
+    w.judgment ? e('span', {className:'j', style:{flex:w.judgment}}, w.judgment) : null, w.facts ? e('span', {className:'k', style:{flex:w.facts}}, w.facts) : null);
 }
 function ThinkKeys(){ return e('div', {className:'ti-keys'}, e('div', null, e('b', null, 'Judgment'), e('span', {className:'small muted'}, 'A thinking step went off track.')), e('div', null, e('b', null, 'Facts'), e('span', {className:'small muted'}, 'There was a fact to learn.'))); }
 function ThinkProfile(props){
@@ -233,7 +238,8 @@ function ThinkProfile(props){
     e('p', {className:'note'}, 'Labels use your last ' + THINK_LAST + ' answers for each skill. Playing a question again doesn’t change them. This shows what to practice next. It can’t predict a test result.'));
 }
 
-/* ---------- My week ---------- */
+/* ---------- My week ----------
+ * Every number and list is about the one week on screen (thinkWeek). It opens on this week; Earlier and Later open the others. */
 function ThinkWeekList(props){
   return e('details', {className:'panel ti-fold'}, e('summary', null, e('span', {className:'ti-tx'}, e('span', null, props.list.length + ' · ' + props.title), e('span', {className:'small muted'}, props.sub)), e(ThinkLine, {name:'down'})),
     e('div', {className:'ti-in'}, e('div', {className:'list'}, props.list.map(function(r){
@@ -247,7 +253,7 @@ function ThinkWeek(props){
     e('section', {className:'panel'}, e('h2', null, 'What you’ll see each week'), e('ul', {className:'ti-list'},
       e('li', null, 'If your misses came from judgment or from facts'), e('li', null, 'Cases you felt sure about but missed'), e('li', null, 'Cases you got right on a guess'), e('li', null, 'What to do next, and your past weeks'))),
     e(UpgradeCard, {title:'See your week with Premium'}));
-  var weeks = thinkWeeks(d), at = Math.max(0, weeks.indexOf(props.view.week)), w = thinkWeek(d, weeks[at]), before = weeks[at + 1] ? thinkWeek(d, weeks[at + 1]) : null, miss = w.judgment + w.facts, now = at === 0, st = w.top ? thinkRetest(d, w.top) : null;
+  var weeks = thinkWeeks(d), at = Math.max(0, weeks.indexOf(props.view.week)), w = thinkWeek(d, weeks[at]), miss = w.judgment + w.facts, now = at === 0, st = w.top ? thinkRetest(d, w.top) : null;
   var head = !w.n ? 'No cases this week yet' : !miss ? 'Every answer was right' : w.judgment > w.facts ? 'Most of your misses were about judgment, not facts' : w.facts > w.judgment ? 'Most of your misses were about facts, not judgment' : 'Your misses were split between judgment and facts';
   if (miss === 1) head = w.judgment ? 'Your one miss was about judgment' : 'Your one miss was about a fact';
   function move(k){ props.setView(Object.assign({}, props.view, {week:weeks[k]})); }
@@ -256,8 +262,8 @@ function ThinkWeek(props){
     e(ThinkBand, {back:props.back, backLabel:props.backLabel, eyebrow:now ? 'This week' : 'Past week', title:'My week', sub:thinkWeekName(w) + (w.n ? ' · ' + w.n + (w.n === 1 ? ' case' : ' cases') + ' thought through, ' + w.right + ' right' : '')}),
     weeks.length > 1 ? e('div', {className:'ti-weeks'}, e('button', {className:'btn btn-ghost btn-sm', disabled:at === weeks.length - 1, onClick:function(){ move(at + 1); }}, '‹ Earlier'), e('button', {className:'btn btn-ghost btn-sm', disabled:now, onClick:function(){ move(at - 1); }}, 'Later ›')) : null,
     e('section', {className:'panel'}, e('h2', null, head), !w.n ? e('p', null, 'Think through a case, and your week starts here.') : null, e(ThinkSplit, {week:w}),
-      before && before.n ? e(React.Fragment, null, e('p', {className:'muted'}, 'The week of ' + thinkWeekName(before) + ': ' + (before.judgment + before.facts ? before.judgment + ' judgment, ' + before.facts + (before.facts === 1 ? ' fact' : ' facts') + ', from ' + before.n + (before.n === 1 ? ' case' : ' cases') : before.n === 1 ? '1 case, right' : before.n + ' cases, all right')), e(ThinkSplit, {week:before, thin:true})) : null,
-      miss || before && before.judgment + before.facts ? e(ThinkKeys) : null),
+      miss > 1 ? e('p', {className:'muted'}, miss + ' misses: ' + w.judgment + ' judgment, ' + w.facts + (w.facts === 1 ? ' fact' : ' facts')) : null,
+      miss ? e(ThinkKeys) : null),
     w.sure.length ? e(ThinkWeekList, {title:'Sure, but missed', sub:'Start here. They feel right until you see why.', list:w.sure, replay:props.replay}) : null,
     w.guess.length ? e(ThinkWeekList, {title:'Right on a guess', sub:'Play them again, so you know them for real.', list:w.guess, replay:props.replay}) : null,
     w.top || w.fact ? e('section', {className:'panel'}, e('h2', null, 'What to do next'),
