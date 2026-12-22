@@ -2,6 +2,14 @@
 "use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); }, 2000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 
 /* ================= ME ================= */
+/* The first thing on Me while signed out. Its Sign in button is the only coral one on the screen. */
+function SignInCard(props){
+  return e('section', {className:'panel signin-card', 'aria-labelledby':'signin-h'},
+    e('h2', {id:'signin-h'}, 'Save your progress'),
+    e('p', null, 'Sign in or create a free account to keep your progress on any device.'),
+    e('button', {className:'btn btn-primary btn-main btn-block', onClick:function(){ props.open('login'); }}, 'Sign in'),
+    e('button', {className:'link-btn', onClick:function(){ props.open('signup'); }}, 'Create free account'));
+}
 function MeHome(props){
   var d = props.data;
   var m = Object.keys(d.mastered).length;
@@ -12,6 +20,7 @@ function MeHome(props){
   var acct = useAccount();
   return e(React.Fragment, null,
     e(Heading, {eyebrow:'Me', title:'Your study space', sub:acct.session ? 'Your progress, exam plans, saved items and career tools. Saved in this browser and synced to your account.' : 'Your progress, exam plans, saved items and career tools. Everything is saved in this browser only.'}),
+    !acct.session && Account.configured() ? e(SignInCard, {open:props.openAccount}) : null,
     e('button', {className:'me-summary', onClick:function(){ props.go('progress'); }},
       e('span', {className:'stats num'},
         e('span', {className:'stat'}, e('b', null, String(m)), e('span', null, 'cards known')),

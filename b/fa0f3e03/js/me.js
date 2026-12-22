@@ -2,6 +2,14 @@
 "use strict";
 
 /* ================= ME ================= */
+/* The first thing on Me while signed out. Its Sign in button is the only coral one on the screen. */
+function SignInCard(props){
+  return e('section', {className:'panel signin-card', 'aria-labelledby':'signin-h'},
+    e('h2', {id:'signin-h'}, 'Save your progress'),
+    e('p', null, 'Sign in or create a free account to keep your progress on any device.'),
+    e('button', {className:'btn btn-primary btn-main btn-block', onClick:function(){ props.open('login'); }}, 'Sign in'),
+    e('button', {className:'link-btn', onClick:function(){ props.open('signup'); }}, 'Create free account'));
+}
 function MeHome(props){
   var d = props.data;
   var m = Object.keys(d.mastered).length;
@@ -12,6 +20,7 @@ function MeHome(props){
   var acct = useAccount();
   return e(React.Fragment, null,
     e(Heading, {eyebrow:'Me', title:'Your study space', sub:acct.session ? 'Your progress, exam plans, saved items and career tools. Saved in this browser and synced to your account.' : 'Your progress, exam plans, saved items and career tools. Everything is saved in this browser only.'}),
+    !acct.session && Account.configured() ? e(SignInCard, {open:props.openAccount}) : null,
     e('button', {className:'me-summary', onClick:function(){ props.go('progress'); }},
       e('span', {className:'stats num'},
         e('span', {className:'stat'}, e('b', null, String(m)), e('span', null, 'cards known')),
