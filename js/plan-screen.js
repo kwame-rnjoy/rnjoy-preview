@@ -57,7 +57,7 @@ function PlanTask(props){
     e('label', null,
       e('input', {type:'checkbox', checked:on, onChange:function(){ props.onTick(!on); }}),
       e('span', {className:'grow'}, e('b', null, planTitle(it)),
-        e('span', {className:'small muted'}, planTime(it.min) + (it.kind === 'cards' && it.n ? ' · about ' + it.n + ' cards' : '') + (pile ? ' · starts with your Learning pile' : '') + (it.catchup ? ' · catching up' : props.from ? ' · from ' + niceDate(props.from) : '')))),
+        e('span', {className:'small muted'}, planTime(it.min) + (it.kind === 'cards' && it.n ? ' · about ' + it.n + ' cards' : '') + (it.kind === 'think' ? ' · ' + it.n + (it.n === 1 ? ' case' : ' cases') + ', picked from your thinking profile' : '') + (pile ? ' · starts with your Learning pile' : '') + (it.catchup ? ' · catching up' : props.from ? ' · from ' + niceDate(props.from) : '')))),
     props.onStart ? e('button', {className:'btn btn-ghost btn-sm', onClick:function(){ props.onStart(it); }}, on ? 'Open' : 'Start', e('span', {className:'sr-only'}, ' ' + planTitle(it))) : null);
 }
 function PlanLocked(props){

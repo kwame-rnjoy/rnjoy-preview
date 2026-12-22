@@ -11,6 +11,8 @@
  *     weakest courses get more days, and the 1 or 2 areas in "Focus here next" (areaFocus, js/areas.js) get every sixth day each (until the
  *     last week, when they join the mixed sets). day.extra names the area a day is for, day.mixIn the areas added to its mixed set.
  *   - The last week is mixed review with a Practice NCLEX 5 days before; the last days are light; test day has no tasks.
+ *   - Premium: when a thinking skill says "Focus here" (js/think-coach.js), a normal day gets one short thinking task, at most every third day. It takes
+ *     the place of a short read and a few questions, so the day isn't longer. Never on a light, long or test day, or a day with a catch-up task.
  *   - Free plan: every day is planned, from free content only. One Premium extra a day may show with a lock; it never counts.
  * Checked by tests/study-plan-test.js. */
 "use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); }, 2000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
@@ -41,6 +43,7 @@ function planItemOk(it){
   if (it.kind === 'cards') return !!DECK[it.topic];
   if (it.kind === 'quiz') return Array.isArray(it.topics) && it.count > 0;
   if (it.kind === 'case') return !!CASE[it.caseId];
+  if (it.kind === 'think') return typeof it.skill === 'string' && it.n > 0;
   return true;
 }
 function planObj(x){ return !!x && typeof x === 'object' && !Array.isArray(x); }
@@ -250,7 +253,7 @@ function planGen(d, from, to, queue){
   weakAreas.forEach(function(x){ x.topics.forEach(function(t){ if (weakMix.indexOf(t) === -1) weakMix.push(t); }); });
   /* what recent days used, and when the long tasks last came up */
   var lastPx = planPxDay(d), rec = (d.readiness || [])[0], lastCheck = rec ? checkDay(rec) : '', checks = (d.readiness || []).length;
-  var log = sp.log || {};
+  var log = sp.log || {}, lastThink = '', think = !free && typeof thinkTask === 'function' ? thinkTask(d) : null;
   Object.keys(log).sort().forEach(function(day){
     if (day >= from) return;
     if (log[day].area) used['area:' + log[day].area] = (used['area:' + log[day].area] || 0) + 1;
@@ -260,6 +263,7 @@ function planGen(d, from, to, queue){
       if (k) used[k] = (used[k] || 0) + 1;
       if (k && k.slice(0, 4) === 'big:') used['last:' + k.slice(4)] = day;
       if (it.kind === 'check' && day > lastCheck) lastCheck = day;
+      if (it.kind === 'think') lastThink = day;
     });
   });
   var pxLeftN = typeof pxLeft === 'function' ? pxLeft(d) : 0, checksLeft = free ? Math.max(0, FREE.readinessChecks - checks) : Infinity;
@@ -340,9 +344,13 @@ function planGen(d, from, to, queue){
     var mix = planMix(mins, idx, free), carry = null;
     if (queue.length) carry = planCarry(queue.shift(), mins);
     if (carry && (carry.caseId || carry.ngnId)) used['last:' + (carry.caseId ? 'c:' + carry.caseId : 'n:' + carry.ngnId)] = date;
+    /* a thinking task takes the place of the short read (or the flashcards, on days without one) and 3 or more questions */
+    var thinkNow = think && !one && !carry && (!lastThink || daysBetween(lastThink, date) >= THINK_TASK_GAP) ? think : null;
+    if (thinkNow) { mix = Object.assign({}, mix, {q:mix.q - 3}, mix.learn ? {learn:0} : {cards:0}); lastThink = date; }
     var qMax = free ? FREE.questionsPerDay - (carry && carry.kind === 'quiz' ? carry.count : 0) : 99;   /* the Free plan's 20 questions a day */
     var add = function(x){ if (x) day.items.push(planPile(d, x)); return !!x; };
     add(planQuizItem('quiz', qTopics, Math.min(mix.q, qMax), mixed ? 'mixed, ' + mixName : one ? one.name : name));
+    if (thinkNow) add(Object.assign({}, thinkNow));
     var gotCards = mix.cards ? add(planCardsItem('cards', focus, mix.cards)) : true;
     if (one && one.arcade) { var lvl = weakestArcade(d); if (lvl && arcadeLevelFree(lvl.n)) add({key:'arcade', kind:'arcade', label:'Dosage Math Arcade', sub:'Level ' + lvl.n + ', ' + lvl.name, min:5}); }
     var gotBig = mix.big ? add(planCaseItem(d, one ? one.id : cid, mix.big, used, free, date)) : true, gotLearn = false;
@@ -467,7 +475,7 @@ function planMissed(d){
   Object.keys(sp.log || {}).sort().forEach(function(day){
     if (day >= t || day < since || (sp.caught && day <= sp.caught)) return;
     var dd = (sp.done || {})[day] || {};
-    sp.log[day].items.forEach(function(it){ if (!dd[it.key] && !PLAN_LONG[it.kind]) out.push({date:day, item:it}); });
+    sp.log[day].items.forEach(function(it){ if (!dd[it.key] && !PLAN_LONG[it.kind] && it.kind !== 'think') out.push({date:day, item:it});   /* a thinking task isn't caught up: the plan brings it back while the skill needs it */ });
   });
   return out;
 }

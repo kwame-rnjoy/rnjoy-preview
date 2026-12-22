@@ -298,13 +298,42 @@ function App(){
     if (!questionsLeftToday()) { showLocked('questions', 'think', 'That’s today’s ' + FREE.questionsPerDay + ' free questions', 'Come back tomorrow for ' + FREE.questionsPerDay + ' more, or upgrade for unlimited practice.'); return; }
     setThinkView({mode:'run', set:n, ids:ids, offset:set.ids.length - ids.length, total:set.ids.length, run:Date.now()}); setScreen('thinkrun');
   }
-  /* a replay is only practice: nothing is counted (scores, piles, streak, today's free questions), only the newest replay is kept for the set's list */
-  function replayThink(n, id){
-    var set = thinkSets().filter(function(s){ return s.n === n; })[0]; if (!set) return;
-    setThinkView({mode:'replay', set:n, ids:[id], offset:set.ids.indexOf(id), total:set.ids.length, run:Date.now()}); setScreen('thinkrun');
+  /* a replay is only practice: nothing is counted (scores, piles, streak, today's free questions), only the newest replay is kept for the set's list. back = the view to return to (My week); otherwise the set's list */
+  function replayThink(n, id, back){
+    var set = thinkSets().filter(function(s){ return n ? s.n === n : s.ids.indexOf(id) !== -1; })[0]; if (!set) return;
+    setThinkView({mode:'replay', set:set.n, ids:[id], offset:set.ids.indexOf(id), total:set.ids.length, ret:back || null, run:Date.now()}); setScreen('thinkrun');
+  }
+  /* Retests (js/think-coach.js): one case for a skill, or up to 4 for a Study Plan task. ret = where Back goes afterwards. */
+  function startRetest(skill, ret, task){
+    if (!task && !thinkRetestLeft(data)) { showLocked('thinkRetests', 'think', 'That’s today’s free retest', 'Come back tomorrow for another one, or upgrade to retest any time.'); return; }
+    if (!questionsLeftToday()) { showLocked('questions', 'think', 'That’s today’s ' + FREE.questionsPerDay + ' free questions', 'Come back tomorrow for ' + FREE.questionsPerDay + ' more, or upgrade for unlimited practice.'); return; }
+    var l = thinkTaskCases(data, skill, task ? task.n : 1), seen = {}; if (!l.length) { setThinkView({mode:'home', set:null}); setScreen('think'); return; }
+    l.forEach(function(c){ if (c.seen) seen[c.id] = 1; });
+    setThinkView({mode:'retest', skill:skill, ids:l.map(function(c){ return c.id; }), seen:seen, ret:ret || {mode:'home', set:null}, plan:task ? task.plan : null, run:Date.now()}); setScreen('thinkrun');
+  }
+  function thinkBack(ret){ if (ret && ret.screen) { go(ret.screen); return; } setThinkView(ret || {mode:'home', set:null}); go('think'); }
+  function thinkBackName(ret){ return ret && ret.screen ? {coach:'Mistake Coach', studyplan:'Study plan'}[ret.screen] : {profile:'My thinking profile', week:'My week'}[ret && ret.mode] || 'Think it through'; }
+  function thinkDone(){
+    var v = thinkView;
+    if (v.mode === 'replay') { if (v.ret) thinkBack(v.ret); else { setThinkView({mode:'set', set:v.set}); go('think'); } return; }
+    if (v.mode === 'retest') {
+      if (v.plan) onPlanTick(v.plan.date, v.plan.key, true);
+      setThinkView({mode:'retested', skill:v.skill, ids:v.ids, ret:v.ret, plan:v.plan, run:v.run}); go('think'); return;
+    }
+    setThinkView({mode:'done', set:v.set}); go('think');
+  }
+  function thinkQuit(){
+    if (thinkView.mode === 'replay') { thinkDone(); return; }
+    if (thinkView.mode === 'retest') { askLeave(RETEST_LEAVE, function(){ thinkBack(thinkView.ret); }); return; }
+    askLeave(THINK_LEAVE, function(){ setThinkView({mode:'home', set:null}); go('think'); });
   }
   function onThinkAnswer(q, rec){
     if (thinkView.mode === 'replay') { setData(function(d){ return thinkRecord(d, Object.assign({}, rec, {rp:1})); }); return; }
+    if (thinkView.mode === 'retest') {
+      rec = Object.assign({}, rec, {rt:thinkView.skill});
+      /* a case seen before can clear the retest, but isn't a first answer: no score, pile or streak. It still uses one of the day's free questions. */
+      if (thinkView.seen[q.id]) { countQuestionAnswered(); setData(function(d){ return thinkRecord(d, Object.assign({}, rec, {rp:1})); }); return; }
+    }
     onAnswer(q.topic, rec.p === 0, q.id); setData(function(d){ return thinkRecord(d, rec); });
   }
   function onRescueDone(label, answers){
@@ -387,11 +416,12 @@ function App(){
   /* Opens a task's screen; Back returns to the plan. Cards, reads and drills are checked off when opened; quizzes, cases, checks and
    * exams when they are finished (planFinish). */
   function startPlanItem(date, it){
-    if (!/^(quiz|case|ngn|check|px)$/.test(it.kind)) onPlanTick(date, it.key, true);
+    if (!/^(quiz|case|ngn|check|px|think)$/.test(it.kind)) onPlanTick(date, it.key, true);
     if (it.kind === 'cards') startCards(it.topic, 'studyplan');
     else if (it.kind === 'quiz') startQuiz('studyplan', it.topics, 'Study plan · ' + it.sub, it.count, {plan:{date:date, key:it.key}, pile:it.pile ? 'learning' : undefined});
     else if (it.kind === 'case') openCase(it.caseId, 'studyplan');
     else if (it.kind === 'ngn') { setNgnOpen({id:it.ngnId, run:Date.now()}); setScreen('ngn'); }
+    else if (it.kind === 'think') startRetest(it.skill, {screen:'studyplan'}, {n:Math.max(1, it.n - thinkTaskDone(data, it.skill)), plan:{date:date, key:it.key}});
     else if (it.kind === 'arcade') go('arcade');
     else if (it.kind === 'check') openReadiness('studyplan');
     else if (it.kind === 'eli5') { setEli5View(function(v){ return {id:it.eli5Id, back:'studyplan', run:v.run + 1}; }); go('eli5'); }
@@ -626,7 +656,7 @@ function App(){
   else if (screen === 'units') body = e(UnitsScreen, {data:data, go:go, view:unitView, setView:setUnitView, startQuiz:startQuiz, startCards:function(id){ startCards(id, 'units'); },
     openLesson:function(id){ openLesson(id, false, 'audio'); }, onGot:onGot, onReview:onReview, onRate:onRate});
   else if (screen === 'flash') {
-    var fbName = {course:'View all', units:'Study by unit', readyresults:'Readiness Check', scores:'Results', results:'Results', prep:'Prep sheet', coach:'Mistake Coach', studyplan:'Study plan', careplans:'Care plan', pxexam:'Practice NCLEX', mytopics:'My exam topics'}[flashBack] || 'Study';
+    var fbName = {course:'View all', units:'Study by unit', readyresults:'Readiness Check', scores:'Results', results:'Results', prep:'Prep sheet', coach:'Mistake Coach', studyplan:'Study plan', careplans:'Care plan', pxexam:'Practice NCLEX', mytopics:'My exam topics', think:'My week'}[flashBack] || 'Study';
     body = e(Flashcards, {key:deck + '-' + flashBack, deckId:deck, backLabel:fbName, doneLabel:'Back to ' + fbName, onExit:function(){ go(flashBack); }, onGot:onGot, onReview:onReview, onRate:onRate, srs:data.srs});
   }
   else if (screen === 'review' && reviewRun) {
@@ -635,9 +665,15 @@ function App(){
       onExit:function(){ go(reviewRun.from); }, onGot:onGot, onReview:onReview, onRate:onRate, srs:data.srs});
   }
   else if (screen === 'practise') body = e(PractiseHome, {openThink:function(){ setThinkView({mode:'home', set:null}); go('think'); }, openPiles:function(){ openPiles('practise'); }, data:data, go:go, openDoseLessons:function(){ setDoseView(function(v){ return {id:null, run:v.run}; }); go('dosemath'); }, openExit:openExit, openReadiness:function(){ openReadiness('practise'); }, openTeas:function(){ openTeas('practise'); }, openPriority:function(){ setPrioView({set:null, id:null, run:prioView.run}); go('priority'); }});
-  else if (screen === 'thinkrun' && thinkView.ids) body = e(ThinkGate, {key:'think-' + thinkView.run, go:go, render:function(){ return e(ThinkRun, {key:'think-' + thinkView.run, list:THINK.filter(function(x){ return thinkView.ids.indexOf(x.id) !== -1; }), offset:thinkView.offset, total:thinkView.total, replay:thinkView.mode === 'replay' ? thinkView.set : 0, onAnswer:onThinkAnswer,
-    canGoOn:function(){ return questionsLeftToday() > 0; }, onFinish:function(){ setThinkView({mode:thinkView.mode === 'replay' ? 'set' : 'done', set:thinkView.set}); go('think'); }, onExit:function(){ if (thinkView.mode === 'replay') { setThinkView({mode:'set', set:thinkView.set}); go('think'); return; } askLeave(THINK_LEAVE, function(){ setThinkView({mode:'home', set:null}); go('think'); }); }}); }});
-  else if (screen === 'think' || screen === 'thinkrun') body = e(ThinkGate, {key:'think-home', go:go, render:function(){ return e(ThinkHome, {key:'think-' + thinkView.mode, data:data, go:go, view:thinkView, setView:setThinkView, start:startThink, replay:replayThink}); }});
+  else if (screen === 'thinkrun' && thinkView.ids) body = e(ThinkGate, {key:'think-' + thinkView.run, go:go, render:function(){
+    var rt = thinkView.mode === 'retest', rp = thinkView.mode === 'replay';
+    return e(ThinkRun, {key:'think-' + thinkView.run, list:thinkView.ids.map(function(id){ return THINK.filter(function(x){ return x.id === id; })[0]; }).filter(Boolean), offset:rt ? 0 : thinkView.offset, total:rt ? thinkView.ids.length : thinkView.total,
+      replay:rp ? thinkView.ret ? 'my week' : 'set ' + thinkView.set : '', retest:rt, seen:thinkView.seen, onAnswer:onThinkAnswer, canGoOn:function(){ return questionsLeftToday() > 0; }, onFinish:thinkDone, onExit:thinkQuit});
+  }});
+  else if (screen === 'think' && thinkView.mode === 'retested') body = e(ThinkRetested, {key:'retested-' + thinkView.run, data:data, go:go, view:thinkView, back:function(){ thinkBack(thinkView.ret); }, backLabel:thinkBackName(thinkView.ret), retest:function(k){ startRetest(k, thinkView.ret); }});
+  else if (screen === 'think' && thinkView.mode === 'profile') body = e(ThinkProfile, {key:'thinkprofile', data:data, back:function(){ thinkBack(thinkView.ret); }, backLabel:thinkBackName(thinkView.ret), start:startThink, retest:function(k){ startRetest(k, thinkView); }, openWeek:function(){ setThinkView({mode:'week', ret:thinkView}); }});
+  else if (screen === 'think' && thinkView.mode === 'week') body = e(ThinkWeek, {key:'thinkweek', data:data, view:thinkView, setView:setThinkView, back:function(){ thinkBack(thinkView.ret); }, backLabel:thinkBackName(thinkView.ret), startCards:startCards, replay:function(id){ replayThink(0, id, thinkView); }, retest:function(k){ startRetest(k, thinkView); }});
+  else if (screen === 'think' || screen === 'thinkrun') body = e(ThinkGate, {key:'think-home', go:go, render:function(){ return e(ThinkHome, {key:'think-' + thinkView.mode, data:data, go:go, view:thinkView, setView:setThinkView, start:startThink, replay:replayThink, retest:function(k){ startRetest(k); }, openProfile:function(){ setThinkView({mode:'profile', ret:{mode:'home', set:null}}); }, openWeek:function(){ setThinkView({mode:'week', ret:{mode:'home', set:null}}); }}); }});
   else if (screen === 'priority') body = e(PriorityScreen, {data:data, go:go, view:prioView, setView:setPrioView, onDone:onPrioDone});
   else if (screen === 'mytopics') body = e(MyTopics, {data:data, go:go, startQuiz:startQuiz, setMyTopics:setMyTopics, startCards:startCards, openEli5Topic:function(id){ setEli5View(function(v){ return {id:id, back:'mytopics', run:v.run + 1}; }); go('eli5'); }});
   else if (screen === 'builder') body = e(QuizBuilder, {data:data, go:go, builder:builder, setBuilder:setBuilder, startQuiz:startQuiz});
@@ -658,7 +694,7 @@ function App(){
   else if (screen === 'account') body = e(AccountScreen, {go:go, start:accountStart, covered:showNotice, onSkip:skipAccount});
   else if (screen === 'about') body = e(AboutScreen, {go:go});
   else if (screen === 'me') body = e(MeHome, {data:data, go:go, setGoal:setGoal, openAccount:function(){ openAccount(null); }, openTour:function(){ setTourOn(true); }, openPlan:function(){ openPlan('me'); }, openCareer:openCareer, setCoachOn:setCoachOn, setTheme:setTheme, setNewPerDay:setNewPerDay, setSemester:setSemester, onBoost:function(b){ setData(function(d){ return Object.assign({}, d, {boost:b}); }); }});
-  else if (screen === 'coach') body = e(MistakeCoach, {data:data, go:go, startQuiz:startQuiz, startCards:startCards, setCoachOn:setCoachOn});
+  else if (screen === 'coach') body = e(MistakeCoach, {data:data, go:go, startQuiz:startQuiz, startCards:startCards, setCoachOn:setCoachOn, thinkRetest:function(k){ startRetest(k, {screen:'coach'}); }, openThinkProfile:function(){ setThinkView({mode:'profile', ret:{screen:'coach'}}); go('think'); }});
   else if (screen === 'simulate') body = e(Simulate, {data:data, go:go, onCaseDone:onCaseDone, onShiftDone:onShiftDone, onStoryDone:onStoryDone, openCards:function(ids){ openCards(ids, 'story'); }, openDive:function(id){ openDive(id, 'simulate'); }, startQuiz:startQuiz, openPrep:function(){ setPrepView({view:'home'}); go('prep'); }, openCarePlans:function(){ setCareView({id:null}); go('careplans'); }, openCrash:function(){ openCrash(null, 'simulate'); }, openPractice:openPractice});
   else if (screen === 'pxexam') body = e(PracticeNclex, {data:data, go:go, view:pxView, setView:setPxView, onRun:onPxRun, onAnswer:onPxAnswer, onFinish:onPxFinish, startQuiz:startQuiz, startCards:startCards,
     open:{eli5:function(id){ setEli5View(function(v){ return {id:id, back:'pxexam', run:v.run + 1}; }); go('eli5'); }, track:function(id){ openTracks('pxexam', id); },
@@ -762,7 +798,7 @@ function App(){
     if (Object.keys(held.current).length) return {title:'Leave the test?', text:'Your answers so far won’t be saved.'};
     if (screen === 'quiz' && session) return QUIZ_LEAVE;
     if (screen === 'readycheck') return READY_LEAVE;
-    if (screen === 'thinkrun') return thinkView.mode === 'replay' ? null : THINK_LEAVE;
+    if (screen === 'thinkrun') return thinkView.mode === 'replay' ? null : thinkView.mode === 'retest' ? RETEST_LEAVE : THINK_LEAVE;
     return null;
   }, function(q, leave){ setLeaving({go:leave, title:q.title, text:q.text}); });
   useLayoutEffect(function(){ Nav.settle(); });
@@ -789,6 +825,7 @@ function App(){
 /* "Leave this quiz?" (Quit, or Back in the middle of a quiz). Each answer is counted as it's given, so those stay. */
 var QUIZ_LEAVE = {title:'Leave this quiz?', text:'The answers you’ve given so far still count toward your scores. The rest of this quiz won’t be saved.'};
 var THINK_LEAVE = {title:'Leave this set?', text:'Questions you’ve locked in are saved. You can pick up where you left off.'};
+var RETEST_LEAVE = {title:'Leave this retest?', text:'Cases you’ve locked in are saved. You can start another retest later.'};
 var READY_LEAVE = {title:'Leave this quiz?', text:'Your Readiness Check answers so far won’t be saved.'};
 /* Back navigation: the screens each App value belongs to. Elsewhere it's left over from before and doesn't count. */
 var NAV_ON = {deck:['flash'], flashBack:['flash'], course:['course', 'units', 'progress'], session:['quiz', 'results'], result:['results'], opened:['item'],

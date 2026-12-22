@@ -92,7 +92,7 @@ var Sync = (function(){
     if (ga && gb) out.goalDay = ga.day === gb.day ? {day:ga.day, n:Math.max(ga.n || 0, gb.n || 0)} : (ga.day > gb.day ? ga : gb);
     /* RNJoy Practice NCLEX: past attempts newest first; the exam in progress is never one already finished, and the copy with more answers wins */
     if (Array.isArray(out.pxExams)) out.pxExams = out.pxExams.slice().sort(function(x, y){ return ((y && y.start) || 0) - ((x && x.start) || 0); });
-    if (Array.isArray(out.thinkLog)) out.thinkLog = out.thinkLog.slice().sort(function(x, y){ return ((y && y.at) || 0) - ((x && x.at) || 0); });   /* Think it through: newest first */
+    if (Array.isArray(out.thinkLog)) out.thinkLog = typeof cleanThink === 'function' ? cleanThink(out.thinkLog) : out.thinkLog.slice().sort(function(x, y){ return ((y && y.at) || 0) - ((x && x.at) || 0); });   /* Think it through: newest first, old replays dropped before any first answer */
     if (typeof PX !== 'undefined') out.pxRun = PX.mergeRun(a.pxRun || null, b.pxRun || null, out.pxExams, aNewer);
     /* Question of the Day: the streak goes with the latest answer day, like the main streak (js/qotd.js) */
     /* My Study Plan: ticks from both devices are kept (js/study-plan.js) */

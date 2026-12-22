@@ -106,6 +106,8 @@ function MistakeCoach(props){
   return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ props.go('me'); }, label:'Me'}),
     e(Heading, {eyebrow:'Me · Mistake Coach', title:'Learn from your mistakes', sub:'After a wrong answer, tap why you missed it. Over time you’ll see your most common mistake type and how to fix it.'}),
+    typeof ThinkPatternCard !== 'undefined' && props.thinkRetest ? e(ThinkPatternCard, {data:d, retest:props.thinkRetest}) : null,
+    typeof ThinkPatternCard !== 'undefined' && props.openThinkProfile ? e(HubCard, {icon:e(ThinkLine, {name:'petals'}), title:'My thinking profile', sub:'Your 6 thinking skills, and how your week looks', onClick:props.openThinkProfile}) : null,
     e('div', {className:'panel coach-fix'},
       e('h2', {style:{margin:0}}, 'Fix my weak spots'),
       weak.length ? e('p', {className:'small muted'}, 'A 10-question quiz from your most-missed sub-topics: ' + weak.map(function(t){ return DECK[t].name; }).join(', ') + '.')
