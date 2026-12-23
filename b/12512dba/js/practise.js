@@ -10,7 +10,7 @@ function courseStats(d, c){
 }
 function HubCard(props){
   return e('button', {className:'hub-card' + (props.big ? ' hub-main' : ''), onClick:props.onClick},
-    props.icon3 ? e(Icon3, {name:props.icon3}) : e('span', {className:'arcade-icon', 'aria-hidden':'true'}, props.icon),
+    props.pic || (props.icon3 ? e(Icon3, {name:props.icon3}) : e('span', {className:'arcade-icon', 'aria-hidden':'true'}, props.icon)),
     e('span', {className:'grow-text'}, props.tag ? e('span', {className:'eyebrow hub-tag'}, props.tag) : null, e('b', null, props.title, props.locked ? ' ' : null, lockMark(props.locked)), e('span', {className:'small muted'}, props.sub), props.extra || null),
     e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
 }

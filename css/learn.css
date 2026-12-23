@@ -76,3 +76,8 @@
 .learn .cta .btn-cta:hover{background:var(--cta-press)}
 .learn .pq .case{font-size:1.08rem}
 .learn .pq h3+p{margin-top:4px}
+/* think-it-through/: four of the rules as 3D pictures, under step 2 */
+.learn ul.rule-pics{list-style:none;margin:14px 0 6px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:520px}
+@media (min-width:520px){.learn ul.rule-pics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.learn ul.rule-pics li{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;text-align:center;font:600 1rem/1.25 var(--f-display);color:var(--ink)}
+.learn ul.rule-pics img{display:block;width:64px;height:64px}

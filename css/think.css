@@ -36,7 +36,9 @@
 .ti-rule span.small{line-height:1.25;color:var(--muted)}
 .ti-rule[aria-pressed="true"]{border-color:var(--teal);background:var(--mint)}
 .ti-rule.wide{grid-column:1/-1;flex-direction:row;text-align:left;min-height:76px;padding:10px 16px;gap:14px}
-.ti-ic{width:56px;height:56px;flex:none;display:block}
+.ti-pic{flex:none;display:block;width:52px;height:52px}.ti-pic img{display:block;width:100%;height:100%;object-fit:contain}
+.ti-rule .ti-pic{width:56px;height:56px}
+.hub-card > .ti-pic{margin-right:-8px}.hub-card > .ti-pic ~ .chev{margin-left:-8px}
 /* choices with cross-out */
 .ti-opt{display:flex;align-items:stretch;background:var(--surface);border:2px solid var(--edge);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
 .ti-opt .ti-pick{flex:1;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:14px 4px 14px 14px;min-height:64px;color:var(--ink)}

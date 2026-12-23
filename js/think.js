@@ -14,18 +14,15 @@ var THINK_SKILLS = {
   role:{n:'Stay safe and in your role', err:'Took an unsafe step or stepped outside the nurse’s role', tip:'Ask: is the client safe, and does this step need an order I don’t have?'},
   fact:{n:'A fact to learn', err:'A fact to learn', tip:''}
 };
-function thinkD3(body){
-  var k = 'tig' + (thinkD3.n = (thinkD3.n || 0) + 1);
-  return '<svg class="ti-ic" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="' + k + 'G" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#2F8F78"/><stop offset=".55" stop-color="#17604F"/><stop offset="1" stop-color="#0B4236"/></linearGradient><linearGradient id="' + k + 'L" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63BFA5"/><stop offset="1" stop-color="#2F8F78"/></linearGradient><linearGradient id="' + k + 'C" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FF9A80"/><stop offset="1" stop-color="#E8553D"/></linearGradient></defs>' + body.replace(/#N/g, '#' + k) + '</svg>';
-}
-/* The 7 rules. Four pictures are drawn here in the 3D set's colors until real 3D ones are made. */
+/* The 7 rules. Five have their own 3D picture in images/think/ (pic); the other two use the main 3D set (icon3). Airway shows only the
+ * windpipe, so it can't be mixed up with the lungs on Breathing. */
 var THINK_RULES = {
-  airway:{n:'Airway', s:'Is it open?', svg:thinkD3('<path d="M24 6h16v28l10 10c3 3 3 7 0 10s-7 2-9-1L32 43l-9 10c-2 3-6 4-9 1s-3-7 0-10l10-10z" fill="url(#NG)"/><g fill="url(#NL)"><rect x="22" y="9" width="20" height="5" rx="2.5"/><rect x="22" y="18" width="20" height="5" rx="2.5"/><rect x="22" y="27" width="20" height="5" rx="2.5"/></g><path d="M28 8v24" stroke="#fff" stroke-opacity=".28" stroke-width="2.5" stroke-linecap="round"/>')},
-  breathing:{n:'Breathing', s:'Is air moving?', icon3:'body-map'},
-  circulation:{n:'Circulation', s:'Pulse, BP, bleeding', svg:thinkD3('<path d="M32 57C15 45 6 35 6 23 6 14 13 8 20 8c5 0 9 3 12 7 3-4 7-7 12-7 7 0 14 6 14 15 0 12-9 22-26 34z" fill="url(#NG)"/><path d="M13 22c0-5 3-8 7-9" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M12 33h10l4-8 6 16 5-12 3 4h12" fill="none" stroke="url(#NC)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')},
-  safety:{n:'Safety', s:'Could harm happen?', svg:thinkD3('<path d="M32 4c8 5 15 7 23 7 1 24-6 39-23 49C15 50 8 35 9 11c8 0 15-2 23-7z" fill="url(#NG)"/><path d="M32 11c6 3 11 5 17 5 0 18-5 29-17 37" fill="#fff" fill-opacity=".09"/><path d="M21 32l8 8 15-17" fill="none" stroke="url(#NC)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>')},
+  airway:{n:'Airway', s:'Is it open?', pic:'windpipe'},
+  breathing:{n:'Breathing', s:'Is air moving?', pic:'lungs'},
+  circulation:{n:'Circulation', s:'Pulse, BP, bleeding', pic:'heart'},
+  safety:{n:'Safety', s:'Could harm happen?', pic:'shield'},
   sudden:{n:'New or worse', s:'Acute before chronic', icon3:'quick-tips'},
-  maslow:{n:'Body needs', s:'Maslow’s first step', svg:thinkD3('<path d="M32 4l8 14H24z" fill="url(#NL)"/><path d="M22.5 21h19l7 12h-33z" fill="url(#NG)"/><path d="M13.5 36h37l10 17c1 3-1 5-3 5H6.5c-2 0-4-2-3-5z" fill="url(#NC)"/><path d="M18 40h20" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>')},
+  maslow:{n:'Body needs', s:'Maslow’s first step', pic:'pyramid'},
   check:{n:'Check first', s:'Something doesn’t add up. Check the client before you act.', icon3:'deep-dives'}
 };
 var THINK_LINES = {
@@ -34,7 +31,10 @@ var THINK_LINES = {
   petals:'M12 12c-3-3-3-6 0-9 3 3 3 6 0 9zM12 12c3-3 6-3 9 0-3 3-6 3-9 0zM12 12c3 3 3 6 0 9-3-3-3-6 0-9zM12 12c-3 3-6 3-9 0 3-3 6-3 9 0z', week:'M4 6h16v14H4zM4 10.500h16M8 3v5M16 3v5M8 16l2.500-2.500 2 2 3.500-3'
 };
 function ThinkLine(props){ return e('svg', {viewBox:'0 0 24 24', className:props.className || null, fill:'none', stroke:'currentColor', strokeWidth:2, strokeLinecap:'round', strokeLinejoin:'round', 'aria-hidden':'true', focusable:'false'}, e('path', {d:THINK_LINES[props.name]})); }
-function ThinkRuleIcon(props){ var r = THINK_RULES[props.rule]; return r.icon3 ? e(Icon3, {name:r.icon3}) : e('span', {className:'ti-ic-box', dangerouslySetInnerHTML:{__html:r.svg}}); }
+/* A 3D picture from images/think/: WebP, with a PNG for browsers that can't show WebP. The words next to it always say what it is, so
+ * screen readers skip the picture. The WebP files are saved for offline use (CORE in sw.js). */
+function ThinkPic(props){ var u = 'images/think/' + props.name; return e('picture', {className:'ti-pic'}, e('source', {srcSet:u + '.webp', type:'image/webp'}), e('img', {src:u + '.png', alt:'', width:52, height:52, draggable:false})); }
+function ThinkRuleIcon(props){ var r = THINK_RULES[props.rule]; return r.pic ? e(ThinkPic, {name:r.pic}) : e(Icon3, {name:r.icon3}); }
 
 /* ---------- content joined to the question bank ---------- */
 /* The set lists (data/think-sets.js) come with the app. The content (data/think.js) is loaded when a student opens Think it through. */
@@ -117,7 +117,7 @@ function thinkNextSet(d){
 }
 function ThinkHubCard(props){
   var done = thinkLatest(props.data), n = THINK_IDS.filter(function(id){ return done[id]; }).length, next = thinkNextSet(props.data), mid = next && next.spot.mid;
-  return e(HubCard, {big:true, icon3:'strategies', tag:'New', title:'Think it through', sub:mid ? 'Pick up where you left off: set ' + next.n + ', question ' + (next.spot.done.length + 1) + ' of ' + next.ids.length + '.' : 'Learn how to think in “what first” questions, one step at a time.' + (n ? ' ' + n + ' of ' + THINK_IDS.length + ' done.' : ' 5 questions a set.'), onClick:props.onClick});
+  return e(HubCard, {big:true, pic:e(ThinkPic, {name:'pyramid'}), tag:'New', title:'Think it through', sub:mid ? 'Pick up where you left off: set ' + next.n + ', question ' + (next.spot.done.length + 1) + ' of ' + next.ids.length + '.' : 'Learn how to think in “what first” questions, one step at a time.' + (n ? ' ' + n + ' of ' + THINK_IDS.length + ' done.' : ' 5 questions a set.'), onClick:props.onClick});
 }
 
 /* ---------- start screen, and the end of a set ---------- */
@@ -141,13 +141,13 @@ function ThinkHome(props){
   var v = props.view, done = thinkLatest(props.data), sets = thinkSets(), next = thinkNextSet(props.data);
   if (v.mode === 'done') return e(ThinkDone, props);
   if (v.mode === 'set') return e(ThinkSet, props);
-  function row(icon, t, s){ return e('li', {key:t}, e(Icon3, {name:icon}), e('span', {className:'ti-tx'}, e('b', null, t), e('span', {className:'muted'}, s))); }
+  function row(icon, t, s){ return e('li', {key:t}, icon === 'pyramid' ? e(ThinkPic, {name:icon}) : e(Icon3, {name:icon}), e('span', {className:'ti-tx'}, e('b', null, t), e('span', {className:'muted'}, s))); }
   return e(React.Fragment, null,
     e(ThinkBand, {back:function(){ props.go('practise'); }, backLabel:'Practice', eyebrow:'Practice', title:'Think it through', sub:'You know more than you think. Let’s practice how to use it.'}),
     e('section', {className:'panel'}, e('h2', null, 'How each question works'),
       e('ol', {className:'ti-ol'},
         row('deep-dives', 'Tap the clues', 'Find the 2 or 3 details that matter most.'),
-        row('body-map', 'Pick the rule', 'ABCs, safety, or check first?'),
+        row('pyramid', 'Pick the rule', 'ABCs, safety, or check first?'),
         row('strategies', 'Choose, then lock it in', 'Cross out what’s unsafe and say how sure you are.'),
         row('eli5', 'See the thinking', 'A map and a patient card show why it matters.'))),
     next ? e('button', {className:'btn btn-primary btn-block', onClick:function(){ props.start(next.n); }}, next.spot.mid ? 'Keep going with set ' + next.n : 'Start set ' + next.n) :
