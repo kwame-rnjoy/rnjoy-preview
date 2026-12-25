@@ -235,12 +235,13 @@ CSV_DRAW.clot = function(f){
 
 /* ---------- on the screen ---------- */
 /* A diagram with its numbers and their names, both written by the app (never inside the picture). Used here and on the Body Map cards (js/body-map.js).
- * labels: [x, y (% of the picture), text], plus the x, y a pointer line goes to when the number would cover the part. */
+ * labels: [x, y (% of the picture), text], plus the x, y a pointer line goes to when the number would cover the part.
+ * square: the picture is 1200 x 1200 instead of 1200 x 900. */
 function LabeledPic(props){
   return e('figure', {className:'body-card-fig'},
     props.h ? e('figcaption', null, props.h) : null,
-    e('div', {className:'body-card-pic'},
-      e('img', {src:props.pic, alt:props.alt, width:1200, height:900, decoding:'async'}),
+    e('div', {className:'body-card-pic' + (props.square ? ' square' : '')},
+      e('img', {src:props.pic, alt:props.alt, width:1200, height:props.square ? 1200 : 900, decoding:'async'}),
       e('svg', {className:'body-lines', viewBox:'0 0 100 100', preserveAspectRatio:'none', 'aria-hidden':'true', focusable:'false'}, props.labels.filter(function(l){ return l.length > 3; }).map(function(l, i){ return e('line', {key:i, x1:l[0], y1:l[1], x2:l[3], y2:l[4]}); })),
       props.labels.map(function(l, i){ return e('span', {key:i, className:'body-pin', 'aria-hidden':'true', style:{left:l[0] + '%', top:l[1] + '%'}}, i + 1); })),
     props.note ? e('p', {className:'small body-pic-note'}, props.note) : null,

@@ -379,6 +379,7 @@ span.chip{display:inline-block}
 .body-card-scroll:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .body-card-fig{margin:0;display:flex;flex-direction:column;gap:var(--s3)}
 .body-card-pic{position:relative;aspect-ratio:4/3;border-radius:var(--r-btn);overflow:hidden;background:#FAF7F0}
+.body-card-pic.square{aspect-ratio:1}
 .body-card-pic img{display:block;width:100%;height:100%}
 .body-card-fig .body-pic-note{margin:0;font-weight:600}
 .body-pin{display:grid;place-items:center;box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:#A6EADB;border:2px solid #0E3B37;color:#0E3B37;font-size:12px;font-weight:700;line-height:1}
