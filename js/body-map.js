@@ -137,8 +137,14 @@ function BodyCard(props){
         e('h2', {id:'body-card-h'}, c.title),
         e('button', {type:'button', className:'body-card-x', 'aria-label':'Close', onClick:props.onClose}, e(BodyIcon, {d:'M6 6l12 12M18 6 6 18'}))),
       e('div', {className:'body-card-scroll', tabIndex:0, role:'group', 'aria-labelledby':'body-card-h'},
-        /* the diagram: until its picture is ready (c.pic), an empty space holds its place */
-        c.pic ? e('img', {className:'body-card-pic', src:c.pic, alt:c.picAlt || '', width:1200, height:750, loading:'lazy'})
+        /* the diagram, its numbers and their names; until the picture is ready (c.pic), an empty space holds its place */
+        c.pic ? e('figure', {className:'body-card-fig'},
+          e('div', {className:'body-card-pic'},
+            e('img', {src:c.pic, alt:c.picAlt, width:1200, height:900, decoding:'async'}),
+            e('svg', {className:'body-lines', viewBox:'0 0 100 100', preserveAspectRatio:'none', 'aria-hidden':'true', focusable:'false'}, c.labels.filter(function(l){ return l.length > 3; }).map(function(l, i){ return e('line', {key:i, x1:l[0], y1:l[1], x2:l[3], y2:l[4]}); })),
+            c.labels.map(function(l, i){ return e('span', {key:i, className:'body-pin', 'aria-hidden':'true', style:{left:l[0] + '%', top:l[1] + '%'}}, i + 1); })),
+          c.picNote ? e('p', {className:'small body-pic-note'}, c.picNote) : null,
+          e('ol', {className:'body-labels'}, c.labels.map(function(l, i){ return e('li', {key:i}, e('span', {className:'body-pin', 'aria-hidden':'true'}, i + 1), e('span', null, l[2])); })))
           : e('div', {className:'body-card-pic empty'}, e('span', {className:'small muted'}, 'Diagram coming soon')),
         sec('What it does', e('p', null, c.what)),
         sec('Think of it like this', e('p', null, c.analogy), 'like'),
