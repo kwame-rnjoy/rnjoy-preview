@@ -14,54 +14,145 @@ function bodyPool(id){
   return BODY_BY[id].qs.map(function(qid){ return all[qid]; }).filter(Boolean);
 }
 
-function Organ(props){
-  var sel = props.selected === props.id;
-  function act(){ props.onPick(props.id); }
-  var attrs = {className:'organ organ-' + props.id + (sel ? ' sel' : ''), role:'button', tabIndex:0, 'aria-label':BODY_BY[props.id].name, 'aria-pressed':sel,
-      onClick:act, onKeyDown:function(ev){ if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); act(); } }};
-  /* pass the shapes as separate children (not as one array) so React needs no keys */
-  return e.apply(null, ['g', attrs, e('title', null, BODY_BY[props.id].name)].concat(props.children));
+/* The picture: images/body-map/ (made from Kwame's 4K original, which is not published). Each spot's x and y are percentages of the WHOLE picture
+ * (data/body-map-cards.js), so a spot stays on its organ at any size. The frame hides the empty margins, so the body shows bigger on a phone. */
+var BODY_SPOTS = RNJOY.BODY_SPOTS, BODY_CARD_BY = {};
+RNJOY.BODY_CARDS.forEach(function(c){ BODY_CARD_BY[c.id] = c; });
+var BODY_FRAME = {x:15, y:5, w:70, h:91}, BODY_MAX_ZOOM = 4;
+
+/* which part of the picture shows: z = zoom, x and y = its top left corner, in % of the picture */
+function bodyClamp(v){
+  var z = Math.max(1, Math.min(BODY_MAX_ZOOM, v.z)), f = BODY_FRAME;
+  return {z:z, x:Math.max(f.x, Math.min(f.x + f.w - f.w / z, v.x)), y:Math.max(f.y, Math.min(f.y + f.h - f.h / z, v.y))};
+}
+/* zoom to z, keeping the picture point under (fx, fy) in place; fx and fy = 0 to 1 across the frame */
+function bodyZoomAt(v, z, fx, fy){
+  z = Math.max(1, Math.min(BODY_MAX_ZOOM, z));
+  var f = BODY_FRAME;
+  return bodyClamp({z:z, x:v.x + fx * f.w * (1 / v.z - 1 / z), y:v.y + fy * f.h * (1 / v.z - 1 / z)});
 }
 
-function BodyDiagram(props){
-  var p = {selected:props.selected, onPick:props.onPick};
-  return e('svg', {className:'body-svg', viewBox:'0 0 240 450', role:'group', 'aria-label':'Body map. Choose a body system.'},
-    e(Organ, Object.assign({id:'skin'}, p),
-      e('circle', {cx:120, cy:46, r:30}),
-      e('rect', {x:108, y:72, width:24, height:22, rx:6}),
-      e('path', {d:'M62 98 Q120 84 178 98 Q186 100 188 112 L206 250 Q208 262 198 262 L190 262 L172 150 L168 270 Q168 280 160 280 L80 280 Q72 280 72 270 L68 150 L50 262 L42 262 Q32 262 34 250 L52 112 Q54 100 62 98 Z'}),
-      e('path', {d:'M80 276 L118 276 L114 436 Q114 444 106 444 L92 444 Q86 444 86 436 Z'}),
-      e('path', {d:'M122 276 L160 276 L154 436 Q154 444 148 444 L134 444 Q126 444 126 436 Z'})),
-    e(Organ, Object.assign({id:'bones'}, p),
-      e('path', {d:'M95 300 a6 6 0 1 1 10 0 L103 380 a6 6 0 1 1 -6 0 Z'}),
-      e('path', {d:'M135 300 a6 6 0 1 1 10 0 L143 380 a6 6 0 1 1 -6 0 Z'}),
-      e('path', {d:'M48 140 a5 5 0 1 1 9 -2 L48 220 a5 5 0 1 1 -6 -1 Z'}),
-      e('path', {d:'M183 138 a5 5 0 1 1 9 2 L198 219 a5 5 0 1 1 -6 1 Z'})),
-    e(Organ, Object.assign({id:'brain'}, p),
-      e('path', {d:'M100 44 Q100 24 120 23 Q140 24 140 44 Q140 56 128 57 L112 57 Q100 56 100 44 Z'}),
-      e('path', {d:'M120 26 L120 55 M108 36 Q114 40 108 46 M132 36 Q126 40 132 46', className:'organ-line', fill:'none'})),
-    e(Organ, Object.assign({id:'lungs'}, p),
-      e('path', {d:'M112 112 Q92 110 86 136 Q82 160 88 176 Q100 180 112 172 Z'}),
-      e('path', {d:'M128 112 Q148 110 154 136 Q158 160 152 176 Q140 180 128 172 Z'})),
-    e(Organ, Object.assign({id:'heart'}, p),
-      e('path', {d:'M128 146 Q120 136 113 144 Q107 152 116 162 L129 174 L140 160 Q146 150 139 144 Q133 140 128 146 Z'})),
-    e(Organ, Object.assign({id:'liver'}, p),
-      e('path', {d:'M84 192 Q90 182 118 184 Q126 186 124 194 Q118 206 100 210 Q86 210 84 200 Z'})),
-    e(Organ, Object.assign({id:'gi'}, p),
-      e('path', {d:'M130 186 Q150 182 154 196 Q156 210 142 214 Q132 214 128 206 Q134 202 130 196 Z'}),
-      e('rect', {x:92, y:226, width:56, height:40, rx:16}),
-      e('path', {d:'M100 238 Q120 232 140 238 M100 250 Q120 244 140 250', className:'organ-line', fill:'none'})),
-    e(Organ, Object.assign({id:'pancreas'}, p),
-      e('path', {d:'M106 216 Q122 210 142 214 Q148 216 144 220 Q124 224 108 222 Q102 220 106 216 Z'})),
-    e(Organ, Object.assign({id:'kidneys'}, p),
-      e('path', {d:'M84 214 Q76 222 80 236 Q84 244 90 240 Q86 230 92 222 Q90 212 84 214 Z'}),
-      e('path', {d:'M156 214 Q164 222 160 236 Q156 244 150 240 Q154 230 148 222 Q150 212 156 214 Z'})));
+function BodyPicture(props){
+  var vs = useState(function(){ return bodyClamp({z:1, x:0, y:0}); }), v = vs[0], setV = vs[1];
+  var frame = useRef(null), pts = useRef({}), moved = useRef(false);
+  function down(ev){
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    if (!Object.keys(pts.current).length) moved.current = false;
+    pts.current[ev.pointerId] = {x:ev.clientX, y:ev.clientY, x0:ev.clientX, y0:ev.clientY};
+  }
+  function move(ev){
+    var p = pts.current[ev.pointerId]; if (!p) return;
+    var ids = Object.keys(pts.current), box = frame.current.getBoundingClientRect(), f = BODY_FRAME;
+    var other = ids.length > 1 ? pts.current[ids.filter(function(i){ return i !== String(ev.pointerId); })[0]] : null;
+    if (!moved.current && !other && Math.hypot(ev.clientX - p.x0, ev.clientY - p.y0) < 8) return;
+    moved.current = true;
+    if (frame.current.setPointerCapture) { try { frame.current.setPointerCapture(ev.pointerId); } catch (err) {} }
+    var nx = ev.clientX, ny = ev.clientY, ox = p.x, oy = p.y;
+    p.x = nx; p.y = ny;
+    if (other) {
+      var k = Math.hypot(nx - other.x, ny - other.y) / Math.max(1, Math.hypot(ox - other.x, oy - other.y));
+      var mx = ((nx + other.x) / 2 - box.left) / box.width, my = ((ny + other.y) / 2 - box.top) / box.height;
+      setV(function(c){ var n = bodyZoomAt(c, c.z * k, mx, my); return bodyClamp({z:n.z, x:n.x - (nx - ox) / 2 / box.width * f.w / n.z, y:n.y - (ny - oy) / 2 / box.height * f.h / n.z}); });
+    } else setV(function(c){ return c.z === 1 ? c : bodyClamp({z:c.z, x:c.x - (nx - ox) / box.width * f.w / c.z, y:c.y - (ny - oy) / box.height * f.h / c.z}); });
+  }
+  function up(ev){ delete pts.current[ev.pointerId]; }
+  /* the 44px tap areas of close organs overlap, so a tap opens the spot nearest to the finger; a key press opens the focused one */
+  function tap(ev, id){
+    if (moved.current && ev.detail) { moved.current = false; return; }
+    if (ev.detail) {
+      var best = Infinity;
+      [].forEach.call(frame.current.querySelectorAll('.body-spot'), function(b){
+        var r = b.getBoundingClientRect(), d = Math.hypot(ev.clientX - r.left - r.width / 2, ev.clientY - r.top - r.height / 2);
+        if (d < best) { best = d; id = b.getAttribute('data-spot'); }
+      });
+    }
+    var b = frame.current.querySelector('[data-spot="' + id + '"]'); if (b) b.focus({preventScroll:true});   /* iPhones don't focus a tapped button; the card gives the focus back to it */
+    props.onPick(id);
+  }
+  function zoom(k){ setV(function(c){ return bodyZoomAt(c, c.z * k, .5, c.z === 1 ? .38 : .5); }); }   /* the first zoom goes to the chest and belly */
+  /* a spot reached with the Tab key while it is outside the zoomed view is brought into it */
+  function show(s){ setV(function(c){
+    var w = BODY_FRAME.w / c.z, h = BODY_FRAME.h / c.z;
+    return s.x >= c.x && s.x <= c.x + w && s.y >= c.y && s.y <= c.y + h ? c : bodyClamp({z:c.z, x:s.x - w / 2, y:s.y - h / 2});
+  }); }
+  var w = BODY_FRAME.w / v.z, h = BODY_FRAME.h / v.z;
+  return e('div', {className:'body-figure'},
+    e('div', {ref:frame, className:'body-frame' + (v.z > 1 ? ' zoomed' : ''), role:'group', 'aria-label':'Body map. Choose an organ.',
+        onPointerDown:down, onPointerMove:move, onPointerUp:up, onPointerCancel:up, onScroll:function(ev){ ev.currentTarget.scrollTop = ev.currentTarget.scrollLeft = 0; }},
+      e('div', {className:'body-stage', style:{width:100 / w * 100 + '%', height:100 / h * 100 + '%', left:-v.x / w * 100 + '%', top:-v.y / h * 100 + '%'}},
+        e('img', {src:'images/body-map/body-800.webp', srcSet:'images/body-map/body-800.webp 800w, images/body-map/body-1600.webp 1600w', sizes:v.z > 1 ? '1600px' : '(min-width:560px) 540px, 480px',
+          width:800, height:1200, alt:'', draggable:false, decoding:'async'}),
+        BODY_SPOTS.map(function(s){
+          return e('button', {key:s.id, type:'button', className:'body-spot', 'data-spot':s.id, 'aria-label':s.label, 'aria-haspopup':'dialog', style:{left:s.x + '%', top:s.y + '%'},
+            onFocus:function(){ show(s); }, onClick:function(ev){ tap(ev, s.id); }}, e('span', {'aria-hidden':'true'}));
+        }))),
+    e('div', {className:'body-zoom', role:'group', 'aria-label':'Zoom'},
+      e('button', {type:'button', 'aria-label':'Zoom in', disabled:v.z >= BODY_MAX_ZOOM, onClick:function(){ zoom(1.6); }}, e(BodyIcon, {d:'M12 5v14M5 12h14'})),
+      e('button', {type:'button', 'aria-label':'Zoom out', disabled:v.z <= 1, onClick:function(){ zoom(1 / 1.6); }}, e(BodyIcon, {d:'M5 12h14'}))));
+}
+function BodyIcon(props){
+  return e('svg', {viewBox:'0 0 24 24', width:24, height:24, fill:'none', stroke:'currentColor', strokeWidth:2, strokeLinecap:'round', 'aria-hidden':'true', focusable:'false'}, e('path', {d:props.d}));
+}
+
+/* The card of one organ, from the bottom of the screen. Closes with the button, a tap outside, a swipe down, Escape or Back. */
+function BodyCard(props){
+  var c = props.card, sheet = useRef(null), close = useRef(props.onClose); close.current = props.onClose;
+  useEffect(function(){
+    var el = sheet.current, from = document.activeElement, y0 = null, x0 = 0, dy = 0, root = document.documentElement;
+    root.classList.add('body-card-open');
+    el.querySelector('.body-card-x').focus({preventScroll:true});
+    function key(ev){
+      if (ev.key === 'Escape' || ev.key === 'Esc') { close.current(); return; }
+      if (ev.key !== 'Tab') return;
+      var f = el.querySelectorAll('button, a[href], [tabindex="0"]'), first = f[0], last = f[f.length - 1];
+      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    }
+    /* a swipe down closes it, from the top strip or from the text when that is scrolled to its top */
+    function start(ev){
+      var box = el.querySelector('.body-card-scroll');
+      y0 = ev.touches.length === 1 && (!box.contains(ev.target) || box.scrollTop <= 0) ? ev.touches[0].clientY : null; x0 = ev.touches[0].clientX; dy = 0;
+    }
+    function drag(ev){
+      if (y0 === null) return;
+      var d = ev.touches[0].clientY - y0;
+      if (!dy && (d < 6 || Math.abs(ev.touches[0].clientX - x0) > d)) { if (d < -6) y0 = null; return; }
+      dy = Math.max(0, d); if (ev.cancelable) ev.preventDefault();
+      el.style.transition = 'none'; el.style.transform = 'translateY(' + dy + 'px)';
+    }
+    function end(){ if (y0 === null) return; y0 = null; el.style.transition = ''; if (dy > 90) close.current(); else el.style.transform = ''; dy = 0; }
+    document.addEventListener('keydown', key);
+    el.addEventListener('touchstart', start, {passive:true}); el.addEventListener('touchmove', drag, {passive:false}); el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
+    return function(){
+      root.classList.remove('body-card-open'); document.removeEventListener('keydown', key);
+      if (from && from.focus && document.contains(from)) from.focus({preventScroll:true});
+    };
+  }, []);
+  function sec(title, body, cls){ return e('section', {className:'body-card-sec' + (cls ? ' ' + cls : '')}, e('h3', null, title), body); }
+  function list(items){ return e('ul', null, items.map(function(t, i){ return e('li', {key:i}, t); })); }
+  return e('div', {className:'sheet-backdrop body-card-back', onClick:function(ev){ if (ev.target === ev.currentTarget) props.onClose(); }},
+    e('div', {ref:sheet, className:'pick-sheet body-card', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'body-card-h'},
+      e('div', {className:'body-card-top'},
+        e('span', {className:'body-card-grip', 'aria-hidden':'true'}),
+        e('h2', {id:'body-card-h'}, c.title),
+        e('button', {type:'button', className:'body-card-x', 'aria-label':'Close', onClick:props.onClose}, e(BodyIcon, {d:'M6 6l12 12M18 6 6 18'}))),
+      e('div', {className:'body-card-scroll', tabIndex:0, role:'group', 'aria-labelledby':'body-card-h'},
+        /* the diagram: until its picture is ready (c.pic), an empty space holds its place */
+        c.pic ? e('img', {className:'body-card-pic', src:c.pic, alt:c.picAlt || '', width:1200, height:750, loading:'lazy'})
+          : e('div', {className:'body-card-pic empty'}, e('span', {className:'small muted'}, 'Diagram coming soon')),
+        sec('What it does', e('p', null, c.what)),
+        sec('Think of it like this', e('p', null, c.analogy), 'like'),
+        sec('Nursing points', list(c.points)),
+        sec('What to assess', Array.isArray(c.assess) ? list(c.assess) : e('p', null, c.assess)),
+        sec('NCLEX tip', e('p', null, c.tip), 'tip'),
+        sec('Related chapters', Array.isArray(c.chapters) ? list(c.chapters) : e('p', null, c.chapters)))));
 }
 
 function BodyMap(props){
   var s = useNavState('body.sel', null); var sel = s[0], setSel = s[1];
   var b = sel ? BODY_BY[sel] : null;
   function pick(id){ setSel(id); }
+  var o = useNavState('body.card', null, {overlay:true}), card = o[0] ? BODY_CARD_BY[o[0]] : null;
   function section(title, items, cls){
     return e('div', {className:'body-sec ' + (cls || '')},
       e('h3', null, title),
@@ -69,9 +160,11 @@ function BodyMap(props){
   }
   return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ props.go('learn'); }, label:'Study'}),
-    e(Heading, {eyebrow:'Learn · Body Map', title:'Tap a body system', sub:'See common conditions, key assessments, main medicines and warning signs, then quiz yourself on that system. The body’s right side is on your left, as when you face a client.'}),
-    e('div', {className:'body-layout'},
-      e('div', {className:'body-figure'}, e(BodyDiagram, {selected:sel, onPick:pick})),
+    e(Heading, {eyebrow:'Learn · Body Map', title:'Tap an organ', sub:'Tap a dot to see what the organ does, what to assess and an NCLEX tip. The body’s right side is on your left, as when you face a client.'}),
+    e(BodyPicture, {onPick:function(id){ o[1](id); }}),
+    e('div', {className:'stack body-systems', style:{gap:'12px'}},
+      e('h2', null, 'Study by body system'),
+      e('p', {className:'muted small'}, 'Common conditions, key assessments, main medicines and warning signs, then a quiz.'),
       e('div', {className:'chips body-chips', role:'group', 'aria-label':'Body systems'}, BODY.map(function(x){
         return e('button', {key:x.id, className:'chip', 'aria-pressed':sel === x.id, onClick:function(){ pick(x.id); }}, x.name);
       }))),
@@ -85,5 +178,6 @@ function BodyMap(props){
       section('Main medicines', b.meds),
       section('Warning signs: act now', b.warn, 'warn'),
       e('button', {className:'btn btn-primary btn-block', onClick:function(){ props.startBodyQuiz(b.id); }}, 'Quiz me on ' + b.name.toLowerCase() + ' (' + Math.min(10, bodyPool(b.id).length) + ' questions)'))
-      : e('p', {className:'note'}, 'Tap a part of the body, or choose a system from the list.'));
+      : null,
+    card ? e(BodyCard, {key:card.id, card:card, onClose:function(){ o[1](null); }}) : null);
 }
