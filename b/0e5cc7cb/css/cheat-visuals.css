@@ -120,7 +120,9 @@
 .topic-fig .tf-take b{color:var(--teal-deep)}
 .topic-fig.small .tf-take{font-size:var(--fs-small)}
 .topic-fig .csv-fig{margin:0}
-.topic-fig .csv-fig figcaption{margin:0 0 var(--s2);font-family:var(--f-display);font-size:var(--fs-card);font-weight:700;color:var(--ink);text-align:center}
+.topic-fig .body-card-fig{width:100%;max-width:560px;margin:0 auto}
+.topic-fig .csv-fig figcaption,.topic-fig .body-card-fig figcaption{margin:0 0 var(--s2);font-family:var(--f-display);font-size:var(--fs-card);font-weight:700;color:var(--ink);text-align:center}
+.topic-fig .body-card-fig figcaption{margin:0}
 .topic-fig .csv-svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;overflow:visible;font-family:var(--f-body)}
 .csv-svg .tf-bold{stroke-width:2.4}
 .csv-svg .csv-ln.tf-arrow{stroke-width:3.4}

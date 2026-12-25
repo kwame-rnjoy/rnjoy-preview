@@ -380,12 +380,12 @@ span.chip{display:inline-block}
 .body-card-fig{margin:0;display:flex;flex-direction:column;gap:var(--s3)}
 .body-card-pic{position:relative;aspect-ratio:4/3;border-radius:var(--r-btn);overflow:hidden;background:#FAF7F0}
 .body-card-pic img{display:block;width:100%;height:100%}
-.body-card .body-pic-note{margin:0;font-weight:600}
+.body-card-fig .body-pic-note{margin:0;font-weight:600}
 .body-pin{display:grid;place-items:center;box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:#A6EADB;border:2px solid #0E3B37;color:#0E3B37;font-size:12px;font-weight:700;line-height:1}
 .body-lines{position:absolute;inset:0;width:100%;height:100%}
 .body-lines line{stroke:#0E3B37;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .body-card-pic .body-pin{position:absolute;margin:-11px 0 0 -11px}
-.body-card .body-labels{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s1);font-size:var(--fs-small)}
+.body-card-fig .body-labels{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s1);font-size:var(--fs-small)}
 .body-labels li{display:flex;gap:var(--s2);align-items:flex-start}
 .body-labels .body-pin{flex:none}
 .body-card-pic.empty{background:var(--mint);display:grid;place-items:center;aspect-ratio:auto;height:88px;border:1px dashed var(--line)}
@@ -1418,6 +1418,8 @@ button.px-plan-item:hover{border-color:var(--teal)}
 .cs-cmp td:first-child,.cs-cmp th:first-child{padding-right:10px;width:50%}
 .cs-kv tr:last-child th,.cs-kv tr:last-child td,.cs-cmp tr:last-child td{border-bottom:0}
 .cs-list{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:4px;line-height:1.4}
+.cs-list.cs-num{list-style:none;padding-left:0}   /* the lines start with their own numbers, so no bullets */
+.cs-list.cs-num li{padding-left:.95em;text-indent:-.95em}
 .cs-note{margin:8px 0 0;padding:6px 10px;background:var(--amber-soft);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;line-height:1.4}
 .cs-nclex{margin:0;padding:var(--s3) var(--s4);background:var(--mint);border-radius:12px;line-height:1.45}
 .cs-nclex b{color:var(--teal-deep)}
@@ -1652,12 +1654,22 @@ button.px-plan-item:hover{border-color:var(--teal)}
 .nav-toast.on{opacity:1;transform:translate(-50%, 0)}
 @media (prefers-reduced-motion:reduce){.nav-toast{transition:none}}
 
-/* Chips in one row that scrolls sideways (Study › Flashcards courses, Simulate › Patient cases body systems) */
+/* Chips in one row that scrolls sideways (Simulate › Patient cases body systems) */
 .chip-scroll{position:relative;display:flex;gap:var(--s2);overflow-x:auto;margin:0 -16px;padding:var(--s1) var(--s4) var(--s2);scroll-padding-left:16px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .chip-scroll::-webkit-scrollbar{display:none}
 .chip-scroll .chip{flex:none;white-space:nowrap}
-/* Study › Flashcards: the picked course's sub-topics, full names on up to 2 lines */
+/* Study › Flashcards: a grid of course tiles; a tile opens the course's sub-topics, full names on up to 2 lines */
 .fc-section{gap:var(--s3)}
+.course-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+@media (min-width:720px){.course-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.course-tile{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);text-align:left;min-width:0;padding:var(--s4);border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.course-tile:hover{border-color:var(--teal)}
+.course-tile:active{background:var(--mint)}
+.course-tile b{font-family:var(--f-display);font-weight:600;line-height:1.25;overflow-wrap:break-word}
+.course-tile .small{margin-top:auto}
+@media (max-width:359px){.course-tile{padding:var(--s3)}.course-tile b{font-size:var(--fs-small)}}
+.course-ring{flex:none;width:60px;height:60px}
+.course-ring .bubble-ic{font-size:var(--fs-small);font-weight:700;color:var(--teal-deep)}
 .fc-group{gap:var(--s3)}
 .fc-group h3{margin:0}
 .topic-row{gap:var(--s3);padding:var(--s3) var(--s4);min-height:64px}

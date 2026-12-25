@@ -170,7 +170,7 @@ function csBox(b){
   if (b.cols) body = '<table class="cs-cmp"><thead><tr><th>' + csEsc(b.cols[0]) + '</th><th>' + csEsc(b.cols[1]) + '</th></tr></thead><tbody>' +
     b.rows.map(function(r){ return '<tr><td>' + csEsc(r[0]) + '</td><td>' + csEsc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
   else if (b.rows) body = '<table class="cs-kv"><tbody>' + b.rows.map(function(r){ return '<tr><th scope="row">' + csEsc(r[0]) + '</th><td>' + csEsc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
-  else body = '<ul class="cs-list">' + (b.list || []).map(function(t){ return '<li>' + csEsc(t) + '</li>'; }).join('') + '</ul>';
+  else body = '<ul class="cs-list' + ((b.list || []).every(function(t){ return /^\d+\. /.test(t); }) ? ' cs-num' : '') + '">' + (b.list || []).map(function(t){ return '<li>' + csEsc(t) + '</li>'; }).join('') + '</ul>';
   return '<section class="cs-box' + (b.wide ? ' wide' : '') + '"><h2>' + csEsc(b.h) + '</h2>' + body + (b.note ? '<p class="cs-note">' + csEsc(b.note) + '</p>' : '') + '</section>';
 }
 /* the visual parts (js/cheat-visuals.js): a Key takeaway under the title, and See it (a diagram and a table) after the boxes */

@@ -5,7 +5,8 @@
  *
  * The drawing helpers, colors (light and dark) and the gentle draw-in animation are the cheat sheets' own (js/cheat-visuals.js,
  * css/cheat-visuals.css); the animation never runs with Reduce Motion, and the finished picture always makes sense on its own.
- * Nothing is drawn until a picture is needed: TopicFig makes the SVG when it appears on the screen. No image files, so it works offline. */
+ * Nothing is drawn until a picture is needed: TopicFig makes the SVG when it appears on the screen. No image files, so it works offline.
+ * kind 'photo' (RAAS, fetal circulation) is the exception: a picture from images/cards/ with numbered labels, like the Body Map diagrams. */
 "use strict";
 
 var TOPIC_FIGS = RNJOY.TOPIC_FIGS || [];
@@ -233,13 +234,25 @@ CSV_DRAW.clot = function(f){
 
 
 /* ---------- on the screen ---------- */
+/* A diagram with its numbers and their names, both written by the app (never inside the picture). Used here and on the Body Map cards (js/body-map.js).
+ * labels: [x, y (% of the picture), text], plus the x, y a pointer line goes to when the number would cover the part. */
+function LabeledPic(props){
+  return e('figure', {className:'body-card-fig'},
+    props.h ? e('figcaption', null, props.h) : null,
+    e('div', {className:'body-card-pic'},
+      e('img', {src:props.pic, alt:props.alt, width:1200, height:900, decoding:'async'}),
+      e('svg', {className:'body-lines', viewBox:'0 0 100 100', preserveAspectRatio:'none', 'aria-hidden':'true', focusable:'false'}, props.labels.filter(function(l){ return l.length > 3; }).map(function(l, i){ return e('line', {key:i, x1:l[0], y1:l[1], x2:l[3], y2:l[4]}); })),
+      props.labels.map(function(l, i){ return e('span', {key:i, className:'body-pin', 'aria-hidden':'true', style:{left:l[0] + '%', top:l[1] + '%'}}, i + 1); })),
+    props.note ? e('p', {className:'small body-pic-note'}, props.note) : null,
+    e('ol', {className:'body-labels'}, props.labels.map(function(l, i){ return e('li', {key:i}, e('span', {className:'body-pin', 'aria-hidden':'true'}, i + 1), e('span', null, l[2])); })));
+}
 function topicFigHTML(f){ return cheatVisFig(f.fig); }
 /* kind: 'q' (question, after answering), 'c' (flashcard, on its back), 'e' (Explain It topic), 's' (cheat sheet).
  * small: in a list of many reviewed questions, the takeaway shows and the picture opens with a tap. noTake: the page says it already. */
 function TopicFig(props){
   var f = topicFigFor(props.kind, props.id), ref = useRef(null);
   var os = useState(!props.small); var open = os[0], setOpen = os[1];
-  var html = useMemo(function(){ return f && open ? topicFigHTML(f) : ''; }, [f, open]);
+  var html = useMemo(function(){ return f && open && f.fig.kind !== 'photo' ? topicFigHTML(f) : ''; }, [f, open]);
   /* the gentle draw-in, when the picture scrolls into view. Some in-app browsers never report that, so after a moment it shows anyway */
   useEffect(function(){
     if (!html || !ref.current) return;
@@ -250,6 +263,7 @@ function TopicFig(props){
   if (!f) return null;
   return e('div', {className:'topic-fig' + (props.small ? ' small' : ''), ref:ref, role:'note'},
     props.noTake ? null : e('p', {className:'tf-take'}, e('b', null, 'Key takeaway: '), f.take),
-    open ? e('div', {className:'tf-pic', dangerouslySetInnerHTML:{__html:html}})
+    open && f.fig.kind === 'photo' ? e(LabeledPic, f.fig)
+      : open ? e('div', {className:'tf-pic', dangerouslySetInnerHTML:{__html:html}})
       : e('button', {type:'button', className:'link-btn', onClick:function(){ setOpen(true); }}, 'See the picture: ' + f.fig.h));
 }

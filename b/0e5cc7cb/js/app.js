@@ -58,6 +58,7 @@ function App(){
   var pxv = useState({view:'home'}); var pxView = pxv[0], setPxView = pxv[1];   /* RNJoy Practice NCLEX: which screen inside it */
   var crs = useState({n:null, back:'simulate', run:0}); var crashStart = crs[0], setCrashStart = crs[1];
   var trv = useState({id:null, back:'learn', sub:null, listed:false, run:0}); var trackView = trv[0], setTrackView = trv[1];   /* Topic Tracks: the open track, what's open inside it, and where the list goes back to */   /* Your Patient Is Crashing: the patient from a #crash-N link, and where Back goes */
+  var sta = useState(null); var studyAt = sta[0], setStudyAt = sta[1];   /* Study: the course opened from the grid of tiles; null = the grid */
   var unv = useState({id:null, sub:null, run:0}); var unitView = unv[0], setUnitView = unv[1];   /* Foundations · Study by unit: the open unit and what's open inside it */
   var csv = useState({open:null, back:'learn'}); var cheatView = csv[0], setCheatView = csv[1];   /* Cheat Sheets: the open sheet */
   useEffect(function(){ var id = typeof cheatBackId === 'function' ? cheatBackId() : null; if (!id) return;   /* back from the print page (cheat.html) */
@@ -653,7 +654,7 @@ function App(){
   var openProgram = function(){ setProgView({view:'home', run:0}); go('program'); };
   var openCareer = function(){ setCareerView({view:'home'}); go('career'); };
   var QUIZ_BACK = {pile:'piles', sheet:'cheats', mytopics:'mytopics', body:'bodymap', program:'program', favorites:'favorites', search:'home', custom:'builder', readiness:'readiness', track:'tracks', unit:'units', prep:'prep', coach:'coach', coachq:'coach', studyplan:'studyplan', h2t:'h2t', teas:'teas', strategy:'strategies', dive:'dives', eli5:'eli5', area:'scores', pxcat:'pxexam', pxmiss:'pxexam'};
-  if (screen === 'learn') body = e(StudyHome, {data:data, go:go, openDives:function(){ openDives('learn'); }, openEli5:function(){ openEli5('learn'); }, openTracks:function(id){ openTracks('learn', id); }, openTips:function(){ setTipsView({course:null, open:null, back:'learn'}); go('tips'); }, openCheats:function(){ setCheatView({open:null, back:'learn'}); go('cheats'); }, openSurvival:function(){ setGuideView({open:null, back:'learn'}); go('survival'); }, openLessons:function(){ openLessons('learn'); }, openH2t:function(){ setH2tView({mode:'guide', ticks:h2tView.ticks}); go('h2t'); }, startCards:startCards, openProgram:openProgram, openCourse:function(id){ setCourse(id); go('course'); }, startReview:function(){ startReview('learn'); }, openTeas:function(){ openTeas('learn'); }, onRescue:function(){ go('rescue'); }});
+  if (screen === 'learn') body = e(StudyHome, {data:data, go:go, courseId:studyAt, setCourseId:setStudyAt, openDives:function(){ openDives('learn'); }, openEli5:function(){ openEli5('learn'); }, openTracks:function(id){ openTracks('learn', id); }, openTips:function(){ setTipsView({course:null, open:null, back:'learn'}); go('tips'); }, openCheats:function(){ setCheatView({open:null, back:'learn'}); go('cheats'); }, openSurvival:function(){ setGuideView({open:null, back:'learn'}); go('survival'); }, openLessons:function(){ openLessons('learn'); }, openH2t:function(){ setH2tView({mode:'guide', ticks:h2tView.ticks}); go('h2t'); }, startCards:startCards, openProgram:openProgram, openCourse:function(id){ setCourse(id); go('course'); }, startReview:function(){ startReview('learn'); }, openTeas:function(){ openTeas('learn'); }, onRescue:function(){ go('rescue'); }});
   else if (screen === 'strategies') body = e(StrategyGuide, {data:data, go:go, startQuiz:startQuiz});
   else if (screen === 'course') body = e(LearnHome, {data:data, go:go, startCards:startCards, course:course, setCourse:setCourse, openUnit:openUnit});
   else if (screen === 'units') body = e(UnitsScreen, {data:data, go:go, view:unitView, setView:setUnitView, startQuiz:startQuiz, startCards:function(id){ startCards(id, 'units'); },
@@ -784,7 +785,7 @@ function App(){
     ['prepView', prepView, setPrepView, function(v){ return v.view; }], ['readyRun', readyRun, setReadyRun, 'ref'], ['readyResult', readyResult, setReadyResult, 'ref'],
     ['readyBack', readyBack, setReadyBack], ['ngnOpen', ngnOpen, setNgnOpen], ['diveView', diveView, setDiveView], ['doseView', doseView, setDoseView],
     ['eli5View', eli5View, setEli5View], ['lessonView', lessonView, setLessonView], ['arcadeStart', arcadeStart, setArcadeStart], ['pxView', pxView, setPxView],
-    ['crashStart', crashStart, setCrashStart], ['trackView', trackView, setTrackView], ['unitView', unitView, setUnitView], ['cheatView', cheatView, setCheatView],
+    ['crashStart', crashStart, setCrashStart], ['trackView', trackView, setTrackView], ['unitView', unitView, setUnitView], ['studyAt', studyAt, setStudyAt], ['cheatView', cheatView, setCheatView],
     ['guideView', guideView, setGuideView], ['tipsView', tipsView, setTipsView, function(v){ return {open:v.open, back:v.back}; }], ['prioView', prioView, setPrioView], ['thinkView', thinkView, setThinkView],
     ['reviewRun', reviewRun, setReviewRun, 'ref'], ['locked', locked, setLocked, 'ref'], ['accountStart', accountStart, setAccountStart]];
   var navSnap = {}, navKey = {};
@@ -820,7 +821,7 @@ function App(){
     e('nav', {className:'nav', 'aria-label':'Main'},
       e(Brand, {className:'nav-brand'}),
       e('div', {className:'nav-in'}, nav.map(function(n){
-        return e('button', {key:n[0], 'data-tab':n[0], className:tab === n[0] ? 'on' : '', 'aria-current':tab === n[0] ? 'page' : null, onClick:function(){ testCtx.ask(function(){ setNavTap(function(x){ return x + 1; }); go(n[0]); }); }},
+        return e('button', {key:n[0], 'data-tab':n[0], className:tab === n[0] ? 'on' : '', 'aria-current':tab === n[0] ? 'page' : null, onClick:function(){ testCtx.ask(function(){ setNavTap(function(x){ return x + 1; }); setStudyAt(null); go(n[0]); }); }},
           e(NavIcon, {name:n[0]}), e('span', {className:'nav-label'}, n[1]));
       })))))))));
 }
@@ -831,7 +832,7 @@ var THINK_LEAVE = {title:'Leave this set?', text:'Questions you’ve locked in a
 var RETEST_LEAVE = {title:'Leave this retest?', text:'Cases you’ve locked in are saved. You can start another retest later.'};
 var READY_LEAVE = {title:'Leave this quiz?', text:'Your Readiness Check answers so far won’t be saved.'};
 /* Back navigation: the screens each App value belongs to. Elsewhere it's left over from before and doesn't count. */
-var NAV_ON = {deck:['flash'], flashBack:['flash'], course:['course', 'units', 'progress'], session:['quiz', 'results'], result:['results'], opened:['item'],
+var NAV_ON = {studyAt:['learn'], deck:['flash'], flashBack:['flash'], course:['course', 'units', 'progress'], session:['quiz', 'results'], result:['results'], opened:['item'],
   careerView:['career'], exitView:['exit'], progView:['program'], h2tView:['h2t'], careView:['careplans'], teasView:['teas'], teasBack:['teas', 'teasflash'],
   teasDeck:['teasflash'], planBack:['studyplan'], prepView:['prep'], readyRun:['readycheck'], readyResult:['readyresults'], readyBack:['readiness', 'readycheck', 'readyresults'],
   ngnOpen:['ngn'], diveView:['dives'], doseView:['dosemath'], eli5View:['eli5'], lessonView:['lessons'], arcadeStart:['arcade'], pxView:['pxexam'], crashStart:['crash'],
