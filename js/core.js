@@ -201,7 +201,7 @@ function applyReset(d, r){
     var cardIn = {}, qIn = {};
     (RNJOY.CARDS || []).forEach(function(c){ if (tp[c.deck]) cardIn[c.id] = 1; });
     (RNJOY.QUESTIONS || []).forEach(function(q){ if (tp[q.topic]) qIn[q.id] = 1; });
-    (RNJOY.EXIT_EXAMS || []).forEach(function(x){ x.items.forEach(function(it){ if (tp[it.topic]) qIn[it.id] = 1; }); });
+    (RNJOY.EXIT_EXAMS || []).forEach(function(x){ (x.items || []).forEach(function(it){ if (tp[it.topic]) qIn[it.id] = 1; }); });   /* no items without Premium: the app has only the exam's name */
     var lc = d.lastCards && d.lastCards.id;
     return Object.assign({}, d, {
       lastCards:lc && (lc === 'course:' + co.id || tp[lc]) ? null : d.lastCards || null,
