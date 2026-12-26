@@ -249,11 +249,12 @@ function LabeledPic(props){
 }
 function topicFigHTML(f){ return cheatVisFig(f.fig); }
 /* kind: 'q' (question, after answering), 'c' (flashcard, on its back), 'e' (Explain It topic), 's' (cheat sheet).
- * small: in a list of many reviewed questions, the takeaway shows and the picture opens with a tap. noTake: the page says it already. */
+ * small: in a list of many reviewed questions, the takeaway shows and the picture opens with a tap. noTake: the page says it already.
+ * fig: an Explain It topic's own picture (t.fig, data/eli5-figs.js, drawn by js/eli5-figs.js); it has no takeaway, because the page opens with the big idea. */
 function TopicFig(props){
-  var f = topicFigFor(props.kind, props.id), ref = useRef(null);
+  var f = props.fig ? {fig:props.fig} : topicFigFor(props.kind, props.id), ref = useRef(null);
   var os = useState(!props.small); var open = os[0], setOpen = os[1];
-  var html = useMemo(function(){ return f && open && f.fig.kind !== 'photo' ? topicFigHTML(f) : ''; }, [f, open]);
+  var html = useMemo(function(){ return f && open && f.fig.kind !== 'photo' ? topicFigHTML(f) : ''; }, [props.fig || f, open]);
   /* the gentle draw-in, when the picture scrolls into view. Some in-app browsers never report that, so after a moment it shows anyway */
   useEffect(function(){
     if (!html || !ref.current) return;
@@ -263,7 +264,7 @@ function TopicFig(props){
   }, [html]);
   if (!f) return null;
   return e('div', {className:'topic-fig' + (props.small ? ' small' : ''), ref:ref, role:'note'},
-    props.noTake ? null : e('p', {className:'tf-take'}, e('b', null, 'Key takeaway: '), f.take),
+    props.noTake || !f.take ? null : e('p', {className:'tf-take'}, e('b', null, 'Key takeaway: '), f.take),
     open && f.fig.kind === 'photo' ? e(LabeledPic, f.fig)
       : open ? e('div', {className:'tf-pic', dangerouslySetInnerHTML:{__html:html}})
       : e('button', {type:'button', className:'link-btn', onClick:function(){ setOpen(true); }}, 'See the picture: ' + f.fig.h));

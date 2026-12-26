@@ -184,7 +184,7 @@ function Eli5Topic(props){
       e('h2', null, full ? 'What’s happening' : 'The simple version'),
       t.simple.map(function(p, i){ return e('p', Object.assign({key:i}, mark('s' + i)), p); }),
       t.breaks ? e('div', {className:'eli5-break' + (reader.pid === 'breaks' ? ' e5-reading' : ''), 'data-e5':'breaks'}, e('p', null, e('b', null, 'Where the comparison breaks down: '), t.breaks)) : null),
-    e(TopicFig, {kind:'e', id:t.id}),
+    e(TopicFig, {kind:'e', id:t.id, fig:t.fig}),   /* its own picture (data/eli5-figs.js), or the big topic's (data/topic-figs.js) */
     full ? e('section', {className:'panel stack'},
       e('h2', null, 'What you’ll see'),
       e('ul', {className:'eli5-points'}, t.see.map(function(p, i){ return e('li', Object.assign({key:i}, mark('see' + i)), p); }))) : null,

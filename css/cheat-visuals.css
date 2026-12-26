@@ -146,3 +146,32 @@
 .topic-fig .csv-svg .csv-ln.csv-pipe,.topic-fig .csv-svg .csv-pipewide,.topic-fig .csv-svg .csv-ln.tf-hose{stroke:var(--v-teal);stroke-opacity:.35}
 .topic-fig .csv-svg .csv-ln.tf-hose.tf-dry{stroke:var(--v-muted);stroke-opacity:.22}
 .csv-svg .csv-ln.tf-thickwall{stroke-width:7;stroke-linecap:butt}
+/* ---------- Explain It Like I'm 5 pictures (js/eli5-figs.js): flat, big filled shapes. Teal = normal, amber = the problem ---------- */
+.csv-svg .e5p-bg{fill:var(--v-mint)}
+.csv-svg .e5p-hotbg{fill:var(--v-amber-soft)}
+.csv-svg .e5p-cell{fill:var(--v-surface);stroke:var(--v-deep);stroke-width:3}
+.csv-svg .e5p-core{fill:var(--v-teal);opacity:.55}
+.csv-svg .e5p-ring{fill:none;stroke:var(--v-ink);stroke-width:1.8;stroke-dasharray:4 4}
+.csv-svg .e5p-water{fill:var(--v-teal)}
+.csv-svg .e5p-salt{fill:var(--v-amber)}
+.csv-svg .e5p-bag{fill:var(--v-surface);stroke:var(--v-deep);stroke-width:3}
+.csv-svg .e5p-bag.hot{fill:#E9B451;fill-opacity:.6;stroke:var(--v-amber)}
+.csv-svg .e5p-heart{fill:var(--v-teal)}
+.csv-svg .e5p-lead{fill:none;stroke:var(--v-ink);stroke-width:1.6}
+.csv-svg .e5p-sac{fill:var(--v-surface);stroke:var(--v-deep);stroke-width:3;stroke-linejoin:round}
+.csv-svg .e5p-pus{fill:#E9B451}
+.csv-svg .e5p-onpus{fill:#0C2B2C;font-weight:700}
+.csv-svg .e5p-vessel{fill:none;stroke:#0E7470;stroke-width:30}   /* the blood is the same dark teal in both modes, so the pale oxygen shows */
+.csv-svg .e5p-onblood{fill:#FFFFFF;font-weight:700}
+.csv-svg .e5p-flow{fill:none;stroke:#FFFFFF;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.csv-svg .e5p-oxy{fill:#A6EADB;stroke:#0E3B37;stroke-width:1.8}
+.csv-svg .e5p-oxyarrow{fill:var(--v-teal)}
+.csv-svg .e5p-urine{fill:#E9B451}
+.csv-svg .e5p-kidney{fill:var(--v-teal)}
+.csv-svg .e5p-lumen{fill:var(--v-surface)}
+.csv-svg .e5p-tube{fill:none;stroke:var(--v-deep);stroke-width:2.6;stroke-linejoin:round}
+.csv-svg .e5p-stone{fill:var(--v-amber);stroke:var(--v-surface);stroke-width:2;stroke-linejoin:round}
+.csv-svg .e5p-lock{fill:var(--v-teal)}
+.csv-svg .e5p-slot{fill:var(--v-surface)}
+.csv-svg .e5p-key1{fill:var(--v-amber)}
+.csv-svg .e5p-key2{fill:var(--v-deep)}
