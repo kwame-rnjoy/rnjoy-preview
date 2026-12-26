@@ -294,8 +294,10 @@ function App(){
   /* Priority Trainer (js/priority.js) */
   function onPrioDone(x, ok){ setData(function(d){ return bumpStreak(prioRecord(d, x, ok), 1); }); }
   /* Think it through (js/think.js): a set left partway picks up at the next question not answered yet. A finished set opens its list instead (ThinkSet), where one question at a time can be played again. */
+  function openThinkLock(n){ setThinkView({mode:'locked', set:n, run:Date.now()}); setScreen('think'); }   /* a Premium case, without Premium (ThinkLocked) */
   function startThink(n){
     var set = thinkSets().filter(function(s){ return s.n === n; })[0]; if (!set) return;
+    if (set.locked) { openThinkLock(n); return; }
     var ids = thinkSpot(set, data).left; if (!ids.length) { setThinkView({mode:'set', set:n}); setScreen('think'); return; }
     if (!questionsLeftToday()) { showLocked('questions', 'think', 'That’s today’s ' + FREE.questionsPerDay + ' free questions', 'Come back tomorrow for ' + FREE.questionsPerDay + ' more, or upgrade for unlimited practice.'); return; }
     setThinkView({mode:'run', set:n, ids:ids, offset:set.ids.length - ids.length, total:set.ids.length, run:Date.now()}); setScreen('thinkrun');
@@ -303,6 +305,7 @@ function App(){
   /* a replay is only practice: nothing is counted (scores, piles, streak, today's free questions), only the newest replay is kept for the set's list. back = the view to return to (My week); otherwise the set's list */
   function replayThink(n, id, back){
     var set = thinkSets().filter(function(s){ return n ? s.n === n : s.ids.indexOf(id) !== -1; })[0]; if (!set) return;
+    if (!thinkFree(id)) { openThinkLock(set.n); return; }
     setThinkView({mode:'replay', set:set.n, ids:[id], offset:set.ids.indexOf(id), total:set.ids.length, ret:back || null, run:Date.now()}); setScreen('thinkrun');
   }
   /* Retests (js/think-coach.js): one case for a skill, or up to 4 for a Study Plan task. ret = where Back goes afterwards. */
@@ -670,6 +673,7 @@ function App(){
       onExit:function(){ go(reviewRun.from); }, onGot:onGot, onReview:onReview, onRate:onRate, srs:data.srs});
   }
   else if (screen === 'practise') body = e(PractiseHome, {openThink:function(){ setThinkView({mode:'home', set:null}); go('think'); }, openPiles:function(){ openPiles('practise'); }, data:data, go:go, openDoseLessons:function(){ setDoseView(function(v){ return {id:null, run:v.run}; }); go('dosemath'); }, openExit:openExit, openReadiness:function(){ openReadiness('practise'); }, openTeas:function(){ openTeas('practise'); }, openPriority:function(){ setPrioView({set:null, id:null, run:prioView.run}); go('priority'); }});
+  else if ((screen === 'think' || screen === 'thinkrun') && thinkShut(screen, thinkView)) body = e(ThinkLocked, {key:'think-locked-' + thinkView.run, run:thinkView.run, unlock:function(){ showLocked('thinkCases', 'think', PREMIUM_FEATURES.thinkCases.name); }, back:function(){ setThinkView({mode:'home', set:null}); go('think'); }});
   else if (screen === 'thinkrun' && thinkView.ids) body = e(ThinkGate, {key:'think-' + thinkView.run, go:go, render:function(){
     var rt = thinkView.mode === 'retest', rp = thinkView.mode === 'replay';
     return e(ThinkRun, {key:'think-' + thinkView.run, list:thinkView.ids.map(function(id){ return THINK.filter(function(x){ return x.id === id; })[0]; }).filter(Boolean), offset:rt ? 0 : thinkView.offset, total:rt ? thinkView.ids.length : thinkView.total,

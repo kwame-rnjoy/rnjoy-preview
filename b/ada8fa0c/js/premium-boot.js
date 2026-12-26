@@ -52,6 +52,7 @@ var RNJOY_PACKS = {protected:true, ready:false, missing:[], error:null, stored:f
       var plan = P.plan[set] || {}, items = bySet[set], v = RNJOY[set];
       function put(x){ return x && x.$p && items[String(x[plan.key])] !== undefined ? items[String(x[plan.key])] : x; }
       if (plan.mode === 'premium') RNJOY[set] = items.$all;
+      else if (plan.mode === 'later') RNJOY[set + '_MORE'] = Object.keys(items).map(function(k){ return items[k]; });   /* its free part is a file loaded when needed (js/think.js) */
       else if (plan.mode === 'split') RNJOY[set] = v.map(put);
       else if (plan.mode === 'splitLists') Object.keys(v).forEach(function(l){ v[l] = v[l].map(put); });
       else if (plan.mode === 'splitMap') Object.keys(items).forEach(function(k){ v[k] = items[k]; });

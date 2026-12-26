@@ -81,13 +81,13 @@ function thinkRetest(d, skill){
   return out;
 }
 /* Cases for retesting a skill, best first: a system not used yet for it, never seen before, from the sets furthest from being played. Then cases last seen
- * 30 or more days ago, oldest first. seen = the student has met it before. */
+ * 30 or more days ago, oldest first. Only cases this student's plan can open (thinkFree in js/plan.js). seen = the student has met it before. */
 function thinkCases(d, skill){
   var st = thinkRetest(d, skill), skip = st.ok.concat(st.from || []), last = {}, old = addDays(today(), -THINK_AGAIN_DAYS);
   (d.thinkLog || []).forEach(function(r){ last[r.q] = Math.max(last[r.q] || 0, r.at); });
   if (st.state === 'check' || st.state === 'cleared' || st.state === 'kept') skip = st.ok.slice(-1);   /* cleared: any system but the last one */
   var newest = (d.thinkLog || []).filter(function(r){ return r.rt === skill; })[0], prev = newest ? thinkSys(newest.q) : '';
-  var can = THINK_IDS.filter(function(id){ return thinkHas(id, skill) && thinkSys(id) !== '-' && skip.indexOf(thinkSys(id)) === -1; });
+  var can = THINK_IDS.filter(function(id){ return thinkFree(id) && thinkHas(id, skill) && thinkSys(id) !== '-' && skip.indexOf(thinkSys(id)) === -1; });
   function ready(id){ return !last[id] || thinkDay(last[id]) <= old; }
   if (can.some(function(id){ return thinkSys(id) !== prev && ready(id); })) can = can.filter(function(id){ return thinkSys(id) !== prev; });   /* not the system of the last retest, while another one has a case ready */
   return can.filter(function(id){ return !last[id]; }).reverse().map(function(id){ return {id:id, seen:false}; })

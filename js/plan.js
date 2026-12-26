@@ -15,6 +15,7 @@ var FREE = {
   readinessChecks:1,    /* one Readiness Check */
   practiceExams:1,      /* one full RNJoy Practice NCLEX exam (an exam in progress counts) */
   crashPatients:3,      /* Your Patient Is Crashing: patients #1–#3, unlimited replays */
+  thinkCases:100,       /* Think it through: the first 100 cases (by their order in data/think-sets.js); every case after them is Premium */
   retestsPerDay:1,      /* Think it through: one retest a day (js/think-coach.js) */
   doseLessons:2         /* Dosage Math, Step by Step: lessons 1–2 */
 };
@@ -60,6 +61,9 @@ function ngnFree(id){ return isPremium() || !!FREE_SETS.ngn[id]; }
 function cheatFree(id){ return isPremium() || !!FREE_SETS.cheat[id]; }
 function arcadeLevelFree(n){ return isPremium() || n <= FREE.arcadeLevels; }
 function doseLessonFree(n){ return isPremium() || n <= FREE.doseLessons; }
+/* Think it through: free by its place in the set list, so a new case (added at the end) is Premium unless FREE.thinkCases changes. An id that isn't in the list is never free. */
+var THINK_PLACE = {}; (RNJOY.THINK_SETS || []).reduce(function(a, s){ return a.concat(s); }, []).forEach(function(id, i){ THINK_PLACE[id] = i; });
+function thinkFree(id){ return isPremium() || THINK_PLACE[id] < FREE.thinkCases; }
 function crashFree(n){ return isPremium() || n <= FREE.crashPatients; }
 function readinessLeft(d){ return isPremium() ? Infinity : Math.max(0, FREE.readinessChecks - ((d && d.readiness) || []).length); }
 /* The questions this student's plan can use: every question with Premium, the free ones otherwise. The free Practice NCLEX
@@ -123,6 +127,7 @@ var PREMIUM_FEATURES = {
   crashAll:{name:'Every crashing patient', what:'All 175 patients, not just #1–#3.'},
   pxMore:{name:'More RNJoy Practice NCLEX exams', what:'Take as many adaptive practice exams as you like, with questions you haven’t seen first each time.'},
   readinessMore:{name:'More Readiness Checks', what:'Take the check again as often as you like, and rebuild your study plan.'},
+  thinkCases:{name:'Every Think it through case', what:'All the cases, not just the first ' + FREE.thinkCases + ', plus unlimited practice questions and every other tool.'},
   thinkRetests:{name:'Retests any time', what:'Retest a thinking skill as often as you like, with cases from different body systems. The Free plan has one retest a day.'},
   thinkProfile:{name:'My thinking profile', what:'Your 6 thinking skills, with the ones that are strong and the one to work on next.'},
   thinkWeek:{name:'My week', what:'What was behind your misses each week, judgment or facts, and what to do next.'},

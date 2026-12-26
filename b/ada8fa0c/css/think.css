@@ -84,6 +84,9 @@
 .ti-art .s.h{fill:var(--amber-soft);stroke:var(--amber)}
 .ti-dot.skip{background:var(--bg);color:var(--muted)}
 .ti-skip{align-self:center;margin:-6px 0 -10px;min-height:44px}
+/* a Premium set in the list, and the small link under the lock screen's button */
+.ti-prem{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;letter-spacing:0}.ti-prem .lock-ic{color:inherit;vertical-align:0}.ti-prem > span{display:inline-flex}
+.ti-lock-back{align-self:center;min-height:44px}
 /* patient card: Safer is always on the left and Worse on the right */
 .ti-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);padding:4px;border-radius:14px}
 .ti-seg button{min-height:44px;border:0;border-radius:11px;background:none;font-family:var(--f-display);font-weight:600;color:var(--muted);padding:4px 6px}

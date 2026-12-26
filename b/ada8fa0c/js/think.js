@@ -37,7 +37,9 @@ function ThinkPic(props){ var u = 'images/think/' + props.name; return e('pictur
 function ThinkRuleIcon(props){ var r = THINK_RULES[props.rule]; return r.pic ? e(ThinkPic, {name:r.pic}) : e(Icon3, {name:r.icon3}); }
 
 /* ---------- content joined to the question bank ---------- */
-/* The set lists (data/think-sets.js) come with the app. The content (data/think.js) is loaded when a student opens Think it through. */
+/* The set lists (data/think-sets.js) come with the app. The content (data/think.js) is loaded when a student opens Think it through.
+ * The first FREE.thinkCases cases are free, the rest are Premium (thinkFree in js/plan.js). On the published site data/think.js holds only the free
+ * ones; the Premium ones come with the Premium packs, as RNJOY.THINK_MORE (js/premium-boot.js), so a free account never has them on its device. */
 var THINK = [], THINK_IDS = (RNJOY.THINK_SETS || []).reduce(function(a, s){ return a.concat(s); }, []).filter(function(id){ return Q_BY_THINK(id); });
 var thinkLoading = null;
 function thinkLoad(){
@@ -49,7 +51,7 @@ function thinkLoad(){
     s.onload = function(){ clearTimeout(slow); if (RNJOY.THINK) { ok(); thinkKeep(s.src); } else no(new Error('empty')); };
     s.onerror = function(){ clearTimeout(slow); s.remove(); no(new Error('not loaded')); };
     document.head.appendChild(s);
-  }).then(function(){ THINK = RNJOY.THINK.filter(function(x){ return Q_BY_THINK(x.id); }); }, function(err){ thinkLoading = null; throw err; });
+  }).then(function(){ THINK = RNJOY.THINK.concat(RNJOY.THINK_MORE || []).filter(function(x){ return Q_BY_THINK(x.id); }); }, function(err){ thinkLoading = null; throw err; });
   return thinkLoading;
 }
 /* Keeps a copy with the app's saved files, so Think it through opens offline from now on (sw.js carries it over to the next version). */
@@ -80,7 +82,7 @@ function thinkParts(x){
   return {segs:segs, ask:ask};
 }
 function thinkCap(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
-function thinkSets(){ return (RNJOY.THINK_SETS || []).map(function(ids, i){ return {n:i + 1, ids:ids.filter(function(id){ return Q_BY_THINK(id); })}; }).filter(function(s){ return s.ids.length; }); }
+function thinkSets(){ return (RNJOY.THINK_SETS || []).map(function(ids, i){ return {n:i + 1, ids:ids.filter(function(id){ return Q_BY_THINK(id); }), locked:ids.some(function(id){ return !thinkFree(id); })}; }).filter(function(s){ return s.ids.length; }); }
 
 /* ---------- saved records: {id, q, t (topic), at, c (clues tapped), r (rule), f (first choice), p (final choice), s (how sure 0-2), o (crossed out)} ----------
  * rp:1 = a replay (one question of a finished set, played again from the set's list). Only the newest replay of a question is kept (and the newest retest of it, for each skill), it is shown in that
@@ -110,14 +112,14 @@ function thinkSpot(set, d){
   var own = done.filter(function(id){ return !latest[id].rt; });
   return {done:done, left:set.ids.filter(function(id){ return !latest[id]; }), mid:own.length > 0 && done.length < set.ids.length, at:Math.max.apply(null, [0].concat(own.map(function(id){ return latest[id].at; })))};
 }
-/* the set to offer next: the one left partway most recently, then one not started; null when every set is done */
+/* the set to offer next: the one left partway most recently, then one not started; null when every set this plan can open is done */
 function thinkNextSet(d){
-  var sets = thinkSets().map(function(s){ return {n:s.n, ids:s.ids, spot:thinkSpot(s, d)}; });
+  var sets = thinkSets().filter(function(s){ return !s.locked; }).map(function(s){ return {n:s.n, ids:s.ids, spot:thinkSpot(s, d)}; });
   return sets.filter(function(s){ return s.spot.mid; }).sort(function(a, b){ return b.spot.at - a.spot.at; })[0] || sets.filter(function(s){ return s.spot.left.length; })[0] || null;
 }
 function ThinkHubCard(props){
-  var done = thinkLatest(props.data), n = THINK_IDS.filter(function(id){ return done[id]; }).length, next = thinkNextSet(props.data), mid = next && next.spot.mid;
-  return e(HubCard, {big:true, pic:e(ThinkPic, {name:'pyramid'}), tag:'New', title:'Think it through', sub:mid ? 'Pick up where you left off: set ' + next.n + ', question ' + (next.spot.done.length + 1) + ' of ' + next.ids.length + '.' : 'Learn how to think in “what first” questions, one step at a time.' + (n ? ' ' + n + ' of ' + THINK_IDS.length + ' done.' : ' 5 questions a set.'), onClick:props.onClick});
+  var done = thinkLatest(props.data), open = THINK_IDS.filter(thinkFree), n = open.filter(function(id){ return done[id]; }).length, next = thinkNextSet(props.data), mid = next && next.spot.mid;
+  return e(HubCard, {big:true, pic:e(ThinkPic, {name:'pyramid'}), tag:'New', title:'Think it through', sub:mid ? 'Pick up where you left off: set ' + next.n + ', question ' + (next.spot.done.length + 1) + ' of ' + next.ids.length + '.' : 'Learn how to think in “what first” questions, one step at a time.' + (n ? ' ' + n + ' of ' + open.length + ' done.' : ' 5 questions a set.'), onClick:props.onClick});
 }
 
 /* ---------- start screen, and the end of a set ---------- */
@@ -151,7 +153,7 @@ function ThinkHome(props){
         row('strategies', 'Choose, then lock it in', 'Cross out what’s unsafe and say how sure you are.'),
         row('eli5', 'See the thinking', 'A map and a patient card show why it matters.'))),
     next ? e('button', {className:'btn btn-primary btn-block', onClick:function(){ props.start(next.n); }}, next.spot.mid ? 'Keep going with set ' + next.n : 'Start set ' + next.n) :
-      e('p', {className:'panel'}, 'You’ve finished every set. Open any set to play a question again.'),
+      e('p', {className:'panel'}, (sets.some(function(s){ return s.locked; }) ? 'You’ve finished every free set.' : 'You’ve finished every set.') + ' Open any set to play a question again.'),
     e('p', {className:'muted'}, 'There’s no timer. You can skip to the choices any time.'),
     e(ThinkPatternCard, {data:props.data, retest:props.retest}),
     e('div', {className:'hub-list'},
@@ -160,11 +162,29 @@ function ThinkHome(props){
     e('h2', null, 'Sets'),
     e('div', {className:'list'}, sets.map(function(s){
       var n = thinkSpot(s, props.data).done.length, ok = s.ids.filter(function(id){ return done[id] && done[id].p === 0; }).length;
+      if (s.locked) return e('button', {key:s.n, className:'li', onClick:function(){ props.start(s.n); }},   /* Premium: opens the lock screen (startThink in js/app.js) */
+        e('span', {className:'grow'}, e('b', null, 'Set ' + s.n), e('span', {className:'small muted'}, n ? n + ' of ' + s.ids.length + ' done' : s.ids.length + (s.ids.length === 1 ? ' question' : ' questions'))),
+        e('span', {className:'pill ti-prem'}, e('span', {'aria-hidden':'true'}, e(LockIcon)), 'Premium'), e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
       return e('button', {key:s.n, className:'li', onClick:function(){ if (n === s.ids.length) props.setView({mode:'set', set:s.n}); else props.start(s.n); }},
         e('span', {className:'grow'}, e('b', null, 'Set ' + s.n), e('span', {className:'small muted'}, n === 0 ? s.ids.length + ' questions' : n < s.ids.length ? n + ' of ' + s.ids.length + ' done. Tap to keep going.' : 'Done. ' + ok + ' of ' + s.ids.length + ' right. Tap to see the questions.')),
         e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
     })),
     e('p', {className:'note'}, 'All clients are fictional. For study purposes only.'));
+}
+/* ---------- a Premium case, for someone without Premium ----------
+ * Every way in ends here: the list, a replay, a saved step (Back) and a retest (js/app.js checks thinkShut before it shows a case). */
+function thinkShut(screen, v){
+  if (v.mode === 'locked' || v.mode === 'set') return thinkSets().some(function(s){ return s.n === v.set && s.locked; });
+  return screen === 'thinkrun' && !!v.ids && v.ids.some(function(id){ return !thinkFree(id); });
+}
+var thinkLockSeen = {};   /* counted once each time it is opened, not again when Back returns to it from the plans */
+function ThinkLocked(props){
+  var wait = typeof PremiumPacks !== 'undefined' && PremiumPacks.waiting();   /* a Premium account whose content is still downloading */
+  useEffect(function(){ if (wait || thinkLockSeen[props.run]) return; thinkLockSeen[props.run] = 1; countWhere('think_lock_shown'); }, []);
+  return e(React.Fragment, null,
+    e('div', {className:'stack page-top ti-band', style:{gap:'8px', paddingTop:'36px'}}, e('span', {className:'eyebrow'}, 'Think it through'), e('h1', null, wait ? 'Almost ready' : 'This case is part of Premium')),
+    wait ? e(PremiumPacksNote) : e('button', {className:'btn btn-primary btn-block', onClick:function(){ countWhere('think_unlock_tap'); props.unlock(); }}, 'Unlock all cases'),
+    e('button', {className:'link-btn ti-lock-back', onClick:props.back}, wait ? 'Back to Think it through' : 'Back to free cases'));
 }
 /* A finished set: its questions with how each one went, and a tap plays one again */
 function ThinkSet(props){
