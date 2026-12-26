@@ -94,7 +94,7 @@ function quizLabel(topics){
 /* Daily goal: cards or questions a day (Home and Me › Settings). A streak day counts when the goal is met. */
 var DAILY_GOAL = 10, GOAL_OPTIONS = [5, 10, 20, 30, 50];
 var KEY = 'shiftready.simple.v1';   /* storage key kept from the old name so saved progress is not lost */
-function emptyData(){ return {thinkLog:[], mastered:{}, topicStats:{}, history:[], streakN:0, streakLast:'', simBest:{}, arcadeBest:{}, shiftBest:{}, intlMastered:{}, days:{}, storyBest:{}, storyLast:{}, badges:{}, detectivePerfect:false, arcadeCleared:{}, ngnBest:{}, program:null, favs:{cards:{}, questions:{}, cases:{}}, exitRun:null, exitResults:{}, career:{}, exams:null, readiness:[], studyPlan:null, wrongQs:{}, teas:{mastered:{}, tests:[]}, prepSheets:[], mistakes:[], coachOff:false, theme:'auto', srs:{}, know:{}, srsNew:null, newPerDay:20, stratStats:{}, dosePrac:{}, doseLessons:{}, lessons:{}, reports:[], tracks:{}, semester:null, goal:DAILY_GOAL, goalDay:null, pxRun:null, pxExams:[], pxDone:{}, resets:[], boost:{cycle:0, seen:{}}, qotd:null, prio:{done:{}}, myTopics:null}; }
+function emptyData(){ return {thinkLog:[], mastered:{}, topicStats:{}, history:[], streakN:0, streakLast:'', simBest:{}, arcadeBest:{}, shiftBest:{}, intlMastered:{}, days:{}, storyBest:{}, storyLast:{}, badges:{}, detectivePerfect:false, arcadeCleared:{}, ngnBest:{}, program:null, favs:{cards:{}, questions:{}, cases:{}}, exitRun:null, exitResults:{}, career:{}, exams:null, readiness:[], studyPlan:null, wrongQs:{}, teas:{mastered:{}, tests:[]}, prepSheets:[], mistakes:[], coachOff:false, theme:'auto', srs:{}, know:{}, srsNew:null, newPerDay:20, stratStats:{}, dosePrac:{}, doseLessons:{}, lessons:{}, reports:[], tracks:{}, semester:null, goal:DAILY_GOAL, goalDay:null, pxRun:null, pxExams:[], pxDone:{}, resets:[], boost:{cycle:0, seen:{}}, qotd:null, prio:{done:{}}, myTopics:null, lastCards:null}; }
 function loadData(){
   var s = null;
   try { var raw = localStorage.getItem(KEY); if (raw) s = JSON.parse(raw); } catch (err) {}
@@ -172,6 +172,7 @@ function dataFrom(s){
         if (s.prio && typeof cleanPrio === 'function') d.prio = cleanPrio(s.prio);   /* Priority Trainer: drills tried and got right (js/priority.js) */
         if (typeof cleanThink === 'function' && s.thinkLog) d.thinkLog = cleanThink(s.thinkLog);   /* Think it through: one record per answered question (js/think.js) */
         if (s.myTopics && typeof s.myTopics === 'object' && typeof mtClean === 'function') d.myTopics = mtClean({myTopics:s.myTopics});   /* My exam topics: the list, sets taken, questions used (js/mytopics.js) */
+        if (s.lastCards && typeof s.lastCards.id === 'string' && typeof s.lastCards.at === 'number') d.lastCards = {id:s.lastCards.id, at:s.lastCards.at};   /* Study: the topic opened last */
         if (s.favs && typeof s.favs === 'object') ['cards','questions','cases'].forEach(function(k){ if (s.favs[k] && typeof s.favs[k] === 'object' && !Array.isArray(s.favs[k])) d.favs[k] = s.favs[k]; });
       }
     }
@@ -190,7 +191,7 @@ function cleanResetRec(r){ return !!r && typeof r === 'object' && typeof r.id ==
 function applyReset(d, r){
   d = d || {};
   if (r.kind === 'all') { var keep = {}; RESET_KEEP.forEach(function(k){ if (k in d) keep[k] = d[k]; }); return Object.assign(emptyData(), keep); }
-  if (r.kind === 'cards') return Object.assign({}, d, {mastered:{}, srs:{}, srsNew:null});
+  if (r.kind === 'cards') return Object.assign({}, d, {mastered:{}, srs:{}, srsNew:null, lastCards:null});
   if (r.kind === 'px') return Object.assign({}, d, {pxRun:null, pxExams:[]});
   if (r.kind === 'course') {
     var co = (RNJOY.COURSES || []).filter(function(c){ return c.id === r.course; })[0];
@@ -201,7 +202,9 @@ function applyReset(d, r){
     (RNJOY.CARDS || []).forEach(function(c){ if (tp[c.deck]) cardIn[c.id] = 1; });
     (RNJOY.QUESTIONS || []).forEach(function(q){ if (tp[q.topic]) qIn[q.id] = 1; });
     (RNJOY.EXIT_EXAMS || []).forEach(function(x){ x.items.forEach(function(it){ if (tp[it.topic]) qIn[it.id] = 1; }); });
+    var lc = d.lastCards && d.lastCards.id;
     return Object.assign({}, d, {
+      lastCards:lc && (lc === 'course:' + co.id || tp[lc]) ? null : d.lastCards || null,
       know:without(d.know, function(k){ return qIn[k]; }),
       mastered:without(d.mastered, function(k){ return cardIn[k]; }), srs:without(d.srs, function(k){ return cardIn[k]; }),
       topicStats:without(d.topicStats, function(k){ return tp[k]; }), wrongQs:without(d.wrongQs, function(k){ return qIn[k]; }),

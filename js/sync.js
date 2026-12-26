@@ -90,6 +90,9 @@ var Sync = (function(){
     /* today's goal count: the later day, or the higher count on the same day */
     var ga = isObj(a.goalDay) ? a.goalDay : null, gb = isObj(b.goalDay) ? b.goalDay : null;
     if (ga && gb) out.goalDay = ga.day === gb.day ? {day:ga.day, n:Math.max(ga.n || 0, gb.n || 0)} : (ga.day > gb.day ? ga : gb);
+    /* Study: the topic opened last, on either device */
+    var la = isObj(a.lastCards) ? a.lastCards : null, lb = isObj(b.lastCards) ? b.lastCards : null;
+    if (la && lb) out.lastCards = (lb.at || 0) > (la.at || 0) ? lb : la;
     /* RNJoy Practice NCLEX: past attempts newest first; the exam in progress is never one already finished, and the copy with more answers wins */
     if (Array.isArray(out.pxExams)) out.pxExams = out.pxExams.slice().sort(function(x, y){ return ((y && y.start) || 0) - ((x && x.start) || 0); });
     if (Array.isArray(out.thinkLog)) out.thinkLog = typeof cleanThink === 'function' ? cleanThink(out.thinkLog) : out.thinkLog.slice().sort(function(x, y){ return ((y && y.at) || 0) - ((x && x.at) || 0); });   /* Think it through: newest first, old replays dropped before any first answer */

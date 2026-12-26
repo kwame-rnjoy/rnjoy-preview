@@ -58,7 +58,7 @@ function App(){
   var pxv = useState({view:'home'}); var pxView = pxv[0], setPxView = pxv[1];   /* RNJoy Practice NCLEX: which screen inside it */
   var crs = useState({n:null, back:'simulate', run:0}); var crashStart = crs[0], setCrashStart = crs[1];
   var trv = useState({id:null, back:'learn', sub:null, listed:false, run:0}); var trackView = trv[0], setTrackView = trv[1];   /* Topic Tracks: the open track, what's open inside it, and where the list goes back to */   /* Your Patient Is Crashing: the patient from a #crash-N link, and where Back goes */
-  var sta = useState(null); var studyAt = sta[0], setStudyAt = sta[1];   /* Study: the course opened from the grid of tiles; null = the grid */
+  var sta = useState(null); var studyAt = sta[0], setStudyAt = sta[1];   /* Study: null = the Study tab, 'topics' = the topic list, or the course opened from it */
   var unv = useState({id:null, sub:null, run:0}); var unitView = unv[0], setUnitView = unv[1];   /* Foundations · Study by unit: the open unit and what's open inside it */
   var csv = useState({open:null, back:'learn'}); var cheatView = csv[0], setCheatView = csv[1];   /* Cheat Sheets: the open sheet */
   useEffect(function(){ var id = typeof cheatBackId === 'function' ? cheatBackId() : null; if (!id) return;   /* back from the print page (cheat.html) */
@@ -196,7 +196,9 @@ function App(){
 
   /* Going Home clears the search, except when returning from a search result (keepSearch). */
   function go(s, keepSearch){ if (s === 'home' && !keepSearch) setSearchQ(''); if (s === 'ngn') setNgnOpen(null); setScreen(s); }
-  function startCards(id, from){ if (/^teas-/.test(id)) { setTeasDeck(id.slice(5)); setScreen('teasflash'); return; } setDeck(id); setFlashBack(from || 'learn'); setScreen('flash'); }
+  function startCards(id, from){ if (/^teas-/.test(id)) { setTeasDeck(id.slice(5)); setScreen('teasflash'); return; } setDeck(id); setFlashBack(from || 'learn'); setScreen('flash');
+    /* Study's "Choose a topic" card shows the topic opened last (js/study.js). Not for "Shuffle all" or a topic this plan can't open. */
+    if ((!from || from === 'learn' || from === 'course') && id !== 'all' && CARDS.some(function(c){ return cardFree(c) && (id.indexOf('course:') === 0 ? COURSE[id.slice(7)].topics.indexOf(c.deck) !== -1 : c.deck === id); })) setData(function(d){ return Object.assign({}, d, {lastCards:{id:id, at:Date.now()}}); }); }
   /* opts (Quiz Builder): wrongOnly = only questions the student got wrong before; exam = timed, answers shown at the end */
   function startQuiz(kind, topics, customLabel, count, opts){
     var qs, label;

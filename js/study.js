@@ -1,4 +1,4 @@
-/* RNJoy Prep: Study tab: a grid of course tiles; a tile opens that course's sub-topics. Plus study tools. */
+/* RNJoy Prep: Study tab: one "Choose a topic" card that opens the topic list, then a topic's sub-topics. Plus study tools. */
 "use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); }, 2000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 
 /* ================= STUDY ================= */
@@ -165,20 +165,29 @@ function deckIcon(dk){ return DECK_ICON[dk.id] || 'book'; }
 /* "A&P: Cardiac" → "Cardiac": the course row already says which course it is. */
 function shortDeckName(dk){ return dk.name.replace(/^(A&P|Assessment|Patho|Pharm|OB|Peds|MH|Crit|Gero|Community|Leadership|Law|Nutrition|Professional|Research|Complex|NCLEX):\s*/, ''); }
 
-/* A sub-topic row in the Flashcards section: ring, full name (up to 2 lines) and cards known (last rated Hard, Good or Easy). */
-function TopicRow(props){
-  var dk = props.deck, d = props.data;
-  var cs = CARDS.filter(function(c){ return c.deck === dk.id; });
-  var m = cs.filter(function(c){ return d.mastered[c.id]; }).length, p = pct(m, cs.length);
-  return e('button', {className:'li topic-row', onClick:function(){ props.open(dk.id); }, 'aria-label':dk.name + ', ' + m + ' of ' + cs.length + ' cards known'},
-    e('span', {className:'bubble-ring topic-row-ring' + (p === 100 ? ' full' : ''), style:{'--p':p}, 'aria-hidden':'true'},
-      e('span', {className:'bubble-ic'}, e(TopicIcon, {name:deckIcon(dk)}))),
+/* Each topic's (course's) line icon in the "Choose a topic" list, by course id. */
+var COURSE_ICON = {
+  'c-ap':'bone', 'c-assess':'steth', 'c-found':'kit', 'c-patho':'microbe', 'c-pharm':'pill', 'c-medsurg':'heartpulse', 'c-mental':'brain', 'c-ob':'pregnant', 'c-peds':'teddy', 'c-crit':'monitor',
+  'c-gero':'elder', 'c-comm':'houses', 'c-lead':'people', 'c-law':'scale', 'c-nutr':'apple', 'c-prof':'cap', 'c-ebp':'microscope', 'c-complex':'puzzle', 'c-nclex':'checklist'
+};
+/* One row of the topic and sub-topic lists: icon, name, then "234 cards", or a thin bar and "12 of 234 known" once some are known.
+ * Never 0%: a row with nothing known yet only says how many cards it has. */
+function PickRow(props){
+  var n = props.n, m = props.m, some = m > 0 && m < n;
+  return e('button', {className:'li pick-row' + (props.className ? ' ' + props.className : ''), 'data-pick':props.id, onClick:props.onClick},
+    e('span', {className:'pick-ic', 'aria-hidden':'true'}, props.icon),
     e('span', {className:'grow'},
-      e('b', {className:'topic-row-name'}, props.short ? shortDeckName(dk) : dk.name, !isPremium() && !cs.some(cardFree) ? e(LockIcon, {className:'bubble-lock'}) : null),
-      e('span', {className:'small muted num'}, m + '/' + cs.length + ' known')),
+      e('b', {className:'pick-name'}, props.name, props.locked ? e(React.Fragment, null, e(LockIcon, {className:'bubble-lock'}), e('span', {className:'sr-only'}, ' (Premium)')) : null),
+      m ? e(Bar, {value:some ? Math.max(1, Math.min(99, pct(m, n))) : 100, tone:some ? '' : 'good'}) : null,
+      e('span', {className:'small muted num'}, m ? m + ' of ' + n + ' known' : n + (n === 1 ? ' card' : ' cards'))),
     e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
 }
-/* The order of the course tiles: the student's own courses first (Pick your semester), or NCLEX test plan order. */
+/* A sub-topic row; the lock shows when the student's plan opens none of its cards. */
+function TopicRow(props){
+  var dk = props.deck, cs = CARDS.filter(function(c){ return c.deck === dk.id; });
+  return e(PickRow, {id:dk.id, icon:e(TopicIcon, {name:deckIcon(dk)}), name:shortDeckName(dk), n:cs.length, m:knownOf(cs, props.data), locked:!isPremium() && !cs.some(cardFree), onClick:function(){ props.open(dk.id); }});
+}
+/* The order of the topic list: the student's own courses first (Pick your semester), or NCLEX test plan order. */
 function studyCourseOrder(){
   var ids = COURSES.map(function(c){ return c.id; });
   var mine = typeof semCourses === 'function' ? semCourses() : null;
@@ -197,56 +206,83 @@ function ChipScroll(props){   /* a sideways-scrolling row of chips; the picked o
 /* How many of a list of cards the student knows (last rated Hard, Good or Easy). */
 function knownOf(cs, d){ return cs.filter(function(c){ return d.mastered[c.id]; }).length; }
 function courseCards(c){ return CARDS.filter(function(x){ return c.topics.indexOf(x.deck) !== -1; }); }
-/* The ring of a course: how much of it the student knows, in percent. Some but under 1% shows as <1%, and 100% only when every card is known. */
-function CourseRing(props){
-  var p = props.m && props.m < props.n ? Math.max(1, Math.min(99, pct(props.m, props.n))) : pct(props.m, props.n);
-  return e('span', {className:'bubble-ring course-ring' + (p === 100 ? ' full' : ''), style:{'--p':p}, 'aria-hidden':'true'},
-    e('span', {className:'bubble-ic num'}, (props.m && props.m / props.n < .01 ? '<1' : p) + '%'));
+/* The cards opened last from Study: {course, deck}, deck null for "Study all". Kept in d.lastCards (App, startCards). A student from before
+ * this was kept gets the topic of the card rated last (or, for old progress without a time, the card learned last). Null = nothing studied yet. */
+function lastStudied(d){
+  function of(id){
+    if (typeof id !== 'string') return null;
+    if (id.indexOf('course:') === 0) return COURSE[id.slice(7)] ? {id:id, course:COURSE[id.slice(7)], deck:null} : null;
+    var co = COURSES.filter(function(c){ return c.topics.indexOf(id) !== -1; })[0];
+    return co && DECK[id] ? {id:id, course:co, deck:DECK[id]} : null;
+  }
+  var kept = d.lastCards && of(d.lastCards.id);
+  if (kept) return kept;
+  var deckOf = {}, best = null, t = -1;
+  CARDS.forEach(function(c){ deckOf[c.id] = c.deck; });
+  Object.keys(d.mastered).concat(Object.keys(d.srs || {})).forEach(function(id){
+    var at = d.srs && d.srs[id] && d.srs[id].t || 0;
+    if (deckOf[id] && at >= t) { t = at; best = deckOf[id]; }
+  });
+  return best ? of(best) : null;
 }
-function CourseTile(props){
-  var c = props.course, cs = courseCards(c), m = knownOf(cs, props.data);
-  return e('button', {className:'course-tile', 'data-course':c.id, onClick:props.onOpen, 'aria-label':c.name + ', ' + m + ' of ' + cs.length + ' cards known'},
-    e(CourseRing, {m:m, n:cs.length}),
-    e('b', null, c.name),
-    e('span', {className:'small muted num'}, m + ' of ' + cs.length + ' known'));
+/* The one card at the top of Flashcards: shows the last topic, opens the list. */
+function TopicPicker(props){
+  var last = props.last;
+  return e('button', {className:'topic-picker', onClick:props.onOpen},
+    e('span', {className:'pick-ic', 'aria-hidden':'true'}, last ? e(TopicIcon, {name:COURSE_ICON[last.course.id]}) : e(NavIcon, {name:'cards'})),
+    e('span', {className:'grow-text'},
+      e('span', {className:'small topic-picker-label'}, 'Choose a topic'),
+      e('b', null, last ? last.course.name : 'All topics'),
+      last ? e('span', {className:'small muted'}, last.deck ? shortDeckName(last.deck) : 'All sub-topics') : null),
+    e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
 }
-/* One course, opened from its tile: its ring, every card mixed, then its sub-topics. */
-function StudyCourse(props){
-  var c = props.course, d = props.data, cs = courseCards(c), m = knownOf(cs, d);
+/* The full-screen list the picker opens. The search box finds sub-topics in every topic. */
+function TopicList(props){
+  var d = props.data, last = props.last, f = props.filter.trim();
+  var groups = f ? deckGroups(null, props.filter) : [];
+  if (f && typeof semNclex === 'function' && semNclex()) groups = semSort(groups, function(g){ return g.course.id; });
   return e(React.Fragment, null,
-    e(BackBtn, {onClick:props.onBack, label:'All courses'}),
-    e(Heading, {eyebrow:'Study · Flashcards', title:c.name, sub:'Tap a sub-topic. The ring shows how many cards you know.'}),
-    e('div', {className:'course-row-head', style:{alignItems:'center'}},
-      e(CourseRing, {m:m, n:cs.length}),
-      e('span', {className:'grow'}, e('b', {className:'num'}, m + ' of ' + cs.length + ' cards known')),
+    e(BackBtn, {onClick:props.onBack, label:'Back'}),
+    e(Heading, {eyebrow:'Study · Flashcards', title:'Choose a topic', sub:null}),
+    e(TopicFilter, {id:'study-filter', value:props.filter, onChange:props.setFilter}),
+    f ? (groups.length ? groups.map(function(g){
+        return e('div', {key:g.course.id, className:'stack fc-group'},
+          e('h2', null, g.course.name),
+          e('div', {className:'list'}, g.decks.map(function(dk){ return e(TopicRow, {key:dk.id, deck:dk, data:d, open:props.openDeck}); })));
+      }) : e(NoTopics))
+    : e(React.Fragment, null,
+      last ? e('button', {className:'topic-picker is-continue', onClick:function(){ props.openDeck(last.id); }},
+        e('span', {className:'pick-ic', 'aria-hidden':'true'}, e(NavIcon, {name:'tour'})),
+        e('span', {className:'grow-text'}, e('b', null, 'Continue: ' + last.course.name), e('span', {className:'small muted'}, last.deck ? shortDeckName(last.deck) : 'All sub-topics')),
+        e('span', {className:'chev', 'aria-hidden':'true'}, '›')) : null,
+      e('div', {className:'list topic-names'}, studyCourseOrder().map(function(id){
+        var cs = courseCards(COURSE[id]);
+        return e(PickRow, {key:id, id:id, className:COURSE[id].name.length > 30 ? 'is-long' : '', icon:e(TopicIcon, {name:COURSE_ICON[id]}), name:COURSE[id].name, n:cs.length, m:knownOf(cs, d), onClick:function(){ props.openTopic(id); }});
+      }))));
+}
+/* One topic, opened from the list: every card mixed, then its sub-topics. */
+function StudyCourse(props){
+  var c = props.course, d = props.data, cs = courseCards(c);
+  return e(React.Fragment, null,
+    e('div', {className:'row between'},
+      e(BackBtn, {onClick:props.onBack, label:'All topics'}),
       e('button', {className:'view-all', onClick:function(){ props.openCourse(c.id); }}, 'View all ›')),
-    e('div', {className:'list topic-list'},
-      e('button', {className:'li topic-row topic-all', onClick:function(){ props.openDeck('course:' + c.id); }},
-        e('span', {className:'tool-ic', 'aria-hidden':'true'}, e(NavIcon, {name:'shuffle'})),
-        e('span', {className:'grow'}, e('b', null, 'Study all ' + c.name + ' cards'), e('span', {className:'small muted num'}, cs.length + ' cards, mixed')),
-        e('span', {className:'chev', 'aria-hidden':'true'}, '›')),
-      c.topics.map(function(t){ return DECK[t]; }).filter(Boolean).map(function(dk){ return e(TopicRow, {key:dk.id, deck:dk, data:d, short:true, open:props.openDeck}); })));
+    e(Heading, {eyebrow:'Study · Flashcards', title:c.name, sub:null}),
+    e('div', {className:'list'},
+      e(PickRow, {id:'all', className:'topic-all', icon:e(NavIcon, {name:'shuffle'}), name:'Study all ' + c.name, n:cs.length, m:knownOf(cs, d), onClick:function(){ props.openDeck('course:' + c.id); }}),
+      c.topics.map(function(t){ return DECK[t]; }).filter(Boolean).map(function(dk){ return e(TopicRow, {key:dk.id, deck:dk, data:d, open:props.openDeck}); })));
 }
 
 function StudyHome(props){
   var d = props.data;
   var fs = useNavState('study.filter', '', {quiet:true}); var filter = fs[0], setFilter = fs[1];
-  var f = filter.trim();
-  var groups = f ? deckGroups(null, filter) : [];
-  if (f && typeof semNclex === 'function' && semNclex()) groups = semSort(groups, function(g){ return g.course.id; });
+  var last = lastStudied(d);
   function openDeck(id){ props.startCards(id, 'learn'); }
-  if (COURSE[props.courseId]) return e(StudyCourse, {course:COURSE[props.courseId], data:d, openDeck:openDeck, openCourse:props.openCourse, onBack:function(){ props.setCourseId(null); }});
-  var flashcards = e('section', {className:'stack fc-section', 'aria-labelledby':'fc-h'},
-    e('h2', {id:'fc-h', className:'eyebrow fc-label'}, 'Flashcards'),
-    e(TopicFilter, {id:'study-filter', value:filter, onChange:setFilter}),
-    f ? (groups.length ? groups.map(function(g){
-        return e('div', {key:g.course.id, className:'stack fc-group'},
-          e('h3', null, g.course.name),
-          e('div', {className:'list topic-list'}, g.decks.map(function(dk){ return e(TopicRow, {key:dk.id, deck:dk, data:d, short:true, open:openDeck}); })));
-      }) : e(NoTopics))
-    : e('div', {className:'course-tiles'}, studyCourseOrder().map(function(id){
-        return e(CourseTile, {key:id, course:COURSE[id], data:d, onOpen:function(){ props.setCourseId(id); }});
-      })));
+  /* courseId: null = the Study tab, 'topics' = the topic list, a course id = that topic's sub-topics. Each is a step for Back (js/nav.js). */
+  if (COURSE[props.courseId]) return e(StudyCourse, {course:COURSE[props.courseId], data:d, openDeck:openDeck, openCourse:props.openCourse, onBack:function(){ props.setCourseId('topics'); }});
+  if (props.courseId === 'topics') return e(TopicList, {data:d, last:last, filter:filter, setFilter:setFilter, openDeck:openDeck, onBack:function(){ props.setCourseId(null); },
+    openTopic:function(id){ if (COURSE[id].topics.length > 1) props.setCourseId(id); else openDeck('course:' + id); }});   /* no sub-topics: straight to the cards */
+  var flashcards = e(TopicPicker, {last:last, onOpen:function(){ setFilter(''); props.setCourseId('topics'); }});
   var tools = [
     ['my-program', 'My Program', 'Your courses by semester', function(){ props.openProgram(); }, 'program'],
     ['body-map', 'Body Map', 'Conditions by body system', function(){ props.go('bodymap'); }, 'bodymap'],
@@ -254,7 +290,7 @@ function StudyHome(props){
     ['shuffle-all', 'Shuffle all', CARDS.length + ' flashcards', function(){ props.startCards('all', 'learn'); }]
   ];
   return e(React.Fragment, null,
-    e(Heading, {eyebrow:'Study', title:'Flashcards by course', sub:'Tap a course to see its sub-topics. The ring shows how much of it you know.'}),
+    e(Heading, {eyebrow:'Study', title:'Flashcards', sub:'Pick a topic, then study its cards.'}),
     e(DailyReviewCard, {data:d, onStart:props.startReview}),
     flashcards,
     typeof QuickTipHome !== 'undefined' && TIPS.length ? e(QuickTipHome) : null,

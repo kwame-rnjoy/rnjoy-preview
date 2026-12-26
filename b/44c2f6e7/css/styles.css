@@ -1659,28 +1659,30 @@ button.px-plan-item:hover{border-color:var(--teal)}
 .chip-scroll{position:relative;display:flex;gap:var(--s2);overflow-x:auto;margin:0 -16px;padding:var(--s1) var(--s4) var(--s2);scroll-padding-left:16px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .chip-scroll::-webkit-scrollbar{display:none}
 .chip-scroll .chip{flex:none;white-space:nowrap}
-/* Study › Flashcards: a grid of course tiles; a tile opens the course's sub-topics, full names on up to 2 lines */
-.fc-section{gap:var(--s3)}
-.course-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
-@media (min-width:720px){.course-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.course-tile{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);text-align:left;min-width:0;padding:var(--s4);border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
-.course-tile:hover{border-color:var(--teal)}
-.course-tile:active{background:var(--mint)}
-.course-tile b{font-family:var(--f-display);font-weight:600;line-height:1.25;overflow-wrap:break-word}
-.course-tile .small{margin-top:auto}
-@media (max-width:359px){.course-tile{padding:var(--s3)}.course-tile b{font-size:var(--fs-small)}}
-.course-ring{flex:none;width:60px;height:60px}
-.course-ring .bubble-ic{font-size:var(--fs-small);font-weight:700;color:var(--teal-deep)}
+/* Study › Flashcards: the "Choose a topic" card, and the rows of the topic and sub-topic lists it opens. Teal, never coral. */
+.topic-picker{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:72px;padding:var(--s3) var(--s4);border:1px solid var(--edge);border-radius:var(--r-card);background:var(--surface);color:var(--ink);box-shadow:var(--shadow);text-align:left}
+.topic-picker:hover{border-color:var(--teal)}
+.topic-picker:active{background:var(--mint)}
+.topic-picker .grow-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.topic-picker b{font-family:var(--f-display);font-size:var(--fs-card);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.topic-picker-label{color:var(--teal);font-weight:600}
+.topic-picker .chev{color:var(--teal);font-size:1.5rem;line-height:1}
+.topic-picker.is-continue{background:var(--tile-mint);box-shadow:none}
+.pick-ic{flex:none;display:grid;place-items:center;width:var(--icon-tile);height:var(--icon-tile);border-radius:50%;background:var(--mint);color:var(--teal-deep)}
+.is-continue .pick-ic{background:var(--surface)}
+.pick-ic svg{width:22px;height:22px}
+.pick-row{gap:var(--s3);padding:var(--s3) var(--s4);min-height:64px}
+.pick-row .grow{gap:var(--s1)}
+.pick-row .bar{height:4px}
+.pick-row .chev{color:var(--muted)}
+.pick-name{line-height:1.3;overflow-wrap:anywhere}
+/* topic names stay on one line; only a very long one gets a little smaller on phones */
+.topic-names .pick-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topic-names .is-long .pick-name{font-size:min(1rem,3.9vw)}
+@media (max-width:374px){.pick-row{gap:var(--s2);padding-inline:var(--s3)}.pick-row .pick-ic{width:32px;height:32px}.pick-row .pick-ic svg{width:18px;height:18px}}
+@media (max-width:339px){.topic-names .pick-name{font-size:var(--fs-small)}.topic-names .is-long .pick-name{font-size:3.7vw}}
 .fc-group{gap:var(--s3)}
-.fc-group h3{margin:0}
-.topic-row{gap:var(--s3);padding:var(--s3) var(--s4);min-height:64px}
-.topic-row .grow{gap:2px}
-.topic-row-ring{flex:none;width:48px;height:48px;padding:3px}
-.topic-row-ring .topic-ic{width:22px;height:22px}
-.topic-row-name{line-height:1.3;overflow-wrap:anywhere}
-.topic-row .chev{color:var(--muted)}
-@media (min-width:720px){.topic-list{display:grid;grid-template-columns:1fr 1fr}.topic-list .topic-row{border-right:1px solid var(--line)}.topic-list .topic-row:nth-child(2n){border-right:0}.topic-list .topic-row:nth-last-child(2):nth-child(odd){border-bottom:0}}
-.fc-label{margin:0}
+.fc-group h2{margin:0;font-size:var(--fs-body)}
 .chip .chip-n{margin-left:var(--s1);font-size:var(--fs-caption);font-weight:600;opacity:.75}
 
 /* Quiz Builder: the "Choose courses" field, its pick-list and the folding course groups */
