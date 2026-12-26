@@ -10,7 +10,7 @@ var TOUR_KEY = 'rnjoy_tour_done';        /* localStorage: set when the tour is f
 var TOUR_PENDING = 'rnjoy.tourPending';  /* sessionStorage: just signed up or logged in, tour not seen yet (kept through a trip to Stripe) */
 /* icon = the 3D picture (ICON3 in js/app.js). tests/check-landing.js checks the two numbers here against the content. */
 var TOUR_STEPS = [
-  {tab:'practise', name:'Practice', icon:'practice-questions', text:'Practice is where you build your skills. 8,250 NCLEX-style questions, each with the why behind the answer.'},
+  {tab:'practise', name:'Practice', icon:'practice-questions', text:'Practice is where you build your skills. 8,300 NCLEX-style questions, each with the why behind the answer.'},
   {tab:'learn', name:'Study', icon:'flashcards', text:'Study has your flashcards, 23 cheat sheets, and Explain It Like I’m 5 for the topics that won’t click.'},
   {tab:'simulate', name:'Simulate', icon:'patient-crashing', text:'Simulate is where you practice real situations: patient cases, full shifts, a Practice NCLEX and Your Patient Is Crashing.'},
   {tab:null, name:'Best way to start', icon:'exam-topics', text:'10 quick questions. Takes about 5 minutes.'}
