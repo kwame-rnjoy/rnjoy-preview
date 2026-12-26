@@ -175,3 +175,9 @@
 .csv-svg .e5p-slot{fill:var(--v-surface)}
 .csv-svg .e5p-key1{fill:var(--v-amber)}
 .csv-svg .e5p-key2{fill:var(--v-deep)}
+/* the kit: fills and lines for every part */
+.csv-svg .e5p-teal{fill:var(--v-teal)} .csv-svg .e5p-deep{fill:var(--v-deep)} .csv-svg .e5p-soft{fill:var(--v-soft)} .csv-svg .e5p-white{fill:var(--v-surface)} .csv-svg .e5p-ink{fill:var(--v-ink)}
+.csv-svg .e5p-amber{fill:var(--v-amber)} .csv-svg .e5p-gold{fill:#E9B451} .csv-svg .e5p-muted{fill:var(--v-muted)} .csv-svg .e5p-dim{fill:var(--v-surface);fill-opacity:.4}
+.csv-svg .e5p-line,.csv-svg .e5p-hline,.csv-svg .e5p-wline,.csv-svg .e5p-tline,.csv-svg .e5p-mline,.csv-svg .e5p-sline{fill:none;stroke:var(--v-deep);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.csv-svg .e5p-hline{stroke:var(--v-amber)} .csv-svg .e5p-wline{stroke:var(--v-surface)} .csv-svg .e5p-tline{stroke:var(--v-teal)} .csv-svg .e5p-mline{stroke:var(--v-muted)}
+.csv-svg .e5p-teals{stroke:var(--v-teal)} .csv-svg .e5p-ambers{stroke:var(--v-amber)} .csv-svg .e5p-softs{stroke:var(--v-soft)} .csv-svg .e5p-golds{stroke:#E9B451} .csv-svg .e5p-mutes{stroke:var(--v-muted)}
