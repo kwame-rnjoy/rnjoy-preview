@@ -320,12 +320,25 @@ function TryMore(props){
     }}, e('span', null, 'Try 10 more'), e('small', null, 'Next topic: ' + z.label)) : e('p', {style:{margin:0}}, 'A free account saves your progress. Every course has free questions to practice in Study.'),
     guest ? e(SaveProgressBtn, {main:!next}) : null);
 }
+/* After every free 10-question set, for someone without an account: the sign-up offer first, by itself. "Skip for now" shows what was
+ * there before ("Try 10 more"). The landing page's quiz panel does the same (js/landing.js quizEnd). */
+var offerSeen = {};   /* a finished set's key: 'shown', then 'skipped'. Coming Back to the same results doesn't count or ask again. */
+function SetOffer(props){
+  var plan = React.useContext(PlanCtx);
+  React.useLayoutEffect(function(){ props.onOffer(true); return function(){ props.onOffer(false); }; }, []);
+  useEffect(function(){ if (!offerSeen[props.k]) { offerSeen[props.k] = 'shown'; countWhere('quiz_offer_shown'); } }, []);
+  return e('section', {className:'panel more-card', 'aria-labelledby':'offer-h'},
+    e('h2', {id:'offer-h', className:'invite-h'}, 'Nice work! Save your score and keep going'),
+    e('button', {className:'btn btn-primary btn-block more-btn', onClick:function(){ countWhere('signup_tap_quizend'); plan.openAccount('signup'); }}, 'Create free account'),
+    e('p', {className:'muted', style:{margin:0, textAlign:'center'}}, 'Free, no credit card'),
+    e('button', {className:'link-btn', style:{alignSelf:'center'}, onClick:function(){ offerSeen[props.k] = 'skipped'; countWhere('quiz_offer_skip'); props.onSkip(); }}, 'Skip for now'));
+}
 /* The sign-up button at the end of every free 10-question set. Its count, signup_tap_quizend, is shared with the landing page's quiz panel. */
 function SaveProgressBtn(props){
   var plan = React.useContext(PlanCtx);
   if (typeof Account === 'undefined' || !Account.configured() || Account.signedIn()) return null;
   return e('button', {className:'btn btn-block ' + (props.main ? 'btn-primary' : 'btn-ghost'), onClick:function(){
-    if (typeof rnjoyCount === 'function') rnjoyCount('signup_tap_quizend');
+    countWhere('signup_tap_quizend');
     plan.openAccount('signup');
   }}, 'Save your progress: create a free account');
 }
@@ -345,6 +358,7 @@ function Results(props){
 
   var kind = props.result.kind, moreKey = kind === 'sheet' && MORE_ORDER.indexOf((props.result.topics || [])[0]) !== -1 ? props.result.topics[0] : '';
   if (moreKey) moreMark(moreKey);   /* this free topic is done for this visit */
+  var sk = useState(offerSeen[props.result.key] === 'skipped'), offer = kind === 'sheet' && !sk[0] && typeof Account !== 'undefined' && Account.configured() && !Account.signedIn();
   var back = {program:['program', 'My Program'], favorites:['favorites', 'Favorites'], search:['home', 'Search'],
     custom:['builder', 'Quiz Builder'], mytopics:['mytopics', 'My exam topics'], area:['scores', 'Results'], pile:['piles', 'My piles'], pxcat:['pxexam', 'Practice NCLEX'], pxmiss:['pxexam', 'Practice NCLEX'], dive:['dives', 'Deep dives'], story:['simulate', 'Patients You Follow'], body:['bodymap', 'Body Map'], prep:['prep', 'Prep sheet'], coach:['coach', 'Mistake Coach'], coachq:['coach', 'Mistake Coach'], studyplan:['studyplan', 'Study plan'], h2t:['h2t', 'Head-to-Toe'], teas:['teas', 'TEAS Prep'], strategy:['strategies', 'Strategies'], track:['tracks', 'Topic Track'], unit:['units', 'Study by unit']}[kind] || ['practise', 'Practice'];
   return e(React.Fragment, null,
@@ -354,7 +368,7 @@ function Results(props){
       e('div', {className:'big num'}, correct + '/' + total),
       e('p', {className:'muted num'}, p + '% correct'),
       e('p', null, msg)),
-    moreKey ? e(TryMore, {k:moreKey, startQuiz:props.startQuiz}) : kind === 'sheet' ? e(SaveProgressBtn) : typeof SignupInvite === 'function' ? e(SignupInvite) : null,
+    offer ? e(SetOffer, {k:props.result.key, onOffer:props.onOffer, onSkip:function(){ sk[1](true); }}) : moreKey ? e(TryMore, {k:moreKey, startQuiz:props.startQuiz}) : kind === 'sheet' ? e(SaveProgressBtn) : typeof SignupInvite === 'function' ? e(SignupInvite) : null,
     e('div', {className:'stack'},
       e('h2', null, weak.length ? 'Study these next' : 'No weak topics this time'),
       weak.length
@@ -370,7 +384,7 @@ function Results(props){
       e('button', {className:'btn btn-ghost', onClick:function(){ props.go('scores'); }}, 'All results'),
       kind === 'pile' && !props.pileLeft ? e('button', {className:'btn btn-primary', onClick:function(){ props.go('piles'); }}, 'Open My piles')
         : kind === 'mytopics' ? e('button', {className:'btn btn-primary', onClick:function(){ props.go('mytopics'); }}, 'Next set')
-        : e('button', {className:'btn ' + (moreKey ? 'btn-ghost' : 'btn-primary'), onClick:function(){ props.startQuiz(kind, props.result.topics, props.result.label, props.result.count, props.result.opts && props.result.opts.more ? Object.assign({}, props.result.opts, {more:false}) : props.result.opts); }}, kind === 'pile' ? 'Next set' : 'Try again')));
+        : e('button', {className:'btn ' + (offer || moreKey ? 'btn-ghost' : 'btn-primary'), onClick:function(){ props.startQuiz(kind, props.result.topics, props.result.label, props.result.count, props.result.opts && props.result.opts.more ? Object.assign({}, props.result.opts, {more:false}) : props.result.opts); }}, kind === 'pile' ? 'Next set' : 'Try again')));
 }
 
 /* Exam mode (Quiz Builder): a countdown of 90 seconds per question, no answers until the end. Uses the exit exam

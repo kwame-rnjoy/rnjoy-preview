@@ -11,7 +11,7 @@
  * When a new version takes over, every open RNJoy Prep page is told to refresh (see "updated" in js/launch.js). Pages from before this
  * system existed can't hear that, so they are reloaded directly.
  * After changing app files, bump CACHE so every device picks up a clean copy. */
-var CACHE = 'rnjoy-prep-v3312612251545';
+var CACHE = 'rnjoy-prep-v3322612260835';
 var NET_WAIT_MS = 4000;
 var CORE = ['manifest.webmanifest', 'logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon-180.png', 'images/icons-3d.webp', 'images/icons-3d-dark.webp',
   'images/think/windpipe.webp', 'images/think/lungs.webp', 'images/think/heart.webp', 'images/think/shield.webp', 'images/think/pyramid.webp',

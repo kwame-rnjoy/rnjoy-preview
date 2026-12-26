@@ -104,6 +104,7 @@ function App(){
   }, []);
   useEffect(function(){ applyTheme(data.theme); }, [data.theme]);
   var cq = useState([]); var celebrate = cq[0], setCelebrate = cq[1];
+  var oq = useState(false); var offerUp = oq[0], setOfferUp = oq[1];   /* the sign-up offer after a free set (js/practise.js SetOffer): a new badge waits, so it can't cover the offer */
   useEffect(function(){   /* award any newly earned badges and queue a celebration */
     var have = data.badges || {};
     var fresh = BADGES.filter(function(b){ return !have[b.id] && b.test(data); }).map(function(b){ return b.id; });
@@ -690,7 +691,7 @@ function App(){
   else if (screen === 'quiz' && session && session.exam) body = e(ExamQuiz, {key:session.key, session:session, onAnswer:onAnswer, onFinish:onFinish, onExit:function(){ go(QUIZ_BACK[session.kind] || 'practise'); }});
   else if (screen === 'quiz' && session) body = e(Quiz, {key:session.key, session:session, onAnswer:onAnswer, onFinish:onFinish, onExit:function(){ askLeave(QUIZ_LEAVE, function(){ go(QUIZ_BACK[session.kind] || 'practise', session.kind === 'search'); }); }});
   else if (screen === 'results' && result && result.exam) body = e(ExamQuizResults, {result:result, go:go, startQuiz:startQuiz, startCards:startCards});
-  else if (screen === 'results' && result) body = e(Results, {result:result, pileLeft:result.kind === 'pile' && pileDraw(data, result.topics, 1, (result.opts || {}).pile).length && questionsLeftToday() > 0, go:go, startQuiz:startQuiz, startCards:startCards});
+  else if (screen === 'results' && result) body = e(Results, {onOffer:setOfferUp, result:result, pileLeft:result.kind === 'pile' && pileDraw(data, result.topics, 1, (result.opts || {}).pile).length && questionsLeftToday() > 0, go:go, startQuiz:startQuiz, startCards:startCards});
   else if (screen === 'resetdata') body = e(ResetScreen, {data:data, go:go, onReset:resetProgress});
   else if (screen === 'progress') body = e(Progress, {openPiles:function(){ openPiles('progress'); }, data:data, go:go, course:course, setCourse:setCourse, openCheck:function(){ openReadiness('home'); }, openTeas:function(){ openTeas('home'); }, openGuide:function(){ go('strategies'); }, openDose:openDose, openLesson:function(id){ openLesson(id, false, 'progress'); }, openLessons:function(){ openLessons('progress'); }, openDive:function(id){ openDive(id, 'progress'); }, openDives:function(){ openDives('progress'); }, startQuiz:startQuiz});
   else if (screen === 'reports') body = e(ReportsScreen, {data:data, go:go, remove:removeReport});
@@ -815,7 +816,7 @@ function App(){
     tourOn ? e(AppTour, {onClose:function(){ setTourOn(false); }, onStart:startTourQuiz}) : null,
     showNotice ? e(FirstNotice, {onOk:function(){ setAppPref('noticeSeen', new Date().toISOString()); setShowNotice(false); }}) : null,
     leaving ? e(LeaveDialog, {title:leaving.title, text:leaving.text, onStay:function(){ setLeaving(null); }, onLeave:function(){ var g = leaving.go; held.current = {}; syncGuard(); setLeaving(null); g(); }}) : null,
-    celebrate.length && !showNotice ? e(Celebration, {id:celebrate[0], more:celebrate.length - 1,
+    celebrate.length && !showNotice && !offerUp && screen !== 'account' ? e(Celebration, {id:celebrate[0], more:celebrate.length - 1,
       onClose:function(){ setCelebrate(celebrate.slice(1)); },
       onView:function(){ setCelebrate([]); go('progress'); }}) : null,
     e('nav', {className:'nav', 'aria-label':'Main'},

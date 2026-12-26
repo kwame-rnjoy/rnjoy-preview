@@ -307,6 +307,19 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
       var end = el('div', 'iq-end'); end.style.display = 'flex'; end.style.flexDirection = 'column'; end.style.gap = '14px';
       var sc = el('p', 'iq-score', 'You got ' + right + ' of ' + st.ids.length); sc.tabIndex = -1; sc.id = 'iq-score';
       end.appendChild(sc);
+      /* first the sign-up offer, by itself, after every finished set. "Skip for now" opens the rest of this screen ("Try 10 more"). */
+      if (!st.skipped && !(window.rnjoyInapp && rnjoyInapp.signedIn())) {
+        if (!st.offered) { st.offered = true; quizSave(quizKey, st); count('quiz_offer_shown'); }   /* once per set */
+        end.appendChild(el('h2', null, 'Nice work! Save your score and keep going'));
+        var join = el('a', 'btn btn-primary btn-block iq-more', 'Create free account'); join.href = 'app.html?account=signup'; join.setAttribute('data-cta', 'signup');
+        join.addEventListener('click', function(){ count('landing_signup_tap'); count('signup_tap_quizend'); });
+        end.appendChild(join);
+        end.appendChild(el('p', 'iq-fine', 'Free, no credit card'));
+        var skip = el('button', 'linkish iq-back', 'Skip for now'); skip.type = 'button';
+        skip.addEventListener('click', function(){ st.skipped = true; quizSave(quizKey, st); count('quiz_offer_skip'); body.textContent = ''; quizEnd(body, data, st, byId); });
+        end.appendChild(skip);
+        return quizEndShow(body, end, sc);
+      }
       var bank = $('[data-count="questions"]'), next = quizNextKey();   /* the question count the landing page shows (8,200) */
       end.appendChild(el('h2', null, 'Keep going: ' + (bank ? bank.textContent : '8,200') + '+ more questions like these'));
       if (next) {
@@ -325,6 +338,9 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
       var back = el('button', 'btn btn-ghost iq-back', fromSheet ? 'Back to the cheat sheet' : fromCrash ? 'Back to the patient' : 'Back to the page'); back.type = 'button';
       back.addEventListener('click', function(){ closeQuiz(false); });
       end.appendChild(back);
+      quizEndShow(body, end, sc);
+    }
+    function quizEndShow(body, end, sc){
       body.appendChild(end);
       quizPanel.scrollTop = 0;
       try { sc.focus({preventScroll:true}); } catch (err) { sc.focus(); }
