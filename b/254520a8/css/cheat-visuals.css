@@ -182,3 +182,8 @@
 .csv-svg .e5p-hline{stroke:var(--v-amber)} .csv-svg .e5p-wline{stroke:var(--v-surface)} .csv-svg .e5p-tline{stroke:var(--v-teal)} .csv-svg .e5p-mline{stroke:var(--v-muted)}
 .csv-svg .e5p-teals{stroke:var(--v-teal)} .csv-svg .e5p-ambers{stroke:var(--v-amber)} .csv-svg .e5p-softs{stroke:var(--v-soft)} .csv-svg .e5p-golds{stroke:#E9B451} .csv-svg .e5p-mutes{stroke:var(--v-muted)}
 .csv-svg .e5p-redtag{fill:#B3261E}   /* only the red triage tag: its color is the lesson. White words on it */
+/* the last ten, more detailed pictures (js/eli5-figs-11.js): real body colors, the same in light and dark mode, always with a dark outline */
+.csv-svg .e5p-red{fill:#B93A2B} .csv-svg .e5p-blue{fill:#2F6DA8} .csv-svg .e5p-muscle{fill:#E9A896} .csv-svg .e5p-lip{fill:#CF7468} .csv-svg .e5p-pink{fill:#F3CDBF} .csv-svg .e5p-bone{fill:#F3E7CF} .csv-svg .e5p-csf{fill:#BFE3DD}
+.csv-svg .e5p-skin{fill:#E0B08A} .csv-svg .e5p-skin2{fill:#C98F68} .csv-svg .e5p-brown{fill:#8A5236} .csv-svg .e5p-dark{fill:#2E1C14} .csv-svg .e5p-paper{fill:#FFFFFF}
+.csv-svg .e5p-kline{fill:none;stroke:#0E3B37;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}   /* the dark outline */
+.csv-svg .e5p-muscles{stroke:#E9A896} .csv-svg .e5p-reds{stroke:#B93A2B} .csv-svg .e5p-blues{stroke:#2F6DA8} .csv-svg .e5p-skins{stroke:#E0B08A} .csv-svg .e5p-skin2s{stroke:#C98F68} .csv-svg .e5p-browns{stroke:#8A5236} .csv-svg .e5p-bones{stroke:#F3E7CF} .csv-svg .e5p-csfs{stroke:#BFE3DD}
