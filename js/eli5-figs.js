@@ -182,7 +182,7 @@ var E5P_W = 'e5p-white', E5P_PART = (function(){
     uterus:function(c){ return e5pLine('M-13 -16 C-22 -26 -28 -20 -27 -10 M13 -16 C22 -26 28 -20 27 -10', 'e5p-line', 4) + C(-26, -6, 5, 'e5p-deep') + C(26, -6, 5, 'e5p-deep') + P('M-16 -18 C-8 -25 8 -25 16 -18 C20 -10 9 6 7 14 V29 H-7 V14 C-9 6 -20 -10 -16 -18 Z', c); },
     bone:function(c){ return '<g transform="rotate(-40)">' + R(-20, -5, 40, 10, 3, c) + C(-22, -6, 7, c) + C(-22, 6, 7, c) + C(22, -6, 7, c) + C(22, 6, 7, c) + '</g>'; },
     gut:function(c){ return e5pLine('M-22 -24 H16 C28 -24 28 -8 16 -8 H-14 C-26 -8 -26 8 -14 8 H16 C28 8 28 24 16 24 H-4', 'e5p-sline ' + c + 's', 11); },
-    eye:function(c){ return P('M-29 0 C-16 -22 16 -22 29 0 C16 22 -16 22 -29 0 Z', W) + e5pLine('M-29 0 C-16 -22 16 -22 29 0 C16 22 -16 22 -29 0 Z') + C(0, 0, 12, c) + C(0, 0, 5, 'e5p-ink'); },
+    eye:function(c){ return P('M-29 0 C-16 -22 16 -22 29 0 C16 22 -16 22 -29 0 Z', 'e5p-onblood') + e5pLine('M-29 0 C-16 -22 16 -22 29 0 C16 22 -16 22 -29 0 Z') + C(0, 0, 12, c) + C(0, 0, 5, 'e5p-onpus'); },   /* white stays white, pupil stays black in dark mode */
     ear:function(c){ return P('M-14 -4 C-16 -34 22 -34 20 -4 C19 8 10 10 8 20 C6 31 -10 31 -10 18 C-10 8 -13 6 -14 -4 Z', c) + L('M-5 -6 C-5 -20 11 -20 11 -6 C11 2 2 2 2 10'); },
     tooth:function(c){ return P('M-20 -18 C-14 -28 -6 -22 0 -22 C6 -22 14 -28 20 -18 C26 -4 14 4 12 26 C8 32 5 10 0 10 C-5 10 -8 32 -12 26 C-14 4 -26 -4 -20 -18 Z', c); },
     hand:function(c){ return R(-16, -20, 8, 34, 4, c) + R(-7, -29, 8, 40, 4, c) + R(2, -27, 8, 38, 4, c) + R(11, -19, 7, 30, 3.5, c) + P('M-16 2 H18 V12 C18 24 10 30 0 30 C-10 30 -16 22 -16 12 Z', c) + R(-27, -2, 8, 24, 4, c, 'rotate(-32 -23 10)'); },

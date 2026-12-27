@@ -323,9 +323,9 @@
       var cx = x + 62, s = '';
       s += at(cx, 0, e5pShape('M-44 32 C-44 70 -24 74 -24 100 V224 H24 V100 C24 74 44 70 44 32 Z', 'e5p-white') + e5pLine('M-44 34 C-44 70 -24 74 -24 100 V224 M24 224 V100 C24 74 44 70 44 34', 'e5p-line', 4), 0, d);
       s += at(cx, 0, csvRect(-33, 118, 13, 28, 'e5p-teal', 4) + csvRect(20, 118, 13, 28, 'e5p-teal', 4), 0, d);
-      s += at(cx, 0, i ? e5pShape('M-26 104 C-44 80 -30 56 -6 60 C10 62 20 76 15 90 C10 103 -6 100 -26 104 Z', 'e5p-amber') : e5pShape('M-26 100 C-30 82 -22 64 -8 56 C-2 70 -10 90 -18 104 Z', 'e5p-deep') + e5pShape('M-24 148 C-4 154 -5 192 -24 200 Z M24 148 C4 154 5 192 24 200 Z', 'e5p-amber'), 0, d + 1);
-      s += at(cx, 0, i ? e5pArrow(-2, 34, -2, 55, 'e5p-teal', 7) + e5pLine('M33 44 C30 64 26 80 22 89 C16 100 4 106 4 124', 'e5p-tline', 3) + e5pArrow(4, 124, 4, 160, 'e5p-teal', 3) : e5pArrow(4, 48, 4, 138, 'e5p-teal', 8) + e5pArrow(0, 146, 0, 214, 'e5p-teal', 3), 0, d + 2);
-      s += e5pPoint(x + 168, 58, f.lid, x + 146, 62, cx + (i ? 8 : -10), i ? 80 : 74, {a:'end', c:i ? 'csv-tc' : 'csv-tb'}) + csvText(x + 168, 122, f.box.split('\n'), {fs:15, a:'end', c:'csv-tb', lh:18}) + (i ? '' : csvText(x + 168, 178, f.sw.split('\n'), {fs:15, a:'end', c:'csv-tc', lh:18}));
+      s += at(cx, 0, i ? e5pShape('M-26 104 C-44 80 -30 56 -6 60 C6 62 13 76 9 90 C5 103 -8 100 -26 104 Z', 'e5p-amber') : e5pShape('M-26 100 C-30 82 -22 64 -8 56 C-2 70 -10 90 -18 104 Z', 'e5p-deep') + e5pShape('M-24 148 C-4 154 -5 192 -24 200 Z M24 148 C4 154 5 192 24 200 Z', 'e5p-amber'), 0, d + 1);
+      s += at(cx, 0, i ? e5pArrow(-2, 34, -2, 55, 'e5p-teal', 7) + e5pLine('M29 46 C27 64 21 78 17 89 C13 100 2 106 2 124', 'e5p-tline', 3) + e5pArrow(2, 124, 2, 160, 'e5p-teal', 3) : e5pArrow(4, 48, 4, 138, 'e5p-teal', 8) + e5pArrow(0, 146, 0, 214, 'e5p-teal', 3), 0, d + 2);
+      s += e5pPoint(x + 168, 58, f.lid, x + 146, 62, cx + (i ? 2 : -10), i ? 80 : 74, {a:'end', c:i ? 'csv-tc' : 'csv-tb'}) + csvText(x + 168, 122, f.box.split('\n'), {fs:15, a:'end', c:'csv-tb', lh:18}) + (i ? '' : csvText(x + 168, 178, f.sw.split('\n'), {fs:15, a:'end', c:'csv-tc', lh:18}));
       return s;
     }), f.foot, 1);
   };
