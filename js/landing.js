@@ -320,8 +320,8 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
         end.appendChild(skip);
         return quizEndShow(body, end, sc);
       }
-      var bank = $('[data-count="questions"]'), next = quizNextKey();   /* the question count the landing page shows (8,300) */
-      end.appendChild(el('h2', null, 'Keep going: ' + (bank ? bank.textContent : '8,300') + '+ more questions like these'));
+      var bank = $('[data-count="questions"]'), next = quizNextKey();   /* the question count the landing page shows (8,400) */
+      end.appendChild(el('h2', null, 'Keep going: ' + (bank ? bank.textContent : '8,400') + '+ more questions like these'));
       if (next) {
         var nextLabel = quizTopicLabel(next), more = el('button', 'btn btn-primary btn-block iq-more'); more.type = 'button';
         more.appendChild(el('span', null, 'Try 10 more'));

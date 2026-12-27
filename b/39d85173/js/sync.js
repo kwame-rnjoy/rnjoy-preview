@@ -72,7 +72,7 @@ var Sync = (function(){
   }
   /* Settings and choices: the newer copy wins as a whole (mixing two of them would make something nobody chose). */
   var NEWER_WINS = ['theme', 'newPerDay', 'coachOff', 'goal', 'semester', 'program', 'exitRun', 'srsNew', 'studyPlan', 'myTopics'];
-  var LIST_CAP = {history:20, reports:200, readiness:100, prepSheets:200, mistakes:500, pxExams:100, thinkLog:300};
+  var LIST_CAP = {history:20, reports:200, readiness:100, prepSheets:200, mistakes:500, pxExams:100, thinkLog:600};
   function mergeProgress(a, b, aNewer){
     a = isObj(a) ? a : {}; b = isObj(b) ? b : {};
     /* Reset progress: a copy that hasn't had the other's resets gets them first, so erased progress doesn't come back */

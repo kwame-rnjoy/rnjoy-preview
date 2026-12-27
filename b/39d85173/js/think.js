@@ -1,10 +1,10 @@
 /* RNJoy Prep: Think it through. One "what first" question at a time, the way a nurse thinks: tap the clues, pick the rule,
  * cross out and choose, then see the thinking. Content: data/think.js (by question id); the question, its choices and its key always come
  * from the question bank. Plan: THINK-IT-THROUGH-PLAN.md. Status: THINK-STATUS.md.
- * Each answered question is saved as one small record in data.thinkLog (newest first, the latest 300). */
+ * Each answered question is saved as one small record in data.thinkLog (newest first, the latest 600). */
 "use strict";
 
-var THINK_MAX = 300;
+var THINK_MAX = 600;
 var THINK_SKILLS = {
   clue:{n:'Spot the urgent clue', err:'Missed the most urgent clue', tip:'Before you choose, ask: which clue could hurt this client soonest?'},
   waited:{n:'Know when to act', err:'Waited when it was time to act', tip:'If the client shows a clear danger sign, start safe care and call for help right away. Don’t wait for more signs.'},
