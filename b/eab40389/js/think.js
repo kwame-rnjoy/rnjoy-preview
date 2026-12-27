@@ -31,9 +31,9 @@ var THINK_LINES = {
   petals:'M12 12c-3-3-3-6 0-9 3 3 3 6 0 9zM12 12c3-3 6-3 9 0-3 3-6 3-9 0zM12 12c3 3 3 6 0 9-3-3-3-6 0-9zM12 12c-3 3-6 3-9 0 3-3 6-3 9 0z', week:'M4 6h16v14H4zM4 10.500h16M8 3v5M16 3v5M8 16l2.500-2.500 2 2 3.500-3'
 };
 function ThinkLine(props){ return e('svg', {viewBox:'0 0 24 24', className:props.className || null, fill:'none', stroke:'currentColor', strokeWidth:2, strokeLinecap:'round', strokeLinejoin:'round', 'aria-hidden':'true', focusable:'false'}, e('path', {d:THINK_LINES[props.name]})); }
-/* A 3D picture from images/think/: WebP, with a PNG for browsers that can't show WebP. The words next to it always say what it is, so
- * screen readers skip the picture. The WebP files are saved for offline use (CORE in sw.js). */
-function ThinkPic(props){ var u = 'images/think/' + props.name; return e('picture', {className:'ti-pic'}, e('source', {srcSet:u + '.webp', type:'image/webp'}), e('img', {src:u + '.png', alt:'', width:52, height:52, draggable:false})); }
+/* A picture from images/think/: WebP, with a PNG for browsers that can't show WebP. The pyramid is a code drawing (SVG) with Maslow's five levels. The words next to it always say what it is, so
+ * screen readers skip the picture. The files are saved for offline use (CORE in sw.js). */
+function ThinkPic(props){ var u = 'images/think/' + props.name; if (props.name === 'pyramid') return e('span', {className:'ti-pic'}, e('img', {src:u + '.svg', alt:'', width:52, height:52, draggable:false})); return e('picture', {className:'ti-pic'}, e('source', {srcSet:u + '.webp', type:'image/webp'}), e('img', {src:u + '.png', alt:'', width:52, height:52, draggable:false})); }
 function ThinkRuleIcon(props){ var r = THINK_RULES[props.rule]; return r.pic ? e(ThinkPic, {name:r.pic}) : e(Icon3, {name:r.icon3}); }
 
 /* ---------- content joined to the question bank ---------- */
