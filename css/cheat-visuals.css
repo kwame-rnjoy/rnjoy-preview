@@ -181,3 +181,4 @@
 .csv-svg .e5p-line,.csv-svg .e5p-hline,.csv-svg .e5p-wline,.csv-svg .e5p-tline,.csv-svg .e5p-mline,.csv-svg .e5p-sline{fill:none;stroke:var(--v-deep);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .csv-svg .e5p-hline{stroke:var(--v-amber)} .csv-svg .e5p-wline{stroke:var(--v-surface)} .csv-svg .e5p-tline{stroke:var(--v-teal)} .csv-svg .e5p-mline{stroke:var(--v-muted)}
 .csv-svg .e5p-teals{stroke:var(--v-teal)} .csv-svg .e5p-ambers{stroke:var(--v-amber)} .csv-svg .e5p-softs{stroke:var(--v-soft)} .csv-svg .e5p-golds{stroke:#E9B451} .csv-svg .e5p-mutes{stroke:var(--v-muted)}
+.csv-svg .e5p-redtag{fill:#B3261E}   /* only the red triage tag: its color is the lesson. White words on it */
