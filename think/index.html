@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Think It Through: free “what first?” practice | RNJoy Prep</title>
+<meta name="description" content="Free practice for “what should the nurse do first?” questions. Spot the clues, pick the rule, cross out what’s unsafe, choose, then see why.">
+<meta name="theme-color" content="#062F30">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RNJoy Prep">
+<meta property="og:title" content="Think It Through: free “what first?” practice | RNJoy Prep">
+<meta property="og:description" content="Free practice for “what should the nurse do first?” questions. Spot the clues, pick the rule, cross out what’s unsafe, choose, then see why.">
+<meta property="og:url" content="https://www.rnjoyprep.com/think/">
+<meta property="og:image" content="https://www.rnjoyprep.com/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- A link for posts, ads and messages: www.rnjoyprep.com/think/ . Instagram on Android removes everything after the ? of a link before the page opens (found on
+     Kwame's phone, December 27, 2026), so this link has nothing after its path. Everything is relative, so it also works on the test site.
+     An app's own browser (TikTok blocks a page that moves on without a tap): the app is opened on this same page, under its own address.
+     A normal browser simply goes to the app. -->
+<script>
+(function(){
+  var MORE = location.search.replace(/^\?/, '').split('&').filter(function(x){ return x && !/^(think|try10|quiz|landing)(=|$)/i.test(x); }).map(function(x){ return '&' + x; }).join('');
+  var APP = '../app.html?think=1' + MORE, HERE = '../app.html?think=1' + MORE;
+  /* the same note LinkKeep (js/core.js) reads: the app still opens the case if its address is changed on the way */
+  try { var n = JSON.stringify({to:'?think=1', t:Date.now()}); sessionStorage.removeItem('rnjoy.linkDone'); sessionStorage.setItem('rnjoy.link', n); localStorage.setItem('rnjoy.link', n); } catch (err) {}
+  function go(){ location.replace(APP); }
+  if (!/musical_ly|Bytedance|TikTok|trill_|Instagram|FBAN|FBAV|FB_IAB|Snapchat|LinkedInApp|Pinterest/i.test(navigator.userAgent) || !window.fetch) { go(); return; }
+  fetch('../app.html', {cache:'no-cache'}).then(function(r){ if (!r.ok) throw new Error('page'); return r.text(); }).then(function(html){
+    if (html.indexOf('id="root"') === -1) throw new Error('page');
+    window.RNJOY_VIA = '/think/';
+    history.replaceState(null, '', HERE);
+    document.open(); document.write(html); document.close();
+  }).catch(go);
+})();
+</script>
+<style>body{margin:0;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center}main{padding:36vh 24px 0}a{display:inline-block;margin-top:12px;padding:12px 24px;border-radius:12px;background:#FF7457;color:#062F30;font-weight:700;text-decoration:none}</style>
+</head>
+<body><div id="test-site-banner" role="note" style="background:#7A1F0C;color:#fff;text-align:center;font:600 15px/1.35 system-ui,sans-serif;padding:8px 12px">TEST SITE, not the real RNJoy Prep.</div><style>@media print{#test-site-banner{display:none!important}}</style><main><p role="status">Opening RNJoy Prep…</p><a href="../app.html?think=1">Open the first case</a></main></body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10 free NCLEX-style questions | RNJoy Prep</title>
+<meta name="description" content="Answer 10 free questions on drug families and endings, with the reason for every answer. No sign-up needed.">
+<meta name="theme-color" content="#062F30">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RNJoy Prep">
+<meta property="og:title" content="10 free NCLEX-style questions | RNJoy Prep">
+<meta property="og:description" content="Answer 10 free questions on drug families and endings, with the reason for every answer. No sign-up needed.">
+<meta property="og:url" content="https://www.rnjoyprep.com/try10/">
+<meta property="og:image" content="https://www.rnjoyprep.com/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- A link for posts, ads and messages: www.rnjoyprep.com/try10/ . Instagram on Android removes everything after the ? of a link before the page opens (found on
+     Kwame's phone, December 27, 2026), so this link has nothing after its path. Everything is relative, so it also works on the test site.
+     An app's own browser (TikTok blocks a page that moves on without a tap): the landing page, with the 10 questions open, is opened on this same page, under its own address.
+     A normal browser simply goes to the app. -->
+<script>
+(function(){
+  var MORE = location.search.replace(/^\?/, '').split('&').filter(function(x){ return x && !/^(think|try10|quiz|landing)(=|$)/i.test(x); }).map(function(x){ return '&' + x; }).join('');
+  var APP = '../app.html?try10=1' + MORE, HERE = '../?try10=1' + MORE;
+  function go(){ location.replace(APP); }
+  if (!/musical_ly|Bytedance|TikTok|trill_|Instagram|FBAN|FBAV|FB_IAB|Snapchat|LinkedInApp|Pinterest/i.test(navigator.userAgent) || !window.fetch) { go(); return; }
+  fetch('../index.html', {cache:'no-cache'}).then(function(r){ if (!r.ok) throw new Error('page'); return r.text(); }).then(function(html){
+    if (html.indexOf('id="hero-quiz"') === -1) throw new Error('page');
+    window.RNJOY_VIA = '/try10/';
+    history.replaceState(null, '', HERE);
+    document.open(); document.write(html); document.close();
+  }).catch(go);
+})();
+</script>
+<style>body{margin:0;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center}main{padding:36vh 24px 0}a{display:inline-block;margin-top:12px;padding:12px 24px;border-radius:12px;background:#FF7457;color:#062F30;font-weight:700;text-decoration:none}</style>
+</head>
+<body><div id="test-site-banner" role="note" style="background:#7A1F0C;color:#fff;text-align:center;font:600 15px/1.35 system-ui,sans-serif;padding:8px 12px">TEST SITE, not the real RNJoy Prep.</div><style>@media print{#test-site-banner{display:none!important}}</style><main><p role="status">Opening RNJoy Prep…</p><a href="../app.html?try10=1">Start the 10 questions</a></main></body>
+</html>

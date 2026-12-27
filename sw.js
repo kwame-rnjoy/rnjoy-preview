@@ -11,7 +11,7 @@
  * When a new version takes over, every open RNJoy Prep page is told to refresh (see "updated" in js/launch.js). Pages from before this
  * system existed can't hear that, so they are reloaded directly.
  * After changing app files, bump CACHE so every device picks up a clean copy. */
-var CACHE = 'rnjoy-prep-v3432612271322';
+var CACHE = 'rnjoy-prep-v3432612271348';
 var NET_WAIT_MS = 4000;
 var CORE = ['manifest.webmanifest', 'logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon-180.png', 'images/icons-3d.webp', 'images/icons-3d-dark.webp',
   'images/think/windpipe.webp', 'images/think/lungs.webp', 'images/think/heart.webp', 'images/think/shield.webp', 'images/think/pyramid.svg',
@@ -96,9 +96,9 @@ self.addEventListener('fetch', function(ev){
   if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {   /* the page: fresh when online (checked with the server, not the browser's 10-minute copy), saved copy when offline */
     var back = lateLink(url); if (back) { ev.respondWith(Response.redirect(back, 302)); return; }
-    var key = url.pathname.split('/').pop() || './';   /* '/' is the landing page, 'app.html' the app, and so on */
+    var key = url.href.split(/[?#]/)[0].slice(self.registration.scope.length) || './';   /* '/' is the landing page, 'app.html' the app, and so on */
     ev.respondWith(fetch(req.url, {cache:'no-cache', credentials:'same-origin'}).then(function(res){ if (res.ok && PAGES.indexOf(key) === -1) { var c = res.clone(); caches.open(CACHE).then(function(cache){ cache.put(key, c); }); } return res; })
-      .catch(function(){ return caches.match(key).then(function(r){ return r || caches.match('app.html'); }); }));
+      .catch(function(){ return caches.match(key).then(function(r){ return r || (/^(think|try10)\/$/.test(key) ? Response.redirect('app.html?' + key.slice(0, -1) + '=1', 302) : caches.match('app.html')); }); }));
     return;
   }
   /* this version's own folder, and React: the saved copy, or the server (a newer page than the saved one, before its version is installed) */

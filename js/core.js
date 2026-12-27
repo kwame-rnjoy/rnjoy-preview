@@ -268,7 +268,7 @@ function applyTheme(t){
  * (js/launch.js, sw.js), often seconds after a link was opened. So the link is kept for this browser tab until the student leaves the place it opened (done(), called in
  * js/app.js), and after a refresh it is put back in the address before anything reads it. Runs as this file loads: before js/account.js and
  * js/app.js. js/inapp.js writes the same note when it opens the app inside the landing page.
- * An app's browser may also open the page a second time in a new window a few seconds later (seen in Instagram on Android, December 27, 2026), and "Open in
+ * An app's browser may open the page again in a new window, and "Open in
  * Chrome" takes the address as it is now. So ?think, ?try10 and ?quiz stay in the address while the student is on that screen (show()), and the note is also kept
  * for a new window for one minute (localStorage). */
 var LinkKeep = (function(){
