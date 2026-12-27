@@ -105,7 +105,10 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
       var paid = /[?&](checkout|portal)=(success|cancel|done)\b/.test(location.search), was = '', how = '';
       try { was = sessionStorage.getItem(rnjoyInapp.OPEN_KEY) || ''; how = (performance.getEntriesByType('navigation')[0] || {}).type || ''; } catch (err) {}
       rnjoyInapp.load().then(function(){
-        if (paid || was && how === 'reload') { rnjoyInapp.app(); return; }
+        /* sw.js opens this page again after an update, which doesn't count as a refresh: a link opened moments ago (LinkKeep, js/core.js) says so.
+           ?landing (the site menu's links) always means this page, also right after the app was open. */
+        var fresh = false; try { fresh = !/[?&]landing(=|&|$)/.test(location.search) && Date.now() - (JSON.parse(sessionStorage.getItem('rnjoy.link') || '{}').t || 0) < 30000; } catch (err) {}
+        if (paid || was && (how === 'reload' || fresh)) { rnjoyInapp.app(); return; }
         /* logged in here on an earlier visit: one tap back into the app */
         var go = $('#inapp-go');
         if (rnjoyInapp.signedIn() && go && go.hidden) { go.href = 'app.html'; go.setAttribute('data-cta', 'login'); go.textContent = 'Keep studying: open my RNJoy Prep'; go.hidden = false; }
@@ -292,7 +295,7 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
         var last = i === st.ids.length - 1, nx = el('button', 'btn btn-primary btn-block iq-next', last ? 'See my score' : 'Next question');
         nx.type = 'button';
         nx.addEventListener('click', function(){
-          if (last) { st.done = true; if (!st.counted) { st.counted = true; quizKeepSet(data.label, st, r.byId); if (typeof rnjoyCount === 'function') { rnjoyCount('quiz_finished'); rnjoyCount('sheet_quiz_finish'); if (st.more) rnjoyCount('landing_more_finish' + (INAPP ? '_inapp' : '')); } } }   /* st.more: a set started with "Try 10 more" (count() isn't used here: in this function count is the question counter) */
+          if (last) { st.done = true; if (!st.counted) { st.counted = true; quizKeepSet(data.label, st, r.byId); if (typeof rnjoyCount === 'function') { rnjoyCount('quiz_finished'); rnjoyCount('sheet_quiz_finish'); if (st.more) rnjoyCount('landing_more_finish' + (INAPP ? '_inapp' : '')); if (st.try10) rnjoyCount('try10_finish' + (INAPP ? '_inapp' : '')); } } }   /* st.more: a set started with "Try 10 more" (count() isn't used here: in this function count is the question counter) */
           else st.i = i + 1;
           quizSel = []; quizSave(quizKey, st); quizRender(true);
         });
@@ -345,15 +348,20 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
       quizPanel.scrollTop = 0;
       try { sc.focus({preventScroll:true}); } catch (err) { sc.focus(); }
     }
+    function linkTidy(){   /* the ?try10 or ?quiz link that opened the panel leaves the address */
+      if (!/[?&](try10|quiz)(=|&|$)/i.test(location.search)) return;
+      setTimeout(function(){ try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])(try10|quiz)(=[^&]*)?(?=&|$)/gi, '$1').replace(/&{2,}/g, '&').replace('?&', '?').replace(/[?&]$/, '') + location.hash); } catch (err) {} }, 300);   /* after the step back below */
+    }
     function closeQuiz(fromHistory){
       if (!quizPanel || quizPanel.hidden) return;
+      linkTidy();
       quizPanel.hidden = true; quizSel = [];
       if (!fromHistory && history.state && history.state.rnjoyQuiz === quizMark) history.back();
       var b = panel && !panel.hidden ? panel.querySelector('[data-sheet-quiz]') : $('#crash-try:not([hidden]) #ct-quiz') || (quizFrom && quizFrom.hasAttribute('data-dq') ? quizFrom : null) || $('#hero-quiz');
       rnjoySpot.back(b);
     }
     /* more: started with "Try 10 more" on the end screen. It swaps the set in the panel that's already open (no new history step). */
-    function openQuiz(key, fallbackLabel, more){
+    function openQuiz(key, fallbackLabel, more, try10){
       if (!/^[a-z0-9-]+$/.test(key)) return;
       var wasOpen = !!(quizPanel && !quizPanel.hidden);
       rnjoySpot.keep();
@@ -384,6 +392,7 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
         var r = quizState(key, data);
         if (r.fresh && typeof rnjoyCount === 'function') rnjoyCount('sheet_quiz_start');   /* a new set, not a return to one */
         if (more && !r.st.more) { r.st.more = true; quizSave(key, r.st); }   /* its finish also counts landing_more_finish */
+        if (try10 && !r.st.try10 && !r.st.done) { r.st.try10 = true; quizSave(key, r.st); }   /* its finish also counts try10_finish */
         quizRender(true);
       }, function(){
         if (quizKey === key) body.innerHTML = '<p class="iq-hint">The questions didn’t load. Check your connection, close this and tap the button again.</p>';
@@ -423,6 +432,16 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
       if (m2) showMsg('open Patient #' + m2[1]);
       else openForm(a.getAttribute('data-cta') === 'login' || url.searchParams.get('account') === 'login' ? 'login' : 'signup', url.searchParams.get('plan') || '');
     });
+    /* Links straight to 10 free questions (a real browser has already gone to the app, index.html): /?try10 (ads and boosted posts: the main button's set) and
+       /?quiz=<key> open the panel with nothing to tap. The link stays in the address while the panel is open, so a refresh comes back to the
+       same question; closing the panel removes it. */
+    var toQuiz = /[?&]try10(=|&|$)/i.test(location.search) ? 'try10' : (/[?&]quiz=([a-z0-9-]+)/i.exec(location.search) || [])[1];
+    if (toQuiz) {
+      var hero = $('#hero-quiz'), isTry = toQuiz === 'try10';
+      quizFrom = hero;
+      openQuiz(isTry ? hero.getAttribute('data-sheet-quiz') : toQuiz.toLowerCase(), isTry ? hero.getAttribute('data-quiz-label') : quizTopicLabel(toQuiz.toLowerCase()), false, isTry);
+      if (isTry && typeof rnjoyTry10 === 'function') rnjoyTry10(); else if (isTry) window.addEventListener('load', function(){ if (typeof rnjoyTry10 === 'function') rnjoyTry10(); });
+    }
     /* video links: the page didn't jump to the app (index.html), so offer the same place as a button to tap. The two free
        sheets open on the cheat sheet page, so they don't need the app at all. */
     /* (#crash-1 plays right here: Patient #1 in a panel, below.) */

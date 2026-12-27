@@ -245,6 +245,12 @@ var rnjoyInapp = (function(){
       var d = new DOMParser().parseFromString(html, 'text/html');
       if (!d.getElementById('root')) throw new Error('app');
       if (screen) Account.openAt(screen);
+      /* The app opens where the tap said, not where the page's own address points (a ?try10 or ?quiz link stays there while its panel is open).
+         A #crash link stays for someone who signs up from it, but never wins over a tap on Think it through. The note is what a refresh reads (LinkKeep, js/core.js). */
+      if (screen) {
+        try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])(try10|quiz|think)(=[^&]*)?(?=&|$)/gi, '$1').replace(/&{2,}/g, '&').replace('?&', '?').replace(/[?&]$/, '') + (screen === 'think' ? '' : location.hash)); } catch (err) {}
+        try { if (screen === 'think') sessionStorage.setItem('rnjoy.link', JSON.stringify({to:'?think', t:Date.now()})); else sessionStorage.removeItem('rnjoy.link'); } catch (err) {}
+      }
       if (notice) Account.setNotice({bad:false, text:notice});
       try { sessionStorage.setItem(OPEN_KEY, '1'); } catch (err) {}
       start(d);

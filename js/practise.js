@@ -298,6 +298,7 @@ function Quiz(props){
  * panel does the same, js/landing.js): the next of the 7 free topics, in the landing page's card order, that this browser tab hasn't
  * finished yet. Finished sets are kept for this visit only (sessionStorage). Counts: landing_more_tap, and landing_more_finish when
  * a set started here is finished (js/app.js onFinish). */
+var TRY10_KEY = 'medications';   /* the set ?try10 opens: the same one as the landing page's main button (#hero-quiz, index.html) */
 var MORE_ORDER = ['medications', 'labs', 'abgs', 'medical-terms', 'vitals', 'priority', 'heart-failure'], MORE_SAVE = 'rnjoy.moreDone';
 function moreDone(){ try { return JSON.parse(sessionStorage.getItem(MORE_SAVE) || '[]') || []; } catch (err) { return []; } }
 function moreMark(key){ try { var d = moreDone(); if (d.indexOf(key) === -1) sessionStorage.setItem(MORE_SAVE, JSON.stringify(d.concat([key]))); } catch (err) {} }

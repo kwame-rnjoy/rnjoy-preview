@@ -65,12 +65,12 @@ function thinkPattern(d){
 
 /* ---------- retests ---------- */
 /* Where one skill is, counted from its newest miss: open (right in fewer than 2 other body systems since), cleared, check (a week later: one more), kept.
- * none = never missed. from = the system of that miss; ok = the systems got right since, in order. */
+ * none = never missed. q = the case missed, from = its body system; ok = the systems got right since, in order. */
 function thinkRetest(d, skill){
   var real = thinkReal(d), log = (d.thinkLog || []).filter(function(r){ return (RNJOY.THINK_TAGS || {})[r.q] && (r.rt === skill || real.indexOf(r) !== -1); });
   var last = log.filter(function(r){ return thinkSlip(r) === skill; })[0];
   if (!last) return {state:'none', ok:[]};
-  var from = thinkSys(last.q), ok = [], at = 0, kept = false, out = {from:from, missed:last.at, ok:ok};
+  var from = thinkSys(last.q), ok = [], at = 0, kept = false, out = {from:from, q:last.q, missed:last.at, ok:ok};
   log.filter(function(r){ return r.rt === skill && !r.p && r.at > last.at; }).reverse().forEach(function(r){
     var s = thinkSys(r.q);
     if (ok.length < 2) { if (s !== from && ok.indexOf(s) === -1) { ok.push(s); at = r.at; } }
@@ -141,6 +141,12 @@ function thinkWeekName(w){
 /* ---------- small pieces ---------- */
 function thinkLower(t){ return t.charAt(0).toLowerCase() + t.slice(1); }
 function ThinkSkillIcon(props){ return e('span', {className:'ti-si' + (props.focus ? ' focus' : '')}, e('svg', {viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', strokeWidth:2, strokeLinecap:'round', strokeLinejoin:'round', 'aria-hidden':'true', focusable:'false'}, e('path', {d:THINK_COACH[props.skill].ic}))); }
+/* Which case the "Missed" box is about: the newest miss of this skill, from any set. Sets have their own themes ("Medicine safety"), so the set and case are
+ * named, and the box is called a body system: without that, "Blood and immune system" after a medicine set looked like a mistake. */
+function thinkMissedLine(st){
+  var at = ''; (RNJOY.THINK_SETS || []).forEach(function(ids, i){ var k = ids.indexOf(st.q); if (k !== -1) at = 'set ' + (i + 1) + ', case ' + (k + 1); });
+  return 'Your latest miss like this: ' + (at || 'an earlier case') + '.' + ((RNJOY.THINK_SYSTEMS || {})[st.from] ? ' Body system in that case: ' + thinkLower(thinkSysName(st.from)) + '.' : '');
+}
 /* the systems so far: the miss, what was right since, what is still to come */
 function ThinkChain(props){
   var st = props.st, cells = [];
@@ -149,7 +155,7 @@ function ThinkChain(props){
   st.ok.forEach(function(s){ cells.push(['ok', thinkSysName(s), 'Right']); });
   if (st.ok.length === 0) cells.push(['next', 'New system', 'Up next'], ['', 'New system', 'Then this']);
   if (st.ok.length === 1) cells.push(['next', 'New system', 'Up next']);
-  return e('ul', {className:'ti-chain'}, cells.map(function(c, i){ return e('li', {key:i, className:c[0]}, e('b', null, c[1]), e('span', null, c[2])); }));
+  return e(React.Fragment, null, e('p', {className:'small ti-from'}, thinkMissedLine(st)), e('ul', {className:'ti-chain'}, cells.map(function(c, i){ return e('li', {key:i, className:c[0]}, e('b', null, c[1]), e('span', null, c[2])); })));
 }
 /* The retest button, with an honest line when there is nothing to open today */
 function ThinkRetestBtn(props){

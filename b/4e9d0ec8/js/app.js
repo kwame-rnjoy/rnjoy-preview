@@ -103,7 +103,9 @@ function App(){
     return function(){ clearTimeout(t); document.removeEventListener('visibilitychange', again); };
   }, []);
   useEffect(function(){ applyTheme(data.theme); }, [data.theme]);
-  var cq = useState([]); var celebrate = cq[0], setCelebrate = cq[1];
+  /* badges waiting to be shown; kept for this tab, so a refresh in between doesn't lose the pop-up */
+  var cq = useState(function(){ try { return (JSON.parse(sessionStorage.getItem('rnjoy.badgesUp') || '[]') || []).filter(function(id){ return BADGE_BY[id]; }); } catch (err) { return []; } }); var celebrate = cq[0], setCelebrate = cq[1];
+  useEffect(function(){ try { if (celebrate.length) sessionStorage.setItem('rnjoy.badgesUp', JSON.stringify(celebrate)); else sessionStorage.removeItem('rnjoy.badgesUp'); } catch (err) {} }, [celebrate]);
   var oq = useState(false); var offerUp = oq[0], setOfferUp = oq[1];   /* the sign-up offer after a free set (js/practise.js SetOffer): a new badge waits, so it can't cover the offer */
   useEffect(function(){   /* award any newly earned badges and queue a celebration */
     var have = data.badges || {};
@@ -138,13 +140,24 @@ function App(){
   function skipAccount(forgetPlan){ if (forgetPlan) Account.dropPlan(); setSkipped(true); go('home'); }
   function openAccount(start){ setAccountStart(start || null); setScreen('account'); }
   /* Opens on Think it through for app.html?think (the landing page banner and /think-it-through/; read once and removed from the address)
-   * and for the in-app browser's open-at 'think' (js/inapp.js, from the banner in TikTok or Instagram). */
+   * and for the in-app browser's open-at 'think' (js/inapp.js, from the banner in TikTok or Instagram). A new visitor goes straight to set 1,
+   * case 1. Someone with answers, or logged in (theirs may still be on the way), gets the start screen, which offers their next set. */
   useEffect(function(){
     var o = Account.takeOpen(), think = o === 'think';
     try { if (/[?&]think(=|&|$)/.test(location.search)) { think = true; history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])think(=[^&]*)?&?/, '$1').replace(/[?&]$/, '') + location.hash); } } catch (err) {}
     if (o && o !== 'home' && o !== 'think') { setAccountStart(o); setScreen('account'); return; }
-    if (think) { setThinkView({mode:'home', set:null}); setScreen('think'); }
+    if (!think) return;
+    if (!Account.signedIn() && !(data.thinkLog || []).length && questionsLeftToday()) startThink(1);
+    else { setThinkView({mode:'home', set:null}); setScreen('think'); }
   }, []);
+  /* The link that opened the app is forgotten once the student leaves the screen it opened (LinkKeep, js/core.js). Until then a refresh, such as
+   * the app updating itself, comes back to it. */
+  var linkAt = useRef(LinkKeep.home() ? 'home' : '');
+  useEffect(function(){
+    if (!LinkKeep.on()) return;
+    if (!linkAt.current) { if (screen !== 'home') linkAt.current = screen; }
+    else if (screen !== linkAt.current) LinkKeep.done();
+  }, [screen]);
   /* Just logged in or signed up on the Account screen: go to Home (their synced progress shows there). Account stays open only
    * to choose a new password or to finish upgrading to a plan picked before signing up. */
   var wasIn = useRef(!!acctNow.session);
@@ -355,6 +368,7 @@ function App(){
     if (typeof rnjoyCount === 'function') rnjoyCount('quiz_finished');   /* anonymous daily tally (js/tally.js) */
     if (session && session.kind === 'sheet' && typeof rnjoyCount === 'function') rnjoyCount('sheet_quiz_finish');   /* a 10-question set (cheat sheet, care plan or learn page) finished */
     if (session && session.kind === 'sheet' && session.opts && session.opts.more && typeof rnjoyCount === 'function') rnjoyCount('landing_more_finish');   /* started with "Try 10 more" (js/practise.js TryMore) */
+    if (session && session.opts && session.opts.try10) countWhere('try10_finish');   /* the set opened by the ?try10 link */
     var c = answers.filter(function(a){ return a.ok; }).length;
     var now = new Date();
     var entry = {label:session.label, c:c, n:answers.length, date:now.toDateString()};
@@ -600,10 +614,16 @@ function App(){
   /* app.html?quiz=<key>: "Try 10 free questions" under a cheat sheet (cheat.html, or the landing page once it is opened in a real
    * browser). Read once and removed from the address. No account is needed (the Free plan works without one). It waits for the
    * 2-device check, and for a Premium account's content to arrive (at most 10 seconds), so the set uses the right plan. */
-  var sheetLink = useRef(null);
+  /* app.html?try10 (the link for ads and boosted posts; also /?try10, index.html): the same 10 questions as the landing page's main button. They start with
+   * nothing to tap first: the first-open notice waits until the student leaves the set, its results and the sign-up form. */
+  var sheetLink = useRef(null), try10 = useRef(false);
   if (sheetLink.current === null) {
     sheetLink.current = '';
     try {
+      if (/[?&]try10(=|&|$)/i.test(location.search)) {
+        sheetLink.current = TRY10_KEY; try10.current = true;
+        history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])(try10|quiz)(=[^&]*)?(?=&|$)/gi, '$1').replace(/&{2,}/g, '&').replace('?&', '?').replace(/[?&]$/, '') + location.hash);
+      }
       var qm = /[?&]quiz=([a-z0-9-]+)/i.exec(location.search);
       if (qm) {
         sheetLink.current = qm[1].toLowerCase();
@@ -621,11 +641,14 @@ function App(){
       var plan = Account.plan(), waiting = (plan === 'premium' || plan === 'lifetime') && !isPremium() && Date.now() - started < 10000;
       if (waiting) { t = setTimeout(tryStart, 300); return; }
       sheetLink.current = '';
-      if (typeof cheatQuizByKey === 'function' && cheatQuizByKey(key)) startQuiz('sheet', [key], null, 10);
+      if (typeof cheatQuizByKey === 'function' && cheatQuizByKey(key)) { if (try10.current && typeof rnjoyTry10 === 'function') rnjoyTry10(); startQuiz('sheet', [key], null, 10, try10.current ? {try10:true} : undefined); }
     }
     tryStart();
     return function(){ if (t) clearTimeout(t); };
   }, [acctNow.session, acctNow.deviceGate]);
+  if (try10.current && !sheetLink.current && !/^(home|quiz|results|account)$/.test(screen)) try10.current = false;
+  var try10Set = try10.current && (!!sheetLink.current || screen === 'quiz');   /* a badge earned earlier waits until the set is done */
+  var noticeUp = showNotice && !(try10.current && (sheetLink.current || screen !== 'home'));
   /* "Start 10 questions": a 10-question mixed set through the usual quiz, so the Free plan rules apply exactly as everywhere else. */
   function startTourQuiz(){ setTourOn(false); setNavTap(function(x){ return x + 1; }); startQuiz('custom', [], 'Mixed quiz', 10); }
   function openDives(back){ setDiveView(function(v){ return {id:null, back:back || v.back, run:v.run + 1}; }); go('dives'); }
@@ -820,9 +843,9 @@ function App(){
   return e(PlanCtx.Provider, {value:{openAccount:openAccount, showLocked:showLocked}}, e(ReportCtx.Provider, {value:{add:addReport}}, e(FavCtx.Provider, {value:{favs:data.favs, toggle:toggleFav}}, e(CoachCtx.Provider, {value:{on:!data.coachOff, get:function(k){ return coachMap[k] || null; }, record:onMistake}}, e(TestCtx.Provider, {value:testCtx}, e(KnowCtx.Provider, {value:data},
     e('main', {className:'wrap', key:'tab-' + navTap}, e(ScreenGuard, {key:screen, onHome:goHome}, body)),
     tourOn ? e(AppTour, {onClose:function(){ setTourOn(false); }, onStart:startTourQuiz}) : null,
-    showNotice ? e(FirstNotice, {onOk:function(){ setAppPref('noticeSeen', new Date().toISOString()); setShowNotice(false); }}) : null,
+    noticeUp ? e(FirstNotice, {onOk:function(){ setAppPref('noticeSeen', new Date().toISOString()); setShowNotice(false); }}) : null,
     leaving ? e(LeaveDialog, {title:leaving.title, text:leaving.text, onStay:function(){ setLeaving(null); }, onLeave:function(){ var g = leaving.go; held.current = {}; syncGuard(); setLeaving(null); g(); }}) : null,
-    celebrate.length && !showNotice && !offerUp && screen !== 'account' ? e(Celebration, {id:celebrate[0], more:celebrate.length - 1,
+    celebrate.length && !noticeUp && !try10Set && !offerUp && screen !== 'account' ? e(Celebration, {id:celebrate[0], more:celebrate.length - 1,
       onClose:function(){ setCelebrate(celebrate.slice(1)); },
       onView:function(){ setCelebrate([]); go('progress'); }}) : null,
     e('nav', {className:'nav', 'aria-label':'Main'},

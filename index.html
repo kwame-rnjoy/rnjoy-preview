@@ -14,6 +14,7 @@
   if (/musical_ly|Bytedance|TikTok|trill_|Instagram|FBAN|FBAV|FB_IAB|Snapchat|LinkedInApp|Pinterest/i.test(navigator.userAgent)) { window.RNJOY_INAPP = 1; document.documentElement.className += ' inapp'; return; }
   /* ?quiz=<key> (a shared link to a cheat sheet's "Try 10 free questions" set): in a real browser go straight to that quiz in the
      app (never in an in-app browser: the line above has already stopped those; there the landing page runs it in a panel) */
+  if (/[?&]try10(=|&|$)/i.test(location.search)) { window.RNJOY_LEAVING = 1; location.replace('app.html?try10'); return; }   /* the link for ads and boosted posts: 10 free questions, nothing to tap first (in-app browsers: js/landing.js opens the panel) */
   var qz = /[?&]quiz=([a-z0-9-]+)/i.exec(location.search);
   if (qz) { window.RNJOY_LEAVING = 1; location.replace('app.html?quiz=' + qz[1]); return; }
   if (/[?&](checkout|portal)=(success|cancel|done)\b/.test(location.search)) { window.RNJOY_LEAVING = 1; location.replace('app.html' + location.search); return; }   /* a payment started in TikTok (it comes back to this page) but finished in a real browser */

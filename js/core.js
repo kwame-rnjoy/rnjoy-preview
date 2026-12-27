@@ -263,6 +263,38 @@ function applyTheme(t){
   var root = document.documentElement;
   if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t); else root.removeAttribute('data-theme');
 }
+/* A link that opens one place in the app (app.html?think, ?try10, ?quiz=<key>, ?account=signup, #crash-3, #drug-endings...). The app reads it
+ * once and tidies the address, so a refresh used to forget it and land on Home. The app refreshes by itself when a new version arrives
+ * (js/launch.js, sw.js), often seconds after a link was opened. So the link is kept for this browser tab until the student leaves the place it opened (done(), called in
+ * js/app.js), and after a refresh it is put back in the address before anything reads it. Runs as this file loads: before js/account.js and
+ * js/app.js. js/inapp.js writes the same note when it opens the app inside the landing page. */
+var LinkKeep = (function(){
+  var K = 'rnjoy.link', SOON = 30000, LONG = 30 * 60000, link = '';
+  function note(){ try { var n = JSON.parse(sessionStorage.getItem(K) || 'null'); return n && typeof n.to === 'string' && n.t <= Date.now() ? n : null; } catch (err) { return null; } }
+  function done(){ link = ''; try { sessionStorage.removeItem(K); } catch (err) {} }
+  function find(q, h){   /* the part of an address that says where to go */
+    var a = (q || '').replace(/^\?/, '').split('&').filter(function(x){ return /^(think|try10)(=|$)|^quiz=[a-z0-9-]+$|^account=(signup|login)$|^plan=(monthly|quarterly|founding)$/i.test(x); });
+    var b = (/^#(crash-\d+|drug-endings|medical-words|question-of-the-day|readiness-check|survival-guide)$/i.exec(h || '') || [''])[0];
+    return (a.length ? '?' + a.join('&') : '') + b;
+  }
+  function start(){
+    if (typeof location === 'undefined' || typeof sessionStorage === 'undefined') return;
+    if (/[?&](checkout|portal)=|[#&](access_token|error)=/.test(location.search + location.hash)) { done(); return; }   /* back from a payment or an email link: js/account.js decides */
+    link = find(location.search, location.hash);
+    if (link) { try { sessionStorage.setItem(K, JSON.stringify({to:link, t:Date.now()})); } catch (err) {} return; }
+    var n = note(); if (!n) return;
+    var how = ''; try { how = (performance.getEntriesByType('navigation')[0] || {}).type || ''; } catch (err) {}
+    var age = Date.now() - n.t, to = /^(\?[^#]*)?(#.*)?$/.exec(n.to);
+    /* the page was refreshed; or sw.js opened it again right after an update, which doesn't count as a refresh */
+    if (!to || !(age < SOON || how === 'reload' && age < LONG)) { done(); return; }
+    link = n.to;
+    var q = to[1] ? location.search + (location.search ? '&' : '?') + to[1].slice(1) : location.search;
+    try { history.replaceState(history.state, '', location.pathname + q + (to[2] || location.hash)); } catch (err) {}
+  }
+  start();
+  return {on:function(){ return !!link; }, home:function(){ return /^#question-of-the-day$/i.test(link); }, done:done, find:find};
+})();
+
 /* Answers given on the landing page before the app was opened (kept by rnjoyKeep in js/daily-q.js). takeLandingAnswers hands them over
  * once and forgets them; addLandingAnswers counts them like any practice question: Results, the "got wrong" list and, for today's, the
  * daily goal. They don't use the Free plan's 20 a day. Older than 30 days: dropped. */
