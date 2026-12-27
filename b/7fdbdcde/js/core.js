@@ -267,32 +267,50 @@ function applyTheme(t){
  * once and tidies the address, so a refresh used to forget it and land on Home. The app refreshes by itself when a new version arrives
  * (js/launch.js, sw.js), often seconds after a link was opened. So the link is kept for this browser tab until the student leaves the place it opened (done(), called in
  * js/app.js), and after a refresh it is put back in the address before anything reads it. Runs as this file loads: before js/account.js and
- * js/app.js. js/inapp.js writes the same note when it opens the app inside the landing page. */
+ * js/app.js. js/inapp.js writes the same note when it opens the app inside the landing page.
+ * An app's browser may also open the page a second time in a new window a few seconds later (seen in Instagram on Android, December 27, 2026), and "Open in
+ * Chrome" takes the address as it is now. So ?think, ?try10 and ?quiz stay in the address while the student is on that screen (show()), and the note is also kept
+ * for a new window for one minute (localStorage). */
 var LinkKeep = (function(){
-  var K = 'rnjoy.link', SOON = 30000, LONG = 30 * 60000, link = '', at = Date.now();
-  function note(){ try { var n = JSON.parse(sessionStorage.getItem(K) || 'null'); return n && typeof n.to === 'string' && n.t <= Date.now() ? n : null; } catch (err) { return null; } }
-  function done(){ link = ''; try { sessionStorage.removeItem(K); } catch (err) {} }
+  var K = 'rnjoy.link', OVER = 'rnjoy.linkDone', SOON = 30000, NEW = 60000, LONG = 30 * 60000, link = '', at = Date.now(), again = false;
+  function read(store){ try { var n = JSON.parse(store.getItem(K) || 'null'); return n && typeof n.to === 'string' && n.t <= Date.now() ? n : null; } catch (err) { return null; } }
+  function write(){ var n = JSON.stringify({to:link, t:at}); try { sessionStorage.setItem(K, n); sessionStorage.removeItem(OVER); } catch (err) {} try { localStorage.setItem(K, n); } catch (err) {} }
+  function forget(){ try { sessionStorage.removeItem(K); } catch (err) {} try { localStorage.removeItem(K); } catch (err) {} }
   function find(q, h){   /* the part of an address that says where to go */
     var a = (q || '').replace(/^\?/, '').split('&').filter(function(x){ return /^(think|try10)(=|$)|^quiz=[a-z0-9-]+$|^account=(signup|login)$|^plan=(monthly|quarterly|founding)$/i.test(x); });
     var b = (/^#(crash-\d+|drug-endings|medical-words|question-of-the-day|readiness-check|survival-guide)$/i.exec(h || '') || [''])[0];
     return (a.length ? '?' + a.join('&') : '') + b;
   }
+  function put(search, hash){ try { history.replaceState(history.state, '', location.pathname + search + hash); } catch (err) {} }
+  function plain(q){ var l = (q || '').replace(/^\?/, '').split('&').filter(function(x){ return x && !/^(think|try10|quiz)(=|$)/i.test(x); }); return l.length ? '?' + l.join('&') : ''; }
+  function add(q){ return location.search + (location.search ? '&' : '?') + q; }
+  function done(){   /* the student moved on: the link leaves the address, and a refresh or Back doesn't follow it again */
+    var was = link; link = ''; forget();
+    if (!was) return;
+    try { sessionStorage.setItem(OVER, was); } catch (err) {}
+    if (plain(location.search) !== location.search) put(plain(location.search), location.hash);
+  }
+  function show(){ var q = (/^\?(think|try10|quiz)(=[^&#]*)?/i.exec(link) || [''])[0]; if (q && /\/app\.html$/.test(location.pathname) && !find(location.search, '')) put(add(q.slice(1)), location.hash); }
   function start(){
     if (typeof location === 'undefined' || typeof sessionStorage === 'undefined') return;
-    if (/[?&](checkout|portal)=|[#&](access_token|error)=/.test(location.search + location.hash)) { done(); return; }   /* back from a payment or an email link: js/account.js decides */
-    link = find(location.search, location.hash);
-    if (link) { try { sessionStorage.setItem(K, JSON.stringify({to:link, t:Date.now()})); } catch (err) {} return; }
-    var n = note(); if (!n) return;
+    if (/[?&](checkout|portal)=|[#&](access_token|error)=/.test(location.search + location.hash)) { forget(); return; }   /* back from a payment or an email link: js/account.js decides */
     var how = ''; try { how = (performance.getEntriesByType('navigation')[0] || {}).type || ''; } catch (err) {}
-    var age = Date.now() - n.t, to = /^(\?[^#]*)?(#.*)?$/.exec(n.to);
-    /* the page was refreshed; or sw.js opened it again right after an update, which doesn't count as a refresh */
-    if (!to || !(age < SOON || how === 'reload' && age < LONG)) { done(); return; }
-    link = n.to; at = n.t;
-    var q = to[1] ? location.search + (location.search ? '&' : '?') + to[1].slice(1) : location.search;
-    try { history.replaceState(history.state, '', location.pathname + q + (to[2] || location.hash)); } catch (err) {}
+    var here = read(sessionStorage), n = here, over = ''; try { over = sessionStorage.getItem(OVER) || ''; if (!n && !over) n = read(localStorage); } catch (err) {}
+    var age = n ? Date.now() - n.t : 0, fresh = !!n && (age < (here ? SOON : NEW) || !!here && how === 'reload' && age < LONG);   /* refreshed; or opened again by sw.js after an update, or by the app's browser in a new window: neither counts as a refresh */
+    link = find(location.search, location.hash);
+    if (link) {
+      if (over === link && (how === 'reload' || how === 'back_forward')) { link = ''; put(plain(location.search), location.hash); return; }
+      if (fresh && n.to === link) { at = n.t; again = true; }
+      write(); return;
+    }
+    var to = n && /^(\?[^#]*)?(#.*)?$/.exec(n.to);
+    if (!to || !fresh) { forget(); return; }
+    link = n.to; at = n.t; again = true; write();
+    put(to[1] ? add(to[1].slice(1)) : location.search, to[2] || location.hash);
   }
   start();
-  return {on:function(){ return !!link; }, since:function(){ return at; }, home:function(){ return /^#question-of-the-day$/i.test(link); }, done:done, find:find};
+  if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('popstate', function(){ if (!link && plain(location.search) !== location.search) put(plain(location.search), location.hash); });
+  return {on:function(){ return !!link; }, since:function(){ return at; }, again:function(){ return again; }, home:function(){ return /^#question-of-the-day$/i.test(link); }, show:show, done:done, find:find};
 })();
 
 /* Answers given on the landing page before the app was opened (kept by rnjoyKeep in js/daily-q.js). takeLandingAnswers hands them over

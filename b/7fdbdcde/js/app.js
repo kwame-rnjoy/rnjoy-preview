@@ -159,6 +159,7 @@ function App(){
     if (!linkAt.current) { if (screen !== 'home') linkAt.current = screen; }
     else if (screen !== linkAt.current) LinkKeep.done();
   }, [screen]);
+  useEffect(function(){ LinkKeep.show(); }, []);   /* the link was read and wiped above: it stays in the address while its screen is open */
   /* Just logged in or signed up on the Account screen: go to Home (their synced progress shows there). Account stays open only
    * to choose a new password or to finish upgrading to a plan picked before signing up. */
   var wasIn = useRef(!!acctNow.session);
@@ -642,7 +643,7 @@ function App(){
       var plan = Account.plan(), waiting = (plan === 'premium' || plan === 'lifetime') && !isPremium() && Date.now() - started < 10000;
       if (waiting) { t = setTimeout(tryStart, 300); return; }
       sheetLink.current = '';
-      if (typeof cheatQuizByKey === 'function' && cheatQuizByKey(key)) { if (try10.current && typeof rnjoyTry10 === 'function') rnjoyTry10(); startQuiz('sheet', [key], null, 10, try10.current ? {try10:true} : undefined); }
+      if (typeof cheatQuizByKey === 'function' && cheatQuizByKey(key)) { if (try10.current && !LinkKeep.again() && typeof rnjoyTry10 === 'function') rnjoyTry10(); startQuiz('sheet', [key], null, 10, try10.current ? {try10:true} : undefined); }
     }
     tryStart();
     return function(){ if (t) clearTimeout(t); };

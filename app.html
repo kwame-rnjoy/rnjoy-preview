@@ -2,7 +2,7 @@
 <html lang="en">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<script>window.RNJOY_BASE = "b/65b3760f/";
+<script>window.RNJOY_BASE = "b/7fdbdcde/";
 (function(){
   if (window.rnjoyRefresh) return;
   var KEY = 'rnjoy.refreshes', busy = false;
@@ -42,9 +42,9 @@
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="b/65b3760f/css/styles.css">
-<link rel="stylesheet" href="b/65b3760f/css/cheat-visuals.css">
-<link rel="stylesheet" href="b/65b3760f/css/think.css">
+<link rel="stylesheet" href="b/7fdbdcde/css/styles.css">
+<link rel="stylesheet" href="b/7fdbdcde/css/cheat-visuals.css">
+<link rel="stylesheet" href="b/7fdbdcde/css/think.css">
 <!-- App icon: logo.svg (the source), with PNG versions in icons/ for phones and older browsers -->
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
@@ -60,7 +60,11 @@
 <!-- Apply the saved Light / Dark choice before the page draws, so it doesn't flash. Auto (no attribute) follows the device. -->
 <script>try { var s = JSON.parse(localStorage.getItem('shiftready.simple.v1') || '{}'); if (s.theme === 'light' || s.theme === 'dark') document.documentElement.setAttribute('data-theme', s.theme); } catch (e) {}</script>
 </head>
-<body><div id="test-site-banner" role="note" style="background:#7A1F0C;color:#fff;text-align:center;font:600 15px/1.35 system-ui,sans-serif;padding:8px 12px">TEST SITE, not the real RNJoy Prep.</div><style>@media print{#test-site-banner{display:none!important}}</style>
+<body><div id="test-site-banner" role="note" style="background:#7A1F0C;color:#fff;text-align:center;font:600 15px/1.35 system-ui,sans-serif;padding:8px 12px">TEST SITE, not the real RNJoy Prep.</div><style>@media print{#test-site-banner{display:none!important}}</style><div id="test-trace" style="position:relative;z-index:50;text-align:left;background:#4A1408;color:#fff;font:14px/1.4 ui-monospace,monospace;padding:6px 12px;word-break:break-all"></div><script>(function(){ try {
+  var k = 'test.trace', l = JSON.parse(localStorage.getItem(k) || '[]'), n = (performance.getEntriesByType('navigation')[0] || {}).type, tab = sessionStorage.getItem(k); sessionStorage.setItem(k, '1');
+  l.unshift(new Date().toTimeString().slice(0, 8) + ' ' + "v343 13:22" + ' app.html' + ((location.search + location.hash).replace(/((?:fbclid|igsh|utm_[a-z]+)=)[^&#]*/g, '$1..') || ' (no link)').slice(0, 70) + ' ' + n + (tab ? '' : ', new window')); l = l.slice(0, 3); localStorage.setItem(k, JSON.stringify(l));
+  document.getElementById('test-trace').innerHTML = ''; l.forEach(function(x, i){ var d = document.createElement('div'); d.textContent = (i ? 'before: ' : 'now: ') + x; document.getElementById('test-trace').appendChild(d); });
+} catch (e) {} })();</script>
 <div id="root"></div>
 <!-- React 18.3.1 (the toolkit the app is built with), from our own site. The version is in the file names: a new version gets new names. -->
 <script src="react/react-18.3.1.production.min.js"></script>
@@ -68,8 +72,8 @@
 
 <!-- 1. Content: everything students study. Add new content in these files. -->
 <script>var RNJOY = {};</script>
-<script src="b/65b3760f/data/rnjoy-public.js"></script>
-<link rel="prefetch" href="b/65b3760f/data/cheat-public.js">
+<script src="b/7fdbdcde/data/rnjoy-public.js"></script>
+<link rel="prefetch" href="b/7fdbdcde/data/cheat-public.js">
 <!-- Pharmacology deep dive: more cards and questions, including Next Gen, for each Pharm sub-topic -->
 <!-- Med-Surg deep dive: more cards and questions, including Next Gen, for each Med-Surg sub-topic -->
 <!-- Pathophysiology deep dive: more cards and questions, including Next Gen, for each Patho sub-topic -->
@@ -92,89 +96,89 @@
 <!-- Loaded only when a student opens Think it through (js/think.js thinkLoad). Listed here so the build and the tests still find it:  -->
 
 <!-- 2. App code: one file per section. Keep this order; app.js must be last. -->
-<link rel="preload" as="script" href="b/65b3760f/js/core.js">
-<link rel="preload" as="script" href="b/65b3760f/js/nav.js">
-<link rel="preload" as="script" href="b/65b3760f/js/semester.js">
-<link rel="preload" as="script" href="b/65b3760f/js/practice-nclex-engine.js">
-<link rel="preload" as="script" href="b/65b3760f/js/features.js">
-<link rel="preload" as="script" href="b/65b3760f/js/launch.js">
-<link rel="preload" as="script" href="b/65b3760f/js/home.js">
-<link rel="preload" as="script" href="b/65b3760f/js/boost.js">
-<link rel="preload" as="script" href="b/65b3760f/js/learn.js">
-<link rel="preload" as="script" href="b/65b3760f/js/review.js">
-<link rel="preload" as="script" href="b/65b3760f/js/learning.js">
-<link rel="preload" as="script" href="b/65b3760f/js/strategy.js">
-<link rel="preload" as="script" href="b/65b3760f/js/study.js">
-<link rel="preload" as="script" href="b/65b3760f/js/practise.js">
-<link rel="preload" as="script" href="b/65b3760f/js/mytopics.js">
-<link rel="preload" as="script" href="b/65b3760f/js/progress.js">
-<link rel="preload" as="script" href="b/65b3760f/js/simulator.js">
-<link rel="preload" as="script" href="b/65b3760f/js/documentation.js">
-<link rel="preload" as="script" href="b/65b3760f/js/dosage-arcade.js">
-<link rel="preload" as="script" href="b/65b3760f/js/dosage-practice.js">
-<link rel="preload" as="script" href="b/65b3760f/js/dosage-lessons.js">
-<link rel="preload" as="script" href="b/65b3760f/js/shift-mode.js">
-<link rel="preload" as="script" href="b/65b3760f/js/grow.js">
-<link rel="preload" as="script" href="b/65b3760f/js/rescue.js">
-<link rel="preload" as="script" href="b/65b3760f/js/body-map.js">
-<link rel="preload" as="script" href="b/65b3760f/js/stories.js">
-<link rel="preload" as="script" href="b/65b3760f/js/badges.js">
-<link rel="preload" as="script" href="b/65b3760f/js/ngn.js">
-<link rel="preload" as="script" href="b/65b3760f/js/program.js">
-<link rel="preload" as="script" href="b/65b3760f/js/favorites.js">
-<link rel="preload" as="script" href="b/65b3760f/js/exit.js">
-<link rel="preload" as="script" href="b/65b3760f/js/career.js">
-<link rel="preload" as="script" href="b/65b3760f/js/audio.js">
-<link rel="preload" as="script" href="b/65b3760f/js/audio-lessons.js">
-<link rel="preload" as="script" href="b/65b3760f/js/deep-dives.js">
-<link rel="preload" as="script" href="b/65b3760f/js/planner.js">
-<link rel="preload" as="script" href="b/65b3760f/js/prep.js">
-<link rel="preload" as="script" href="b/65b3760f/js/coach.js">
-<link rel="preload" as="script" href="b/65b3760f/js/readiness.js">
-<link rel="preload" as="script" href="b/65b3760f/js/study-plan.js">
-<link rel="preload" as="script" href="b/65b3760f/js/areas.js">
-<link rel="preload" as="script" href="b/65b3760f/js/plan-screen.js">
-<link rel="preload" as="script" href="b/65b3760f/js/practice-nclex.js">
-<link rel="preload" as="script" href="b/65b3760f/js/head-to-toe.js">
-<link rel="preload" as="script" href="b/65b3760f/js/care-plans.js">
-<link rel="preload" as="script" href="b/65b3760f/js/teas.js">
-<link rel="preload" as="script" href="b/65b3760f/js/me.js">
-<link rel="preload" as="script" href="b/65b3760f/js/reset.js">
-<link rel="preload" as="script" href="b/65b3760f/js/tour.js">
-<link rel="preload" as="script" href="b/65b3760f/js/account.js">
-<link rel="preload" as="script" href="b/65b3760f/js/sync.js">
-<link rel="preload" as="script" href="b/65b3760f/js/reminder.js">
-<link rel="preload" as="script" href="b/65b3760f/js/plan.js">
-<link rel="preload" as="script" href="b/65b3760f/js/premium.js">
-<link rel="preload" as="script" href="b/65b3760f/js/eli5.js">
-<link rel="preload" as="script" href="b/65b3760f/js/crashing.js">
-<link rel="preload" as="script" href="b/65b3760f/js/tracks.js">
-<link rel="preload" as="script" href="b/65b3760f/js/units.js">
-<link rel="preload" as="script" href="b/65b3760f/js/tips.js">
-<link rel="preload" as="script" href="b/65b3760f/js/qotd.js">
-<link rel="preload" as="script" href="b/65b3760f/js/priority.js">
-<link rel="preload" as="script" href="b/65b3760f/js/think.js">
-<link rel="preload" as="script" href="b/65b3760f/js/think-coach.js">
-<link rel="preload" as="script" href="b/65b3760f/js/cheat-render.js">
-<link rel="preload" as="script" href="b/65b3760f/js/cheat-visuals.js">
-<link rel="preload" as="script" href="b/65b3760f/js/topic-figs.js">
-<link rel="preload" as="script" href="b/65b3760f/js/eli5-figs.js">
-<link rel="preload" as="script" href="b/65b3760f/js/eli5-figs-01.js">
-<link rel="preload" as="script" href="b/65b3760f/js/eli5-figs-02.js">
-<link rel="preload" as="script" href="b/65b3760f/js/eli5-figs-03.js">
-<link rel="preload" as="script" href="b/65b3760f/js/eli5-figs-04.js">
-<link rel="preload" as="script" href="b/65b3760f/js/eli5-figs-05.js">
-<link rel="preload" as="script" href="b/65b3760f/js/eli5-figs-06.js">
-<link rel="preload" as="script" href="b/65b3760f/js/eli5-figs-07.js">
-<link rel="preload" as="script" href="b/65b3760f/js/eli5-figs-08.js">
-<link rel="preload" as="script" href="b/65b3760f/js/eli5-figs-09.js">
-<link rel="preload" as="script" href="b/65b3760f/js/eli5-figs-10.js">
-<link rel="preload" as="script" href="b/65b3760f/js/eli5-figs-11.js">
-<link rel="preload" as="script" href="b/65b3760f/js/cheat-email.js">
-<link rel="preload" as="script" href="b/65b3760f/js/cheat-sheets.js">
-<link rel="preload" as="script" href="b/65b3760f/js/tally.js">
-<link rel="preload" as="script" href="b/65b3760f/js/app.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/core.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/nav.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/semester.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/practice-nclex-engine.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/features.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/launch.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/home.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/boost.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/learn.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/review.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/learning.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/strategy.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/study.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/practise.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/mytopics.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/progress.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/simulator.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/documentation.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/dosage-arcade.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/dosage-practice.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/dosage-lessons.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/shift-mode.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/grow.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/rescue.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/body-map.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/stories.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/badges.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/ngn.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/program.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/favorites.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/exit.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/career.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/audio.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/audio-lessons.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/deep-dives.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/planner.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/prep.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/coach.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/readiness.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/study-plan.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/areas.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/plan-screen.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/practice-nclex.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/head-to-toe.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/care-plans.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/teas.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/me.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/reset.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/tour.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/account.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/sync.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/reminder.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/plan.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/premium.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/eli5.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/crashing.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/tracks.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/units.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/tips.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/qotd.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/priority.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/think.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/think-coach.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/cheat-render.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/cheat-visuals.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/topic-figs.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/eli5-figs.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/eli5-figs-01.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/eli5-figs-02.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/eli5-figs-03.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/eli5-figs-04.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/eli5-figs-05.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/eli5-figs-06.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/eli5-figs-07.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/eli5-figs-08.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/eli5-figs-09.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/eli5-figs-10.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/eli5-figs-11.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/cheat-email.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/cheat-sheets.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/tally.js">
+<link rel="preload" as="script" href="b/7fdbdcde/js/app.js">
 <script>var RNJOY_APP_SCRIPTS = ["js/core.js","js/nav.js","js/semester.js","js/practice-nclex-engine.js","js/features.js","js/launch.js","js/home.js","js/boost.js","js/learn.js","js/review.js","js/learning.js","js/strategy.js","js/study.js","js/practise.js","js/mytopics.js","js/progress.js","js/simulator.js","js/documentation.js","js/dosage-arcade.js","js/dosage-practice.js","js/dosage-lessons.js","js/shift-mode.js","js/grow.js","js/rescue.js","js/body-map.js","js/stories.js","js/badges.js","js/ngn.js","js/program.js","js/favorites.js","js/exit.js","js/career.js","js/audio.js","js/audio-lessons.js","js/deep-dives.js","js/planner.js","js/prep.js","js/coach.js","js/readiness.js","js/study-plan.js","js/areas.js","js/plan-screen.js","js/practice-nclex.js","js/head-to-toe.js","js/care-plans.js","js/teas.js","js/me.js","js/reset.js","js/tour.js","js/account.js","js/sync.js","js/reminder.js","js/plan.js","js/premium.js","js/eli5.js","js/crashing.js","js/tracks.js","js/units.js","js/tips.js","js/qotd.js","js/priority.js","js/think.js","js/think-coach.js","js/cheat-render.js","js/cheat-visuals.js","js/topic-figs.js","js/eli5-figs.js","js/eli5-figs-01.js","js/eli5-figs-02.js","js/eli5-figs-03.js","js/eli5-figs-04.js","js/eli5-figs-05.js","js/eli5-figs-06.js","js/eli5-figs-07.js","js/eli5-figs-08.js","js/eli5-figs-09.js","js/eli5-figs-10.js","js/eli5-figs-11.js","js/cheat-email.js","js/cheat-sheets.js","js/tally.js","js/app.js"];</script>
-<script src="b/65b3760f/js/premium-boot.js"></script>
+<script src="b/7fdbdcde/js/premium-boot.js"></script>
 </body>
 </html>
