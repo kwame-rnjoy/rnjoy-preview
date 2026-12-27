@@ -11,7 +11,7 @@
  * When a new version takes over, every open RNJoy Prep page is told to refresh (see "updated" in js/launch.js). Pages from before this
  * system existed can't hear that, so they are reloaded directly.
  * After changing app files, bump CACHE so every device picks up a clean copy. */
-var CACHE = 'rnjoy-prep-v3432612271206';
+var CACHE = 'rnjoy-prep-v3432612271244';
 var NET_WAIT_MS = 4000;
 var CORE = ['manifest.webmanifest', 'logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon-180.png', 'images/icons-3d.webp', 'images/icons-3d-dark.webp',
   'images/think/windpipe.webp', 'images/think/lungs.webp', 'images/think/heart.webp', 'images/think/shield.webp', 'images/think/pyramid.svg',
@@ -46,14 +46,32 @@ self.addEventListener('install', function(ev){
     });
   }).then(function(){ return self.skipWaiting(); }));
 });
+/* Up to v342 a page read the link that opened it (app.html?think, ?quiz=, #crash-3 ...), wiped it from the address and forgot it, so the refresh of
+ * this update landed on Home. This version's pages remember it themselves (LinkKeep, js/core.js), but a returning student's phone can open its old
+ * saved page first. So when this version takes over from one of those, the link each open page came with is noted here, and that page's
+ * refresh is sent back to it. Used once, within 30 seconds. */
+var LINK = /[?&](think|try10|quiz|account|plan)(=|&|#|$)|#(crash-\d+|drug-endings|medical-words|question-of-the-day|readiness-check|survival-guide)$/i;
+var late = [];
+function noteLinks(list, oldCaches){
+  if (!oldCaches.some(function(k){ var m = /^rnjoy-prep-v(\d{1,3})/.exec(k); return m && +m[1] < 343; })) return;
+  list.forEach(function(c){ if (c.visibilityState !== 'hidden' && /\/app\.html(\?|#|$)/.test(c.url) && LINK.test(c.url)) late.push({id:c.id, url:c.url, t:Date.now()}); });
+}
+function lateLink(url){   /* the page being opened is app.html with no link of its own */
+  late = late.filter(function(x){ return Date.now() - x.t < 30000; });
+  if (!late.length || !/\/app\.html$/.test(url.pathname) || LINK.test(url.search + url.hash)) return null;
+  return late.shift().url;
+}
 /* Pages that answer "updated" handle the refresh themselves (js/launch.js); pages that don't answer are from an older version. */
 var answered = {};
 self.addEventListener('message', function(ev){
-  if (ev.data && ev.data.type === 'rnjoy-ack' && ev.source) answered[ev.source.id] = true;
+  if (!ev.data || ev.data.type !== 'rnjoy-ack' || !ev.source) return;
+  answered[ev.source.id] = true;
+  if (ev.data.keeps) late = late.filter(function(x){ return x.id !== ev.source.id; });   /* it remembers its own link */
 });
 function tellPages(oldCaches){
   if (!oldCaches.length) return Promise.resolve();   /* first install on this device: nothing to update */
   return self.clients.matchAll({type:'window', includeUncontrolled:true}).then(function(list){
+    noteLinks(list, oldCaches);
     list.forEach(function(c){ try { c.postMessage({type:'rnjoy-updated', cache:CACHE}); } catch (err) {} });
     return new Promise(function(done){ setTimeout(done, 3000); }).then(function(){
       return Promise.all(list.map(function(c){
@@ -77,6 +95,7 @@ self.addEventListener('fetch', function(ev){
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {   /* the page: fresh when online (checked with the server, not the browser's 10-minute copy), saved copy when offline */
+    var back = lateLink(url); if (back) { ev.respondWith(Response.redirect(back, 302)); return; }
     var key = url.pathname.split('/').pop() || './';   /* '/' is the landing page, 'app.html' the app, and so on */
     ev.respondWith(fetch(req.url, {cache:'no-cache', credentials:'same-origin'}).then(function(res){ if (res.ok && PAGES.indexOf(key) === -1) { var c = res.clone(); caches.open(CACHE).then(function(cache){ cache.put(key, c); }); } return res; })
       .catch(function(){ return caches.match(key).then(function(r){ return r || caches.match('app.html'); }); }));

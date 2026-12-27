@@ -269,7 +269,7 @@ function applyTheme(t){
  * js/app.js), and after a refresh it is put back in the address before anything reads it. Runs as this file loads: before js/account.js and
  * js/app.js. js/inapp.js writes the same note when it opens the app inside the landing page. */
 var LinkKeep = (function(){
-  var K = 'rnjoy.link', SOON = 30000, LONG = 30 * 60000, link = '';
+  var K = 'rnjoy.link', SOON = 30000, LONG = 30 * 60000, link = '', at = Date.now();
   function note(){ try { var n = JSON.parse(sessionStorage.getItem(K) || 'null'); return n && typeof n.to === 'string' && n.t <= Date.now() ? n : null; } catch (err) { return null; } }
   function done(){ link = ''; try { sessionStorage.removeItem(K); } catch (err) {} }
   function find(q, h){   /* the part of an address that says where to go */
@@ -287,12 +287,12 @@ var LinkKeep = (function(){
     var age = Date.now() - n.t, to = /^(\?[^#]*)?(#.*)?$/.exec(n.to);
     /* the page was refreshed; or sw.js opened it again right after an update, which doesn't count as a refresh */
     if (!to || !(age < SOON || how === 'reload' && age < LONG)) { done(); return; }
-    link = n.to;
+    link = n.to; at = n.t;
     var q = to[1] ? location.search + (location.search ? '&' : '?') + to[1].slice(1) : location.search;
     try { history.replaceState(history.state, '', location.pathname + q + (to[2] || location.hash)); } catch (err) {}
   }
   start();
-  return {on:function(){ return !!link; }, home:function(){ return /^#question-of-the-day$/i.test(link); }, done:done, find:find};
+  return {on:function(){ return !!link; }, since:function(){ return at; }, home:function(){ return /^#question-of-the-day$/i.test(link); }, done:done, find:find};
 })();
 
 /* Answers given on the landing page before the app was opened (kept by rnjoyKeep in js/daily-q.js). takeLandingAnswers hands them over

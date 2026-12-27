@@ -140,15 +140,16 @@ function App(){
   function skipAccount(forgetPlan){ if (forgetPlan) Account.dropPlan(); setSkipped(true); go('home'); }
   function openAccount(start){ setAccountStart(start || null); setScreen('account'); }
   /* Opens on Think it through for app.html?think (the landing page banner and /think-it-through/; read once and removed from the address)
-   * and for the in-app browser's open-at 'think' (js/inapp.js, from the banner in TikTok or Instagram). A new visitor goes straight to set 1,
-   * case 1. Someone with answers, or logged in (theirs may still be on the way), gets the start screen, which offers their next set. */
+   * and for the in-app browser's open-at 'think' (js/inapp.js, from the banner in TikTok or Instagram). Everyone goes straight to set 1, case 1:
+   * new or returning, signed in or out. Someone who has already answered it gets it as a replay, which changes no scores; its Back leads to set 1's list.
+   * After a refresh in the middle of the set, the set goes on at the next question. */
   useEffect(function(){
     var o = Account.takeOpen(), think = o === 'think';
     try { if (/[?&]think(=|&|$)/.test(location.search)) { think = true; history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])think(=[^&]*)?&?/, '$1').replace(/[?&]$/, '') + location.hash); } } catch (err) {}
     if (o && o !== 'home' && o !== 'think') { setAccountStart(o); setScreen('account'); return; }
     if (!think) return;
-    if (!Account.signedIn() && !(data.thinkLog || []).length && questionsLeftToday()) startThink(1);
-    else { setThinkView({mode:'home', set:null}); setScreen('think'); }
+    var first = thinkSets()[0].ids[0], was = thinkLatest(data)[first];
+    if (was && was.at < LinkKeep.since()) replayThink(1, first); else startThink(1);
   }, []);
   /* The link that opened the app is forgotten once the student leaves the screen it opened (LinkKeep, js/core.js). Until then a refresh, such as
    * the app updating itself, comes back to it. */

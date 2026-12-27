@@ -235,7 +235,7 @@ if (typeof window !== 'undefined') {
     }
     navigator.serviceWorker.addEventListener('message', function(ev){
       if (!ev.data || ev.data.type !== 'rnjoy-updated') return;
-      try { if (ev.source && ev.source.postMessage) ev.source.postMessage({type:'rnjoy-ack'}); } catch (err) {}
+      try { if (ev.source && ev.source.postMessage) ev.source.postMessage({type:'rnjoy-ack', keeps:typeof LinkKeep !== 'undefined'}); } catch (err) {}
       if (document.visibilityState === 'hidden' || Date.now() - LOADED_AT < 20000) { refreshNow(); return; }
       updatePending = true; showUpdateBar();
     });
