@@ -12,7 +12,7 @@
  * When a new version takes over, every open RNJoy Prep page is told to refresh (see "updated" in js/launch.js). Pages from before this
  * system existed can't hear that, so they are reloaded directly.
  * After changing app files, bump CACHE so every device picks up a clean copy. */
-var CACHE = 'rnjoy-prep-v3462612281110';
+var CACHE = 'rnjoy-prep-v3462612281217';
 var NET_WAIT_MS = 4000;
 var CORE = ['manifest.webmanifest', 'logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon-180.png', 'images/icons-3d.webp', 'images/icons-3d-dark.webp',
   'images/think/windpipe.webp', 'images/think/lungs.webp', 'images/think/heart.webp', 'images/think/shield.webp', 'images/think/pyramid.svg',
@@ -21,7 +21,12 @@ var PAGES = ['app.html', 'cheat.html'];   /* saved together with every file they
 
 function save(cache, u, opts){ return fetch(new Request(u, opts)).then(function(res){ if (res.ok) return cache.put(u, res); }).catch(function(){}); }
 /* a file the app can't open without: if it doesn't arrive, this version isn't installed yet */
-function must(cache, u, opts){ return fetch(new Request(u, opts)).then(function(res){ if (!res.ok) throw new Error(u); return cache.put(u, res); }); }
+function must(cache, u, opts){
+  /* files that never change (b/<build id>/, react/): one saved before the student left or a file was lost is kept, so a slow phone carries on instead of starting over */
+  return (/^(b\/[0-9a-f]{8}|react)\//.test(u) ? cache.match(u) : Promise.resolve()).then(function(hit){
+    return hit || fetch(new Request(u, opts)).then(function(res){ if (!res.ok) throw new Error(u); return cache.put(u, res); });
+  });
+}
 
 /* Think it through's content is loaded only when a student opens it (js/think.js), and kept on the device from then on. A student who has it
  * saved gets the new version's copy too. If that one file doesn't arrive, the update still goes ahead. */

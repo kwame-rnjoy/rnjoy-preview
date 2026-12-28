@@ -313,7 +313,7 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
       /* first the sign-up offer, by itself, after every finished set. "Skip for now" opens the rest of this screen ("Try 10 more"). */
       if (!st.skipped && !(window.rnjoyInapp && rnjoyInapp.signedIn())) {
         if (!st.offered) { st.offered = true; quizSave(quizKey, st); count('quiz_offer_shown'); }   /* once per set */
-        end.appendChild(el('h2', null, (right >= 8 ? 'Nice work!' : right >= 5 ? 'Good effort!' : 'Every miss is a lesson.') + ' Save your score and keep going'));   /* out of 10; the same words as SetOffer in js/practise.js */
+        end.appendChild(el('h2', null, 'Nice work! Save your score and keep going'));
         var join = el('a', 'btn btn-primary btn-block iq-more', 'Create free account'); join.href = 'app.html?account=signup'; join.setAttribute('data-cta', 'signup');
         join.addEventListener('click', function(){ count('landing_signup_tap'); count('signup_tap_quizend'); });
         end.appendChild(join);
