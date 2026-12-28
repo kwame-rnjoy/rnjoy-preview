@@ -305,7 +305,7 @@ function SetOffer(props){
   React.useLayoutEffect(function(){ props.onOffer(true); return function(){ props.onOffer(false); }; }, []);
   useEffect(function(){ if (!offerSeen[props.k]) { offerSeen[props.k] = 'shown'; countWhere('quiz_offer_shown'); } }, []);
   return e('section', {className:'panel more-card', 'aria-labelledby':'offer-h'},
-    e('h2', {id:'offer-h', className:'invite-h'}, 'Nice work! Save your score and keep going'),
+    e('h2', {id:'offer-h', className:'invite-h'}, (props.right >= 8 ? 'Nice work!' : props.right >= 5 ? 'Good effort!' : 'Every miss is a lesson.') + ' Save your score and keep going'),
     e('button', {className:'btn btn-primary btn-block more-btn', onClick:function(){ countWhere('signup_tap_quizend'); plan.openAccount('signup'); }}, 'Create free account'),
     e('p', {className:'muted', style:{margin:0, textAlign:'center'}}, 'Free, no credit card'),
     e('button', {className:'link-btn', style:{alignSelf:'center'}, onClick:function(){ offerSeen[props.k] = 'skipped'; countWhere('quiz_offer_skip'); props.onSkip(); }}, 'Skip for now'));
@@ -342,7 +342,7 @@ function Results(props){
       e('div', {className:'big num'}, correct + '/' + total),
       e('p', {className:'muted num'}, p + '% correct'),
       e('p', null, msg)),
-    offer ? e(SetOffer, {k:props.result.key, onOffer:props.onOffer, onSkip:function(){ sk[1](true); }}) : moreKey ? e(TryMore, {k:moreKey, startQuiz:props.startQuiz}) : kind === 'sheet' ? e(SaveProgressBtn) : typeof SignupInvite === 'function' ? e(SignupInvite) : null,
+    offer ? e(SetOffer, {k:props.result.key, right:correct, onOffer:props.onOffer, onSkip:function(){ sk[1](true); }}) : moreKey ? e(TryMore, {k:moreKey, startQuiz:props.startQuiz}) : kind === 'sheet' ? e(SaveProgressBtn) : typeof SignupInvite === 'function' ? e(SignupInvite) : null,
     e('div', {className:'stack'},
       e('h2', null, weak.length ? 'Study these next' : 'No weak topics this time'),
       weak.length
