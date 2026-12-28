@@ -176,7 +176,8 @@ var NOTICE_POINTS = ['Every item is fact-checked against current US nursing refe
   'Practice scores show your progress but can’t predict your official NCLEX result. RNJoy Prep is not affiliated with or endorsed by NCSBN (the NCLEX), ATI or Elsevier (HESI). All clients in the app are fictional.'];
 var PRIVACY_POINTS = ['Your study progress is saved on this device, in this browser. If you’re logged in, a copy is also kept with your account so it syncs to your other devices; only you can read it.',
   'An account is optional. If you make one, we keep your email address, your plan and your email opt-in choice. You can delete it in Me › Account.',
-  'Payments are handled by Stripe; we never see your card number. There are no ads and no tracking or analytics.',
+  'Payments are handled by Stripe; we never see your card number. There are no ads, and we never sell your information.',
+  'We keep anonymous daily counts, such as how many times the app was opened or a quiz was finished. They have no names and aren’t linked to you, your account or your device.',
   'If you report a problem, it’s sent from your own email app, and only when you press Send.',
   'Clearing your browser data deletes the progress on this device. Log in to keep a copy in your account, or export a backup now and then (Me › Back up your progress).'];
 function FirstNotice(props){
@@ -186,7 +187,7 @@ function FirstNotice(props){
       e('h2', {id:'notice-title'}, 'Welcome to RNJoy Prep'),
       Account.signedIn() ? null : e('p', {className:'notice-free'}, 'No account needed to start studying.'),
       e('ul', {className:'small notice-list'}, NOTICE_POINTS.map(function(p, i){ return e('li', {key:'n' + i}, p); })),
-      e('p', {className:'small muted'}, 'Your progress is saved on this device (and in your account if you log in). No ads, no tracking. More in Me › About.'),
+      e('p', {className:'small muted'}, 'Your progress is saved on this device (and in your account if you log in). No ads, and we never sell your information. We keep anonymous daily counts, with no names. More in Me › About.'),
       e('button', {id:'notice-ok', className:'btn btn-primary btn-block', onClick:props.onOk}, 'I understand')));
 }
 function AboutScreen(props){
