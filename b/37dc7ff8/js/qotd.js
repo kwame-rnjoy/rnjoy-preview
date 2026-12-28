@@ -115,14 +115,19 @@ function copyOld(text){   /* older browsers and some in-app browsers */
 
 /* ---------- the Home card ---------- */
 function QotdCard(props){
+  var textOk = useText();
   var d = props.data, day = qotdDay(), prog = qotdProgram();
   var done = d.qotd && d.qotd.log ? d.qotd.log[day.key] : null;
   var q = done ? qotdQuestion(done.id) || qotdFor(day, prog) : qotdFor(day, prog);   /* already answered today: show that one, even after switching program */
-  var opts = useMemo(function(){ return q ? qotdOptions(q, day) : []; }, [q && q.id, day.key]);
+  var opts = useMemo(function(){ return hasText(q) ? qotdOptions(q, day) : []; }, [q && q.id, day.key, textOk]);
   var ms = useState(''); var msg = ms[0], setMsg = ms[1];
   var os = useState(false); var opened = os[0], setOpened = os[1];   /* the options show after "Answer it" */
   var fs = useState(function(){ return !!done; }); var folded = fs[0], setFolded = fs[1];   /* answered before this visit to Home: one small line */
   if (!q) return null;
+  if (!hasText(q)) return e('section', {className:'panel qotd', 'aria-labelledby':'qotd-h'},
+    e('div', {className:'row qotd-head'}, e(Icon3, {name:'question-of-day'}), e('span', {className:'grow-text'}, e('h2', {id:'qotd-h', className:'home-h'}, 'Question of the Day'),
+      e('span', {className:'small muted'}, (prog === 'pn' ? 'NCLEX-PN' : 'NCLEX-RN') + ' · ' + (DECK[q.topic] ? DECK[q.topic].name : '') + ' · Free'))),
+    e(TextWait, {text:'Getting today’s question ready…'}));
   var picked = done && done.id === q.id ? opts.map(function(o){ return o.k; }).indexOf(done.k) : -1;
   var shown = picked !== -1, right = shown && opts[picked].correct, letters = ['A', 'B', 'C', 'D'];
   var st = typeof qStrategy === 'function' ? qStrategy(q) : null, open = opened || shown;

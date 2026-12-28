@@ -4,6 +4,9 @@
 /* ================= APP ================= */
 var HIGH_YIELD = ['prior'].concat(COURSE['c-pharm'].topics, ['labs','cardiac','endo']);
 
+/* Screens that show no question, flashcard or lesson wording (tests/fast-open-test.py checks it). */
+var TEXT_NOT_NEEDED = {home:1, me:1, account:1, about:1, locked:1, reports:1, backup:1};
+
 /* The browser's own "Leave site?" warning while a timed test is open. One shared function, so it can be removed again. */
 function onTestUnload(ev){ ev.preventDefault(); ev.returnValue = ''; return ''; }
 
@@ -187,6 +190,13 @@ function App(){
   }, [acctNow.session]);
   /* Signed out because another device picked this one: open Account on Log in, with the message on top. */
   useEffect(function(){ if (acctNow.kicked && !acctNow.session) { setAccountStart('login'); setScreen('account'); } }, [acctNow.kicked]);
+  /* The wording of the content (js/premium-boot.js) comes once the app is on screen; on the Think it through link, after that screen's own file. */
+  var textOk = useText();
+  useEffect(function(){
+    if (textReady()) return;
+    if (!/^\?think/.test(LinkKeep.at())) { RNJOY_TEXT.start(); return; }
+    thinkLoad().then(RNJOY_TEXT.start, RNJOY_TEXT.start);
+  }, []);
   /* Anonymous daily tally of app opens (js/tally.js): once per browser tab, not on every reload */
   useEffect(function(){ try { if (sessionStorage.getItem('rnjoy.counted')) return; sessionStorage.setItem('rnjoy.counted', '1'); } catch (err) {} if (typeof rnjoyCount === 'function') rnjoyCount('visit_app'); }, []);
   /* www.rnjoyprep.com/#crash-N (from the videos) opens Patient #N of Your Patient Is Crashing. The #crash-N is then removed from the address.
@@ -651,15 +661,16 @@ function App(){
     var key = sheetLink.current;
     if (!key) return;
     if (acctNow.session && acctNow.deviceGate) return;   /* still checking this device in (or the 2-device screen is up) */
-    var started = Date.now(), t = null;
+    var started = Date.now(), t = null, gone = false;
     function tryStart(){
       var plan = Account.plan(), waiting = (plan === 'premium' || plan === 'lifetime') && !isPremium() && Date.now() - started < 10000;
       if (waiting) { t = setTimeout(tryStart, 300); return; }
+      if (!textReady() && !(key === TRY10_KEY && !isPremium())) { RNJOY_TEXT.wait(function(){ if (!gone) tryStart(); }); return; }   /* only the ?try10 set comes whole with the app */
       sheetLink.current = '';
       if (typeof cheatQuizByKey === 'function' && cheatQuizByKey(key)) { if (try10.current && !LinkKeep.again() && typeof rnjoyTry10 === 'function') rnjoyTry10(); startQuiz('sheet', [key], null, 10, try10.current ? {try10:true} : undefined); }
     }
     tryStart();
-    return function(){ if (t) clearTimeout(t); };
+    return function(){ gone = true; if (t) clearTimeout(t); };
   }, [acctNow.session, acctNow.deviceGate]);
   if (try10.current && !sheetLink.current && !/^(home|quiz|results|account)$/.test(screen)) try10.current = false;
   var try10Set = try10.current && (!!sheetLink.current || screen === 'quiz');   /* a badge earned earlier waits until the set is done */
@@ -808,6 +819,12 @@ function App(){
     openDeck:startCards, openCourse:function(id){ setCourse(id); go('course'); }, onExit:openExit,
     openReadiness:function(){ openReadiness('home'); }, openPlan:function(){ openPlan('home'); }, onPlanTick:onPlanTick, startPlanItem:startPlanItem, openTeas:function(){ openTeas('home'); }, startReview:function(){ startReview('home'); }, onQotd:onQotd, openCrash:function(){ openCrash(null, 'home'); }, openEli5:function(){ openEli5('home'); }, openTracks:function(){ openTracks('home'); }});
 
+  /* Until the wording is in: Home, Me and the sign-in form open straight away, and so does a set whose own questions are whole (?try10, the first
+   * Think it through set). Every other screen says it's getting ready. */
+  if (!textOk) {
+    var whole = screen === 'quiz' && session ? session.questions.every(hasText) : screen === 'thinkrun' && thinkView.ids ? thinkView.ids.every(function(id){ return hasText(Q_BY_THINK(id)); }) : !!TEXT_NOT_NEEDED[screen];
+    if (!whole || screen === 'home' && sheetLink.current) body = e(TextWait, {key:'text-wait'});
+  }
   if (screen === 'locked' && locked) body = e(LockedScreen, {key:'locked-' + locked.feature + locked.title, feature:locked.feature, back:locked.back, title:locked.title, text:locked.text, go:go});
   else if (PREMIUM_FEATURES[screen] && !isPremium()) body = e(LockedScreen, {key:'locked-' + screen, feature:screen, back:SCREEN_TAB[screen] || 'home', go:go});
   /* 2-device limit: while this device waits to be let in, the "pick a device to sign out" screen replaces every screen. */

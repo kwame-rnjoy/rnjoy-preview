@@ -222,7 +222,12 @@ if (typeof window !== 'undefined') {
       }).catch(function(err){ try { console.warn('RNJoy Prep: offline mode is not available:', err && err.message); } catch (e2) {} });
     };
     /* With Premium already on the device the app starts late (js/premium-boot.js), after the page's load event: then don't wait for it. */
-    if (document.readyState === 'complete') saveOffline(); else window.addEventListener('load', saveOffline);
+    /* The wording of the content comes first (RNJOY_TEXT, js/premium-boot.js), so saving doesn't slow it down; if it takes over 30 seconds, save anyway. */
+    var saveSoon = function(){
+      var once = false, go = function(){ if (once) return; once = true; saveOffline(); };
+      if (textReady()) go(); else { RNJOY_TEXT.wait(go); setTimeout(go, 30000); }
+    };
+    if (document.readyState === 'complete') saveSoon(); else window.addEventListener('load', saveSoon);
     /* A new version has taken over: refresh onto it. Right after opening the app, or while it's in the background, that happens
        straight away. If someone is in the middle of using it, a small bar offers "Refresh", and the app refreshes by itself the
        next time they come back to it. */

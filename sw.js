@@ -3,15 +3,16 @@
  * (index.html) is NOT saved up front, so a first-time visitor never downloads the whole app: it is saved only after it has been visited.
  * Each version of the app has its own folder, b/<build id>/ (scripts/build-premium.js), so files from two versions can't mix. Those files
  * never change, so the saved copy is used first. A new version is saved completely before it replaces the old one; if a file doesn't
- * arrive, the old version stays and the browser tries again later. app.html is always asked from the server first; the saved one,
- * which belongs to the saved files, is used offline.
+ * arrive, the old version stays and the browser tries again later. Opening the app uses the saved app.html straight away, so a return
+ * visit opens at once on any connection; the browser looks for a new sw.js by itself after every opening, and a new version refreshes the
+ * page as described below. A refresh asks the server for app.html first (the way out if a saved file is ever missing), and uses the saved one offline.
  * The other pages' scripts and styles: the server first, the saved copy offline or if the server takes longer than NET_WAIT_MS. Images,
  * icons and the fonts come from the saved copy (they rarely change) and are refreshed in the background. React's files never change (the
  * version is in their names), so the saved copy is used first, like b/.
  * When a new version takes over, every open RNJoy Prep page is told to refresh (see "updated" in js/launch.js). Pages from before this
  * system existed can't hear that, so they are reloaded directly.
  * After changing app files, bump CACHE so every device picks up a clean copy. */
-var CACHE = 'rnjoy-prep-v3442612272316';
+var CACHE = 'rnjoy-prep-v3442612280405';
 var NET_WAIT_MS = 4000;
 var CORE = ['manifest.webmanifest', 'logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon-180.png', 'images/icons-3d.webp', 'images/icons-3d-dark.webp',
   'images/think/windpipe.webp', 'images/think/lungs.webp', 'images/think/heart.webp', 'images/think/shield.webp', 'images/think/pyramid.svg',
@@ -101,11 +102,13 @@ self.addEventListener('fetch', function(ev){
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (req.mode === 'navigate') {   /* the page: fresh when online (checked with the server, not the browser's 10-minute copy), saved copy when offline */
+  if (req.mode === 'navigate') {   /* the app: the saved copy at once. Other pages, and any refresh: fresh when online (checked with the server, not the browser's 10-minute copy), saved copy when offline */
     var back = lateLink(url); if (back) { ev.respondWith(Response.redirect(back, 302)); return; }
     var key = url.href.split(/[?#]/)[0].slice(self.registration.scope.length) || './';   /* '/' is the landing page, 'app.html' the app, and so on */
-    ev.respondWith(fetch(req.url, {cache:'no-cache', credentials:'same-origin'}).then(function(res){ if (res.ok && PAGES.indexOf(key) === -1) { var c = res.clone(); caches.open(CACHE).then(function(cache){ cache.put(key, c); }); } return res; })
-      .catch(function(){ return caches.match(key).then(function(r){ return r || (plainLink(key) ? Response.redirect(plainLink(key), 302) : caches.match('app.html')); }); }));
+    var fromNet = function(){ return fetch(req.url, {cache:'no-cache', credentials:'same-origin'}).then(function(res){ if (res.ok && PAGES.indexOf(key) === -1) { var c = res.clone(); caches.open(CACHE).then(function(cache){ cache.put(key, c); }); } return res; })
+      .catch(function(){ return caches.match(key).then(function(r){ return r || (plainLink(key) ? Response.redirect(plainLink(key), 302) : caches.match('app.html')); }); }); };
+    var again = req.isReloadNavigation || req.cache === 'reload' || req.cache === 'no-cache';
+    ev.respondWith(key === 'app.html' && !again ? caches.open(CACHE).then(function(cache){ return cache.match(key); }).then(function(hit){ return hit || fromNet(); }) : fromNet());
     return;
   }
   /* this version's own folder, and React: the saved copy, or the server (a newer page than the saved one, before its version is installed) */

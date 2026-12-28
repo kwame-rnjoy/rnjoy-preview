@@ -1,8 +1,11 @@
 /* RNJoy Prep: The main app: navigation between screens. Loaded last. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 25000); }, 2000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 
 /* ================= APP ================= */
 var HIGH_YIELD = ['prior'].concat(COURSE['c-pharm'].topics, ['labs','cardiac','endo']);
+
+/* Screens that show no question, flashcard or lesson wording (tests/fast-open-test.py checks it). */
+var TEXT_NOT_NEEDED = {home:1, me:1, account:1, about:1, locked:1, reports:1, backup:1};
 
 /* The browser's own "Leave site?" warning while a timed test is open. One shared function, so it can be removed again. */
 function onTestUnload(ev){ ev.preventDefault(); ev.returnValue = ''; return ''; }
@@ -187,6 +190,13 @@ function App(){
   }, [acctNow.session]);
   /* Signed out because another device picked this one: open Account on Log in, with the message on top. */
   useEffect(function(){ if (acctNow.kicked && !acctNow.session) { setAccountStart('login'); setScreen('account'); } }, [acctNow.kicked]);
+  /* The wording of the content (js/premium-boot.js) comes once the app is on screen; on the Think it through link, after that screen's own file. */
+  var textOk = useText();
+  useEffect(function(){
+    if (textReady()) return;
+    if (!/^\?think/.test(LinkKeep.at())) { RNJOY_TEXT.start(); return; }
+    thinkLoad().then(RNJOY_TEXT.start, RNJOY_TEXT.start);
+  }, []);
   /* Anonymous daily tally of app opens (js/tally.js): once per browser tab, not on every reload */
   useEffect(function(){ try { if (sessionStorage.getItem('rnjoy.counted')) return; sessionStorage.setItem('rnjoy.counted', '1'); } catch (err) {} if (typeof rnjoyCount === 'function') rnjoyCount('visit_app'); }, []);
   /* www.rnjoyprep.com/#crash-N (from the videos) opens Patient #N of Your Patient Is Crashing. The #crash-N is then removed from the address.
@@ -651,15 +661,16 @@ function App(){
     var key = sheetLink.current;
     if (!key) return;
     if (acctNow.session && acctNow.deviceGate) return;   /* still checking this device in (or the 2-device screen is up) */
-    var started = Date.now(), t = null;
+    var started = Date.now(), t = null, gone = false;
     function tryStart(){
       var plan = Account.plan(), waiting = (plan === 'premium' || plan === 'lifetime') && !isPremium() && Date.now() - started < 10000;
       if (waiting) { t = setTimeout(tryStart, 300); return; }
+      if (!textReady() && !(key === TRY10_KEY && !isPremium())) { RNJOY_TEXT.wait(function(){ if (!gone) tryStart(); }); return; }   /* only the ?try10 set comes whole with the app */
       sheetLink.current = '';
       if (typeof cheatQuizByKey === 'function' && cheatQuizByKey(key)) { if (try10.current && !LinkKeep.again() && typeof rnjoyTry10 === 'function') rnjoyTry10(); startQuiz('sheet', [key], null, 10, try10.current ? {try10:true} : undefined); }
     }
     tryStart();
-    return function(){ if (t) clearTimeout(t); };
+    return function(){ gone = true; if (t) clearTimeout(t); };
   }, [acctNow.session, acctNow.deviceGate]);
   if (try10.current && !sheetLink.current && !/^(home|quiz|results|account)$/.test(screen)) try10.current = false;
   var try10Set = try10.current && (!!sheetLink.current || screen === 'quiz');   /* a badge earned earlier waits until the set is done */
@@ -808,6 +819,12 @@ function App(){
     openDeck:startCards, openCourse:function(id){ setCourse(id); go('course'); }, onExit:openExit,
     openReadiness:function(){ openReadiness('home'); }, openPlan:function(){ openPlan('home'); }, onPlanTick:onPlanTick, startPlanItem:startPlanItem, openTeas:function(){ openTeas('home'); }, startReview:function(){ startReview('home'); }, onQotd:onQotd, openCrash:function(){ openCrash(null, 'home'); }, openEli5:function(){ openEli5('home'); }, openTracks:function(){ openTracks('home'); }});
 
+  /* Until the wording is in: Home, Me and the sign-in form open straight away, and so does a set whose own questions are whole (?try10, the first
+   * Think it through set). Every other screen says it's getting ready. */
+  if (!textOk) {
+    var whole = screen === 'quiz' && session ? session.questions.every(hasText) : screen === 'thinkrun' && thinkView.ids ? thinkView.ids.every(function(id){ return hasText(Q_BY_THINK(id)); }) : !!TEXT_NOT_NEEDED[screen];
+    if (!whole || screen === 'home' && sheetLink.current) body = e(TextWait, {key:'text-wait'});
+  }
   if (screen === 'locked' && locked) body = e(LockedScreen, {key:'locked-' + locked.feature + locked.title, feature:locked.feature, back:locked.back, title:locked.title, text:locked.text, go:go});
   else if (PREMIUM_FEATURES[screen] && !isPremium()) body = e(LockedScreen, {key:'locked-' + screen, feature:screen, back:SCREEN_TAB[screen] || 'home', go:go});
   /* 2-device limit: while this device waits to be let in, the "pick a device to sign out" screen replaces every screen. */

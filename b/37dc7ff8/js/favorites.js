@@ -56,6 +56,7 @@ function normText(s){
 var searchIdx = null;
 function searchIndex(){
   if (searchIdx) return searchIdx;
+  if (!textReady()) return [];
   searchIdx = [];
   function add(type, id, title, sub, extra){ searchIdx.push({type:type, id:id, title:title, sub:sub, head:normText(title), body:normText(title + ' ' + sub + ' ' + extra)}); }
   COURSES.forEach(function(c){
@@ -98,8 +99,10 @@ function SearchBar(props){
 
 function SearchResults(props){
   var ex = useState({}); var expanded = ex[0], setExpanded = ex[1];
-  var hits = useMemo(function(){ return searchAll(props.query); }, [props.query]);
+  var textOk = useText();
+  var hits = useMemo(function(){ return searchAll(props.query); }, [props.query, textOk]);
   if (normText(props.query).trim().length < 2) return e('p', {className:'small muted'}, 'Keep typing to search…');
+  if (!textOk) return e(TextWait, {text:'Getting the search ready…'});
   var groups = {topics:[], card:[], question:[], 'case':[]};
   hits.forEach(function(h){ groups[h.type === 'course' || h.type === 'topic' ? 'topics' : h.type].push(h); });
   function open(h){

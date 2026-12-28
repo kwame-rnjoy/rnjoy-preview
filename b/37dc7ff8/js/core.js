@@ -310,8 +310,25 @@ var LinkKeep = (function(){
   }
   start();
   if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('popstate', function(){ if (!link && plain(location.search) !== location.search) put(plain(location.search), location.hash); });
-  return {on:function(){ return !!link; }, since:function(){ return at; }, again:function(){ return again; }, home:function(){ return /^#question-of-the-day$/i.test(link); }, show:show, done:done, find:find};
+  return {on:function(){ return !!link; }, since:function(){ return at; }, again:function(){ return again; }, at:function(){ return link; }, home:function(){ return /^#question-of-the-day$/i.test(link); }, show:show, done:done, find:find};
 })();
+
+/* The published app opens before the long wording of its content has arrived (RNJOY_TEXT in js/premium-boot.js). textReady: it is all here.
+ * hasText: this one item is whole. useText: draws the screen again when it arrives. Without js/premium-boot.js everything is loaded from the start. */
+function textReady(){ return typeof RNJOY_TEXT === 'undefined' || RNJOY_TEXT.ready; }
+function hasText(x){ return !!x && !x.$t; }
+function useText(){
+  var s = useState(0), set = s[1];
+  useEffect(function(){ if (textReady()) return; return RNJOY_TEXT.on(function(){ set(function(n){ return n + 1; }); }); }, []);
+  return textReady();
+}
+/* Shown in place of a screen, or a part of one, that needs the wording. Try again refreshes the page: if the app was updated while it was open, that gets the new version. */
+function TextWait(props){
+  useText();
+  if (textReady() || !RNJOY_TEXT.failed) return e('p', {className:'muted', role:'status'}, props.text || 'Getting your questions ready…');
+  return e('section', {className:'panel', role:'alert'}, e('h2', null, 'This didn’t load'), e('p', null, 'Your progress is safe. Check your connection, then try again.'),
+    e('button', {className:'btn btn-primary btn-block', onClick:function(){ if (navigator.onLine === false) RNJOY_TEXT.start(); else location.reload(); }}, 'Try again'));
+}
 
 /* Answers given on the landing page before the app was opened (kept by rnjoyKeep in js/daily-q.js). takeLandingAnswers hands them over
  * once and forgets them; addLandingAnswers counts them like any practice question: Results, the "got wrong" list and, for today's, the

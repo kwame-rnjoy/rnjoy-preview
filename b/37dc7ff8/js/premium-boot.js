@@ -1,14 +1,54 @@
 /* RNJoy Prep: start-up for the PROTECTED site (Premium protection). Only the protected app.html loads this file; the normal
  * app.html loads every content file directly and never runs it.
- * The protected app.html loads the public content bundle (data/rnjoy-public.js: free content, plus short "stubs" for Premium
- * items) and lists the app's scripts in RNJOY_APP_SCRIPTS instead of loading them. This file then:
+ * The protected app.html loads the core of the public content (data/rnjoy-core.js: every free item without its long wording, plus short
+ * "stubs" for Premium items) and lists the app's scripts in RNJOY_APP_SCRIPTS instead of loading them. This file then:
  *   1. If the account saved on this device has Premium, takes the Premium packs saved on this device (IndexedDB) for this
  *      content version and puts them into RNJOY, so the app sees the full content exactly as before.
  *   2. Loads the app's scripts in order (they read RNJOY as they load).
+ *   3. Once the app is open, loads the wording (data/rnjoy-text.js) and the Explain It drawings: RNJOY_TEXT below. Until then an item whose
+ *      wording is still to come has $t:1, and the screens that need it wait (js/core.js textReady, js/app.js).
  * RNJOY_PACKS tells the rest of the app what happened (js/plan.js: Premium unlocks only when the packs are in;
  * js/premium.js downloads missing packs after sign-in, and removes them from the device when the account is no longer Premium). */
 "use strict";
 var RNJOY_PACKS = {protected:true, ready:false, missing:[], error:null, stored:false};
+/* The wording. start() is called by js/app.js when the app is on screen; wait(fn) calls fn once everything is in; on(fn) hears every change.
+ * If a file doesn't arrive it is asked for again by itself (after 2, 5 and 10 seconds), then the waiting screen offers "Try again". */
+var RNJOY_TEXT = (function(){
+  var T = {ready:false, failed:false}, subs = [], busy = false, tries = 0, got = {}, base = window.RNJOY_BASE || '';
+  function tell(){ subs.slice().forEach(function(f){ f(); }); }
+  function fill(){
+    var text = RNJOY.TEXT; if (!text) return;
+    Object.keys(text).forEach(function(set){
+      var v = RNJOY[set], t = text[set];
+      if (Array.isArray(t)) v.forEach(function(x, i){ if (x.$t) { Object.assign(x, t[i]); x.$t = 0; } });   /* the same item, so every list made of it is right. A Premium item put in from its pack has no $t */
+      else Object.keys(t).forEach(function(k){ if (!(k in v)) v[k] = t[k]; });
+    });
+    RNJOY.TEXT = null;
+  }
+  function file(src){
+    if (got[src]) return Promise.resolve();
+    return new Promise(function(ok, no){
+      var s = document.createElement('script'), slow = setTimeout(function(){ s.remove(); no(new Error('slow')); }, 90000);
+      s.src = base + src; s.async = false; s.setAttribute('data-later', '1');   /* data-later: the app is already open, so the page isn't refreshed for it (scripts/page-guard.js) */
+      s.onload = function(){ clearTimeout(slow); got[src] = 1; if (/rnjoy-text\.js$/.test(src)) fill(); ok(); };
+      s.onerror = function(){ clearTimeout(slow); s.remove(); no(new Error('not loaded')); };
+      document.body.appendChild(s);
+    });
+  }
+  T.start = function(){
+    if (T.ready || busy) return;
+    busy = true; if (T.failed) { T.failed = false; tell(); }
+    Promise.all((window.RNJOY_LATER || []).map(function(src){ return file(src).then(null, function(){ return 'lost'; }); })).then(function(r){
+      busy = false;
+      if (r.indexOf('lost') === -1) { T.ready = true; tell(); subs = []; return; }
+      if (tries < 3) setTimeout(T.start, [2000, 5000, 10000][tries++]); else { T.failed = true; tell(); }
+    });
+  };
+  T.on = function(f){ if (!T.ready) subs.push(f); return function(){ subs = subs.filter(function(g){ return g !== f; }); }; };
+  T.wait = function(f){ if (T.ready) { f(); return; } var off = T.on(function(){ if (T.ready) { off(); f(); } }); };
+  window.addEventListener('online', function(){ if (T.failed) T.start(); });
+  return T;
+})();
 
 (function(){
   var DB = 'rnjoy-premium', STORE = 'packs';

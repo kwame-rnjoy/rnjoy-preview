@@ -34,7 +34,7 @@ REPORT_KIND.guide = 'Survival Guide';
  * student's own list (LPN / PN students don't get RN-only questions). */
 function sheetQuizPool(key){
   var z = cheatQuizByKey(key);
-  return z ? QUESTIONS.filter(function(q){ return cheatQuizMatch(z, q); }) : [];
+  return z ? QUESTIONS.filter(function(q){ return hasText(q) && cheatQuizMatch(z, q); }) : [];   /* hasText: ?try10 can start before the other questions' wording is in */
 }
 /* Free plan: the set's free questions, plus its on-topic top-up questions (free inside this set only). */
 function sheetQuizFree(key, q){ return questionFree(q) || cheatQuizTopUp(cheatQuizByKey(key), q); }
