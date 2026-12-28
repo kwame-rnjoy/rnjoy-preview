@@ -1,8 +1,4 @@
-/* RNJoy Prep: Study tab: one "Choose a topic" card that opens the topic list, then a topic's sub-topics. Plus study tools. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= STUDY ================= */
-/* Each sub-topic's own line icon (TOPIC_PATHS below), by topic id. No two topics share one: tests/check-content.js checks it. */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 var DECK_ICON = {
   apblood:'blood', apcard:'heart', apcirc:'vessels', apendo:'butterfly', apgi:'stomach', apimm:'shield', apinteg:'skin', apmsk:'bone', apneuro:'brain', aprepro:'uterus', apresp:'lungs', apuri:'kidneys',
   asbasic:'steth', asheent:'eye', ascv:'cuff', asresp:'breath', asneuro:'hammer', asgi:'belly', asrepro:'ribbon', asmsk:'joint', asskin:'lens',
@@ -22,7 +18,6 @@ var DECK_ICON = {
   cxcrisis:'buoy', cxcardmet:'links', cxmulti:'puzzle',
   nxtest:'checklist', nxcj:'compass', nxrev:'finish'
 };
-/* Line icons for the sub-topic bubbles (24px grid, 2px line, same style as the tab and Home icons). */
 var TOPIC_PATHS = {
   walk:['M14 5.1a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2z', 'm9 21 2.5-6.5 3 2.5V21', 'm11.5 14.5 1-6 3.5 3 2.5.5', 'm12.5 8.5-3 1.5-1.5 3'],
   sleep:['M18 14.5A7 7 0 0 1 9.5 6a7 7 0 1 0 8.5 8.5z', 'M15 3h4l-4 4h4'],
@@ -162,16 +157,11 @@ function TopicIcon(props){
     paths.map(function(d, i){ return e('path', {key:i, d:d}); }));
 }
 function deckIcon(dk){ return DECK_ICON[dk.id] || 'book'; }
-/* "A&P: Cardiac" → "Cardiac": the course row already says which course it is. */
 function shortDeckName(dk){ return dk.name.replace(/^(A&P|Assessment|Patho|Pharm|OB|Peds|MH|Crit|Gero|Community|Leadership|Law|Nutrition|Professional|Research|Complex|NCLEX):\s*/, ''); }
-
-/* Each topic's (course's) line icon in the "Choose a topic" list, by course id. */
 var COURSE_ICON = {
   'c-ap':'bone', 'c-assess':'steth', 'c-found':'kit', 'c-patho':'microbe', 'c-pharm':'pill', 'c-medsurg':'heartpulse', 'c-mental':'brain', 'c-ob':'pregnant', 'c-peds':'teddy', 'c-crit':'monitor',
   'c-gero':'elder', 'c-comm':'houses', 'c-lead':'people', 'c-law':'scale', 'c-nutr':'apple', 'c-prof':'cap', 'c-ebp':'microscope', 'c-complex':'puzzle', 'c-nclex':'checklist'
 };
-/* One row of the topic and sub-topic lists: icon, name, then "234 cards", or a thin bar and "12 of 234 known" once some are known.
- * Never 0%: a row with nothing known yet only says how many cards it has. */
 function PickRow(props){
   var n = props.n, m = props.m, some = m > 0 && m < n;
   return e('button', {className:'li pick-row' + (props.className ? ' ' + props.className : ''), 'data-pick':props.id, onClick:props.onClick},
@@ -182,12 +172,10 @@ function PickRow(props){
       e('span', {className:'small muted num'}, m ? m + ' of ' + n + ' known' : n + (n === 1 ? ' card' : ' cards'))),
     e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
 }
-/* A sub-topic row; the lock shows when the student's plan opens none of its cards. */
 function TopicRow(props){
   var dk = props.deck, cs = CARDS.filter(function(c){ return c.deck === dk.id; });
   return e(PickRow, {id:dk.id, icon:e(TopicIcon, {name:deckIcon(dk)}), name:shortDeckName(dk), n:cs.length, m:knownOf(cs, props.data), locked:!isPremium() && !cs.some(cardFree), onClick:function(){ props.open(dk.id); }});
 }
-/* The order of the topic list: the student's own courses first (Pick your semester), or NCLEX test plan order. */
 function studyCourseOrder(){
   var ids = COURSES.map(function(c){ return c.id; });
   var mine = typeof semCourses === 'function' ? semCourses() : null;
@@ -195,7 +183,7 @@ function studyCourseOrder(){
   if (mine) return ids.filter(function(id){ return mine.indexOf(id) !== -1; }).concat(ids.filter(function(id){ return mine.indexOf(id) === -1; }));
   return ids;
 }
-function ChipScroll(props){   /* a sideways-scrolling row of chips; the picked one is scrolled into view */
+function ChipScroll(props){
   var ref = useRef(null);
   useEffect(function(){
     var row = ref.current, on = row && row.querySelector('[aria-pressed="true"]');
@@ -203,11 +191,8 @@ function ChipScroll(props){   /* a sideways-scrolling row of chips; the picked o
   }, [props.picked]);
   return e('div', {ref:ref, className:'chip-scroll', role:'group', 'aria-label':props.label}, props.children);
 }
-/* How many of a list of cards the student knows (last rated Hard, Good or Easy). */
 function knownOf(cs, d){ return cs.filter(function(c){ return d.mastered[c.id]; }).length; }
 function courseCards(c){ return CARDS.filter(function(x){ return c.topics.indexOf(x.deck) !== -1; }); }
-/* The cards opened last from Study: {course, deck}, deck null for "Study all". Kept in d.lastCards (App, startCards). A student from before
- * this was kept gets the topic of the card rated last (or, for old progress without a time, the card learned last). Null = nothing studied yet. */
 function lastStudied(d){
   function of(id){
     if (typeof id !== 'string') return null;
@@ -225,7 +210,6 @@ function lastStudied(d){
   });
   return best ? of(best) : null;
 }
-/* The one card at the top of Flashcards: shows the last topic, opens the list. */
 function TopicPicker(props){
   var last = props.last;
   return e('button', {className:'topic-picker', onClick:props.onOpen},
@@ -236,7 +220,6 @@ function TopicPicker(props){
       last ? e('span', {className:'small muted'}, last.deck ? shortDeckName(last.deck) : 'All sub-topics') : null),
     e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
 }
-/* The full-screen list the picker opens. The search box finds sub-topics in every topic. */
 function TopicList(props){
   var d = props.data, last = props.last, f = props.filter.trim();
   var groups = f ? deckGroups(null, props.filter) : [];
@@ -260,7 +243,6 @@ function TopicList(props){
         return e(PickRow, {key:id, id:id, className:COURSE[id].name.length > 30 ? 'is-long' : '', icon:e(TopicIcon, {name:COURSE_ICON[id]}), name:COURSE[id].name, n:cs.length, m:knownOf(cs, d), onClick:function(){ props.openTopic(id); }});
       }))));
 }
-/* One topic, opened from the list: every card mixed, then its sub-topics. */
 function StudyCourse(props){
   var c = props.course, d = props.data, cs = courseCards(c);
   return e(React.Fragment, null,
@@ -272,16 +254,14 @@ function StudyCourse(props){
       e(PickRow, {id:'all', className:'topic-all', icon:e(NavIcon, {name:'shuffle'}), name:'Study all ' + c.name, n:cs.length, m:knownOf(cs, d), onClick:function(){ props.openDeck('course:' + c.id); }}),
       c.topics.map(function(t){ return DECK[t]; }).filter(Boolean).map(function(dk){ return e(TopicRow, {key:dk.id, deck:dk, data:d, open:props.openDeck}); })));
 }
-
 function StudyHome(props){
   var d = props.data;
   var fs = useNavState('study.filter', '', {quiet:true}); var filter = fs[0], setFilter = fs[1];
   var last = lastStudied(d);
   function openDeck(id){ props.startCards(id, 'learn'); }
-  /* courseId: null = the Study tab, 'topics' = the topic list, a course id = that topic's sub-topics. Each is a step for Back (js/nav.js). */
   if (COURSE[props.courseId]) return e(StudyCourse, {course:COURSE[props.courseId], data:d, openDeck:openDeck, openCourse:props.openCourse, onBack:function(){ props.setCourseId('topics'); }});
   if (props.courseId === 'topics') return e(TopicList, {data:d, last:last, filter:filter, setFilter:setFilter, openDeck:openDeck, onBack:function(){ props.setCourseId(null); },
-    openTopic:function(id){ if (COURSE[id].topics.length > 1) props.setCourseId(id); else openDeck('course:' + id); }});   /* no sub-topics: straight to the cards */
+    openTopic:function(id){ if (COURSE[id].topics.length > 1) props.setCourseId(id); else openDeck('course:' + id); }});
   var flashcards = e(TopicPicker, {last:last, onOpen:function(){ setFilter(''); props.setCourseId('topics'); }});
   var tools = [
     ['my-program', 'My Program', 'Your courses by semester', function(){ props.openProgram(); }, 'program'],

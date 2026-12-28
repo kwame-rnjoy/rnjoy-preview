@@ -1,52 +1,33 @@
-/* RNJoy Prep: Patients You Follow (connected stories). */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= PATIENTS YOU FOLLOW: connected stories (fictional) =================
- * Content: data/stories.js (Mr. Johnson and Ms. Brown, chapters 1–3, in the simulator-case format) and data/stories/*.js
- * (new chapters and patients). A chapter has tasks: "choice" decisions (kind: decision, sbar, teach or delegate) and Next Gen
- * items (highlight, matrix, dropdown, multi, bowtie), a chart that grows chapter by chapter, and "carry" rules: a flag set by a
- * choice in an earlier chapter changes a later one ("Because earlier you…").
- * Saved progress: storyBest[chapter id] = best % (as before) and storyLast[chapter id] = the latest run (flags, turning points). */
-var STORY_CASES = RNJOY.STORY_CASES;   /* the original chapters: also playable as cases (favorites, search) */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
+var STORY_CASES = RNJOY.STORY_CASES;
 STORY_CASES.forEach(function(c){ CASE[c.id] = c; });
 var STORIES = RNJOY.STORIES;
 var STORY_CH = {};
 STORY_CASES.concat(RNJOY.STORY_CHAPTERS || []).forEach(function(c){ STORY_CH[c.id] = c; });
-/* Charts and flags for the original chapters, kept apart so their content stays as it was */
 Object.keys(RNJOY.STORY_CHARTS || {}).forEach(function(id){ if (STORY_CH[id]) STORY_CH[id].chart = RNJOY.STORY_CHARTS[id]; });
 Object.keys(RNJOY.STORY_FLAGS || {}).forEach(function(id){
   var c = STORY_CH[id]; if (!c) return;
-  RNJOY.STORY_FLAGS[id].forEach(function(f){   /* [step index, start of the option text, flag, turning point] */
+  RNJOY.STORY_FLAGS[id].forEach(function(f){
     var st = c.steps[f[0]], o = st && st.o.filter(function(x){ return x.t.indexOf(f[1]) === 0; })[0];
     if (o) { o.flag = f[2]; if (f[3]) o.turn = f[3]; }
   });
 });
 var STORY_KIND = {decision:'Decision', sbar:'SBAR call', teach:'Teaching moment', delegate:'Delegation'};
-var storyResume = null;   /* the story to reopen after visiting a linked flashcard, deep dive or quiz */
-
-/* While the switch (js/features.js) is OFF, students see only the original stories: the chapters that are in the original format (STORY_CASES),
- * so nothing added later (new chapters, new patients) shows. */
+var storyResume = null;
 var CLASSIC_STORIES = STORIES.map(function(st){ return Object.assign({}, st, {chapters:st.chapters.filter(function(id){ return STORY_CASES.some(function(c){ return c.id === id; }); })}); }).filter(function(st){ return st.chapters.length; });
 function storyList(){ return FEATURES.patientsYouFollow ? STORIES : CLASSIC_STORIES; }
-
-/* Free plan: Mr. Johnson's story (all 5 chapters). Every other patient uses the Premium lock. */
 var STORY_FREE = 'johnson';
 function storyFree(story){ return isPremium() || !story || story.id === STORY_FREE; }
 function storyLockMsg(){ return 'Mr. Johnson’s story is free, all 5 chapters. Premium unlocks all ' + STORIES.length + ' patients, with 5 connected chapters each.'; }
-
 function storyRating(p){ return p >= 80 ? 'Strong, safe care' : p >= 50 ? 'Safe, with some gaps' : 'Unsafe: worth replaying'; }
 function storyById(id){ return STORIES.filter(function(x){ return x.id === id; })[0]; }
-/* The chapter's tasks: new chapters list them in tasks; the original chapters' steps are choice tasks */
 function chTasks(c){ return c.tasks || c.steps.map(function(s){ return Object.assign({type:'choice'}, s); }); }
-/* Flags from the latest run of every earlier chapter in the story */
 function storyFlags(story, chId, last){
   var flags = {};
   story.chapters.slice(0, story.chapters.indexOf(chId)).forEach(function(id){ ((last[id] || {}).flags || []).forEach(function(f){ flags[f] = true; }); });
   return flags;
 }
 function carriedFor(c, flags){ return (c.carry || []).filter(function(r){ return flags[r.if]; }); }
-
-/* The chart so far: notes and vitals from every chapter up to this one, labs as a trend, and the current medicines and orders */
 function storyChart(story, chId, carried){
   var upto = story.chapters.slice(0, story.chapters.indexOf(chId) + 1).map(function(id){ return STORY_CH[id]; }).filter(function(c){ return c.chart; });
   var notes = [], vcols = [], vrows = {}, vorder = [], lcols = [], lrows = {}, lorder = [], meds = [], orders = [];
@@ -57,7 +38,7 @@ function storyChart(story, chId, carried){
     t.rows.forEach(function(r){
       if (!rows[r[0]]) { rows[r[0]] = {vals:{}, flag:false}; order.push(r[0]); }
       t.cols.forEach(function(x, j){ rows[r[0]].vals[base + j] = r[j + 1]; });
-      rows[r[0]].flag = r[t.cols.length + 1] === true;   /* flag from the latest chapter that has this row */
+      rows[r[0]].flag = r[t.cols.length + 1] === true;
     });
   }
   upto.forEach(function(c){
@@ -72,7 +53,6 @@ function storyChart(story, chId, carried){
   function rowsOf(cols, rows, order){ return order.map(function(k){ return [k].concat(cols.map(function(x, j){ return rows[k].vals[j] == null ? '–' : rows[k].vals[j]; })).concat([rows[k].flag]); }); }
   return {notes:notes, vitals:{cols:vcols, rows:rowsOf(vcols, vrows, vorder)}, labs:{cols:lcols, rows:rowsOf(lcols, lrows, lorder)}, meds:meds, orders:orders};
 }
-
 var STORY_TABS = [['notes', 'Nurse’s notes'], ['vitals', 'Vital signs'], ['labs', 'Labs'], ['meds', 'Medicines'], ['orders', 'Orders']];
 function StoryChart(props){
   var c = props.chart, tab = props.tab, content;
@@ -85,7 +65,7 @@ function StoryChart(props){
         return e('tr', {key:r[0], className:flag ? 'flag' : ''}, e('th', {scope:'row'}, r[0]), t.cols.map(function(x, j){ return e('td', {key:'c' + j}, r[j + 1]); }));
       }))));
   }
-  if (tab === 'notes') content = e('div', {className:'ngn-notes'}, c.notes.slice().reverse().map(function(n, i){   /* newest first */
+  if (tab === 'notes') content = e('div', {className:'ngn-notes'}, c.notes.slice().reverse().map(function(n, i){
     return e('div', {key:'n' + i, className:'ngn-note'}, e('b', {className:'num'}, 'Chapter ' + n.ch + ' · ' + n.time), e('p', null, n.carry ? e('span', {className:'ngn-hl-tag'}, 'Because of earlier care: ') : null, n.text));
   }));
   else if (tab === 'vitals') content = grid(c.vitals, 'Vital sign');
@@ -104,7 +84,6 @@ function StoryChart(props){
       })),
       e('div', {className:'ngn-pane', role:'tabpanel'}, content)) : null);
 }
-
 function StoryTip(props){
   var t = props.task;
   if (!t.st || !t.tip || !STRAT[t.st]) return null;
@@ -114,8 +93,6 @@ function StoryTip(props){
 function BecauseNote(props){
   return e('div', {className:'panel prev-panel because'}, e('span', {className:'eyebrow'}, 'Because earlier you…'), props.items.map(function(r, i){ return e('p', {key:'b' + i}, r.note); }));
 }
-
-/* One chapter, from intro to debrief */
 function StoryRun(props){
   var story = props.story, c = STORY_CH[props.chId];
   var carried = useMemo(function(){ return carriedFor(c, props.flags); }, []);
@@ -132,14 +109,12 @@ function StoryRun(props){
   var op = useState(false); var chartOpen = op[0], setChartOpen = op[1];
   var task = tasks[st.idx];
   var opts = useMemo(function(){ return task && task.type === 'choice' ? shuffle(task.o) : []; }, [st.idx]);
-  var cs = {chart:{notes:(c.chart && c.chart.notes) || []}};   /* for highlight items: this chapter's own notes */
+  var cs = {chart:{notes:(c.chart && c.chart.notes) || []}};
   function top(){ try { window.scrollTo(0, 0); } catch (err) {} }
   function upd(x){ setSt(Object.assign({}, st, x)); }
-
   var chartEl = chart ? e(StoryChart, {chart:chart, client:c.patient, setting:c.setting || c.topic, tab:tab, setTab:setTab, open:chartOpen, onToggle:function(){ setChartOpen(!chartOpen); }}) : null;
   var head = e('div', {className:'row between'}, e(BackBtn, {onClick:props.onExit, label:story.name}),
     st.phase === 'task' ? e('span', {className:'small muted num'}, 'Task ' + (st.idx + 1) + ' of ' + tasks.length) : e(ReportLink, {kind:'case', id:c.id, title:c.title}));
-
   if (st.phase === 'intro') {
     return e(React.Fragment, null, head,
       e('div', {className:'stack', style:{gap:'8px'}},
@@ -154,7 +129,6 @@ function StoryRun(props){
       chartEl,
       e('button', {className:'btn btn-primary btn-block', onClick:function(){ upd({phase:'task'}); top(); }}, 'Begin the chapter'));
   }
-
   if (st.phase === 'end') {
     var pts = st.hist.reduce(function(sum, h){ return sum + h.score; }, 0), p = Math.round(pts / tasks.length * 100);
     var outcome = p >= 80 ? c.outcome.good : p >= 50 ? c.outcome.mid : c.outcome.bad;
@@ -181,7 +155,6 @@ function StoryRun(props){
         e('button', {className:props.onNext ? 'btn btn-ghost' : 'btn btn-primary', onClick:props.onRestart}, 'Try again')),
       props.onNext ? e('button', {className:'btn btn-primary btn-block', onClick:props.onNext}, props.nextLabel) : null);
   }
-
   function finish(hist){
     var score = hist.reduce(function(sum, h){ return sum + h.score; }, 0), p = Math.round(score / tasks.length * 100);
     var flags = [], turns = [];
@@ -251,8 +224,6 @@ function StoryRun(props){
     e('div', {className:'row between'}, e('span', {className:'pill'}, c.patient), e(ReportLink, {kind:'case', id:c.id + ' task ' + (st.idx + 1), title:c.title})),
     body);
 }
-
-/* The end-of-story summary: total score, timeline, turning points and related study links */
 function StorySummary(props){
   var story = props.story, best = props.best, last = props.last;
   var scores = story.chapters.map(function(id){ return last[id] ? last[id].p : best[id]; });
@@ -286,7 +257,6 @@ function StorySummary(props){
         cards.length ? e('button', {className:'btn btn-ghost btn-block', onClick:function(){ storyResume = story.id; props.openCards(cards); }}, '📇 ' + cards.length + ' related flashcards') : null,
         qs.length ? e('button', {className:'btn btn-primary btn-block', onClick:function(){ storyResume = story.id; props.startQuiz('story', qs, story.name + '’s story · quiz'); }}, '✎ ' + qs.length + ' related quiz questions') : null)) : null);
 }
-
 function StoryMode(props){
   var ctx = React.useContext(PlanCtx);
   var s = useNavState('story.view', {story:storyResume && storyFree(storyById(storyResume)) ? storyResume : null, ch:null, run:0}); var st = s[0], setSt = s[1];
@@ -294,7 +264,6 @@ function StoryMode(props){
   function locked(){ ctx.showLocked('storiesAll', 'simulate', 'This patient is Premium', storyLockMsg()); }
   var best = props.data.storyBest || {}, last = props.data.storyLast || {};
   function open(story){ setSt({story:story, ch:null, run:st.run + 1}); try { window.scrollTo(0, 0); } catch (err) {} }
-
   if (st.story && st.ch) {
     var sto = storyById(st.story);
     var idx = sto.chapters.indexOf(st.ch);
@@ -306,7 +275,6 @@ function StoryMode(props){
       onDone:props.onDone, onExit:function(){ open(st.story); }, onRestart:function(){ setSt({story:st.story, ch:st.ch, run:st.run + 1}); },
       nextLabel:nextId ? 'Continue to chapter ' + (idx + 2) : null, onNext:nextId ? function(){ setSt({story:st.story, ch:nextId, run:st.run + 1}); } : null});
   }
-
   if (st.story) {
     var story = storyById(st.story);
     var done = story.chapters.filter(function(id){ return best[id] != null; }).length;
@@ -332,7 +300,6 @@ function StoryMode(props){
       done === story.chapters.length ? e(StorySummary, {story:story, best:best, last:last, openCards:props.openCards, openDive:props.openDive, startQuiz:props.startQuiz}) : null,
       e('p', {className:'note'}, 'Your choices carry forward: what you do in one chapter can change what happens later. ' + story.patient.split(',')[0] + ' is fictional, and the story is simplified for learning. Always follow local protocols and provider orders.'));
   }
-
   return e(React.Fragment, null,
     e(BackBtn, {onClick:props.onExit, label:'Simulate'}),
     e(Heading, {eyebrow:'Simulate · Patients You Follow', title:'Follow a patient’s journey', sub:STORIES.length + ' patients, each with 5 connected chapters that unlock in order. Each chapter has a growing chart, Next Gen items and choices that carry forward.'}),
@@ -347,14 +314,10 @@ function StoryMode(props){
     })),
     e('p', {className:'note'}, 'All patients are fictional. Their stories are simplified for learning, so always follow local protocols and provider orders.'));
 }
-
-
-/* ================= the original Patients You Follow (used while the switch is OFF) ================= */
 function StoryModeClassic(props){
   var s = useNavState('story.view', {story:null, ch:null, run:0}); var st = s[0], setSt = s[1];
   var best = props.data.storyBest || {};
   function open(story){ setSt({story:story, ch:null, run:st.run + 1}); try { window.scrollTo(0, 0); } catch (err) {} }
-
   if (st.story && st.ch) {
     var sto = CLASSIC_STORIES.filter(function(x){ return x.id === st.story; })[0];
     var idx = sto.chapters.indexOf(st.ch);
@@ -366,7 +329,6 @@ function StoryModeClassic(props){
       onDone:props.onDone, onExit:function(){ open(st.story); }, onRestart:function(){ setSt({story:st.story, ch:st.ch, run:st.run + 1}); },
       nextLabel:nextId ? 'Continue to chapter ' + (idx + 2) : null, onNext:nextId ? function(){ setSt({story:st.story, ch:nextId, run:st.run + 1}); } : null});
   }
-
   if (st.story) {
     var story = CLASSIC_STORIES.filter(function(x){ return x.id === st.story; })[0];
     var done = story.chapters.filter(function(id){ return best[id] != null; }).length;
@@ -391,7 +353,6 @@ function StoryModeClassic(props){
       })),
       done === story.chapters.length ? e('p', {className:'note'}, 'Story complete. You followed ' + story.name + ' from admission to discharge. Replay any chapter to beat your score.') : null);
   }
-
   return e(React.Fragment, null,
     e(BackBtn, {onClick:props.onExit, label:'Simulate'}),
     e(Heading, {eyebrow:'Simulate · Patients You Follow', title:'Follow a patient’s journey', sub:'Each story has 3 connected chapters that unlock in order. What happens in one chapter shapes the next.'}),

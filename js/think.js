@@ -1,9 +1,4 @@
-/* RNJoy Prep: Think it through. One "what first" question at a time, the way a nurse thinks: tap the clues, pick the rule,
- * cross out and choose, then see the thinking. Content: data/think.js (by question id); the question, its choices and its key always come
- * from the question bank. Plan: THINK-IT-THROUGH-PLAN.md. Status: THINK-STATUS.md.
- * Each answered question is saved as one small record in data.thinkLog (newest first, the latest 600). */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 var THINK_MAX = 600;
 var THINK_SKILLS = {
   clue:{n:'Spot the urgent clue', err:'Missed the most urgent clue', tip:'Before you choose, ask: which clue could hurt this client soonest?'},
@@ -14,8 +9,6 @@ var THINK_SKILLS = {
   role:{n:'Stay safe and in your role', err:'Took an unsafe step or stepped outside the nurse’s role', tip:'Ask: is the client safe, and does this step need an order I don’t have?'},
   fact:{n:'A fact to learn', err:'A fact to learn', tip:''}
 };
-/* The 7 rules. Five have their own 3D picture in images/think/ (pic); the other two use the main 3D set (icon3). Airway shows only the
- * windpipe, so it can't be mixed up with the lungs on Breathing. */
 var THINK_RULES = {
   airway:{n:'Airway', s:'Is it open?', pic:'windpipe'},
   breathing:{n:'Breathing', s:'Is air moving?', pic:'lungs'},
@@ -31,15 +24,8 @@ var THINK_LINES = {
   petals:'M12 12c-3-3-3-6 0-9 3 3 3 6 0 9zM12 12c3-3 6-3 9 0-3 3-6 3-9 0zM12 12c3 3 3 6 0 9-3-3-3-6 0-9zM12 12c-3 3-6 3-9 0 3-3 6-3 9 0z', week:'M4 6h16v14H4zM4 10.500h16M8 3v5M16 3v5M8 16l2.500-2.500 2 2 3.500-3'
 };
 function ThinkLine(props){ return e('svg', {viewBox:'0 0 24 24', className:props.className || null, fill:'none', stroke:'currentColor', strokeWidth:2, strokeLinecap:'round', strokeLinejoin:'round', 'aria-hidden':'true', focusable:'false'}, e('path', {d:THINK_LINES[props.name]})); }
-/* A picture from images/think/: WebP, with a PNG for browsers that can't show WebP. The pyramid is a code drawing (SVG) with Maslow's five levels. The words next to it always say what it is, so
- * screen readers skip the picture. The files are saved for offline use (CORE in sw.js). */
 function ThinkPic(props){ var u = 'images/think/' + props.name; if (props.name === 'pyramid') return e('span', {className:'ti-pic'}, e('img', {src:u + '.svg', alt:'', width:52, height:52, draggable:false})); return e('picture', {className:'ti-pic'}, e('source', {srcSet:u + '.webp', type:'image/webp'}), e('img', {src:u + '.png', alt:'', width:52, height:52, draggable:false})); }
 function ThinkRuleIcon(props){ var r = THINK_RULES[props.rule]; return r.pic ? e(ThinkPic, {name:r.pic}) : e(Icon3, {name:r.icon3}); }
-
-/* ---------- content joined to the question bank ---------- */
-/* The set lists (data/think-sets.js) come with the app. The content (data/think.js) is loaded when a student opens Think it through.
- * The first FREE.thinkCases cases are free, the rest are Premium (thinkFree in js/plan.js). On the published site data/think.js holds only the free
- * ones; the Premium ones come with the Premium packs, as RNJOY.THINK_MORE (js/premium-boot.js), so a free account never has them on its device. */
 var THINK = [], THINK_IDS = (RNJOY.THINK_SETS || []).reduce(function(a, s){ return a.concat(s); }, []).filter(function(id){ return Q_BY_THINK(id); });
 var thinkLoading = null;
 function thinkLoad(){
@@ -47,14 +33,13 @@ function thinkLoad(){
   if (!thinkLoading) thinkLoading = new Promise(function(ok, no){
     if (RNJOY.THINK) { ok(); return; }
     var s = document.createElement('script'), slow = setTimeout(function(){ no(new Error('slow')); }, 20000);
-    s.src = (window.RNJOY_BASE || '') + 'data/think.js'; s.setAttribute('data-later', '1');   /* data-later: if it doesn't arrive, the app carries on (scripts/page-guard.js) */
+    s.src = (window.RNJOY_BASE || '') + 'data/think.js'; s.setAttribute('data-later', '1');
     s.onload = function(){ clearTimeout(slow); if (RNJOY.THINK) { ok(); thinkKeep(s.src); } else no(new Error('empty')); };
     s.onerror = function(){ clearTimeout(slow); s.remove(); no(new Error('not loaded')); };
     document.head.appendChild(s);
   }).then(function(){ THINK = RNJOY.THINK.concat(RNJOY.THINK_MORE || []).filter(function(x){ return Q_BY_THINK(x.id); }); }, function(err){ thinkLoading = null; throw err; });
   return thinkLoading;
 }
-/* Keeps a copy with the app's saved files, so Think it through opens offline from now on (sw.js carries it over to the next version). */
 function thinkKeep(url){
   if (!window.caches) return;
   caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return /^rnjoy-prep-/.test(k); }).map(function(k){
@@ -62,7 +47,6 @@ function thinkKeep(url){
   })); }).catch(function(){});
 }
 function Q_BY_THINK(id){ return favItem('question', id); }
-/* The question in pieces: plain words, and clue phrases that can be tapped. ask = the question sentence at the end. */
 function thinkParts(x){
   var q = Q_BY_THINK(x.id), m = /\s(What [^?]*\?)$/.exec(q.q), ask = m ? m[1] : '', text = m ? q.q.slice(0, m.index) : q.q, segs = [], at = 0;
   x.clues.forEach(function(c, i){
@@ -71,7 +55,6 @@ function thinkParts(x){
     segs.push({t:c[0], i:i}); at = k + c[0].length;
   });
   if (at < text.length) segs.push(text.slice(at));
-  /* punctuation that touches a clue stays on the clue's line: pre and post are the characters right before and after it, up to a space */
   segs.forEach(function(s, k){
     if (typeof s === 'string') return;
     var b = segs[k - 1], n = segs[k + 1], m1 = typeof b === 'string' ? /[^\s]*$/.exec(b)[0] : '', m2 = typeof n === 'string' ? /^[^\s]*/.exec(n)[0] : '';
@@ -83,12 +66,6 @@ function thinkParts(x){
 }
 function thinkCap(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
 function thinkSets(){ return (RNJOY.THINK_SETS || []).map(function(ids, i){ return {n:i + 1, ids:ids.filter(function(id){ return Q_BY_THINK(id); }), locked:ids.some(function(id){ return !thinkFree(id); })}; }).filter(function(s){ return s.ids.length; }); }
-
-/* ---------- saved records: {id, q, t (topic), at, c (clues tapped), r (rule), f (first choice), p (final choice), s (how sure 0-2), o (crossed out)} ----------
- * rp:1 = a replay (one question of a finished set, played again from the set's list). Only the newest replay of a question is kept (and the newest retest of it, for each skill), it is shown in that
- * list and nowhere else: anything that looks at how a student thinks (scores, the set's result, a profile, a week) must leave replays out.
- * rt:'waited' = answered as a retest of that skill, not as part of its set (js/think-coach.js). When there are too many records, replays go first, so a
- * set that was finished stays finished. */
 function cleanThink(l){
   function ints(a, max){ return Array.isArray(a) ? a.filter(function(n){ return typeof n === 'number' && n >= 0 && n <= max; }).slice(0, max + 1) : []; }
   var rp = {}, out = (Array.isArray(l) ? l : []).filter(function(r){ return r && typeof r === 'object' && typeof r.id === 'string' && typeof r.q === 'string' && typeof r.at === 'number' && typeof r.p === 'number' && r.p >= 0 && r.p <= 3; }).map(function(r){
@@ -101,18 +78,13 @@ function cleanThink(l){
   return out.slice(0, THINK_MAX);
 }
 function thinkRecord(d, rec){ return Object.assign({}, d, {thinkLog:cleanThink([rec].concat(d.thinkLog || []))}); }
-/* one record a question: the first try (the oldest, when a case was saved twice, for example on two devices), or with replays the newest replay */
 function thinkNewest(d, replays){ var o = {}; (d.thinkLog || []).forEach(function(r){ if (!r.rp === !replays && !(r.rp && r.rt) && (!o[r.q] || (replays ? r.at > o[r.q].at : r.at < o[r.q].at))) o[r.q] = r; }); return o; }
-function thinkLatest(d){ return thinkNewest(d, false); }   /* each question's result (replays left out) */
-/* Where a student is in a set: done = answered, left = still to answer, at = the last answer. Read from the saved answers, so it survives closing the
- * app, a refresh or a phone call. A set is played in order once; after that its questions are played one at a time (replays). */
+function thinkLatest(d){ return thinkNewest(d, false); }
 function thinkSpot(set, d){
   var latest = thinkLatest(d), done = set.ids.filter(function(id){ return latest[id]; });
-  /* a case answered as a retest counts as done, but doesn't mean the student started this set */
   var own = done.filter(function(id){ return !latest[id].rt; });
   return {done:done, left:set.ids.filter(function(id){ return !latest[id]; }), mid:own.length > 0 && done.length < set.ids.length, at:Math.max.apply(null, [0].concat(own.map(function(id){ return latest[id].at; })))};
 }
-/* the set to offer next: the one left partway most recently, then one not started; null when every set this plan can open is done */
 function thinkNextSet(d){
   var sets = thinkSets().filter(function(s){ return !s.locked; }).map(function(s){ return {n:s.n, ids:s.ids, spot:thinkSpot(s, d)}; });
   return sets.filter(function(s){ return s.spot.mid; }).sort(function(a, b){ return b.spot.at - a.spot.at; })[0] || sets.filter(function(s){ return s.spot.left.length; })[0] || null;
@@ -121,13 +93,11 @@ function ThinkHubCard(props){
   var done = thinkLatest(props.data), open = THINK_IDS.filter(thinkFree), n = open.filter(function(id){ return done[id]; }).length, next = thinkNextSet(props.data), mid = next && next.spot.mid;
   return e(HubCard, {big:true, pic:e(ThinkPic, {name:'pyramid'}), tag:'New', title:'Think it through', sub:mid ? 'Pick up where you left off: set ' + next.n + ', question ' + (next.spot.done.length + 1) + ' of ' + next.ids.length + '.' : 'Learn how to think in “what first” questions, one step at a time.' + (n ? ' ' + n + ' of ' + open.length + ' done.' : ' 5 questions a set.'), onClick:props.onClick});
 }
-
-/* ---------- start screen, and the end of a set ---------- */
-/* Shows Think it through once its content is here. Opening it offline before it was ever saved gets a kind message, never a broken screen. */
+function thinkCase(id){ function is(x){ return x.id === id; } return THINK.filter(is)[0] || (RNJOY.THINK_FIRST || []).filter(is)[0]; }
 function ThinkGate(props){
-  var s = useState(THINK.length ? 'ok' : 'wait'); var st = s[0], setSt = s[1];
+  var s = useState(THINK.length || props.ids && props.ids.every(thinkCase) ? 'ok' : 'wait'); var st = s[0], setSt = s[1];
   var alive = useRef(true), tries = useRef(0);
-  function load(){ setSt('wait'); tries.current++; thinkLoad().then(function(){ if (alive.current) setSt('ok'); }, function(){ if (!alive.current) return; if (tries.current > 1 && navigator.onLine !== false) location.reload(); else setSt('no'); }); }   /* the app was updated while it was open: the refresh gets the new version */
+  function load(){ setSt('wait'); tries.current++; thinkLoad().then(function(){ if (alive.current) setSt('ok'); }, function(){ if (!alive.current) return; if (tries.current > 1 && navigator.onLine !== false) location.reload(); else setSt('no'); }); }
   useEffect(function(){ alive.current = true; if (st !== 'ok') load(); return function(){ alive.current = false; }; }, []);
   if (st === 'ok') return props.render();
   return e(React.Fragment, null,
@@ -136,7 +106,7 @@ function ThinkGate(props){
       e('section', {className:'panel', role:'alert'}, e('h2', null, 'These questions didn’t load'), e('p', null, 'Your progress is safe. Check your connection, then try again. After they load once, they can open offline too.'),
         e('button', {className:'btn btn-primary btn-block', onClick:load}, 'Try again')));
 }
-function ThinkBand(props){   /* the dark band with the heartbeat line, with the back button inside it */
+function ThinkBand(props){
   return e('div', {className:'stack page-top ti-band', style:{gap:'8px'}}, e(BackBtn, {onClick:props.back, label:props.backLabel}), e('span', {className:'eyebrow'}, props.eyebrow), e('h1', null, props.title), e('p', {className:'muted'}, props.sub));
 }
 function ThinkHome(props){
@@ -162,7 +132,7 @@ function ThinkHome(props){
     e('h2', null, 'Sets'),
     e('div', {className:'list'}, sets.map(function(s){
       var n = thinkSpot(s, props.data).done.length, ok = s.ids.filter(function(id){ return done[id] && done[id].p === 0; }).length;
-      if (s.locked) return e('button', {key:s.n, className:'li', onClick:function(){ props.start(s.n); }},   /* Premium: opens the lock screen (startThink in js/app.js) */
+      if (s.locked) return e('button', {key:s.n, className:'li', onClick:function(){ props.start(s.n); }},
         e('span', {className:'grow'}, e('b', null, 'Set ' + s.n), e('span', {className:'small muted'}, n ? n + ' of ' + s.ids.length + ' done' : s.ids.length + (s.ids.length === 1 ? ' question' : ' questions'))),
         e('span', {className:'pill ti-prem'}, e('span', {'aria-hidden':'true'}, e(LockIcon)), 'Premium'), e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
       return e('button', {key:s.n, className:'li', onClick:function(){ if (n === s.ids.length) props.setView({mode:'set', set:s.n}); else props.start(s.n); }},
@@ -171,22 +141,19 @@ function ThinkHome(props){
     })),
     e('p', {className:'note'}, 'All clients are fictional. For study purposes only.'));
 }
-/* ---------- a Premium case, for someone without Premium ----------
- * Every way in ends here: the list, a replay, a saved step (Back) and a retest (js/app.js checks thinkShut before it shows a case). */
 function thinkShut(screen, v){
   if (v.mode === 'locked' || v.mode === 'set') return thinkSets().some(function(s){ return s.n === v.set && s.locked; });
   return screen === 'thinkrun' && !!v.ids && v.ids.some(function(id){ return !thinkFree(id); });
 }
-var thinkLockSeen = {};   /* counted once each time it is opened, not again when Back returns to it from the plans */
+var thinkLockSeen = {};
 function ThinkLocked(props){
-  var wait = typeof PremiumPacks !== 'undefined' && PremiumPacks.waiting();   /* a Premium account whose content is still downloading */
+  var wait = typeof PremiumPacks !== 'undefined' && PremiumPacks.waiting();
   useEffect(function(){ if (wait || thinkLockSeen[props.run]) return; thinkLockSeen[props.run] = 1; countWhere('think_lock_shown'); }, []);
   return e(React.Fragment, null,
     e('div', {className:'stack page-top ti-band', style:{gap:'8px', paddingTop:'36px'}}, e('span', {className:'eyebrow'}, 'Think it through'), e('h1', null, wait ? 'Almost ready' : 'This case is part of Premium')),
     wait ? e(PremiumPacksNote) : e('button', {className:'btn btn-primary btn-block', onClick:function(){ countWhere('think_unlock_tap'); props.unlock(); }}, 'Unlock all cases'),
     e('button', {className:'link-btn ti-lock-back', onClick:props.back}, wait ? 'Back to Think it through' : 'Back to free cases'));
 }
-/* A finished set: its questions with how each one went, and a tap plays one again */
 function ThinkSet(props){
   var set = thinkSets().filter(function(s){ return s.n === props.view.set; })[0] || thinkSets()[0], latest = thinkLatest(props.data), again = thinkNewest(props.data, true);
   var list = set.ids.map(function(id){ return THINK.filter(function(x){ return x.id === id; })[0]; }).filter(function(x){ return x && latest[x.id]; });
@@ -228,10 +195,6 @@ function ThinkDone(props){
     next && whole ? e('button', {className:'btn btn-primary btn-block', onClick:function(){ props.start(next.n); }}, 'Start set ' + next.n) : e('button', {className:'btn btn-primary btn-block', onClick:function(){ props.go('practise'); }}, 'Back to Practice'),
     next && whole ? e('button', {className:'btn btn-ghost btn-block', onClick:function(){ props.go('practise'); }}, 'Back to Practice') : null);
 }
-
-/* ---------- one set: 5 questions ---------- */
-/* Anonymous counts (js/tally.js): a case opened, and its answer locked in. A case opened again before it is answered (Quit, then back)
- * counts as started only once each time the app is opened. */
 var thinkOpened = {};
 function thinkCount(what, id){
   if (what === 'start' && thinkOpened[id]) return;
@@ -241,7 +204,7 @@ function thinkCount(what, id){
 function ThinkRun(props){
   var list = props.list;
   var s1 = useState(0); var idx = s1[0], setIdx = s1[1];
-  useEffect(function(){   /* the app's tab bar steps aside, so the one button is always in reach of a thumb */
+  useEffect(function(){
     document.documentElement.classList.add('ti-on');
     return function(){ document.documentElement.classList.remove('ti-on'); };
   }, []);
@@ -266,12 +229,12 @@ function ThinkQuestion(props){
   var m = useState(''); var msg = m[0], setMsg = m[1];
   var started = useRef(false), locked = useRef(false);
   useEffect(function(){ if (!props.replay) thinkCount('start', x.id); }, []);
-  useLayoutEffect(function(){   /* each step starts at the top, and screen readers hear its heading */
+  useLayoutEffect(function(){
     try { window.scrollTo(0, 0); } catch (err) {}
     if (started.current) { var el = document.getElementById('ti-h'); if (el) el.focus({preventScroll:true}); }
     started.current = true;
   }, [step]);
-  var now = useRef([]);   /* the clues picked so far, so two very quick taps both count */
+  var now = useRef([]);
   function tap(i){
     var cur = now.current, on = cur.indexOf(i) !== -1;
     if (!on && cur.length >= 3) { setMsg('3 is the most. Tap one again to let it go.'); return; }
@@ -312,24 +275,20 @@ function ThinkQuestion(props){
     })),
     props.seen && step === 'clues' ? e('p', {className:'small ti-seen'}, 'You’ve seen this one before. See how you think it through now.') : null,
     stem, step === 'answer' ? null : step === 'choose' ? e('p', {className:'ti-ask'}, parts.ask) :
-      /* on the Clues and Rule steps the case's question is faded, so it doesn't read as a second instruction; it is bold again on the Answer step */
       e('p', {className:'ti-ask later'}, e('span', {className:'ti-later'}, 'You’ll answer this at the end.'), ' ', e('span', {className:'ti-ask-q'}, parts.ask)), extra || null); };
   function title(t, s){ return e('div', {className:'ti-sub'}, e('h2', {id:'ti-h', tabIndex:-1}, t), s ? e('p', {className:'muted'}, s) : null); }
   var skip = e('button', {className:'link-btn ti-skip', onClick:function(){ setStep('choose'); }}, 'Skip to the choices');
-
   if (step === 'clues') return e(React.Fragment, null, head(), title('What puts this client at risk?', 'Tap 2 or 3 clues.'),
     e('div', {className:'ti-dock'},
       e('div', {className:'ti-say', role:'status'}, e('b', null, msg || (tapped.length ? tapped.length + (tapped.length === 1 ? ' clue picked' : ' clues picked') : 'No clues picked yet')),
         e('span', {className:'ti-dots', 'aria-hidden':'true'}, [0, 1, 2].map(function(i){ return e('i', {key:i, className:i < tapped.length ? 'on' : ''}); }))),
       e('button', {className:'btn btn-primary btn-main', disabled:tapped.length < 2, onClick:function(){ setStep('rule'); }}, 'Next: pick the rule'), skip));
-
   if (step === 'rule') return e(React.Fragment, null, head(), title('Which rule comes first here?', 'Pick the one that fits best. If another one works too, we’ll tell you.'),
     e('div', {className:'ti-rules', role:'group', 'aria-labelledby':'ti-h'}, Object.keys(THINK_RULES).map(function(k){
       var r = THINK_RULES[k];
       return e('button', {key:k, className:'ti-rule' + (k === 'check' ? ' wide' : ''), 'aria-pressed':rule === k, onClick:function(){ setRule(k); }}, e(ThinkRuleIcon, {rule:k}), e('span', {className:'ti-tx'}, e('b', null, r.n), e('span', {className:'small muted'}, r.s)));
     })),
     e('div', {className:'ti-dock'}, e('button', {className:'btn btn-primary btn-main', disabled:!rule, onClick:function(){ setStep('choose'); }}, 'Show the choices'), rule ? null : skip));
-
   if (step === 'choose') return e(React.Fragment, null, head(), title('Cross out what’s unsafe, then pick', 'Tap the ✕ to cross a choice out. Tap it again to bring it back.'),
     e('div', {className:'ti-opts'}, order.map(function(i, k){
       var on = pick === i, out = off.indexOf(i) !== -1, L = 'ABCD'[k];
@@ -343,11 +302,8 @@ function ThinkQuestion(props){
           return e('button', {key:v, 'aria-pressed':sure === v, onClick:function(){ setSure(v); }}, e('span', {className:'ti-bars', 'aria-hidden':'true'}, [0, 1, 2].map(function(z){ return e('i', {key:z, className:z <= v ? 'on' : ''}); })), THINK_SURE[v]);
         }))),
       e('button', {className:'btn btn-primary btn-main', disabled:pick === -1 || sure === null, onClick:lock}, 'Lock it in')));
-
   return e(ThinkAnswer, {x:x, q:q, head:head, order:order, tapped:tapped, rule:rule, pick:pick, first:first, sure:sure, last:props.last, next:props.next, replay:props.replay, retest:props.retest, seen:props.seen});
 }
-
-/* ---------- after the answer ---------- */
 function ThinkAnswer(props){
   var x = props.x, q = props.q, pick = props.pick, right = pick === 0, miss = right ? null : x.miss[pick], tag = miss ? miss[0] : null, taps = props.tapped, rule = props.rule;
   var keys = [], extra = [];
@@ -383,12 +339,9 @@ function ThinkAnswer(props){
     right ? null : e(ThinkSafe, {x:x, q:q, pick:pick, rule:rule, missed:missed, skipped:!taps.length}),
     e('button', {className:'btn btn-primary btn-block', onClick:props.next}, props.replay ? 'Back to ' + props.replay : props.last && props.retest ? 'See how it went' : props.last ? 'See how this set went' : 'Next question'));
 }
-/* After a wrong answer, right above "Next question": what would go wrong with the student's own pick, then the same four steps every time. */
 function ThinkSafe(props){
   var x = props.x, s = x.safe, missed = props.missed;
-  /* a key clue the student missed (the most important one, if that was missed); if they found them all, the one that matters most */
   var top = x.clues[!missed.length || missed.indexOf(s.top) !== -1 ? s.top : missed[0]];
-  /* the student picked another rule that was accepted: say so here too, with the same reason the rule line above gave */
   var mine = props.rule && props.rule !== x.rule ? x.also[props.rule] : null, okToo = mine ? (/^That works too\. /.test(mine) ? (props.rule === 'maslow' ? ' also fit here. ' : ' works too here. ') : ' is a fair pick here too. ') + mine.replace(/^That(?: works too|’s fair)\. /, '') : '';
   function step(n, t, body){ return e('li', {key:n}, e('span', {className:'ti-num', 'aria-hidden':'true'}, n), e('span', {className:'ti-tx'}, e('b', null, t), body)); }
   return e('section', {className:'panel ti-safe', 'aria-labelledby':'ti-safe-h'}, e('h2', {id:'ti-safe-h'}, 'Why your answer wasn’t safe'),
@@ -401,7 +354,6 @@ function ThinkSafe(props){
       step(3, 'What to do instead', e('span', null, x.map.act.replace(/[.]?$/, '.'))),
       step(4, 'Remember for next time', e('span', {className:'ti-tip'}, s.tip))));
 }
-/* Calls fn once when the element is on screen. Straight away where the browser can't tell, or when Reduce Motion is on. */
 function useThinkSeen(ref){
   var calm = useMemo(function(){ try { return typeof IntersectionObserver !== 'function' || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err) { return true; } }, []);
   var s = useState(calm); var seen = s[0], setSeen = s[1];
@@ -421,7 +373,6 @@ function ThinkMap(props){
     e('div', {className:'ti-box b'}, e('span', {className:'k'}, 'What’s happening'), e('div', {dangerouslySetInnerHTML:{__html:m.art}}), e('p', null, m.body)), arrow('b'),
     e('div', {className:'ti-box a'}, e('span', {className:'k'}, 'What to do first'), e('b', null, m.act), e('span', null, m.next)));
 }
-/* The patient card, folded closed until it is tapped. Every scale reads the same way: Safer on the left, Worse on the right. The ring is where the client started. */
 var THINK_POS = {now:54, best:12, worse:90};
 function ThinkCard(props){
   var x = props.x, c = x.card, right = props.pick === 0, ref = useRef(null), v = useThinkSeen(ref);

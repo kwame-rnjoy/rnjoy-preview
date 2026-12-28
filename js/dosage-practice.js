@@ -1,17 +1,10 @@
-/* RNJoy Prep: Dosage Math Arcade, Practice mode. Endless problems built from templates with random, realistic numbers.
- * Each problem type has 3 difficulty levels. 3 right in a row moves that type up a level; 2 misses in a row moves it down.
- * Every template's answer key is checked by tests/dosage-maths-test.js (run tests/run-dosage-tests.command). */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= PROBLEM BUILDING ================= */
-function fmtP(x){ return (+x).toLocaleString('en-US', {maximumFractionDigits:6}); }   /* commas, no trailing zeros, keeps the leading zero */
-function mlDp(raw){ return raw < 1 ? 2 : 1; }   /* volumes: under 1 mL to hundredths, 1 mL or more to tenths */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
+function fmtP(x){ return (+x).toLocaleString('en-US', {maximumFractionDigits:6}); }
+function mlDp(raw){ return raw < 1 ? 2 : 1; }
 function kgOf(lb){ return rnd(lb / 2.2, 1); }
 function per(n, unit){ return fmtP(n) + ' ' + unit; }
 var ROUND_TXT_P = {0:'Round to the nearest whole number.', 1:'Round to the nearest tenth (one decimal place).', 2:'Round to the nearest hundredth (two decimal places).'};
 var DA_INTRO = 'Dimensional analysis: start with what you know, then multiply by factors that cancel every unit except the one you want.';
-
-/* The rounding rule shown after each answer, with the reason. */
 function pracRule(unit, dp){
   if (unit === 'tablets' || unit === 'capsules') return 'Give whole tablets, or half tablets only if they’re scored. Never round a tablet dose: if the answer isn’t a whole or half tablet, recheck your maths and the order. More than 3 tablets for one dose is a warning sign: check again.';
   if (unit === 'mL') return dp === 2 ? 'Under 1 mL: round to the nearest hundredth (two decimal places) and measure it in a 1 mL syringe.' : '1 mL or more: round to the nearest tenth (one decimal place), which a 3 mL syringe or oral syringe can measure.';
@@ -35,8 +28,6 @@ var SAFETY_TYPE = {
   insulin:'IV insulin is regular insulin only and is high-alert: have a second nurse check the order, the bag and the pump, check glucose hourly, and check potassium first (insulin is held if it is below 3.5 mEq/L).',
   titrate:'Titrate only within the ordered range and steps, watch blood pressure and heart rate closely, and have a second nurse check high-alert drips.'
 };
-
-/* p: {type, f, q, unit, raw, dp, steps, roundNote} → a problem. f names the formula the tests use to check the answer. */
 function P(o){
   var ans = o.choices ? o.raw : o.dp == null ? rnd(o.raw, 6) : rnd(o.raw, o.dp);
   var steps = [DA_INTRO].concat(o.steps);
@@ -45,9 +36,7 @@ function P(o){
     rule:o.choices ? 'Compare the ordered dose with the safe range in the same units (mg/kg/day here), using the weight rounded to the nearest tenth.' : pracRule(o.unit, o.dp),
     safety:SAFETY_ALL.concat([SAFETY_TYPE[o.type]], o.notes || [])};
 }
-function long(x){ return fmtP(rnd(x, 4)); }   /* an unrounded middle value, cut to 4 decimal places for display */
-
-/* ================= TEMPLATES ================= */
+function long(x){ return fmtP(rnd(x, 4)); }
 var PRAC_TYPES = [
   {id:'conv', name:'Unit conversions'}, {id:'tabs', name:'Tablets'}, {id:'liquid', name:'Liquids and injections'},
   {id:'ivrate', name:'IV rates (mL/h)'}, {id:'drip', name:'Drip rates (gtt/min)'}, {id:'weight', name:'Weight-based doses'},
@@ -55,7 +44,6 @@ var PRAC_TYPES = [
   {id:'insulin', name:'Insulin drips'}
 ];
 var PRAC_LVL = ['', 'Warm-up', 'Standard', 'Challenge'];
-
 function convSimple(x, from, to, mult){
   var raw = mult ? x * 1000 : x / 1000;
   return P({type:'conv', f:mult ? 'mul1000' : 'div1000', q:'Convert ' + per(x, from) + ' to ' + to + '.', unit:to, raw:raw, dp:null,
@@ -63,7 +51,6 @@ function convSimple(x, from, to, mult){
 }
 var UNIT_WORD = {g:'grams', mg:'milligrams', mcg:'micrograms (mcg)', L:'liters', mL:'milliliters'};
 function convSimpleQ(x, from, to, mult){ var p = convSimple(x, from, to, mult); p.q = 'Convert ' + per(x, from) + ' to ' + UNIT_WORD[to] + '.'; return p; }
-
 var PRAC = {
   conv:[
     [ function(){ return convSimpleQ(choice([125,250,500,750,1500,2500]), 'mg', 'g', false); },
@@ -94,7 +81,6 @@ var PRAC = {
         return P({type:'conv', f:'mcgmin2mgh', q:'A drip delivers ' + X + ' mcg/min. How many mg is that per hour?', unit:'mg/h', raw:raw, dp:null,
           steps:[X + ' mcg/min × (60 min ÷ 1 h) × (1 mg ÷ 1,000 mcg) = ' + per(raw, 'mg/h')]}); } ]
   ],
-
   tabs:[
     [ function(){ var t = choice(TABS), H = choice(t[1]), k = choice([1,2]), D = H * k;
         return P({type:'tabs', f:'div', q:'Ordered: ' + t[0] + ' ' + per(D, 'mg') + ' PO. Available: ' + per(H, 'mg') + ' tablets. How many tablets will you give?', unit:'tablets', raw:k, dp:null,
@@ -112,7 +98,6 @@ var PRAC = {
         return P({type:'tabs', f:'divdiv_x1000', q:'Ordered: ' + t[0] + ' ' + per(dailyG, 'g') + ' PO per day, given in ' + t[2] + ' equal doses. Available: ' + per(t[1], 'mg') + ' ' + t[3] + '. How many ' + t[3] + ' per dose?', unit:t[3], raw:k, dp:null,
           steps:['Grams to mg: ' + per(dailyG, 'g') + ' × (1,000 mg ÷ 1 g) = ' + per(dailyG * 1000, 'mg') + ' per day', 'Each dose: ' + per(dailyG * 1000, 'mg') + ' ÷ ' + t[2] + ' = ' + per(dailyG * 1000 / t[2], 'mg'), per(dailyG * 1000 / t[2], 'mg') + ' × (1 ' + t[3].slice(0, -1) + ' ÷ ' + per(t[1], 'mg') + ') = ' + fmtP(k) + ' ' + unitFor(k, t[3])]}); } ]
   ],
-
   liquid:[
     [ function(){ var l = choice(LIQS), m = choice(l[4]), D = rnd(l[1] * m / l[2], 4), raw = D / l[1] * l[2];
         return P({type:'liquid', f:'dhq', q:'Ordered: ' + l[0] + ' ' + per(D, l[3]) + ' PO. Available: ' + per(l[1], l[3]) + ' per ' + l[2] + ' mL. How many mL will you give?', unit:'mL', raw:raw, dp:mlDp(raw),
@@ -128,7 +113,6 @@ var PRAC = {
           steps:conv ? [per(D, j[3]) + ' × (1 ' + j[2] + ' ÷ 1,000 ' + j[3] + ') × (1 mL ÷ ' + per(j[1], j[2]) + ') = ' + long(raw) + ' mL'] : [per(D, j[3]) + ' × (1 mL ÷ ' + per(j[1], j[2]) + ') = ' + long(raw) + ' mL'],
           notes:raw < 1 ? ['Doses under 1 mL go in a 1 mL syringe marked in hundredths.'] : []}); } ]
   ],
-
   ivrate:[
     [ function(){ var p = choice([[1000,4],[1000,5],[1000,8],[1000,10],[500,4],[500,5],[500,10],[250,2],[250,5],[100,1],[100,2],[1200,12]]), fl = choice(['0.9% sodium chloride','lactated Ringer’s']), raw = p[0] / p[1];
         return P({type:'ivrate', f:'div', q:'Infuse ' + per(p[0], 'mL') + ' of ' + fl + ' over ' + p[1] + ' hour' + (p[1] === 1 ? '' : 's') + ' on an IV pump. What rate will you set?', unit:'mL/h', raw:raw, dp:0,
@@ -150,7 +134,6 @@ var PRAC = {
         return P({type:'ivrate', f:'div', q:'An IV of ' + per(V, 'mL') + ' is running at ' + R + ' mL/h. How many hours will it take to finish?', unit:'hours', raw:raw, dp:1,
           steps:[per(V, 'mL') + ' × (1 h ÷ ' + R + ' mL) = ' + long(raw) + ' h']}); } ]
   ],
-
   drip:[
     [ function(){ var DF = choice([10,15,20,60]), step = {10:6, 15:4, 20:3, 60:1}[DF], R = step * rint(Math.ceil(30 / step), Math.floor(150 / step)), raw = R * DF / 60;
         return P({type:'drip', f:'mlh2gtt', q:'Run an IV at ' + R + ' mL/h by gravity, using tubing with a drop factor of ' + DF + ' gtt/mL. How many drops per minute?', unit:'gtt/min', raw:raw, dp:0,
@@ -171,7 +154,6 @@ var PRAC = {
         return P({type:'drip', f:'mlh2gtt', q:'An order says ' + R + ' mL/h, but no pump is available, so you run it by gravity with ' + DF + ' gtt/mL tubing. How many drops per minute?', unit:'gtt/min', raw:raw, dp:0,
           steps:[R + ' mL/h × (' + DF + ' gtt ÷ 1 mL) × (1 h ÷ 60 min) = ' + long(raw) + ' gtt/min']}); } ]
   ],
-
   weight:[
     [ function(){ var child = Math.random() < 0.4, d = choice(child ? WB_CHILD : WB_ADULT), W = child ? rint(8, 30) : rint(50, 110), raw = d[1] * W;
         return P({type:'weight', f:'mul', q:'Ordered: ' + d[0] + ' ' + d[1] + ' mg/kg. The ' + (child ? 'child' : 'client') + ' weighs ' + W + ' kg. What dose in mg?', unit:'mg', raw:raw, dp:0,
@@ -189,7 +171,6 @@ var PRAC = {
         return P({type:'weight', f:'wbcap', q:'Ordered: ' + d[0] + ' ' + d[1] + ' mg/kg ' + d[3] + ', not to exceed ' + per(d[2], 'mg') + ' per dose. The client weighs ' + W + ' kg. What dose in mg will you give?', unit:'mg', raw:raw, dp:d[1] < 1 ? 1 : 0,
           steps:[d[1] + ' mg/kg × ' + W + ' kg = ' + long(calc) + ' mg', calc > d[2] ? 'That is more than the ' + per(d[2], 'mg') + ' maximum, so give the maximum: ' + per(d[2], 'mg') + '.' : 'That is within the ' + per(d[2], 'mg') + ' maximum, so give the calculated dose.']}); } ]
   ],
-
   peds:[
     [ function(){ var p = choice(PEDS_RANGES), W = rint(6, 30), hi = Math.random() < 0.5, raw = (hi ? p[2] : p[1]) * W;
         return P({type:'peds', f:hi ? 'safeHi' : 'safeLo', q:'The safe range for ' + p[0] + ' is ' + p[1] + '–' + p[2] + ' mg/kg/day. The child weighs ' + W + ' kg. What is the ' + (hi ? 'highest' : 'lowest') + ' safe daily dose in mg?', unit:'mg/day', raw:raw, dp:0,
@@ -205,7 +186,6 @@ var PRAC = {
         return P({type:'peds', f:'pedsml', q:'Ordered: ' + p[0] + ' ' + rate + ' mg/kg/day PO, divided every ' + every + ' hours. The child weighs ' + W + ' kg. Available: ' + p[4] + ' mg per ' + p[5] + ' mL. How many mL per dose?', unit:'mL', raw:raw, dp:mlDp(raw),
           steps:[rate + ' mg/kg/day × ' + W + ' kg ÷ ' + p[3] + ' doses = ' + long(dose) + ' mg per dose', long(dose) + ' mg × (' + p[5] + ' mL ÷ ' + p[4] + ' mg) = ' + long(raw) + ' mL', 'The order (' + rate + ' mg/kg/day) is inside the usual ' + p[1] + '–' + p[2] + ' mg/kg/day range, so it is safe to give.']}); } ]
   ],
-
   heparin:[
     [ function(){ var U = rint(8, 32) * 50, bag = choice([[25000,250],[25000,500]]), conc = bag[0] / bag[1], raw = U / conc;
         return P({type:'heparin', f:'heprate', q:'Ordered: heparin ' + per(U, 'units/h') + ' IV. The bag contains ' + per(bag[0], 'units') + ' in ' + bag[1] + ' mL. What rate in mL/h?', unit:'mL/h', raw:raw, dp:1,
@@ -233,7 +213,6 @@ var PRAC = {
         return P({type:'heparin', f:'hepwb_lb', q:'Ordered: heparin ' + r + ' units/kg/h IV. The client weighs ' + lb + ' lb. The bag contains 25,000 units in 250 mL. What rate in mL/h? (Round the weight to the nearest tenth of a kg first.)', unit:'mL/h', raw:raw, dp:1,
           steps:[lb + ' lb × (1 kg ÷ 2.2 lb) = ' + long(lb / 2.2) + ', rounded to ' + fmtP(kg) + ' kg', r + ' units/kg/h × ' + fmtP(kg) + ' kg × (250 mL ÷ 25,000 units) = ' + long(raw) + ' mL/h']}); } ]
   ],
-
   insulin:[
     [ function(){ var b = choice(RNJOY.PRAC_INSULIN_BAGS), U = rint(2, 30) / 2, conc = b[0] / b[1], raw = U / conc;
         return P({type:'insulin', f:'heprate', q:'Ordered: regular insulin ' + per(U, 'units/h') + ' IV. The bag contains ' + per(b[0], 'units') + ' in ' + b[1] + ' mL of 0.9% sodium chloride. What rate in mL/h?', unit:'mL/h', raw:raw, dp:1,
@@ -257,7 +236,6 @@ var PRAC = {
         return P({type:'insulin', f:'ins_rev', q:'An insulin drip is running at ' + fmtP(X) + ' mL/h. The bag contains ' + per(b[0], 'units') + ' in ' + b[1] + ' mL. The client weighs ' + W + ' kg. What dose in units/kg/h is the client getting?', unit:'units/kg/h', raw:raw, dp:2,
           steps:[fmtP(X) + ' mL/h × (' + per(b[0], 'units') + ' ÷ ' + b[1] + ' mL) = ' + long(X * conc) + ' units/h', long(X * conc) + ' units/h ÷ ' + W + ' kg = ' + long(raw) + ' units/kg/h']}); } ]
   ],
-
   recon:[
     [ function(){ var r = choice(RNJOY.PRAC_RECON.filter(function(x){ return x[0] !== 'cefazolin'; })), D = choice(r[4]), raw = D / (r[1] * 1000) * r[3];
         return P({type:'recon', f:'recon_gml', q:'After mixing, a vial of ' + r[0] + ' contains ' + per(r[1], 'g') + ' in ' + r[3] + ' mL. Ordered: ' + per(D, 'mg') + ' IV. How many mL will you draw up?', unit:'mL', raw:raw, dp:mlDp(raw),
@@ -276,7 +254,6 @@ var PRAC = {
         return P({type:'recon', f:'recon_dil_g', q:'A vial holds ' + per(r[1], 'g') + ' of ' + r[0] + ' powder. The label says to add ' + per(r[2], 'mL') + ' of sterile water, which makes a total of ' + per(r[3], 'mL') + '. Ordered: ' + per(Dg, 'g') + ' IV. How many mL will you draw up?', unit:'mL', raw:raw, dp:mlDp(raw),
           steps:['Use the total volume (' + r[3] + ' mL), not the diluent.', per(Dg, 'g') + ' × (' + r[3] + ' mL ÷ ' + per(r[1], 'g') + ') = ' + long(raw) + ' mL', 'Both are in grams, so no conversion is needed.']}); } ]
   ],
-
   titrate:[
     [ function(){ var d = choice(RNJOY.PRAC_TITRATE), dose = choice(d[3]), W = rint(50, 110), conc = d[1] * 1000 / d[2], raw = dose * W * 60 / conc;
         return P({type:'titrate', f:'titr', q:'Ordered: ' + d[0] + ' ' + per(dose, 'mcg/kg/min') + ' IV. The client weighs ' + W + ' kg. The bag contains ' + per(d[1], 'mg') + ' in ' + d[2] + ' mL. What rate in mL/h?', unit:'mL/h', raw:raw, dp:1,
@@ -296,8 +273,6 @@ var PRAC = {
           notes:['Titrate only to the goal in the order (for example a MAP of at least 65 mmHg) and never above the maximum dose.']}); } ]
   ]
 };
-
-/* Pediatric safe-dose check: Safe, too high or too low. The ordered dose is kept clearly away from the edges of the range. */
 var VERDICTS = ['Safe to give: it is within the safe range', 'Too high: hold it and contact the provider', 'Too low: contact the provider before giving it'];
 function pracVerdict(){
   for (;;) {
@@ -305,20 +280,16 @@ function pracVerdict(){
     var rate = kind === 1 ? p[2] * (1.25 + Math.random() * 0.6) : kind === 2 ? p[1] * (0.4 + Math.random() * 0.4) : p[1] + (p[2] - p[1]) * (0.2 + Math.random() * 0.6);
     var D = Math.max(5, Math.round(rate * kg / p[3] / 5) * 5), perKg = D * p[3] / kg;
     var v = perKg > p[2] ? 1 : perKg < p[1] ? 2 : 0;
-    if (v !== kind || perKg / p[2] > 0.95 && perKg / p[2] < 1.05 || perKg / p[1] > 0.95 && perKg / p[1] < 1.05) continue;   /* too close to an edge: try again */
+    if (v !== kind || perKg / p[2] > 0.95 && perKg / p[2] < 1.05 || perKg / p[1] > 0.95 && perKg / p[1] < 1.05) continue;
     return P({type:'peds', f:'verdict_lb', q:'The safe range for ' + p[0] + ' is ' + p[1] + '–' + p[2] + ' mg/kg/day, divided every ' + every + ' hours. The child weighs ' + lb + ' lb. Ordered: ' + fmtP(D) + ' mg PO every ' + every + ' hours. What should you do?', unit:'', raw:v, dp:null, choices:VERDICTS,
       steps:[lb + ' lb × (1 kg ÷ 2.2 lb) = ' + long(lb / 2.2) + ', rounded to ' + fmtP(kg) + ' kg', 'Ordered per day: ' + fmtP(D) + ' mg × ' + p[3] + ' doses = ' + per(D * p[3], 'mg'), per(D * p[3], 'mg') + ' ÷ ' + fmtP(kg) + ' kg = ' + long(perKg) + ' mg/kg/day', 'Safe range: ' + p[1] + '–' + p[2] + ' mg/kg/day (' + long(p[1] * kg / p[3]) + '–' + long(p[2] * kg / p[3]) + ' mg per dose). ' + VERDICTS[v] + '.']});
   }
 }
-
-/* One problem of a type at a level (1–3). Gravity drips are kept countable (8–100 drops a minute) and pump rates realistic. */
 var PRAC_RANGE = {'gtt/min':[8, 100], 'mL/h':[1, 300]};
 function pracMake(type, lvl){
   var gens = PRAC[type][Math.max(1, Math.min(3, lvl || 1)) - 1];
   for (;;) { var p = choice(gens)(), r = PRAC_RANGE[p.unit]; if (!r || (p.ans >= r[0] && p.ans <= r[1])) return p; }
 }
-
-/* Saved per type: {a: answered, c: correct, lvl: 1–3, run: right answers in a row (positive) or misses in a row (negative)}. */
 function pracNext(s, ok){
   s = s || {a:0, c:0, lvl:1, run:0};
   var lvl = s.lvl || 1, run = ok ? Math.max(0, s.run || 0) + 1 : Math.min(0, s.run || 0) - 1;
@@ -326,7 +297,6 @@ function pracNext(s, ok){
   else if (run <= -2 && lvl > 1) { lvl--; run = 0; }
   return {a:(s.a || 0) + 1, c:(s.c || 0) + (ok ? 1 : 0), lvl:lvl, run:run};
 }
-/* The type with the lowest accuracy so far (ties: the one answered least). Null if nothing has been answered. */
 function pracWeakest(d){
   var st = d.dosePrac || {}, best = null;
   PRAC_TYPES.forEach(function(t){
@@ -337,14 +307,11 @@ function pracWeakest(d){
   return best ? best.id : null;
 }
 var PRAC_NAME = {}; PRAC_TYPES.forEach(function(t){ PRAC_NAME[t.id] = t.name; });
-
-/* ================= PRACTICE SCREEN ================= */
 function pracPick(focus, prevType){
   if (focus) return focus;
   var ids = PRAC_TYPES.map(function(t){ return t.id; }).filter(function(id){ return id !== prevType; });
   return choice(ids);
 }
-
 function ArcadePractice(props){
   var d = props.data, st = d.dosePrac || {};
   var fs = useState(props.focus || null); var focus = fs[0], setFocus = fs[1];
@@ -352,9 +319,8 @@ function ArcadePractice(props){
   var s2 = useState(''); var input = s2[0], setInput = s2[1];
   var s3 = useState(null); var res = s3[0], setRes = s3[1];
   var s4 = useState({n:0, c:0}); var sess = s4[0], setSess = s4[1];
-  if (window.__SR) window.__SR.practiceQ = q;   /* lets the automated tests read the current problem */
+  if (window.__SR) window.__SR.practiceQ = q;
   var cur = st[q.type] || {a:0, c:0, lvl:1, run:0};
-
   function submit(val){
     if (res) return;
     var ok, hint = null;
@@ -377,7 +343,6 @@ function ArcadePractice(props){
   }
   function pickFocus(f){ setFocus(f); next(f); }
   var weakest = pracWeakest(d);
-
   return e(React.Fragment, null,
     e('div', {className:'row between'},
       e(BackBtn, {onClick:props.onExit, label:'Arcade'}),
@@ -420,8 +385,6 @@ function ArcadePractice(props){
     res ? e('button', {className:'btn btn-primary btn-block', onClick:function(){ next(); }}, 'Next problem') : null,
     e('p', {className:'note'}, 'Practice numbers are realistic but made up for maths practice. Always follow the order, the label and your facility’s policies, and double-check high-alert medicines with a second nurse.'));
 }
-
-/* Progress: accuracy for each problem type, weakest first, with a button to practice the weakest. */
 function DosePracticeStats(props){
   var st = props.data.dosePrac || {};
   var rows = PRAC_TYPES.filter(function(t){ return st[t.id] && st[t.id].a; }).map(function(t){ var s = st[t.id]; return {t:t, s:s, p:pct(s.c, s.a)}; })
@@ -440,9 +403,6 @@ function DosePracticeStats(props){
       : e('p', {className:'small muted'}, 'Try Practice mode in the Dosage Math Arcade and your accuracy for each problem type shows here.'),
     e('button', {className:'btn btn-ghost btn-block', onClick:function(){ props.openDose(weakest); }}, weakest ? 'Practice my weakest type: ' + PRAC_NAME[weakest] : 'Start dosage Practice mode'));
 }
-
-/* Formula hints for the timed levels (“Hint (half points)” in js/dosage-arcade.js): the formula only, in the words the working uses.
- * Keyed by "type|f" (or just f); f is the formula code each template sets. */
 var PRAC_DHQ = 'Desired ÷ Have × Quantity';
 var PRAC_HINTS = {
   'conv|div1000':'Bigger unit = smaller unit ÷ 1,000 (1 g = 1,000 mg; 1 mg = 1,000 mcg; 1 L = 1,000 mL)',
@@ -485,10 +445,6 @@ var PRAC_HINTS = {
   'weight|perdose':'Daily dose = mg/kg/day × weight (kg), then ÷ the number of doses a day', 'weight|wbcap':'Dose = mg/kg × weight (kg), but never more than the maximum dose',
   'weight|wbvol_lb':'kg = lb ÷ 2.2; Dose = mg/kg × weight (kg); then ' + PRAC_DHQ
 };
-
-/* ================= TIMED LEVELS 8–15 =================
- * Built from the Practice templates, so they share the step-by-step working, rounding rules and safety notes.
- * Levels 1–7 are always open; each level from 8 on unlocks when the one before it is passed (7 or more right). */
 function arcDraw(specs, n, distinct){
   var out = [], seen = {}, bag = [], tries = 0;
   while (out.length < n && tries++ < 500) {
@@ -500,7 +456,7 @@ function arcDraw(specs, n, distinct){
   return out;
 }
 var ARC_BOSS_TYPES = ['tabs','liquid','ivrate','drip','weight','peds','heparin','recon','titrate','insulin','conv'];
-function arcBoss(){   /* 10 different problem types, all at the hardest level, in a random order */
+function arcBoss(){
   return shuffle(ARC_BOSS_TYPES.slice()).slice(0, 10).map(function(t){ var p = pracMake(t, 3); p.bossType = t; return p; });
 }
 ARC_LEVELS.push(

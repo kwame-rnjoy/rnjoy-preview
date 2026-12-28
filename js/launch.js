@@ -1,16 +1,9 @@
-/* RNJoy Prep: launch features: Report a problem, progress backup (export and import), first-open notice, About page,
- * and installing the app (service worker registration and the Add to Home Screen tip). */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= SETTINGS YOU CAN CHANGE ================= */
-var REPORT_EMAIL = 'hello@rnjoyprep.com';   /* where "Report a problem" emails go: change this one line */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
+var REPORT_EMAIL = 'hello@rnjoyprep.com';
 var APP_VERSION = '1.0';
-var APP_KEY = 'rnjoy.app.v1';   /* first-open notice and install tip, kept apart from study progress */
-
+var APP_KEY = 'rnjoy.app.v1';
 function appPrefs(){ try { var s = JSON.parse(localStorage.getItem(APP_KEY) || '{}'); return s && typeof s === 'object' ? s : {}; } catch (err) { return {}; } }
 function setAppPref(k, v){ var p = appPrefs(); p[k] = v; try { localStorage.setItem(APP_KEY, JSON.stringify(p)); } catch (err) {} }
-
-/* ================= REPORT A PROBLEM ================= */
 var REPORT_REASONS = [['wrong', 'Wrong answer'], ['typo', 'Typo'], ['confusing', 'Confusing'], ['other', 'Other']];
 var REPORT_KIND = {card:'Flashcard', question:'Quiz question', case:'Case', dive:'Deep dive', ngn:'Next Gen case'};
 var ReportCtx = React.createContext(null);
@@ -21,8 +14,6 @@ function reportMailto(r){
   return 'mailto:' + REPORT_EMAIL + '?subject=' + encodeURIComponent('RNJoy Prep report: ' + (REPORT_KIND[r.kind] || r.kind) + ' ' + r.itemId) + '&body=' + encodeURIComponent(body);
 }
 function openMail(r){ try { window.location.href = reportMailto(r); } catch (err) {} }
-
-/* The small link shown on cards, questions, cases and deep dives. */
 function ReportLink(props){
   var ctx = React.useContext(ReportCtx);
   var os = useState(false); var open = os[0], setOpen = os[1];
@@ -66,8 +57,6 @@ function ReportForm(props){
               e('button', {className:'btn btn-ghost', onClick:props.onClose}, 'Cancel'),
               e('button', {className:'btn btn-primary', disabled:!reason, onClick:send}, 'Send by email')))));
 }
-
-/* Me › My reports */
 function ReportsScreen(props){
   var list = props.data.reports || [];
   return e(React.Fragment, null,
@@ -86,33 +75,29 @@ function ReportsScreen(props){
     })) : e('p', {className:'muted'}, 'No reports yet. Spot a mistake? Tap “⚑ Report a problem” on any flashcard, question, case or deep dive.'),
     e('p', {className:'note'}, 'Reports go to ' + REPORT_EMAIL + '.'));
 }
-
-/* ================= PROGRESS BACKUP ================= */
 var BACKUP_FORMAT = 1;
 var MAX_BACKUP_BYTES = 20 * 1024 * 1024;
 function backupFileName(){ var d = new Date(); return 'rnjoy-prep-progress-' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + '.json'; }
 function exportProgress(data){
   var settings = null; try { settings = JSON.parse(localStorage.getItem(AUDIO_KEY) || 'null'); } catch (err) {}
-  var crash = null; try { crash = JSON.parse(localStorage.getItem(CRASH_KEY) || 'null'); } catch (err) {}   /* Your Patient Is Crashing: saves, streak, badges */
+  var crash = null; try { crash = JSON.parse(localStorage.getItem(CRASH_KEY) || 'null'); } catch (err) {}
   var file = {app:'RNJoy Prep', format:BACKUP_FORMAT, exportedAt:new Date().toISOString(), progress:data, settings:settings, crash:crash};
   var blob = new Blob([JSON.stringify(file)], {type:'application/json'});
   var url = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = url; a.download = backupFileName(); document.body.appendChild(a); a.click();
   setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
 }
-/* Reads a backup file's text. Returns {ok, data, settings, exportedAt} or {ok:false, why}. Never touches saved progress. */
 function readBackup(text){
   var f;
   try { f = JSON.parse(text); } catch (err) { return {ok:false, why:'This file isn’t an RNJoy Prep backup (it couldn’t be read).'}; }
   if (!f || typeof f !== 'object' || Array.isArray(f) || f.app !== 'RNJoy Prep') return {ok:false, why:'This file isn’t an RNJoy Prep backup.'};
   if (typeof f.format !== 'number' || f.format > BACKUP_FORMAT) return {ok:false, why:'This backup was made by a newer version of RNJoy Prep. Update the app, then try again.'};
   if (!f.progress || typeof f.progress !== 'object' || Array.isArray(f.progress)) return {ok:false, why:'This backup has no progress in it.'};
-  var core = ['mastered', 'topicStats', 'history'], p = f.progress;   /* every real export has these, in the right shape */
+  var core = ['mastered', 'topicStats', 'history'], p = f.progress;
   if (!core.every(function(k){ return k in p; }) || typeof p.mastered !== 'object' || Array.isArray(p.mastered) || typeof p.topicStats !== 'object' || Array.isArray(p.topicStats) || !Array.isArray(p.history)) return {ok:false, why:'This backup is damaged or incomplete.'};
-  var d = dataFrom(f.progress);   /* the same checks used when the app starts: anything unexpected is dropped */
+  var d = dataFrom(f.progress);
   return {ok:true, data:d, settings:f.settings && typeof f.settings === 'object' && !Array.isArray(f.settings) ? f.settings : null, crash:crashFromBackup(f.crash), exportedAt:f.exportedAt};
 }
-/* Crashing stats from a backup: only the known fields, each in the right shape (older backups have none). */
 function crashFromBackup(c){
   if (!c || typeof c !== 'object' || Array.isArray(c)) return null;
   var d = crashEmpty(), any = false;
@@ -169,8 +154,6 @@ function BackupScreen(props){
         e('button', {className:'btn btn-review', onClick:restore}, 'Replace my progress'))) : null,
     msg ? e('div', {className:'verdict ' + (msg.bad ? 'bad' : 'good'), role:'status'}, msg.text) : null);
 }
-
-/* ================= NOTICE AND ABOUT ================= */
 var NOTICE_POINTS = ['Every item is fact-checked against current US nursing references. RNJoy Prep is a study tool, not medical advice, so it never replaces your instructors, your clinical judgment or a provider’s order.',
   'Nursing guidelines change, and schools and facilities do some things differently. If something looks off, tap ⚑ Report a problem on that flashcard, question, case or deep dive, or email ' + REPORT_EMAIL + ', and we’ll review it. Always follow your school’s teaching and your facility’s policies.',
   'Practice scores show your progress but can’t predict your official NCLEX result. RNJoy Prep is not affiliated with or endorsed by NCSBN (the NCLEX), ATI or Elsevier (HESI). All clients in the app are fictional.'];
@@ -204,33 +187,24 @@ function AboutScreen(props){
       e('p', {className:'small'}, 'Tap “⚑ Report a problem” on any flashcard, question, case or deep dive, or email ', e('a', {href:'mailto:' + REPORT_EMAIL}, REPORT_EMAIL), '.')),
     e('p', {className:'small'}, e('a', {href:'privacy.html'}, 'Privacy'), ' · ', e('a', {href:'terms.html'}, 'Terms'), ' · ', e('a', {href:'refund.html'}, 'Refund policy')));
 }
-
-/* ================= INSTALL AS AN APP ================= */
 var installEvent = null, installListeners = [];
 if (typeof window !== 'undefined') {
   window.addEventListener('beforeinstallprompt', function(ev){ ev.preventDefault(); installEvent = ev; installListeners.forEach(function(f){ f(); }); });
   window.addEventListener('appinstalled', function(){ installEvent = null; setAppPref('installed', true); installListeners.forEach(function(f){ f(); }); });
-  /* offline support needs a web address (not a file opened from disk) */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     var saveOffline = function(){
       navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(function(reg){
-        /* look for a new version when the app is opened again from the background (an installed app may stay open for days) */
         var lastCheck = Date.now();
         document.addEventListener('visibilitychange', function(){
           if (document.visibilityState === 'visible' && Date.now() - lastCheck > 60000) { lastCheck = Date.now(); reg.update().catch(function(){}); }
         });
       }).catch(function(err){ try { console.warn('RNJoy Prep: offline mode is not available:', err && err.message); } catch (e2) {} });
     };
-    /* With Premium already on the device the app starts late (js/premium-boot.js), after the page's load event: then don't wait for it. */
-    /* The wording of the content comes first (RNJOY_TEXT, js/premium-boot.js), so saving doesn't slow it down; if it takes over 30 seconds, save anyway. */
     var saveSoon = function(){
       var once = false, go = function(){ if (once) return; once = true; saveOffline(); };
       if (textReady()) go(); else { RNJOY_TEXT.wait(go); setTimeout(go, 30000); }
     };
     if (document.readyState === 'complete') saveSoon(); else window.addEventListener('load', saveSoon);
-    /* A new version has taken over: refresh onto it. Right after opening the app, or while it's in the background, that happens
-       straight away. If someone is in the middle of using it, a small bar offers "Refresh", and the app refreshes by itself the
-       next time they come back to it. */
     var LOADED_AT = Date.now(), updatePending = false;
     function refreshNow(){ try { location.reload(); } catch (err) {} }
     function showUpdateBar(){
@@ -257,12 +231,11 @@ function useInstall(){
   useEffect(function(){ var f = function(){ setN(function(x){ return x + 1; }); }; installListeners.push(f); return function(){ installListeners = installListeners.filter(function(g){ return g !== f; }); }; }, []);
   return installEvent;
 }
-var INSTALL_SNOOZE_DAYS = 30;   /* after the Home card’s ✕, hide it for this many days */
+var INSTALL_SNOOZE_DAYS = 30;
 function isMacSafari(){ var ua = navigator.userAgent || ''; return /Macintosh/.test(ua) && /Safari\//.test(ua) && !/Chrome|Chromium|Edg|Firefox|OPR/.test(ua) && !(navigator.maxTouchPoints > 1); }
 function isFirefoxDesktop(){ var ua = navigator.userAgent || ''; return /Firefox\//.test(ua) && !/Android|Mobile/.test(ua); }
 function canInstallHere(){ return /^https?:$/.test(location.protocol); }
 function isInstalled(){ return isStandalone() || !!appPrefs().installed; }
-/* Small line icons for the install steps (24px, 2px line, current text color). */
 var INSTALL_ICONS = {
   share:['M12 3v12', 'M8 7l4-4 4 4', 'M6 11H5v10h14V11h-1'],
   add:['M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M12 8v8', 'M8 12h8'],
@@ -275,7 +248,6 @@ function InstallIcon(props){
   return e('svg', {viewBox:'0 0 24 24', width:24, height:24, fill:'none', stroke:'currentColor', strokeWidth:props.name === 'menu' ? 3 : 2, strokeLinecap:'round', strokeLinejoin:'round', 'aria-hidden':'true', focusable:'false'},
     INSTALL_ICONS[props.name].map(function(d, i){ return e('path', {key:i, d:d}); }));
 }
-/* The steps for this device: iPhone/iPad, Mac Safari, or other browsers (Chrome, Edge, Android). */
 function installStepsFor(ev){
   if (isIos()) return [['share', 'Tap the Share button', 'The square with an arrow pointing up, at the bottom of Safari (or next to the address bar).'],
     ['add', 'Tap “Add to Home Screen”', 'Scroll down the list to find it.'], ['done', 'Tap “Add”', 'RNJoy Prep appears on your Home Screen.']];
@@ -301,7 +273,6 @@ function promptInstall(ev, after){
   ev.prompt();
   ev.userChoice.then(function(c){ if (c && c.outcome === 'accepted') setAppPref('installed', true); installEvent = null; installListeners.forEach(function(f){ f(); }); if (after) after(c); }).catch(function(){});
 }
-/* Pop-up with the steps for this device. */
 function InstallSheet(props){
   var ev = useInstall();
   useEffect(function(){
@@ -316,16 +287,13 @@ function InstallSheet(props){
       e(InstallGuide, {ev:ev, onDone:function(c){ if (c && c.outcome === 'accepted') props.onClose(); }}),
       e('button', {className:'btn btn-ghost btn-block', onClick:props.onClose}, 'Close')));
 }
-/* One tap: the browser’s own install prompt when it offers one, otherwise the steps for this device. */
 function useInstallAction(){
   var ev = useInstall();
   var ss = useState(false); var open = ss[0], setOpen = ss[1];
   return {ev:ev, open:open, close:function(){ setOpen(false); },
     start:function(){ if (ev) promptInstall(ev); else setOpen(true); }};
 }
-/* Kept for the About page. */
 function InstallSteps(){ var ev = useInstall(); return e(InstallGuide, {ev:ev}); }
-/* Home card: shown until the app is installed; ✕ hides it for 30 days. */
 function installSnoozed(){
   var p = appPrefs();
   if (p.a2hsDismissed && !p.a2hsDismissedAt) { setAppPref('a2hsDismissedAt', Date.now()); setAppPref('a2hsDismissed', false); p = appPrefs(); }
@@ -343,7 +311,6 @@ function InstallTip(){
     e('button', {className:'install-x', 'aria-label':'Hide for 30 days', title:'Hide for 30 days', onClick:dismiss}, '✕'),
     act.open ? e(InstallSheet, {onClose:act.close}) : null);
 }
-/* Me: an “Install the app” row near the top. */
 function InstallRow(props){
   var act = useInstallAction();
   var installed = isStandalone();

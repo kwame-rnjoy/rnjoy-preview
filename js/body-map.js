@@ -1,11 +1,7 @@
-/* RNJoy Prep: Body Map. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= BODY MAP ================= */
-var RAW_BODY_Q = RNJOY.RAW_BODY_Q;   /* content: data/body-map.js */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
+var RAW_BODY_Q = RNJOY.RAW_BODY_Q;
 var BODY_QUESTIONS = RAW_BODY_Q.map(function(x){ return {id:x.id, topic:x.topic, q:x.q, o:x.o}; });
-
-var BODY = RNJOY.BODY;   /* content: data/body-map.js */
+var BODY = RNJOY.BODY;
 var BODY_BY = {};
 BODY.forEach(function(b){ BODY_BY[b.id] = b; });
 function bodyPool(id){
@@ -13,25 +9,18 @@ function bodyPool(id){
   QUESTIONS.concat(BODY_QUESTIONS).forEach(function(q){ all[q.id] = q; });
   return BODY_BY[id].qs.map(function(qid){ return all[qid]; }).filter(Boolean);
 }
-
-/* The picture: images/body-map/ (made from Kwame's 4K original, which is not published). Each spot's x and y are percentages of the WHOLE picture
- * (data/body-map-cards.js), so a spot stays on its organ at any size. The frame hides the empty margins, so the body shows bigger on a phone. */
 var BODY_SPOTS = RNJOY.BODY_SPOTS, BODY_CARD_BY = {};
 RNJOY.BODY_CARDS.forEach(function(c){ BODY_CARD_BY[c.id] = c; });
 var BODY_FRAME = {x:15, y:5, w:70, h:91}, BODY_MAX_ZOOM = 4;
-
-/* which part of the picture shows: z = zoom, x and y = its top left corner, in % of the picture */
 function bodyClamp(v){
   var z = Math.max(1, Math.min(BODY_MAX_ZOOM, v.z)), f = BODY_FRAME;
   return {z:z, x:Math.max(f.x, Math.min(f.x + f.w - f.w / z, v.x)), y:Math.max(f.y, Math.min(f.y + f.h - f.h / z, v.y))};
 }
-/* zoom to z, keeping the picture point under (fx, fy) in place; fx and fy = 0 to 1 across the frame */
 function bodyZoomAt(v, z, fx, fy){
   z = Math.max(1, Math.min(BODY_MAX_ZOOM, z));
   var f = BODY_FRAME;
   return bodyClamp({z:z, x:v.x + fx * f.w * (1 / v.z - 1 / z), y:v.y + fy * f.h * (1 / v.z - 1 / z)});
 }
-
 function BodyPicture(props){
   var vs = useState(function(){ return bodyClamp({z:1, x:0, y:0}); }), v = vs[0], setV = vs[1];
   var frame = useRef(null), pts = useRef({}), moved = useRef(false);
@@ -56,7 +45,6 @@ function BodyPicture(props){
     } else setV(function(c){ return c.z === 1 ? c : bodyClamp({z:c.z, x:c.x - (nx - ox) / box.width * f.w / c.z, y:c.y - (ny - oy) / box.height * f.h / c.z}); });
   }
   function up(ev){ delete pts.current[ev.pointerId]; }
-  /* the 44px tap areas of close organs overlap, so a tap opens the spot nearest to the finger; a key press opens the focused one */
   function tap(ev, id){
     if (moved.current && ev.detail) { moved.current = false; return; }
     if (ev.detail) {
@@ -66,11 +54,10 @@ function BodyPicture(props){
         if (d < best) { best = d; id = b.getAttribute('data-spot'); }
       });
     }
-    var b = frame.current.querySelector('[data-spot="' + id + '"]'); if (b) b.focus({preventScroll:true});   /* iPhones don't focus a tapped button; the card gives the focus back to it */
+    var b = frame.current.querySelector('[data-spot="' + id + '"]'); if (b) b.focus({preventScroll:true});
     props.onPick(id);
   }
-  function zoom(k){ setV(function(c){ return bodyZoomAt(c, c.z * k, .5, c.z === 1 ? .38 : .5); }); }   /* the first zoom goes to the chest and belly */
-  /* a spot reached with the Tab key while it is outside the zoomed view is brought into it */
+  function zoom(k){ setV(function(c){ return bodyZoomAt(c, c.z * k, .5, c.z === 1 ? .38 : .5); }); }
   function show(s){ setV(function(c){
     var w = BODY_FRAME.w / c.z, h = BODY_FRAME.h / c.z;
     return s.x >= c.x && s.x <= c.x + w && s.y >= c.y && s.y <= c.y + h ? c : bodyClamp({z:c.z, x:s.x - w / 2, y:s.y - h / 2});
@@ -93,8 +80,6 @@ function BodyPicture(props){
 function BodyIcon(props){
   return e('svg', {viewBox:'0 0 24 24', width:24, height:24, fill:'none', stroke:'currentColor', strokeWidth:2, strokeLinecap:'round', 'aria-hidden':'true', focusable:'false'}, e('path', {d:props.d}));
 }
-
-/* The card of one organ, from the bottom of the screen. Closes with the button, a tap outside, a swipe down, Escape or Back. */
 function BodyCard(props){
   var c = props.card, sheet = useRef(null), close = useRef(props.onClose); close.current = props.onClose;
   useEffect(function(){
@@ -108,7 +93,6 @@ function BodyCard(props){
       if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
       else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
     }
-    /* a swipe down closes it, from the top strip or from the text when that is scrolled to its top */
     function start(ev){
       var box = el.querySelector('.body-card-scroll');
       y0 = ev.touches.length === 1 && (!box.contains(ev.target) || box.scrollTop <= 0) ? ev.touches[0].clientY : null; x0 = ev.touches[0].clientX; dy = 0;
@@ -137,7 +121,6 @@ function BodyCard(props){
         e('h2', {id:'body-card-h'}, c.title),
         e('button', {type:'button', className:'body-card-x', 'aria-label':'Close', onClick:props.onClose}, e(BodyIcon, {d:'M6 6l12 12M18 6 6 18'}))),
       e('div', {className:'body-card-scroll', tabIndex:0, role:'group', 'aria-labelledby':'body-card-h'},
-        /* the diagram, its numbers and their names; until the picture is ready (c.pic), an empty space holds its place */
         c.pic ? e(LabeledPic, {pic:c.pic, alt:c.picAlt, note:c.picNote, labels:c.labels})
           : e('div', {className:'body-card-pic empty'}, e('span', {className:'small muted'}, 'Diagram coming soon')),
         sec('What it does', e('p', null, c.what)),
@@ -147,7 +130,6 @@ function BodyCard(props){
         sec('NCLEX tip', e('p', null, c.tip), 'tip'),
         sec('Related chapters', Array.isArray(c.chapters) ? list(c.chapters) : e('p', null, c.chapters)))));
 }
-
 function BodyMap(props){
   var s = useNavState('body.sel', null); var sel = s[0], setSel = s[1];
   var b = sel ? BODY_BY[sel] : null;

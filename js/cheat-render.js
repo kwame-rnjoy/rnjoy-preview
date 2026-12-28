@@ -1,10 +1,5 @@
-/* RNJoy Prep: draws one cheat sheet as HTML. Shared by the app (js/cheat-sheets.js) and the light-only print page (cheat.html),
- * so the sheet looks the same in both. No React and no app code needed. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 var CS_RANGE_NOTE = 'Ranges vary by lab and textbook. Always use your program’s values.';
-/* Free plan rule (the same one js/plan.js uses): every Foundations sheet, every sheet marked free:true (free for everyone,
- * such as Drug Endings Made Simple), and the first of the other sheets in each other course. */
 function cheatFreeByRule(sheets, id){
   var i = -1;
   sheets.forEach(function(x, j){ if (x.id === id) i = j; });
@@ -12,15 +7,6 @@ function cheatFreeByRule(sheets, id){
   var x = sheets[i];
   return !!x.free || x.course === 'c-found' || !sheets.slice(0, i).some(function(y){ return y.course === x.course && !y.free; });
 }
-
-/* ---------- "Test yourself on this": 10 practice questions under every cheat sheet ----------
- * Each sheet's quiz: key (the address, app.html?quiz=<key>), label (the button says "Try 10 free questions on <label> →"),
- * topics (question topics from data/topics.js) and re (other questions whose wording matches, from any topic).
- * The Free plan has only its free questions (every Foundations question, and the first 10 of each other course). Each
- * set keeps only questions on its sheet's subject (CHEAT_QUIZ_NOT and cheatQuizMatch below), and where fewer than 10 free
- * questions are on-topic, RNJOY.SHEET_QUIZ_TOPUP (data/cheat-sheets.js) opens on-topic Premium questions inside that set.
- * Every pool has at least 10 free questions (tests/check-content.js checks this). The app builds the set with sheetQuizPool
- * and sheetQuizFree in js/cheat-sheets.js. */
 var CHEAT_QUIZ = {
   'cs-vitals':      {key:'vitals', label:'vital signs', topics:['fdvital']},
   'cs-isolation':   {key:'infection', label:'isolation and PPE', topics:['infect'], re:'\\bisolation\\b|\\bprecautions\\b|\\bPPE\\b|\\bN95\\b'},
@@ -47,7 +33,6 @@ var CHEAT_QUIZ = {
                      re:'\\b(cef|ceph)[a-z]+|\\b[a-z]+(olol|pril|sartan|dipine|thiazide|semide|statin|fibrate|parin|xaban|gatran|grel|grelor|teplase|cillin|penem|thromycin|micin|mycin|floxacin|cycline|nidazole|conazole|vir|prazole|tidine|setron|sone|olone|gliptin|gliflozin|glutide|glitazone|pressin|thyroxine|dronate|terol|tropium|lukast|sonide|phylline|tadine|profen|coxib|codone|morphone|caine|flurane|curonium|azepam|azolam|oxetine|opram|traline|triptyline|ipramine|apine|idone|triptan|toin|stigmine|dopa|osin|asteride|afil|mab|platin|rubicin)\\b|\\bdrug (class|family|ending)|\\bending\\b'},
   'cs-words':       {key:'medical-terms', label:'medical terms and documentation', topics:['fdterm', 'fddoc']}
 };
-/* Off-topic questions taken out of each sheet's set (hand review, December 2026; reasons in QUIZ-SETS-REVIEW.md). */
 var CHEAT_QUIZ_NOT = {
   'cs-isolation': ["FQ117", "FQ120", "FQ121", "FQ123", "FQ124", "FQ31", "Q522", "ZQ9", "cov-q-fdcomf-2", "cov-q-infect-6", "cov-q-infect-7", "cov-q-infect-8", "cov6-q-fdsense-4", "cov6-q-infect-1", "cov6-q-infect-17", "cov6-q-infect-18", "cov6-q-infect-19", "cov6-q-infect-2", "cov6-q-infect-3", "cov6-q-infect-4", "cov6-q-infect-5", "cov8a-q-infect-1", "cov8a-q-infect-10", "cov8a-q-infect-11", "cov8a-q-infect-12", "cov8a-q-infect-13", "cov8a-q-infect-15", "cov8a-q-infect-19", "cov8a-q-infect-2", "cov8a-q-infect-20", "cov8a-q-infect-3", "cov8a-q-infect-4", "cov8a-q-infect-5", "cov8a-q-infect-6", "cov8a-q-infect-7", "cov8a-q-infect-8", "cov8a-q-infect-9", "cov8c-q-infect-1", "cov8c-q-infect-15", "cov8c-q-infect-16", "cov8c-q-infect-17", "cov8c-q-infect-18", "cov8c-q-infect-2", "cov8c-q-infect-3", "cov8c-q-infect-4", "cov8c-q-infect-5", "cov8c-q-infect-6", "cov8c-q-infect-7", "cov8c-q-infect-8", "cov8c-q-infect-9", "cov9b-q-labs-3", "eli5-q-central-lines-2", "eli5-q-injections-3", "eli5-q-sickle-crisis-4", "eli5-q-thrombocytopenia-2", "eli5-q-transplant-2", "eli5-q-urinary-catheters-2", "pn-q-1032", "pn-q-1173", "pn-q-1175", "pn-q-1228", "pn-q-346", "pn-q-347", "pn-q-350", "pn-q-351", "pn-q-354", "pn-q-355", "pn-q-356", "pn-q-357", "pn-q-385", "pn-q-386", "pn-q-388", "pn-q-390", "pn-q-391", "pn-q-392", "pn-q-393", "pn-q-394", "pn-q-395", "pn-q-396", "pn-q-397", "pn-q-398", "pn-q-399", "pn-q-400", "pn-q-401", "pn-q-402", "pn-q-403", "pn-q-404", "pn-q-405", "pn-q-406", "pn-q-409", "pn-q-410", "pn-q-411", "pn-q-413", "pn-q-415", "pn-q-416", "pn-q-417", "pn-q-418", "pn-q-419", "pn-q-420", "pn-q-421", "pn-q-422", "pn-q-423", "pn-q-424", "pn-q-425", "pn-q-426", "pn-q-427", "pn-q-429", "pn-q-430", "pn-q-434", "pn-q-439", "pn-q-440", "pn-q-441", "pn-q-442", "pn-q-443", "pn-q-444", "pn-q-496", "pn-q-508", "pn-q-525", "pn-q-526", "pn-q-536", "pn-q-976", "pn-q-977", "pn-q-978", "pn-q-979", "pn-q-980", "pn-q-981", "q7-chpop-11", "q7-infect-2", "q7-infect-3", "q8-apmsk-5", "q8-infect-2", "q8-infect-7", "q8-infect-9", "q8-mhcomm-16", "q8-mhcomm-25", "q8-nusupp-14", "q8-pdresp-13", "q8-phneuro-5", "q9-infect-2"],
   'cs-labs': ["CQ16", "CQ53", "CQ70", "MQ115", "MQ32", "OQ45", "PQ1", "PQ112", "PQ40", "PQ45", "PQ63", "PQ64", "PQ90", "Q107", "Q20", "Q216", "Q221", "Q8", "TQ10", "TQ179", "TQ209", "TQ45", "TQ46", "TQ70", "TQ94", "XQ11", "XQ12", "XQ18", "XQ19", "XQ23", "XQ28", "XQ3", "XQ30", "XQ34", "XQ37", "ZQ33", "cov-q-obpre-2", "cov4d-q-mshem-1", "cov8b-q-fdsafety-16", "cov9a-q-labs-2", "cov9b-q-labs-5", "cov9b-q-labs-7", "eli5-q-acid-base-2", "pn-q-918", "pn-q-921", "pn-q-926", "pn-q-927", "pn-q-938", "pn-q-939", "pn-q-941", "pn-q-942", "pn-q-948", "pn-q-967", "q7-cxcrisis-9", "q7-nuther-1", "q7-nxcj-6", "q7-pfe-2", "q7-phblood-1", "q8-apneuro-9", "q8-asneuro-18", "q8-cccard-26", "q8-ccshock-10", "q8-ccshock-27", "q8-cctrauma-2", "q8-cxcardmet-34", "q8-cxcrisis-10", "q8-cxcrisis-34", "q8-cxcrisis-6", "q8-cxcrisis-8", "q8-cxmulti-35", "q8-endo-1", "q8-endo-9", "q8-fdsafety-10", "q8-grchange-34", "q8-grchange-35", "q8-grsafety-34", "q8-grsafety-35", "q8-labs-1", "q8-lmdeleg-53", "q8-mhsub-26", "q8-obld-1", "q8-obnew-1", "q8-pab-2", "q8-pblood-4", "q8-pdcardhem-3", "q8-pdgi-12", "q8-pendo-4", "q8-pfe-4", "q8-phblood-1", "q8-phcv-6", "q8-phgi-1", "q8-prior-9"],
@@ -73,15 +58,8 @@ var CHEAT_QUIZ_NOT = {
   'cs-shock': ["CQ15", "CQ36", "CQ8", "DG-cc1", "MQ115", "MQ69", "Q141", "RQ12", "TQ197", "TQ3", "XQ24", "XQ26", "eli5-q-cpr-aed-2", "eli5-q-sensitivity-specificity-3", "pn-q-307", "q7-ccshock-1", "q7-ccshock-2", "q7-ccshock-4", "q7-ccshock-6", "q7-mhmood-4", "q7-pab-2", "q7-pendo-1", "q7-pfrole-1", "q8-cccard-11", "q8-ccresp-9", "q8-ccshock-10", "q8-ccshock-12", "q8-ccshock-21", "q8-ccshock-22", "q8-cxcrisis-5", "q8-nulife-2", "q8-nxtest-19", "q8-pfrole-26", "q8-rsdesign-34", "q8-rsebp-22", "q8-rsebp-8"]
 };
 Object.keys(CHEAT_QUIZ_NOT).forEach(function(id){ if (CHEAT_QUIZ[id]) CHEAT_QUIZ[id].not = CHEAT_QUIZ_NOT[id]; });
-/* On-topic Premium questions that are free inside a short set only (RNJOY.SHEET_QUIZ_TOPUP in data/cheat-sheets.js). */
 if (typeof RNJOY !== 'undefined' && RNJOY.SHEET_QUIZ_TOPUP) Object.keys(RNJOY.SHEET_QUIZ_TOPUP).forEach(function(id){ if (CHEAT_QUIZ[id]) CHEAT_QUIZ[id].topUp = RNJOY.SHEET_QUIZ_TOPUP[id]; });
 function cheatQuizTopUp(z, q){ return !!(z && z.topUp && q && z.topUp.indexOf(q.id) !== -1); }
-/* Which questions belong in a sheet's set. Shared by the app (sheetQuizPool in js/cheat-sheets.js), the landing page's quiz
- * files (scripts/build-sheet-quiz.js) and tests/check-content.js, so the three can't drift apart.
- *  - Dosage math is its own skill and no sheet teaches it, so calculation questions never join a sheet's set (the lab values
- *    set once opened with a potassium chloride mL question because the stem said "potassium").
- *  - not: questions a sheet's topic or wording catches but that test something else (reviewed by hand, December 2026).
- *  - reTopics: when set, the wording match only counts in these topics (Drug Endings: medication topics only). */
 var CHEAT_QUIZ_CALC = /\bcalculat|\bhow many (mL|milliliters|tablets|capsules|units|mg|mcg|micrograms|drops|mEq|grams?|teaspoons|tablespoons)\b|\bgtt\/min|\bdrops? per minute|\bround(ed)? (to|your answer)|\(round|\bwhat (flow )?rate\b|\bset the (pump|infusion|IV)\b|\bmL per (hour|hr)\b[^.?!]*\?\s*$/i;
 function cheatQuizStem(q){ return [q.q, q.stem, q.scenario].filter(Boolean).join(' '); }
 function cheatQuizMatch(z, q){
@@ -92,25 +70,14 @@ function cheatQuizMatch(z, q){
   if (!z.re || (z.reTopics && z.reTopics.indexOf(q.topic) === -1)) return false;
   return new RegExp(z.re, 'i').test(stem);
 }
-/* "Try 10 free questions" on a public Explain It page (learn/<page>.html, the topic's web.quiz; scripts/build-learn.js). The same
- * rules as a sheet's set (cheatQuizMatch, at least 10 free questions, checked by tests/check-content.js), but there is no sheet:
- * the button is on the learn page and opens app.html?quiz=<key>. The name here is the learn page's address (and the key).
- * not: questions the wording catches but that test something else (hand review, December 6, 2026; QUIZ-SETS-REVIEW.md). */
 var LEARN_QUIZ = {
   'urinary-catheters': {key:'urinary-catheters', label:'urinary catheters', topics:[],
     re:'urinary catheter|indwelling (urinary )?catheter|\\bFoley\\b|\\bCAUTIs?\\b|straight (\\(intermittent\\) )?cath|intermittent (self-)?cath|self-catheteri|suprapubic cath|condom[- ]type|external (urinary )?catheter|urinary drainage bag|catheter-associated urinary',
     not:['Q194', 'CQ16', 'q7-infect-1', 'q7-pfrole-8', 'q7-lmqual-7', 'q8-rsebp-3', 'q8-rsebp-51', 'q8-lmqual-52', 'pn-q-501', 'cov6-q-infect-4', 'cov6-q-infect-6', 'cov6-q-infect-13', 'eli5-q-spina-bifida-2']},
-  /* for the free guide learn/delegation.html (web/topic-pages.js); hand review December 18, 2026 */
   'delegation': {key:'delegation', label:'delegation', topics:[],
     re:'delegat|assign to an? (LPN|RN|UAP)|rather than the LPN|(UAP|LPN/LVN|nursing assistant) offers|RN (assigns|asks) (you|an? (LPN|UAP))|can the nurse ask an? (UAP|nursing assistant)',
     not:['q8-pfrole-17']}
 };
-/* "Try 10 free questions" on a public nursing care plan page (care-plans/<page>.html, the plan's quiz in web/care-plans.js;
- * scripts/build-learn.js). Same rules as LEARN_QUIZ (cheatQuizMatch, at least 10 free questions for RN and for LPN / PN
- * students, checked by tests/check-content.js); a plan can also use a cheat-sheet set (e.g. diabetes, fluids, infection, and
- * heart failure, whose set moved to the Heart Failure cheat sheet in December 2026 with the same key, wording and questions).
- * Every label says exactly what is inside. not: questions the wording catches but that test something else (hand review,
- * December 6, 2026; reasons in QUIZ-SETS-REVIEW.md). */
 var CARE_QUIZ = {
   'pneumonia-copd': {key:'pneumonia-copd', label:'pneumonia and COPD', topics:[], re:'pneumonia|\\bCOPD\\b|emphysema|chronic bronchitis', not:["DG-le2", "EQ29", "GQ42", "MQ40", "TQ122", "TQ57", "XQ11", "XQ31", "XQ36", "XQ40", "ZQ23", "ZQ29", "cov10a-q-fdteam-2", "cov10a-q-lmqual-1", "cov10a-q-lmqual-4", "cov7b-q-grcog-5", "cov8a-q-infect-26", "cov9c-q-fdcomf-21", "pn-q-209", "pn-q-445", "pn-q-649", "q7-chdis-10", "q7-cxmulti-11", "q7-nxcj-5", "q8-apresp-4", "q8-chpop-4", "q8-cxcardmet-34", "q8-cxcrisis-11", "q8-cxcrisis-21", "q8-cxcrisis-23", "q8-cxmulti-1", "q8-cxmulti-13", "q8-cxmulti-2", "q8-cxmulti-33", "q8-grchange-21", "q8-grsafety-14", "q8-mhsub-15", "q8-msneuro-6"]},
   'acute-pain': {key:'acute-pain', label:'pain management', topics:['phpain'], re:'pain (scale|rating|score|assessment|intensity|level)|rates (his|her|their|the) pain|\\bPCA\\b|patient-controlled analgesia|nonpharmacolog|\\banalgesi[ac]|\\bopioids?\\b|reassess(es|ing)? (the |her |his )?pain|for pain\\b|pain medicine|pain relief|pain control', not:["DG-ph1", "EQ20", "MQ51", "OQ35", "PQ159", "PQ160", "PQ19", "PQ20", "PQ21", "PQ23", "PQ24", "PQ25", "PQ29", "PQ30", "PQ81", "Q103", "Q209", "Q277", "Q345", "Q55", "TQ4", "UQ25", "XQ41", "YQ15", "YQ61", "cov-q-fdcomf-8", "cov-q-fdcomf-9", "cov-q-obnew-3", "cov-q-pab-6", "cov10b-q-lwliab-3", "cov4a-q-cardiac-15", "cov4a-q-msrenal-1", "cov4h-q-obnew-3", "cov4h-q-obnew-4", "cov7d-q-mhsub-4", "cov7d-q-mhsub-5", "cov9b-q-asmsk-2", "cov9d-q-fdbasic-15", "eli5-q-acid-base-1", "eli5-q-epidural-4", "eli5-q-fever-3", "eli5-q-gout-2", "eli5-q-palliative-hospice-2", "eli5-q-sickle-crisis-2", "eli5-q-sickle-crisis-3", "pn-q-1001", "pn-q-1165", "pn-q-1167", "pn-q-258", "pn-q-300", "pn-q-342", "pn-q-446", "pn-q-706", "pn-q-783", "pn-q-899", "pn-q-962", "q7-apresp-3", "q7-asskin-5", "q7-cxmulti-6", "q7-pdsafety-4", "q7-phpain-1", "q7-phpain-3", "q7-rsdesign-16", "q8-asgi-18", "q8-cccard-3", "q8-cxcrisis-19", "q8-grcog-17", "q8-lmqual-28", "q8-lwliab-53", "q8-mhsub-15", "q8-mhsub-17", "q8-obpre-10", "q8-pdcardhem-7", "q8-phpain-3", "q8-pstress-3", "q8-rsdesign-52", "q8-rsdesign-9", "q8-rsebp-9"]},
@@ -119,8 +86,6 @@ var CARE_QUIZ = {
   'uti-catheters': {key:'uti-catheters', label:'UTIs and catheters', topics:[], re:'urinary tract infection|\\bUTIs?\\b|\\bcystitis|pyelonephritis|urinary catheter|indwelling (urinary )?catheter|\\bFoley\\b|\\bCAUTIs?\\b|straight (\\(intermittent\\) )?cath|intermittent (self-)?cath|self-catheteri|suprapubic cath|condom[- ]type|external (urinary )?catheter|urinary drainage bag|catheter-associated urinary', not:["CQ16", "MQ103", "Q194", "TQ45", "cov4j-q-msrenal-1", "cov6-q-infect-13", "cov6-q-infect-4", "cov6-q-infect-6", "eli5-q-spina-bifida-2", "pn-q-501", "pn-q-731", "q7-grchange-9", "q7-infect-1", "q7-lmqual-7", "q7-pfrole-8", "q8-cxmulti-35", "q8-grcog-2", "q8-lmqual-52", "q8-pdgi-7", "q8-pinfect-1", "q8-rsebp-3", "q8-rsebp-51"]}
 };
 function cheatQuizByKey(key){ for (var id in CHEAT_QUIZ) { if (CHEAT_QUIZ[id].key === key) return CHEAT_QUIZ[id]; } for (var lid in LEARN_QUIZ) { if (LEARN_QUIZ[lid].key === key) return LEARN_QUIZ[lid]; } for (var pid in CARE_QUIZ) { if (CARE_QUIZ[pid].key === key) return CARE_QUIZ[pid]; } return null; }
-/* The block under a sheet (not printed). The link works with no script at all (it opens the app at that quiz); the app, the
- * print page and the landing page's in-app browser panel each catch the tap (data-sheet-quiz). */
 function cheatTryHTML(s){
   var z = s && CHEAT_QUIZ[s.id];
   if (!z) return '';
@@ -128,11 +93,6 @@ function cheatTryHTML(s){
     '<a class="cs-try-btn" href="app.html?quiz=' + encodeURIComponent(z.key) + '" data-sheet-quiz="' + csEsc(z.key) + '">Try 10 free questions on ' + csEsc(z.label) + '&nbsp;→</a>' +
     '<p class="cs-try-fine">Free · about 5 minutes</p></section>';
 }
-/* ---------- "Email me this cheat sheet": an optional box under the 7 free sheets on the landing page (not printed) ----------
- * Never a gate: the sheet is already on screen. The student types an email and taps Send; js/cheat-email.js sends it to the
- * send-cheat-sheet Edge Function (supabase/functions/send-cheat-sheet), which emails a link to that sheet's PDF (pdf/<file>.pdf,
- * made from cheat.html by scripts/make-cheat-pdfs.sh when the site is published). The function has the same 7 sheets and file
- * names (tests/check-landing.js checks they match). The website field is a honeypot: hidden from people, filled in by bots. */
 var CHEAT_EMAIL = {
   'cs-labs':     'rnjoy-normal-lab-values',
   'cs-abg':      'rnjoy-abgs-step-by-step',
@@ -144,7 +104,7 @@ var CHEAT_EMAIL = {
 };
 function cheatEmailHTML(s){
   if (!s || !CHEAT_EMAIL[s.id]) return '';
-  var mine = '';   /* signed in to the app in this browser: start with the account's email (it can be changed) */
+  var mine = '';
   try { mine = ((JSON.parse(localStorage.getItem('rnjoy.session.v1') || 'null') || {}).user || {}).email || ''; } catch (err) {}
   return '<section class="cs-mail" aria-labelledby="cs-mail-h"><h2 id="cs-mail-h">Email me this cheat sheet</h2>' +
     '<p class="cs-mail-fine">Optional. We’ll send you a link to the PDF, so it’s easy to find later. No sign-up needed.</p>' +
@@ -157,13 +117,10 @@ function cheatEmailHTML(s){
       '<p class="cs-mail-fine">We use your email only to send this sheet, and never sell it. <a href="privacy.html#cheat-email">Privacy</a></p>' +
     '</form></section>';
 }
-/* the sheet with the blocks just above its own footer line */
 function cheatSheetWithTry(s){
   var html = cheatSheetHTML(s), block = cheatTryHTML(s) + cheatEmailHTML(s), i = html.lastIndexOf('<footer class="cs-foot">');
   return !block ? html : i < 0 ? html + block : html.slice(0, i) + block + html.slice(i);
 }
-
-/* ---------- the sheet itself: one HTML string, used on screen and for the PDF ---------- */
 function csEsc(t){ return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function csBox(b){
   var body;
@@ -173,7 +130,6 @@ function csBox(b){
   else body = '<ul class="cs-list' + ((b.list || []).every(function(t){ return /^\d+\. /.test(t); }) ? ' cs-num' : '') + '">' + (b.list || []).map(function(t){ return '<li>' + csEsc(t) + '</li>'; }).join('') + '</ul>';
   return '<section class="cs-box' + (b.wide ? ' wide' : '') + '"><h2>' + csEsc(b.h) + '</h2>' + body + (b.note ? '<p class="cs-note">' + csEsc(b.note) + '</p>' : '') + '</section>';
 }
-/* the visual parts (js/cheat-visuals.js): a Key takeaway under the title, and See it (a diagram and a table) after the boxes */
 function csTake(s){ return typeof cheatTakeHTML === 'function' ? cheatTakeHTML(s) : ''; }
 function csVis(s){ return typeof cheatVisHTML === 'function' ? cheatVisHTML(s) : ''; }
 function cheatSheetHTML(s){
@@ -187,11 +143,6 @@ function cheatSheetHTML(s){
     '<footer class="cs-foot"><span>Study tool. Follow your school’s teaching and facility policies.' + (s.ranges ? ' ' + CS_RANGE_NOTE : '') + '</span><b>rnjoyprep.com</b></footer>' +
   '</article>';
 }
-
-/* ---------- Drug Endings Made Simple (kind:'endings'): a longer sheet that flows across pages ----------
- * Groups of ending cards. Each card never splits across pages (css/cheat-print.css .de-card), and a group heading always
- * sits with its first cards. */
-/* sheet text with each drug ending (-dipine, -azole) kept on one line, so a line never breaks right after the hyphen */
 function deTxt(t){ return csEsc(t).replace(/(^|[\s(])(-[a-z]+)/g, '$1<span class="de-nw">$2</span>'); }
 function endingCount(s){ return (s.groups || []).reduce(function(n, g){ return n + g.items.length; }, 0); }
 function endingCard(it){
@@ -207,7 +158,6 @@ function watchCard(w){
     '<p class="de-wrow"><b>Really:</b> ' + deTxt(w.really) + '</p>' +
     '<p class="de-wcheck"><b>Nursing check:</b> ' + deTxt(w.check) + '</p></section>';
 }
-/* Watch Out: Drugs That Break the Rule (s.watch), after the body systems; same no-split rules as the groups */
 function watchHTML(s, title, intro, card){
   if (!s.watch || !s.watch.length) return '';
   var cards = s.watch.map(card || watchCard);
@@ -224,7 +174,6 @@ function endingsHTML(s){
     '<nav class="de-index" aria-label="Body systems">' + s.groups.map(function(g){ return '<span>' + csEsc(g.h) + ' <b>' + g.items.length + '</b></span>'; }).join('') +
       (s.watch && s.watch.length ? '<span class="de-wchip">Watch out <b>' + s.watch.length + '</b></span>' : '') + '</nav>' + csVis(s) +
     s.groups.map(function(g){
-      /* the heading and the first card(s) stay together on one page (.de-lead); the rest flow on */
       var cards = g.items.map(endingCard);
       return '<section class="de-group"><div class="de-lead"><h2 class="de-gh">' + csEsc(g.h) + '</h2><div class="de-grid">' + cards.slice(0, 2).join('') + '</div></div>' +
         (cards.length > 2 ? '<div class="de-grid">' + cards.slice(2).join('') + '</div>' : '') +
@@ -235,12 +184,7 @@ function endingsHTML(s){
     '<footer class="cs-foot"><span>Study tool. Follow your school’s teaching and facility policies.</span><b>rnjoyprep.com</b></footer>' +
   '</article>';
 }
-
-/* ---------- Medical Words Made Simple (kind:'words'): 100 word parts, same multi-page layout as Drug Endings ----------
- * Each part: the part, what kind it is, its meaning, one example word split into its pieces, and an optional nursing action.
- * The content (data/medical-words.js) is the same list the Medical Word Parts flashcards are made from. */
 var MW_KIND = {end:'Ending', pre:'Prefix', root:'Root'};
-/* sheet text with every word part (-ectomy, hyper-, cardi/o) kept whole, so a line never breaks inside one */
 function mwTxt(t){ return csEsc(t).replace(/(^|[\s(“])(-[a-z]+|[a-z]+-|[a-z]+\/[a-z]+)(?=$|[\s,.;:)”])/g, '$1<span class="de-nw">$2</span>'); }
 function wordCard(it){
   return '<section class="de-card mw-card"><div class="de-name"><b class="de-end">' + mwTxt(it.p) + '</b><span class="de-cls">' + MW_KIND[it.t] + '</span></div>' +
@@ -272,9 +216,6 @@ function wordsHTML(s){
     '<footer class="cs-foot"><span>Study tool. Follow your school’s teaching and facility policies.</span><b>rnjoyprep.com</b></footer>' +
   '</article>';
 }
-
-/* ---------- a Nursing School Survival Guide as a printable document (cheat.html?id=sg-...) ----------
- * Guides can run longer than one page, so each part is its own box that never splits across pages (css/cheat-print.css). */
 function guideHTML(g){
   return '<article class="cs-page sg-doc">' +
     '<header class="cs-head"><img src="logo.svg" alt="RNJoy Prep logo" width="44" height="44"><div>' +
@@ -289,4 +230,3 @@ function guideHTML(g){
     '<footer class="cs-foot"><span>For study purposes only. Always follow your school’s own rules and your instructors.</span><b>rnjoyprep.com</b></footer>' +
   '</article>';
 }
-

@@ -1,10 +1,4 @@
-/* RNJoy Prep: Topic Tracks. A guided 5-step path through one big topic, so students always know what to study next.
- * Every track links existing, already-checked items by id (data/tracks.js). The only new writing is the short “Don’t fall for this” traps.
- * Progress is saved in the student’s data as d.tracks[trackId][stepKey] = the day the step was done (so it’s in Export/Import).
- * Free plan: the first track (Heart Failure) is free, and the items it links open from inside the track (the daily question limit still applies).
- * The other tracks are Premium. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 var TRACKS = RNJOY.TRACKS || [];
 var TRACK_BY = {};
 TRACKS.forEach(function(t, i){ t.n = i; TRACK_BY[t.id] = t; });
@@ -15,14 +9,13 @@ var TRACK_STEPS = [
   {k:'traps', name:'Emergencies and NCLEX traps', sub:'Don’t fall for these'},
   {k:'final', name:'Final test', sub:'Questions on the whole topic'}
 ];
-var TRACK_FREE = 1;   /* the first track is free */
+var TRACK_FREE = 1;
 function trackFree(t){ return isPremium() || !!(t && t.n < TRACK_FREE); }
-function trackPass(t){ return !isPremium() && !!(t && t.n < TRACK_FREE); }   /* the free track opens its linked Premium items */
+function trackPass(t){ return !isPremium() && !!(t && t.n < TRACK_FREE); }
 function trackProg(d, id){ return ((d && d.tracks) || {})[id] || {}; }
 function trackCount(d, id){ var p = trackProg(d, id); return TRACK_STEPS.filter(function(s){ return p[s.k]; }).length; }
 function trackComplete(d, id){ return trackCount(d, id) === TRACK_STEPS.length; }
 function trackNext(d, id){ var p = trackProg(d, id); for (var i = 0; i < TRACK_STEPS.length; i++) if (!p[TRACK_STEPS[i].k]) return i; return -1; }
-/* the track to suggest: the one started most recently and not finished, or null */
 function trackCurrent(d){
   var best = null, when = '';
   TRACKS.forEach(function(t){
@@ -33,7 +26,6 @@ function trackCurrent(d){
   });
   return best;
 }
-/* Saved progress: only known tracks and steps, each with a date string. */
 function cleanTracks(s){
   var out = {};
   if (!s || typeof s !== 'object' || Array.isArray(s)) return out;
@@ -46,20 +38,14 @@ function cleanTracks(s){
   });
   return out;
 }
-
 PREMIUM_FEATURES.tracksAll = {name:'Every Topic Track', what:'All ' + TRACKS.length + ' guided tracks: how it works, signs, meds, NCLEX traps and a final test for each big topic.'};
-
-/* One badge per finished track. */
 var TRACK_TONES = ['coral', 'teal', 'blue', 'gold', 'violet'];
 TRACKS.forEach(function(t, i){
   var b = {id:'track-' + t.id, name:t.badge, icon:t.icon, tone:TRACK_TONES[i % TRACK_TONES.length], desc:'Finished all 5 steps of the ' + t.title + ' Topic Track.',
     test:function(d){ return trackComplete(d, t.id); }, hint:function(d){ return trackCount(d, t.id) + '/5 steps of the ' + t.title + ' track'; }};
   BADGES.push(b); BADGE_BY[b.id] = b;
 });
-
 function trackLocked(t, ctx){ ctx.showLocked('tracksAll', 'tracks', 'This track is Premium', 'On the Free plan the ' + TRACKS[0].title + ' track is yours, with every step. Premium unlocks all ' + TRACKS.length + ' tracks.'); }
-
-/* Home: a small card. */
 function TrackTile(props){
   var cur = trackCurrent(props.data);
   var n = cur ? trackCount(props.data, cur.id) : 0;
@@ -71,7 +57,6 @@ function TrackTile(props){
       cur ? e(Bar, {value:pct(n, 5)}) : null),
     e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
 }
-
 function TrackRow(props){
   var ctx = React.useContext(PlanCtx);
   var t = props.track, n = trackCount(props.data, t.id), free = trackFree(t), done = n === TRACK_STEPS.length;
@@ -82,13 +67,10 @@ function TrackRow(props){
       e('span', {className:'small muted'}, t.sub),
       e(Bar, {value:pct(n, 5), tone:done ? 'good' : null})));
 }
-
-/* Study tab: its own section, the 3 most relevant tracks and a link to all of them. */
 function TracksSection(props){
   var d = props.data, cur = trackCurrent(d);
   var order = TRACKS.slice().sort(function(a, b){
     function rank(t){ return t === cur ? 0 : trackComplete(d, t.id) ? 3 : trackCount(d, t.id) ? 1 : trackFree(t) ? 1.5 : 2; }
-    /* Pick your semester: among the rest, tracks from the student's courses (or NCLEX test plan order) come first */
     function sem(t){ return typeof semRank === 'function' && semNow ? semRank(trackCourses(t)) : 0; }
     function r2(t){ var r = rank(t); return r >= 1.5 && r < 3 ? 1.5 : r; }
     if (typeof semNow !== 'undefined' && semNow) return r2(a) - r2(b) || sem(a) - sem(b) || rank(a) - rank(b) || a.n - b.n;
@@ -100,7 +82,6 @@ function TracksSection(props){
       e('button', {className:'view-all', onClick:props.openAll}, 'All ' + TRACKS.length + ' ›')),
     e('div', {className:'list'}, order.map(function(t){ return e(TrackRow, {key:t.id, track:t, data:d, open:props.open}); })));
 }
-
 function TracksHome(props){
   var d = props.data;
   var done = TRACKS.filter(function(t){ return trackComplete(d, t.id); }).length;
@@ -111,7 +92,6 @@ function TracksHome(props){
     e('p', {className:'small muted num'}, done + ' of ' + TRACKS.length + ' tracks finished'),
     trackLists(d, props.open));
 }
-/* All tracks, with Pick your semester's order: the student's courses first under their own label, or NCLEX test plan order. */
 function trackLists(d, open){
   function list(ts){ return e('div', {className:'list'}, ts.map(function(t){ return e(TrackRow, {key:t.id, track:t, data:d, open:open}); })); }
   if (typeof semNow === 'undefined' || !semNow) return list(TRACKS);
@@ -122,7 +102,6 @@ function trackLists(d, open){
     mine.length ? e(SemLabel, null, 'Your courses') : null, mine.length ? list(mine) : null,
     rest.length ? e(SemLabel, null, mine.length ? 'All other tracks' : 'All tracks') : null, rest.length ? list(rest) : null);
 }
-
 function TrackScreen(props){
   var ctx = React.useContext(PlanCtx);
   var t = TRACK_BY[props.id], d = props.data;
@@ -180,8 +159,6 @@ function TrackScreen(props){
     e('p', {className:'note'}, 'Every step uses the app’s checked flashcards, questions and lessons. For study purposes only. All clients are fictional.'));
 }
 REPORT_KIND.track = 'Topic Track';
-
-/* The whole Topic Tracks screen: the list, one track, or an item opened from a track (Explain It, a deep dive or flashcards). */
 function TracksScreen(props){
   var v = props.view, t = v.id ? TRACK_BY[v.id] : null;
   function setV(x){ props.setView(function(old){ return Object.assign({}, old, x, {run:old.run + 1}); }); }
@@ -190,7 +167,6 @@ function TracksScreen(props){
   var pass = trackPass(t);
   var toTrack = function(){ setV({sub:null}); };
   var sub = v.sub;
-  /* practice launched from inside a track comes back to the track */
   function practice(kind, ids, label){ props.startQuiz('track', ids, label, null, {track:t.id, pass:pass, practice:true}); }
   function cards(ids){ setV({sub:{type:'cards', ids:ids}}); }
   if (sub && sub.type === 'eli5' && ELI5_BY[sub.id]) return e(Eli5Topic, {key:'tr-e5-' + sub.id + v.run, id:sub.id, open:props.openEli5Topic, startQuiz:practice, openCards:cards,

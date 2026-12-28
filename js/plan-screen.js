@@ -1,17 +1,10 @@
-/* RNJoy Prep: My Study Plan on screen: setup, today's tasks, the days ahead, "Catch me up", the printable plan, and the lines shown
- * in Today's study shift on Home. The plan itself is worked out in js/study-plan.js. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-var PLAN_LOCK_NOTE = 'Tasks with a lock are Premium extras. They don’t count toward your day, and your plan is complete without them.';   /* also on the printed plan */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
+var PLAN_LOCK_NOTE = 'Tasks with a lock are Premium extras. They don’t count toward your day, and your plan is complete without them.';
 function planTitle(it){ return it.label + ': ' + it.sub; }
 function planTime(min){ return min >= 120 ? 'up to about 4 hours' : '~' + min + ' min'; }
-function planCount(name){ if (typeof rnjoyCount === 'function') rnjoyCount(name); }   /* anonymous daily tally (js/tally.js) */
-
-/* Warm, honest encouragement (never a promise about the result). */
+function planCount(name){ if (typeof rnjoyCount === 'function') rnjoyCount(name); }
 var PLAN_CHEERS = ['Small steps every day add up.', 'Showing up is the hardest part, and you’re doing it.', 'One task at a time. You’ve got this.', 'A question you miss today is one you can learn from before the test.', 'Rest counts too. A steady pace beats cramming.'];
 function planCheer(){ var n = parseDay(today()); return PLAN_CHEERS[(n.getDate() + n.getMonth()) % PLAN_CHEERS.length]; }
-
-/* Setup, and "Change date or minutes": what the test is, its date, minutes a day. Also shown after a Readiness Check. */
 function PlanSetup(props){
   var cur = props.data.studyPlan, mine = examList(props.data).filter(function(x){ return x.id === PLAN_EXAM_ID; })[0];
   var others = upcomingExams(props.data).filter(function(x){ return x.id !== PLAN_EXAM_ID; });
@@ -48,11 +41,9 @@ function PlanSetup(props){
     cur && props.onCancel ? e('button', {className:'btn btn-ghost btn-block', onClick:props.onCancel}, 'Cancel') : null,
     e('p', {className:'small muted', style:{margin:0}}, 'A plan helps you practice steadily. It can’t promise a result.'));
 }
-
-/* One task: a checkbox with its name and time, and a button that opens the right screen. */
 function PlanTask(props){
   var it = props.item, on = props.on, kd = React.useContext(KnowCtx);
-  var pile = it.pile && kd && knowSum(kd, it.topics).learnQ > 0;   /* the misses may have been cleared since the plan was made */
+  var pile = it.pile && kd && knowSum(kd, it.topics).learnQ > 0;
   return e('div', {className:'plan-item plan-task' + (on ? ' on' : '')},
     e('label', null,
       e('input', {type:'checkbox', checked:on, onChange:function(){ props.onTick(!on); }}),
@@ -66,8 +57,6 @@ function PlanLocked(props){
       ctx.showLocked(it.feature, 'studyplan', 'This task is a Premium extra', 'Your plan works without it. With Premium, your plan can also pick from all the questions, flashcards and cases, and add more Practice NCLEX exams.'); }},
     e(LockIcon), e('span', {className:'grow'}, e('b', null, planTitle(it)), e('span', {className:'small muted'}, planTime(it.min) + ' · Premium extra, doesn’t count toward your day')));
 }
-
-/* "Catch me up": shown when tasks from earlier days are still open. */
 function PlanCatchUp(props){
   var missed = planMissed(props.data);
   if (props.note) return e('div', {className:'verdict good', role:'status'}, props.note);
@@ -84,8 +73,6 @@ function PlanCatchUp(props){
         return e(PlanTask, {key:m.date + m.item.key, item:m.item, on:false, from:m.date, onTick:function(v){ props.onTick(m.date, m.item.key, v); }});
       }))));
 }
-
-/* A day ahead: one line, opens to its tasks. */
 function PlanAhead(props){
   var day = props.day, min = planMinutes(day);
   return e('details', {className:'plan-ahead plan-' + day.type},
@@ -99,9 +86,7 @@ function PlanAhead(props){
       day.locked ? e('p', {className:'small muted row', style:{gap:'6px', margin:0}}, e(LockIcon), planTitle(day.locked)) : null));
 }
 var PLAN_TYPE_NAME = {long:'One longer task', light:'Light review', eve:'The day before', test:'Test day'};
-function planHead(day){ return PLAN_TYPE_NAME[day.type] || (/^Mixed review,/.test(day.text) ? 'Mixed review' : day.text); }   /* a day's short title */
-
-/* ---------- save or print: the plan on its own light page (cheat.html?plan=1, js/plan-print.js) ---------- */
+function planHead(day){ return PLAN_TYPE_NAME[day.type] || (/^Mixed review,/.test(day.text) ? 'Mixed review' : day.text); }
 function planPrintData(d){
   var days = studyDays(d), next = upcomingExams(d)[0];
   return {title:'My Study Plan', sub:(next ? next.name + ' · ' + niceDate(next.date, true) + ' · ' : '') + d.studyPlan.mins + ' minutes a day', t:Date.now(), lockNote:days.some(function(day){ return !!day.locked; }) ? PLAN_LOCK_NOTE : '',
@@ -109,16 +94,13 @@ function planPrintData(d){
       return {date:day.date, name:niceDate(day.date), type:day.type, text:day.left === 7 ? day.text : planHead(day), items:day.items.map(function(it){ return {t:planTitle(it), m:planTime(it.min), on:!!dd[it.key]}; }), lock:day.locked ? {t:planTitle(day.locked), m:planTime(day.locked.min)} : null}; })};
 }
 function planPrint(d){
-  if (window.rnjoyAppHere) { rnjoyAppHere.noPdf('plan'); return; }   /* TikTok, Instagram: PDFs can't be saved there (js/inapp.js) */
+  if (window.rnjoyAppHere) { rnjoyAppHere.noPdf('plan'); return; }
   try { sessionStorage.setItem('rnjoy.planPrint', JSON.stringify(planPrintData(d))); } catch (err) { return; }
   location.href = 'cheat.html?plan=1';
 }
-/* Coming back from that page: open the plan again (once, within 30 minutes). */
 function planBackHere(){
   try { var t = +sessionStorage.getItem('rnjoy.planBack'); sessionStorage.removeItem('rnjoy.planBack'); return !!t && Date.now() - t < 30 * 60 * 1000; } catch (err) { return false; }
 }
-
-/* The Study Plan screen (Home and Me both open it). */
 function StudyPlan(props){
   var d = props.data, sp = d.studyPlan, premium = isPremium(), acct = useAccount();
   var sa = useState(false); var all = sa[0], setAll = sa[1];
@@ -134,7 +116,6 @@ function StudyPlan(props){
   function remove(id){ props.onExams(list.filter(function(y){ return y.id !== id; })); view('plan'); }
   if (st.view === 'add') return e(ExamForm, {key:'add', onSave:upsert, onCancel:function(){ view('plan'); }});
   if (st.view === 'edit' && exam) return e(ExamForm, {key:'edit-' + exam.id, exam:exam, onSave:upsert, onDelete:remove, onCancel:function(){ view('plan'); }});
-
   var back = e(BackBtn, {onClick:function(){ props.go(props.back || 'home'); }, label:{me:'Me'}[props.back] || 'Home'});
   var last = (d.readiness || [])[0];
   if (!sp) return e(React.Fragment, null, back,
@@ -147,7 +128,6 @@ function StudyPlan(props){
   if (st.view === 'setup') return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ view('plan'); }, label:'Study plan'}),
     e(PlanSetup, {data:d, onBuild:function(a, b, c){ props.onBuild(a, b, c); view('plan'); }, onCancel:function(){ view('plan'); }}));
-
   var days = studyDays(d), now = days[0] && days[0].date === today() ? days[0] : null, ahead = now ? days.slice(1) : days;
   var dd = now ? (sp.done || {})[now.date] || {} : {}, nDone = now ? planDone(d, now) : 0, next = now ? now.items.filter(function(it){ return !dd[it.key]; })[0] : null;
   var up = upcomingExams(d), ids = up.map(function(x){ return x.id; }), past = list.filter(function(x){ return ids.indexOf(x.id) === -1; });
@@ -203,8 +183,6 @@ function StudyPlan(props){
       })) : null),
     e('p', {className:'note'}, 'Days ahead follow your latest results, so they can change; today’s list stays put. Quizzes, cases, checks and exams check themselves off when you finish them, and cards, reads and drills when you open them. Times are estimates. ' + (acct.session ? 'Your plan syncs to your account.' : 'Log in to keep your plan on all your devices.') + ' Always follow your school’s teaching.'));
 }
-
-/* Home: today's plan inside "Today's study shift": one line, a bar, and a nudge when tasks slipped by. */
 function ShiftPlan(props){
   var d = props.data, day = d.studyPlan ? todayPlan(d) : null;
   if (!day) return null;

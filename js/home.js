@@ -1,10 +1,4 @@
-/* RNJoy Prep: Home screen. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= HOME ================= */
-/* A calm Home: header and search, Today's study shift (one main button), Question of the Day, Daily review, one Quick start grid.
- * TEAS Prep, Night-before rescue, Quick Tip and Deep dives live in Study; Your program, Need a boost, exam countdown and the
- * install card live in Me. The only streak shown on Home is the one in Today's study shift. */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 function Home(props){
   var d = props.data;
   var known = cardsKnown(d);
@@ -23,9 +17,6 @@ function Home(props){
     props.openEli5 && typeof ELI5 !== 'undefined' ? ['eli5', 'Explain It Like I’m\u00a05', 'Plain words first', props.openEli5] : null,
     ['readiness-check', 'Readiness Check', last ? 'Last score ' + last.pct + '%' : 'Get your score', props.openReadiness]
   ].filter(Boolean);
-  /* The search box stays in the same place on the page with and without a search word. If it moved, React would throw it away and make a
-   * new one at the first letter: the cursor is lost and a phone's keyboard closes (tests/search-typing-test.py). While searching, the rest
-   * of the header is only hidden (css/styles.css .searching), and the results take the place of everything below it. */
   return e('div', {className:'home' + (searching ? ' searching' : '')},
     e('header', {className:'home-head'},
       e('div', {className:'home-brand'}, topbar, e('p', {className:'home-tagline'}, 'Study smarter. Pass with joy.')),
@@ -61,10 +52,6 @@ function Home(props){
     e('p', {className:'home-note'}, 'Every item is fact-checked against current US nursing references. Always follow your school’s teaching and your facility’s policies. All clients in RNJoy Prep are fictional; never enter real patient information.'))
   );
 }
-
-/* New students only (no program saved yet, and not skipped): RN or PN in one tap. Saved as the existing NCLEX-RN prep or NCLEX-PN
- * prep choice (js/semester.js), so PN students get the PN question set right away; the exact semester can be set any time in
- * Me › Settings. Once saved, the card never shows again. */
 function RnPnCard(props){
   return e('section', {className:'panel rnpn-card', 'aria-labelledby':'rnpn-h'},
     e('h2', {id:'rnpn-h', className:'home-h'}, 'Studying for RN or PN?'),
@@ -73,8 +60,6 @@ function RnPnCard(props){
       e('button', {className:'btn btn-ghost', onClick:function(){ props.onSave({sem:'pnclex', courses:[]}); }}, 'LPN / PN')),
     e('span', {className:'small muted'}, 'Change it or pick your semester any time in Me\u00a0›\u00a0Settings.'));
 }
-
-/* Today's study shift: today's goal in one line (the streak number above is the only streak on Home). */
 function ShiftGoal(props){
   var d = props.data, goal = dailyGoal(d), done = Math.min(doneToday(d), goal);
   return e('div', {className:'shift-goal'},
@@ -82,7 +67,6 @@ function ShiftGoal(props){
     e(Bar, {value:pct(done, goal), tone:d.streakLast === today() ? 'good' : null}),
     e('span', {className:'small', role:'status'}, goalMessage(d).replace(/\s*🎉/, '')));
 }
-/* Today's study shift: one main button. Starts the next item of today's plan, or opens the plan. */
 function ShiftButton(props){
   var d = props.data, day = d.studyPlan ? todayPlan(d) : null;
   if (day) {
@@ -94,8 +78,6 @@ function ShiftButton(props){
   }
   return e('button', {className:'btn btn-block shift-btn', onClick:props.openPlan}, d.studyPlan ? 'Open my study plan' : 'Plan today’s study');
 }
-
-/* On top of Home right after "Skip for now: explore free" on the sign-up form (js/account.js): where to start without an account. */
 function StartFree(props){
   var sf = props.startFree;
   function open(s){ sf.close(); props.go(s); }
@@ -109,9 +91,6 @@ function StartFree(props){
       e('button', {className:'btn btn-ghost', onClick:function(){ open('cheats'); }}, 'Cheat sheets')),
     e('p', {className:'small muted'}, 'Your progress is saved in this browser. You can create a free account any time in Me.'));
 }
-
-/* Streak and daily goal. A streak day counts once the daily goal (cards or questions) is met. Kind words only: a missed day
- * just starts a fresh streak, with no guilt. */
 function goalMessage(d){
   var goal = dailyGoal(d), done = doneToday(d), streak = currentStreak(d), left = Math.max(0, goal - done);
   if (d.streakLast === today()) return 'Goal met for today. Nice work! 🎉';
@@ -125,8 +104,6 @@ function GoalPicker(props){
     return e('button', {key:n, className:'num', 'aria-pressed':props.value === n, onClick:function(){ props.onPick(n); }}, String(n));
   }));
 }
-/* Messages from logging in or paying (for example “You’re logged in.” or “Thank you! Your payment went through.”), shown on Home
- * until the student closes them or leaves Home. */
 function AccountNotice(){
   var st = useAccount(), n = st.notice;
   useEffect(function(){ return function(){ Account.clearNotice(); }; }, []);

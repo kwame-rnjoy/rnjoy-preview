@@ -1,18 +1,11 @@
-/* RNJoy Prep: Clinical Prep Buddy. Students pick their assigned client's diagnoses and medicines from lists
- * (never any personal details) and get a prep sheet: med cards, priority assessments, a care plan outline
- * and questions an instructor might ask. Sheets can be saved (diagnosis and medicine ids only) and printed. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= CLINICAL PREP BUDDY ================= */
-var PREP_MEDS = RNJOY.PREP_MEDS;             /* content: data/prep-meds.js */
-var PREP_DX = RNJOY.PREP_DX;                 /* content: data/prep-diagnoses.js */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
+var PREP_MEDS = RNJOY.PREP_MEDS;
+var PREP_DX = RNJOY.PREP_DX;
 var PREP_GENERAL_ASK = RNJOY.PREP_GENERAL_ASK;
 var PREP_MED = {}; PREP_MEDS.forEach(function(m){ PREP_MED[m.id] = m; });
 var PREP_DXBY = {}; PREP_DX.forEach(function(d){ PREP_DXBY[d.id] = d; });
 var PREP_MAX_DX = 8, PREP_MAX_MEDS = 20, PREP_MAX_SAVED = 30;
 var PREP_NOTE = 'Clinical Prep Buddy is a study aid. Check everything against your school’s requirements, your instructor, current drug references and your facility’s policies. Never record names, dates of birth, room numbers or any other client details.';
-
-/* Saved sheets hold only ids from the lists, so nothing typed by the student is ever stored. */
 function cleanPrepSheets(list){
   if (!Array.isArray(list)) return [];
   return list.filter(function(s){ return s && typeof s.id === 'string' && Array.isArray(s.dx) && Array.isArray(s.meds); })
@@ -30,15 +23,12 @@ function prepTitle(dx, meds){
   return t + ' · ' + meds.length + (meds.length === 1 ? ' med' : ' meds');
 }
 function sameSheet(a, b){ return a.dx.slice().sort().join() === b.dx.slice().sort().join() && a.meds.slice().sort().join() === b.meds.slice().sort().join(); }
-
-/* Up to 10 floor questions: one at a time from each diagnosis and medicine in turn, topped up with general ones to at least 5. */
 function prepQuestions(dx, meds){
   var lists = dx.map(function(id){ return PREP_DXBY[id].ask || []; }).concat(meds.map(function(id){ return PREP_MED[id].ask || []; }));
   var out = roundRobin(lists, 10);
   for (var i = 0; out.length < 5 && i < PREP_GENERAL_ASK.length; i++) out.push(PREP_GENERAL_ASK[i]);
   return out;
 }
-/* Related app content, matched by whole words in card fronts and question stems. */
 function prepKeys(dx, meds){
   var keys = [];
   dx.forEach(function(id){ keys = keys.concat(PREP_DXBY[id].keys || [PREP_DXBY[id].name]); });
@@ -54,9 +44,7 @@ function prepRelated(dx, meds){
     topics:dx.map(function(id){ return PREP_DXBY[id].topic; }).filter(function(t, i, a){ return DECK[t] && a.indexOf(t) === i; })
   };
 }
-/* "Show answers when printing" is a class on the sheet itself (print-answers), so it is already set when printing starts. */
 function printPrep(){ printArea(); }
-
 function PrepBuddy(props){
   var v = props.view, setView = props.setView;
   var sheets = props.data.prepSheets || [];
@@ -78,12 +66,9 @@ function PrepBuddy(props){
         }}, 'Delete'));
     })) : null);
 }
-
 function PrepNote(props){
   return e('p', {className:'guide-note prep-note' + (props && props.small ? ' small' : ''), role:'note'}, e('span', {'aria-hidden':'true'}, 'ⓘ'), e('span', null, PREP_NOTE));
 }
-
-/* A searchable checklist. The search box only filters the list; its text is never saved or shown on the sheet. */
 function PrepList(props){
   var q = useState(''); var term = q[0], setTerm = q[1];
   var t = term.trim().toLowerCase();
@@ -115,7 +100,6 @@ function PrepList(props){
           }));
       }) : e('p', {className:'small muted'}, 'Nothing matches. Try a shorter word, or the generic drug name.')));
 }
-
 function PrepPick(props){
   var v = props.view;
   function toggle(key, id){
@@ -134,7 +118,6 @@ function PrepPick(props){
       any ? 'Create prep sheet' : 'Choose at least one diagnosis or medication'),
     e(PrepNote, {small:true}));
 }
-
 function MedCard(props){
   var m = props.med;
   var rows = [['What it does', [m.does]], ['Key side effects', m.se], ['Labs and checks to monitor', m.labs], ['Nursing actions', m.nurse], ['Client teaching', m.teach]];
@@ -145,7 +128,6 @@ function MedCard(props){
         r[1].length === 1 ? e('p', null, r[1][0]) : e('ul', null, r[1].map(function(x, i){ return e('li', {key:i}, x); })));
     }));
 }
-
 function PrepAsk(props){
   var o = useState(false); var open = o[0], setOpen = o[1];
   var id = 'prep-ans-' + props.i;
@@ -154,7 +136,6 @@ function PrepAsk(props){
       e('span', null, props.q[0]), e('span', {className:'small prep-tap no-print', 'aria-hidden':'true'}, open ? 'Hide' : 'Tap for answer')),
     e('p', {id:id, className:'prep-ans'}, props.q[1]));
 }
-
 function PrepSheet(props){
   var v = props.view;
   var dx = v.dx.filter(function(id){ return PREP_DXBY[id]; }), meds = v.meds.filter(function(id){ return PREP_MED[id]; });

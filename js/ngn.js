@@ -1,7 +1,4 @@
-/* RNJoy Prep: Next Gen NCLEX case studies. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= NEXT GEN NCLEX CASE STUDIES (fictional clients) ================= */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 var NGN_STEPS = ['Recognize cues', 'Analyze cues', 'Prioritize hypotheses', 'Generate solutions', 'Take action', 'Evaluate outcomes'];
 var NGN_TYPE = {highlight:'Highlight', matrix:'Matrix grid', dropdown:'Drop-down sentence', multi:'Multiple select', bowtie:'Bowtie'};
 var NGN_RULE = {
@@ -11,11 +8,9 @@ var NGN_RULE = {
   dropdown:'1 point for each blank you get right.',
   bowtie:'1 point for each correct choice: 1 condition, 2 actions and 2 parameters.'
 };
-
-var NGN_CASES = RNJOY.NGN_CASES;   /* content: data/ngn-cases.js */
+var NGN_CASES = RNJOY.NGN_CASES;
 var NGN = {};
 NGN_CASES.forEach(function(c){ NGN[c.id] = c; });
-
 function ngnMax(q, cs){
   if (q.type === 'highlight') return cs.chart.notes[q.note].segs.filter(function(s){ return s[1]; }).length;
   if (q.type === 'multi') return q.opts.filter(function(o){ return o[1]; }).length;
@@ -25,7 +20,6 @@ function ngnMax(q, cs){
   return 0;
 }
 function ngnBlankList(q){ return q.parts.filter(function(p){ return typeof p !== 'string'; }); }
-/* a = the answer object for this question */
 function ngnScore(q, cs, a){
   a = a || {};
   var max = ngnMax(q, cs), pts = 0;
@@ -53,9 +47,7 @@ function ngnReady(q, a){
   if (q.type === 'bowtie') return (a.c || []).length === 1 && (a.a || []).length === 2 && (a.p || []).length === 2;
   return false;
 }
-function ngnTotalMax(cs){ if (cs.$p) return cs.points || 0; return cs.qs.reduce(function(s, q){ return s + ngnMax(q, cs); }, 0); }   /* $p: a locked case's stub on the protected site carries its points */
-
-/* ---------- chart with tabs ---------- */
+function ngnTotalMax(cs){ if (cs.$p) return cs.points || 0; return cs.qs.reduce(function(s, q){ return s + ngnMax(q, cs); }, 0); }
 var NGN_TABS = [['notes', 'Nurse’s notes'], ['vitals', 'Vital signs'], ['labs', 'Lab results'], ['orders', 'Orders']];
 function NgnChart(props){
   var cs = props.cs, tab = props.tab;
@@ -86,8 +78,6 @@ function NgnChart(props){
       })),
       e('div', {className:'ngn-pane', role:'tabpanel'}, content)) : null);
 }
-
-/* ---------- trend table: the same measures over time, shown with a trend item ---------- */
 function NgnTrend(props){
   var t = props.trend;
   return e('div', {className:'ngn-trend stack'},
@@ -101,10 +91,7 @@ function NgnTrend(props){
       })))));
 }
 function ngnTypes(q){ return NGN_TYPE[q.type] + (q.trend ? ' · Trend' : ''); }
-
-/* ---------- question inputs ---------- */
 function ngnMark(ok){ return e('span', {className:'ngn-mark ' + (ok ? 'ok' : 'no'), 'aria-hidden':'true'}, ok ? '✓' : '✗'); }
-
 function NgnHighlight(props){
   var q = props.q, segs = props.cs.chart.notes[q.note].segs, sel = (props.a.sel || []), done = props.done;
   function toggle(i){ props.set({sel:sel.indexOf(i) !== -1 ? sel.filter(function(x){ return x !== i; }) : sel.concat([i])}); }
@@ -115,7 +102,6 @@ function NgnHighlight(props){
         var on = sel.indexOf(i) !== -1, cls = 'ngn-hl';
         if (!done) cls += on ? ' on' : '';
         else cls += s[1] ? (on ? ' hit' : ' missed') : (on ? ' wrong' : '');
-        /* a span (not a button) so long phrases wrap inline like real text */
         return e(React.Fragment, {key:'s' + i}, e('span', {className:cls + (done ? ' locked' : ''), role:'button', tabIndex:done ? -1 : 0, 'aria-pressed':on ? 'true' : 'false', 'aria-disabled':done ? 'true' : 'false',
           onClick:function(){ if (!done) toggle(i); },
           onKeyDown:function(ev){ if (!done && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); toggle(i); } }}, s[0]), ' ');
@@ -126,7 +112,6 @@ function NgnHighlight(props){
         e('div', null, e('b', null, s[0]), e('span', {className:'small'}, (s[1] ? 'Needs follow-up. ' : 'No immediate follow-up. ') + s[2] + (on && !s[1] ? ' (−1)' : on && s[1] ? ' (+1)' : !on && s[1] ? ' (missed)' : ''))));
     })) : e('p', {className:'small muted'}, 'Tap a phrase to highlight it. Tap again to remove the highlight.'));
 }
-
 function NgnMulti(props){
   var q = props.q, sel = (props.a.sel || []), done = props.done;
   function toggle(i){ props.set({sel:sel.indexOf(i) !== -1 ? sel.filter(function(x){ return x !== i; }) : sel.concat([i])}); }
@@ -139,7 +124,6 @@ function NgnMulti(props){
         done ? e('span', {className:'small ngn-why'}, e('b', null, (o[1] ? 'Correct choice. ' : 'Not correct. ') + (on ? (o[1] ? '(+1) ' : '(−1) ') : (o[1] ? '(missed) ' : ''))), o[2]) : null));
   }));
 }
-
 function NgnMatrix(props){
   var q = props.q, m = props.a.m || {}, done = props.done;
   function pick(r, c){ var n = Object.assign({}, m); n[r] = c; props.set({m:n}); }
@@ -154,7 +138,6 @@ function NgnMatrix(props){
       done ? e('p', {className:'small ngn-why'}, e('b', null, 'Answer: ' + q.cols[r[1]] + '. '), r[2]) : null);
   }));
 }
-
 function NgnDropdown(props){
   var q = props.q, d = props.a.d || {}, done = props.done, bi = -1;
   function pick(i, v){ var n = Object.assign({}, d); n[i] = v === '' ? null : Number(v); props.set({d:n}); }
@@ -175,9 +158,7 @@ function NgnDropdown(props){
         })));
     })) : null);
 }
-
 var BOW_GROUPS = [['c', 'conditions', 'Condition most likely', 1, 'Middle of the bowtie'], ['a', 'actions', 'Actions to take', 2, 'Left side of the bowtie'], ['p', 'params', 'Parameters to monitor', 2, 'Right side of the bowtie']];
-/* picks = {c:[i], a:[i,i], p:[i,i]}; mode 'answer' (student picks, tap a slot to clear it) or 'key' (the correct answer) */
 function BowtieDiagram(props){
   var q = props.q, picks = props.picks, done = props.done, key = props.mode === 'key';
   function slot(k, list, n){
@@ -237,8 +218,6 @@ function NgnBowtie(props){
         })));
     }));
 }
-
-/* ---------- one case, start to finish ---------- */
 function NgnRun(props){
   var cs = props.cs;
   var s = useState({qi:0, answers:{}, done:{}, finished:false}); var st = s[0], setSt = s[1];
@@ -303,10 +282,9 @@ function NgnRun(props){
         : e('button', {className:'btn btn-primary btn-block', disabled:!ngnReady(q, a), onClick:submit}, 'Submit answer'),
       !done && q.type === 'bowtie' && !ngnReady(q, a) ? e('p', {className:'small muted'}, 'Choose 1 condition, 2 actions and 2 parameters to submit.') : null));
 }
-
 function NgnHome(props){
   var plan = React.useContext(PlanCtx);
-  var s = useState({id:props.open ? props.open.id : null, run:0}); var st = s[0], setSt = s[1];   /* open: a case started from the study plan */
+  var s = useState({id:props.open ? props.open.id : null, run:0}); var st = s[0], setSt = s[1];
   var best = props.data.ngnBest || {};
   if (st.id && NGN[st.id] && !ngnFree(st.id)) return e(LockedScreen, {feature:'ngnAll', back:'practise', go:props.go});
   if (st.id && NGN[st.id]) return e(NgnRun, {key:st.id + '-' + st.run, cs:NGN[st.id], onDone:props.onNgnDone,
@@ -326,7 +304,6 @@ function NgnHome(props){
         e('span', {className:'small num'}, best[c.id] != null ? '★ Best score: ' + best[c.id] + '%' : 'Not tried yet')),
       e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
   }
-  /* cases grouped by course, in course order; any case without a course goes last */
   var groups = COURSES.map(function(co){ return {course:co, cases:NGN_CASES.filter(function(c){ return NGN_COURSE[c.id] === co.id; })}; })
     .filter(function(g){ return g.cases.length; });
   var rest = NGN_CASES.filter(function(c){ return !groups.some(function(g){ return g.course.id === NGN_COURSE[c.id]; }); });

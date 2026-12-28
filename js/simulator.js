@@ -1,12 +1,7 @@
-/* RNJoy Prep: Simulator: vitals panel and choose-your-path cases. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= SIMULATE: choose-your-path cases (fictional patients) ================= */
-var CASES = RNJOY.CASES;   /* content: data/simulator-cases.js */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
+var CASES = RNJOY.CASES;
 var CASE = {};
 CASES.forEach(function(c){ CASE[c.id] = c; });
-
-/* Temperatures are stored in °C and always shown as °F first, then °C. */
 function cToF(c){ return (Math.round((c * 9 / 5 + 32) * 10) / 10).toFixed(1); }
 function tempText(c){ return cToF(c) + ' °F (' + c.toFixed(1) + ' °C)'; }
 var VLIMITS = {hr:[30,180], sbp:[50,220], dbp:[25,130], rr:[6,45], spo2:[70,100], temp:[34,41.5], pain:[0,10], glu:[20,400], pef:[50,800], co2:[20,110], wt:[30,200], learn:[0,100], ebl:[0,5000], hgb:[3,18], poss:[1,4], k:[2,9], crt:[1,8], gcs:[3,15], ciwa:[0,67], fhr:[50,210]};
@@ -33,7 +28,7 @@ function flagOf(k, val, v, norms){
   if (k === 'spo2') return val < 94;
   if (k === 'temp') return val < 36 || val > 38;
   if (k === 'pain') return val >= 7;
-  if (k === 'glu') return nm.glu ? (val < nm.glu[0] || val > nm.glu[1]) : (val < 70 || val > 180);   /* norms.glu: e.g. a newborn's range */
+  if (k === 'glu') return nm.glu ? (val < nm.glu[0] || val > nm.glu[1]) : (val < 70 || val > 180);
   if (k === 'map') return val < 65;
   if (k === 'pef') return v.pefBest ? val < 0.8 * v.pefBest : false;
   if (k === 'co2') return val > 45 || val < 35;
@@ -49,7 +44,6 @@ function flagOf(k, val, v, norms){
   if (k === 'wt') return v.wtBase ? val >= v.wtBase + 1 : false;
   return false;
 }
-
 function VitalsPanel(props){
   var v = props.vitals, prev = props.prev, extra = props.extra;
   function delta(k, val){
@@ -93,8 +87,6 @@ function VitalsPanel(props){
       d);
   }));
 }
-
-/* Patient cases: body-system chips from the cases' own topic tags. A few tags that mean the same system share a chip. */
 var CASE_SYS_SAME = {'Cardiovascular':'Cardiac', 'Infection control':'Infection'};
 var CASE_SYS_FIRST = ['Cardiac', 'Respiratory', 'Neuro', 'Infection', 'Diabetes'];
 function caseSystem(c){ return CASE_SYS_SAME[c.topic] || c.topic; }
@@ -138,12 +130,10 @@ function SimHome(props){
       e('span', {className:'grow-text'}, e('b', null, 'Document', ' ', lockMark(featureLocked('document'))), e('span', {className:'small muted'}, 'Charting, Chart Detective and SBAR.')),
       e('span', {className:'chev', 'aria-hidden':'true'}, '›')));
 }
-
-/* Patient cases: their own page, opened from the Simulate tile. Body-system chips and a search box. */
 function CaseList(props){
   var best = props.data.simBest || {};
   var sys = props.sys || 'all', q = props.q || '', qq = q.trim().toLowerCase();
-  if (sys !== 'all' && !CASES.some(function(c){ return caseSystem(c) === sys; })) sys = 'all';   /* e.g. after switching RN / PN */
+  if (sys !== 'all' && !CASES.some(function(c){ return caseSystem(c) === sys; })) sys = 'all';
   var shown = CASES.filter(function(c){
     return (sys === 'all' || caseSystem(c) === sys) && (!qq || (c.title + ' ' + c.topic + ' ' + c.patient + ' ' + c.blurb).toLowerCase().indexOf(qq) !== -1);
   });
@@ -169,7 +159,6 @@ function CaseList(props){
     })),
     e('p', {className:'note'}, 'All patients in these cases are fictional. The cases are simplified for learning, so always follow your facility’s protocols and your provider’s orders.'));
 }
-
 function CaseRun(props){
   var c = CASE[props.caseId];
   var s1 = useState('intro'); var phase = s1[0], setPhase = s1[1];
@@ -181,7 +170,6 @@ function CaseRun(props){
   var s7 = useState(c.looks); var status = s7[0], setStatus = s7[1];
   var step = c.steps[idx];
   var opts = useMemo(function(){ return step ? shuffle(step.o) : []; }, [idx]);
-
   function choose(k){
     if (picked !== -1) return;
     var o = opts[k];
@@ -200,7 +188,6 @@ function CaseRun(props){
     } else { setIdx(idx + 1); setPicked(-1); }
     try { window.scrollTo(0, 0); } catch (err) {}
   }
-
   if (phase === 'intro') {
     return e(React.Fragment, null,
       e(BackBtn, {onClick:props.onExit, label:props.exitLabel || 'Cases'}),
@@ -214,7 +201,6 @@ function CaseRun(props){
       e('div', {className:'stack'}, e('h3', null, 'Vital signs'), e(VitalsPanel, {vitals:vitals, prev:null, extra:c.extra, norms:c.norms})),
       e('button', {className:'btn btn-primary btn-block', onClick:function(){ setPhase('step'); }}, 'Begin the case'));
   }
-
   if (phase === 'end') {
     var pts = hist.reduce(function(s, h){ return s + h.p; }, 0);
     var max = c.steps.length * 2, p = pct(pts, max);
@@ -247,7 +233,6 @@ function CaseRun(props){
         e('button', {className:props.onNext ? 'btn btn-ghost' : 'btn btn-primary', onClick:props.onRestart}, 'Try again')),
       props.onNext ? e('button', {className:'btn btn-primary btn-block', onClick:props.onNext}, props.nextLabel) : null);
   }
-
   var shown = picked !== -1;
   var letters = ['A','B','C','D'];
   var lastP = shown ? opts[picked].p : -1;
@@ -275,15 +260,14 @@ function CaseRun(props){
     })),
     shown ? e('button', {className:'btn btn-primary btn-block', onClick:next}, idx + 1 >= c.steps.length ? 'See the debrief' : 'Next step') : null);
 }
-
 function Simulate(props){
   var plan = React.useContext(PlanCtx);
-  var s = useNavState('sim.case', null); var caseId = s[0], setCaseId = s[1];   /* the open patient case (Back returns to the list) */
+  var s = useNavState('sim.case', null); var caseId = s[0], setCaseId = s[1];
   var r = useState(0); var run = r[0], setRun = r[1];
   var sm = useNavState('sim.shift', false); var shiftMode = sm[0], setShiftMode = sm[1];
-  var cl = useNavState('sim.cases', false); var casesOpen = cl[0], setCasesOpen = cl[1];   /* the Patient cases page */
+  var cl = useNavState('sim.cases', false); var casesOpen = cl[0], setCasesOpen = cl[1];
   var sy = useNavState('sim.story', false); var storyMode = sy[0], setStoryMode = sy[1];
-  var fs = useNavState('sim.sys', 'all', {quiet:true}); var sys = fs[0], setSys = fs[1];   /* Patient cases: the body system chip and the search word */
+  var fs = useNavState('sim.sys', 'all', {quiet:true}); var sys = fs[0], setSys = fs[1];
   var fq = useNavState('sim.q', '', {quiet:true}); var q = fq[0], setQ = fq[1];
   if (storyMode || storyResume) return e(FEATURES.patientsYouFollow ? StoryMode : StoryModeClassic, {data:props.data, onDone:props.onStoryDone, openCards:props.openCards, openDive:props.openDive, startQuiz:props.startQuiz, onExit:function(){ setStoryMode(false); }});
   if (shiftMode) return e(ShiftMode, {data:props.data, onDone:props.onShiftDone, onExit:function(){ setShiftMode(false); }});

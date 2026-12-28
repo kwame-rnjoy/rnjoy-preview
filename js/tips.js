@@ -1,24 +1,16 @@
-/* RNJoy Prep: Quick Tips. One short tip at a time (NCLEX tricks, memory hooks, safety rules, key facts), each built only from
- * facts already in the app (data/tips.js lists where each came from). A free Quick Tip card on Home, and Study › Quick Tips to
- * browse them all by course (the first QT_FREE tips are free; the rest are Premium). Share makes a picture of the tip. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 var TIPS = RNJOY.TIPS || [];
 TIPS.forEach(function(t, i){ t.n = i; });
 var QT_FREE = 20;
 function tipFree(t){ return isPremium() || !!(t && t.n < QT_FREE); }
 PREMIUM_FEATURES.tipsAll = {name:'Every Quick Tip', what:'All ' + TIPS.length + ' Quick Tips, by course: NCLEX tricks, memory hooks and safety rules you can read in 5 seconds.'};
-var QT_KIND_ICON = {'NCLEX trick':'target', 'Memory hook':'bulb', 'Safety rule':'shield', 'Key fact':'pushpin'};   /* line icons (TopicIcon, js/study.js) */
-
-/* A different tip each time (never the same one twice in a row). */
+var QT_KIND_ICON = {'NCLEX trick':'target', 'Memory hook':'bulb', 'Safety rule':'shield', 'Key fact':'pushpin'};
 function qtRandom(list, not){
   if (!list.length) return null;
   if (list.length === 1) return list[0];
   var t; do { t = list[Math.floor(Math.random() * list.length)]; } while (t === not);
   return t;
 }
-
-/* ---------- share: a square picture of the tip (phone share sheet; otherwise saved to downloads) ---------- */
 function qtImage(t){
   var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('600 64px Lexend'), document.fonts.load('600 40px "Source Sans 3"')]).catch(function(){}) : Promise.resolve();
   var logoP = typeof crashLogo === 'function' ? crashLogo() : Promise.resolve(null);
@@ -29,12 +21,11 @@ function qtImage(t){
     var g = cx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0B5E5A'); g.addColorStop(1, '#0E7470');
     cx.fillStyle = g; cx.fillRect(0, 0, W, H);
     var head = 'Lexend, "Source Sans 3", system-ui, sans-serif', body = '"Source Sans 3", system-ui, sans-serif';
-    if (logo) cx.drawImage(logo, W - 80 - 96, 80, 96, 96);   /* the logo, small, top right */
+    if (logo) cx.drawImage(logo, W - 80 - 96, 80, 96, 96);
     cx.textBaseline = 'alphabetic'; cx.textAlign = 'left';
     cx.fillStyle = '#FFB3A1'; cx.font = '700 36px ' + body;
     cx.fillText(('Quick Tip · ' + t.topic).toUpperCase(), 80, 140);
     cx.fillStyle = 'rgba(255,255,255,.75)'; cx.font = '600 32px ' + body; cx.fillText(t.kind, 80, 190);
-    /* the tip itself: as big as fits */
     var size = 72, lines;
     function wrap(sz){ cx.font = '600 ' + sz + 'px ' + head; var words = t.text.split(' '), line = '', out = [];
       words.forEach(function(w){ var s = line ? line + ' ' + w : w; if (cx.measureText(s).width > W - 160 && line) { out.push(line); line = w; } else line = s; });
@@ -58,7 +49,6 @@ function qtSave(blob){
   setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
   return 'downloaded';
 }
-/* Resolves 'shared', 'cancelled' or 'downloaded'. */
 function qtShare(t){
   var text = t.topic + ': ' + t.text + ' (Quick Tip from RNJoy Prep, rnjoyprep.com)';
   return qtImage(t).then(function(blob){
@@ -71,8 +61,6 @@ function qtShare(t){
     return qtSave(blob);
   });
 }
-
-/* The tip card: big, readable, the logo small in a corner. Tapping it shows another tip when onNext is given. */
 function TipCard(props){
   var t = props.tip;
   if (!t) return null;
@@ -100,10 +88,8 @@ function QtShareBtn(props){
     e('button', {className:'btn btn-ghost', onClick:go}, '↗ Share'),
     msg ? e('span', {className:'small muted qt-msg', role:'status'}, msg) : null);
 }
-
-/* Home: a free Quick Tip card for everyone. */
 function QuickTipHome(){
-  var st = useNavState('study.tip', function(){ return qtRandom(TIPS); }, {quiet:true}); var tip = st[0], setTip = st[1];   /* Back shows the same tip */
+  var st = useNavState('study.tip', function(){ return qtRandom(TIPS); }, {quiet:true}); var tip = st[0], setTip = st[1];
   if (!tip) return null;
   function next(){ setTip(function(t){ return qtRandom(TIPS, t); }); }
   return e('section', {className:'stack qt-home', 'aria-labelledby':'qt-home-h'},
@@ -113,8 +99,6 @@ function QuickTipHome(){
       e('button', {className:'btn btn-ghost', onClick:next}, '↻ New tip'),
       e(QtShareBtn, {tip:tip})));
 }
-
-/* Study: the way in. */
 function QuickTipsTile(props){
   return e('button', {className:'arcade-entry', onClick:props.onClick},
     e(Icon3, {name:'quick-tips'}),
@@ -122,14 +106,12 @@ function QuickTipsTile(props){
       e('span', {className:'small muted'}, TIPS.length + ' quick NCLEX tricks' + (isPremium() ? '' : ' · ' + QT_FREE + ' free'))),
     e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
 }
-
-/* Study › Quick Tips: browse by course; open a tip to read it big, step through and share. */
 function TipsScreen(props){
   var ctx = React.useContext(PlanCtx);
   var v = props.view;
   function setV(x){ props.setView(function(o){ return Object.assign({}, o, x); }); }
   var courses = COURSES.filter(function(c){ return TIPS.some(function(t){ return t.course === c.id; }); });
-  if (typeof semSort === 'function') courses = semSort(courses, function(c){ return c.id; });   /* Pick your semester: the student's courses first */
+  if (typeof semSort === 'function') courses = semSort(courses, function(c){ return c.id; });
   var list = v.course ? TIPS.filter(function(t){ return t.course === v.course; }) : TIPS;
   useEffect(function(){ window.scrollTo(0, 0); }, [v.open == null]);
   function locked(){ ctx.showLocked('tipsAll', 'tips', 'This tip is Premium', 'The first ' + QT_FREE + ' Quick Tips are free, and a new tip shows on Home every time you tap it. Premium unlocks all ' + TIPS.length + ' to browse by course.'); }

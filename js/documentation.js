@@ -1,14 +1,8 @@
-/* RNJoy Prep: Documentation: lessons, Chart Detective and SBAR challenge. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= DOCUMENT: lessons, Chart Detective, SBAR challenge (fictional clients) ================= */
-var LESSONS = RNJOY.LESSONS;   /* content: data/documentation.js */
-
-var NOTES = RNJOY.NOTES;   /* content: data/documentation.js */
-
-var SBAR = RNJOY.SBAR;   /* content: data/documentation.js */
-var SBAR_PARTS = RNJOY.SBAR_PARTS;   /* content: data/documentation.js */
-
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
+var LESSONS = RNJOY.LESSONS;
+var NOTES = RNJOY.NOTES;
+var SBAR = RNJOY.SBAR;
+var SBAR_PARTS = RNJOY.SBAR_PARTS;
 function LessonView(props){
   var l = LESSONS[props.index];
   var next = LESSONS[props.index + 1];
@@ -31,7 +25,6 @@ function LessonView(props){
       ? e('button', {className:'btn btn-primary btn-block', onClick:function(){ props.onOpen(props.index + 1); }}, 'Next lesson: ' + next.title)
       : e('button', {className:'btn btn-primary btn-block', onClick:props.onBack}, 'Back to all lessons'));
 }
-
 function DetectiveGame(props){
   var note = NOTES[props.index];
   var errIdx = [];
@@ -42,7 +35,6 @@ function DetectiveGame(props){
   var d = useState(false); var done = d[0], setDone = d[1];
   var fl = useState(-1); var flash = fl[0], setFlash = fl[1];
   var nFound = Object.keys(found).length;
-
   function tap(i){
     if (done) return;
     var sg = note.segs[i];
@@ -59,7 +51,6 @@ function DetectiveGame(props){
       setMsg({ok:false});
     }
   }
-
   var paras = [[]];
   note.segs.forEach(function(sg, i){
     if (sg.br) { paras.push([]); return; }
@@ -70,7 +61,6 @@ function DetectiveGame(props){
     paras[paras.length - 1].push(e('button', {key:'g' + i, className:cls, disabled:done && !sg[1], 'aria-pressed':!!found[i], onClick:function(){ tap(i); }}, sg[0]));
     paras[paras.length - 1].push(' ');
   });
-
   return e(React.Fragment, null,
     e('div', {className:'row between'},
       e(BackBtn, {onClick:props.onBack, label:'Notes'}),
@@ -105,7 +95,6 @@ function DetectiveGame(props){
         ? e('button', {className:'btn btn-primary', onClick:function(){ props.onOpen(props.index + 1); }}, 'Next note')
         : e('button', {className:'btn btn-primary', onClick:props.onBack}, 'All notes')) : null);
 }
-
 function SbarGame(props){
   var c = CASE[props.caseId];
   var st = SBAR[props.caseId];
@@ -122,21 +111,18 @@ function SbarGame(props){
       {t:P.generic[1][0], ok:false, fb:P.generic[1][1]}
     ]);
   }, [part]);
-
   function choose(k){
     if (picked !== -1) return;
     setPicked(k);
     setHist(hist.concat([{letter:P.letter, name:P.name, chose:opts[k].t, ok:opts[k].ok, fb:opts[k].fb, best:st[P.k]}]));
   }
   function next(){ setPart(part + 1); setPicked(-1); try { window.scrollTo(0, 0); } catch (err) {} }
-
   var context = e('div', {className:'panel'},
     e('span', {className:'eyebrow'}, 'You are calling the provider about'),
     e('b', null, c.patient + ' (fictional)'),
     e('p', {className:'small'}, c.story),
     e('p', {className:'small muted'}, c.looks),
     e(VitalsPanel, {vitals:c.vitals, prev:null, extra:c.extra, norms:c.norms}));
-
   if (part >= SBAR_PARTS.length) {
     var score = hist.filter(function(h){ return h.ok; }).length;
     return e(React.Fragment, null,
@@ -164,7 +150,6 @@ function SbarGame(props){
         e('button', {className:'btn btn-ghost', onClick:props.onBack}, 'Other patients'),
         e('button', {className:'btn btn-primary', onClick:props.onRestart}, 'Try again')));
   }
-
   var shown = picked !== -1;
   return e(React.Fragment, null,
     e('div', {className:'row between'},
@@ -185,15 +170,12 @@ function SbarGame(props){
     })),
     shown ? e('button', {className:'btn btn-primary btn-block', onClick:next}, part + 1 >= SBAR_PARTS.length ? 'See my handoff' : 'Next part') : null);
 }
-
 function Documentation(props){
   var v = useNavState('doc.view', {view:'home', i:0, run:0}); var st = v[0], setSt = v[1];
   function go(view, i){ setSt({view:view, i:i || 0, run:st.run + 1}); try { window.scrollTo(0, 0); } catch (err) {} }
-
   if (st.view === 'lesson') return e(LessonView, {key:'l' + st.i, index:st.i, onBack:function(){ go('lessons'); }, onOpen:function(i){ go('lesson', i); }});
   if (st.view === 'note') return e(DetectiveGame, {key:'n' + st.i + '-' + st.run, index:st.i, onPerfect:props.onDetectivePerfect, onBack:function(){ go('detective'); }, onOpen:function(i){ go('note', i); }, onRestart:function(){ go('note', st.i); }});
   if (st.view === 'sbarcase') return e(SbarGame, {key:'c' + st.i + '-' + st.run, caseId:CASES[st.i].id, onBack:function(){ go('sbar'); }, onRestart:function(){ go('sbarcase', st.i); }});
-
   if (st.view === 'lessons') return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ go('home'); }, label:'Document'}),
     e(Heading, {eyebrow:'Document · Learn to chart', title:'Lessons', sub:'Short lessons with real-style examples. All clients are fictional.'}),
@@ -201,7 +183,6 @@ function Documentation(props){
       return e('button', {key:l.id, className:'li', onClick:function(){ go('lesson', i); }},
         e('span', {className:'grow'}, e('span', {className:'row between'}, e('b', null, l.title), e('span', {className:'small muted num'}, l.mins + ' min')), e('span', {className:'small muted'}, l.intro.split('. ')[0] + '.')));
     })));
-
   if (st.view === 'detective') return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ go('home'); }, label:'Document'}),
     e(Heading, {eyebrow:'Document · Chart Detective', title:'Find the mistakes', sub:'Each note hides 3 to 5 charting mistakes: missing times, opinions, vague wording, banned abbreviations and more. Tap the phrases you think are wrong.'}),
@@ -210,7 +191,6 @@ function Documentation(props){
       return e('button', {key:n.id, className:'li', onClick:function(){ go('note', i); }},
         e('span', {className:'grow'}, e('span', {className:'row between'}, e('b', null, n.title), e('span', {className:'pill'}, n.format)), e('span', {className:'small muted'}, n.client + ' · ' + count + ' mistakes')));
     })));
-
   if (st.view === 'sbar') return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ go('home'); }, label:'Document'}),
     e(Heading, {eyebrow:'Document · SBAR challenge', title:'Pick a patient', sub:'Build an SBAR call to the provider by choosing the best statement for each part. These are the same fictional patients as in Simulate.'}),
@@ -218,7 +198,6 @@ function Documentation(props){
       return e('button', {key:c.id, className:'li', onClick:function(){ go('sbarcase', i); }},
         e('span', {className:'grow'}, e('span', {className:'row between'}, e('b', null, c.patient), e('span', {className:'pill'}, c.topic)), e('span', {className:'small muted'}, c.title + ' · ' + c.blurb)));
     })));
-
   return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ props.go('simulate'); }, label:'Simulate'}),
     e(Heading, {eyebrow:'Document', title:'Charting and handoff', sub:'Learn how to chart, practice spotting mistakes, and build clear SBAR handoffs.'}),

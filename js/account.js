@@ -1,57 +1,40 @@
-/* RNJoy Prep: accounts (Supabase Auth): sign up, log in, log out, forgot password, the Account screen in Me, and deleting an account.
- * No libraries: it talks to Supabase with fetch. Studying never needs an account or the internet; only signing in and upgrading do.
- * Study progress always stays in this browser: logging out and deleting an account never remove it. While signed in, js/sync.js also keeps a copy in the account. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* The Supabase project "rnjoyprep". Both values are public by design (they are in every visitor's browser);
- * the database rules from Stage 1 decide what they can do. The secret service key is never put here. */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 var SUPABASE = {
-  url: 'https://sctvrpgxbfnyavnoumic.supabase.co',             /* Project URL */
-  key: 'sb_publishable_emE4FY0uOcBgd-iSdYw4kw_VIcZHrJi'        /* publishable key (public by design) */
+  url: 'https://sctvrpgxbfnyavnoumic.supabase.co',
+  key: 'sb_publishable_emE4FY0uOcBgd-iSdYw4kw_VIcZHrJi'
 };
-/* For testing on this computer only: localStorage 'rnjoy.supabase.dev' = '{"url":"…","key":"…"}' points the app at a test server. */
 (function(){
   if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
   try { var dev = JSON.parse(localStorage.getItem('rnjoy.supabase.dev') || 'null'); if (dev && dev.url) SUPABASE = dev; } catch (err) {}
 })();
-
 var ACCOUNT_KEYS = {session:'rnjoy.session.v1', profile:'rnjoy.profile.v1', flag:'rnjoy.auth.v1', wantPlan:'rnjoy.wantPlan'};
 var PASSWORD_MIN = 8;
-/* TikTok, Instagram, Facebook and other apps' built-in browsers (the same check as js/landing.js). There the sign-up form is a panel on
- * the landing page and the app opens on that same page (js/inapp.js), because TikTok blocks a move to app.html. */
 var IN_APP = !!(window.RNJOY_INAPP || /musical_ly|Bytedance|TikTok|trill_|Instagram|FBAN|FBAV|FB_IAB|Snapchat|LinkedInApp|Pinterest/i.test(navigator.userAgent));
 function inAppName(){
   var ua = navigator.userAgent;
   return /musical_ly|Bytedance|TikTok|trill_/i.test(ua) ? 'TikTok' : /Instagram/i.test(ua) ? 'Instagram' : /FBAN|FBAV|FB_IAB/i.test(ua) ? 'Facebook' :
     /Snapchat/i.test(ua) ? 'Snapchat' : /LinkedInApp/i.test(ua) ? 'LinkedIn' : /Pinterest/i.test(ua) ? 'Pinterest' : 'This app';
 }
-
-/* Catches common typing slips in an email's ending and gives back the likely address, or '' if it looks fine: gmial.com, gmail.co,
- * yaho.com, hotmial.con, school.eud. Only ever a suggestion: the student chooses (both sign-up forms, here and in js/inapp.js). */
 function emailFix(email){
   var m = /^([^@\s]+)@([^@\s]+)$/.exec(String(email || '').trim()); if (!m) return '';
   var dom = m[2].toLowerCase().replace(/\.+$/, ''), dot = dom.indexOf('.'); if (dot < 1) return '';
   var name = dom.slice(0, dot), end = dom.slice(dot + 1);
-  var REAL = ['ymail', 'mail', 'email', 'gmx'];   /* real mail services one letter away from a bigger one */
+  var REAL = ['ymail', 'mail', 'email', 'gmx'];
   var big = ['gmail', 'yahoo', 'hotmail', 'outlook', 'icloud'].filter(function(b){ return name === b || REAL.indexOf(name) === -1 && oneSlip(name, b); })[0];
   if (big) {
     name = big;
-    if (/^(gmail|icloud)$/.test(big) || /^(co|cm|om|cmo|ocm|c|com\.com)$/.test(end)) end = 'com';   /* Gmail and iCloud only end in .com; the others also have yahoo.co.uk, hotmail.fr... */
+    if (/^(gmail|icloud)$/.test(big) || /^(co|cm|om|cmo|ocm|c|com\.com)$/.test(end)) end = 'com';
   } else if (/^(aol|live|msn|ymail)$/.test(name) && /^(co|cm|om)$/.test(end)) end = 'com';
-  end = end.replace(/(^|\.)(con|cim|vom|xom|cpm|comm|coom|cmo|ocm|conm|comn)$/, '$1com').replace(/(^|\.)(eud|edi|edy|eduu|ude)$/, '$1edu');   /* no such endings exist */
+  end = end.replace(/(^|\.)(con|cim|vom|xom|cpm|comm|coom|cmo|ocm|conm|comn)$/, '$1com').replace(/(^|\.)(eud|edi|edy|eduu|ude)$/, '$1edu');
   var fixed = name + '.' + end;
   return fixed === dom ? '' : m[1] + '@' + fixed;
 }
-/* One letter missing, extra, wrong, or two neighbors swapped */
 function oneSlip(a, b){
   if (Math.abs(a.length - b.length) > 1) return false;
   var i = 0; while (i < a.length && a[i] === b[i]) i++;
   var x = a.slice(i), y = b.slice(i);
   return x.slice(1) === y || x === y.slice(1) || x.slice(1) === y.slice(1) || x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2);
 }
-
-/* The plan a profile really has right now. Premium from a time-limited code (promo_until) counts as Free as soon as its time is up,
- * unless the student is also paying, so access ends on time even before the server's hourly clean-up sets the plan back to Free. */
 var LIVE_SUB = ['active', 'trialing', 'past_due'];
 function promoActive(p){ return !!(p && p.plan === 'premium' && p.promo_until && new Date(p.promo_until).getTime() > Date.now()); }
 function planOf(p){
@@ -59,10 +42,6 @@ function planOf(p){
   if (p.plan === 'premium' && p.promo_until && !promoActive(p) && LIVE_SUB.indexOf(p.subscription_status) === -1) return 'free';
   return p.plan;
 }
-
-/* ---------- Devices: up to 2 per account (supabase/migrations/20261116000003_devices.sql) ----------
- * Each browser keeps one random device ID. On log-in, on opening and while syncing, the app checks in: the server says
- * ok, limit (2 other devices are signed in: pick one to sign out) or signed_out (another device signed this one out). */
 var DEVICE_KEY = 'rnjoy.device.v1', DEVICE_MAX = 2, DEVICE_CHECK_MS = 60000;
 var deviceIdNow = null;
 function deviceId(){
@@ -77,7 +56,6 @@ function deviceId(){
   }
   return deviceIdNow;
 }
-/* "iPhone Safari", "Mac Chrome", "Android phone Chrome", "Windows Edge (app)" */
 function deviceName(){
   var ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '', touch = typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1;
   var os = /iPad/.test(ua) || /Macintosh/.test(ua) && touch ? 'iPad' : /iPhone|iPod/.test(ua) ? 'iPhone' : /Android/.test(ua) ? (/Mobile/.test(ua) ? 'Android phone' : 'Android tablet')
@@ -87,7 +65,6 @@ function deviceName(){
   var app = false; try { app = window.matchMedia && matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (err) {}
   return (os + (br ? ' ' + br : '') + (app ? ' (app)' : '')).slice(0, 60);
 }
-/* "just now", "5 minutes ago", "3 hours ago", "yesterday", "4 days ago", or the date */
 function deviceAgo(iso){
   var t = new Date(iso).getTime(); if (!isFinite(t)) return '';
   var m = Math.max(0, Math.round((Date.now() - t) / 60000));
@@ -98,22 +75,16 @@ function deviceAgo(iso){
   return 'on ' + fmtDate(iso);
 }
 var SIGNED_OUT_ELSEWHERE = 'You were signed out because this account was used on another device. Log in again to use your account here. Your study progress on this device is still saved.';
-
 var Account = (function(){
   function read(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (err) { return null; } }
   function write(k, v){ try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (err) {} }
-
-  /* deviceGate: null, {checking:true} while a log-in is being checked, or {devices:[...]} when 2 other devices are signed in.
-   * kicked: true right after another device signed this one out. */
   var state = {session:read(ACCOUNT_KEYS.session), profile:read(ACCOUNT_KEYS.profile), recovery:false, notice:null, deviceGate:null, kicked:false};
   var listeners = [], openOnLoad = null;
-
   function emit(){ listeners.slice().forEach(function(fn){ fn(state); }); }
   function set(patch){
     state = Object.assign({}, state, patch);
     if ('session' in patch) {
       write(ACCOUNT_KEYS.session, state.session);
-      /* the landing page sends anyone with this key straight to the app */
       try { if (state.session) localStorage.setItem(ACCOUNT_KEYS.flag, '1'); else localStorage.removeItem(ACCOUNT_KEYS.flag); } catch (err) {}
     }
     if ('profile' in patch) write(ACCOUNT_KEYS.profile, state.profile);
@@ -121,10 +92,7 @@ var Account = (function(){
   }
   function configured(){ return !!(SUPABASE.url && SUPABASE.key); }
   function redirectUrl(){ return location.origin + location.pathname.replace(/[^/]*$/, '') + 'app.html'; }
-  /* Back from Stripe: app.html, or in TikTok and other apps' browsers the landing page, which opens the app by itself (js/landing.js) */
   function returnUrl(){ return IN_APP ? location.origin + location.pathname.replace(/[^/]*$/, '') : redirectUrl(); }
-  /* Go to Stripe's page. TikTok and other apps' browsers may block it: still on this page after 8 seconds means it didn't open, so say why
-   * and how to pay in a real browser. (In a real browser nothing changes: the page simply leaves.) */
   function leaveFor(url, todo){
     location.href = url;
     if (!IN_APP) return null;
@@ -132,8 +100,6 @@ var Account = (function(){
       setTimeout(function(){ no(new Error(inAppName() + ' didn’t open the secure payment page. Tap ••• (top right), then Open in browser, log in and ' + todo + ' there.')); }, 8000);
     });
   }
-
-  /* Friendly words for the errors people actually hit. */
   function friendly(body, status){
     var code = body && (body.error_code || body.code || body.error) || '', msg = body && (body.msg || body.message || body.error_description) || '';
     if (code === 'otp_expired' || /expired|link is invalid/i.test(msg)) return 'That link has expired or was already used. Log in below, or tap “Forgot your password?” to get a new link.';
@@ -148,19 +114,14 @@ var Account = (function(){
     return msg || 'Something went wrong. Please try again.';
   }
   function offlineError(){ var er = new Error('You’re offline. Signing in needs the internet, but you can keep studying.'); er.offline = true; return er; }
-
   var CALL_WAIT_MS = 20000;
   function slowError(){ return new Error('This is taking too long. Check your connection and try again.'); }
-
-  /* ownWords: our own server functions write messages for people, so show them as they are */
   function call(path, opts){
     opts = opts || {};
     if (!configured()) return Promise.reject(new Error('Accounts aren’t switched on yet.'));
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return Promise.reject(offlineError());
     var headers = Object.assign({apikey:SUPABASE.key, 'Content-Type':'application/json'}, opts.headers || {});
     if (opts.token) headers.Authorization = 'Bearer ' + opts.token;
-    /* A connection that hangs: stop waiting for an answer, so no button or sync waits forever. A big save on a slow phone gets longer. Once the answer has
-       started to arrive (a Premium pack can be large) it isn't cut off. */
     var body = opts.body ? JSON.stringify(opts.body) : undefined, stop = typeof AbortController === 'function' ? new AbortController() : null, late = false, t = null;
     var wait = new Promise(function(ok, no){ t = setTimeout(function(){ late = true; no(slowError()); if (stop) stop.abort(); }, CALL_WAIT_MS + (body ? body.length / 10 : 0)); });
     return Promise.race([wait, fetch(SUPABASE.url.replace(/\/$/, '') + path, Object.assign({method:opts.method || 'GET', headers:headers, body:body, cache:'no-store'}, stop ? {signal:stop.signal} : {}))])
@@ -173,7 +134,6 @@ var Account = (function(){
         });
       });
   }
-
   function keepSession(d){
     if (!d || !d.access_token) return null;
     var exp = Number(d.expires_at) || Math.floor(Date.now() / 1000) + (Number(d.expires_in) || 3600);
@@ -181,16 +141,11 @@ var Account = (function(){
     return {access_token:d.access_token, refresh_token:d.refresh_token, expires_at:exp, user:{id:user.id, email:user.email}};
   }
   function clearLocal(){ set({session:null, profile:null, recovery:false, notice:null, deviceGate:null}); }
-  /* Log out on this device only (scope=local), so the account's other devices stay signed in. */
   function serverLogout(s){
     if (s && configured() && navigator.onLine !== false) fetch(SUPABASE.url.replace(/\/$/, '') + '/auth/v1/logout?scope=local', {method:'POST', headers:{apikey:SUPABASE.key, Authorization:'Bearer ' + s.access_token}}).catch(function(){});
   }
   function rpc(name, body, t){ return call('/rest/v1/rpc/' + name, {method:'POST', token:t, body:body}); }
-
-  /* ---------- the 2-device limit ---------- */
   var lastCheck = 0, checking = null;
-  /* login = true right after logging in (a device signed out earlier may then register again). Offline, or before the
-   * Supabase step is done, the check quietly does nothing and studying carries on. */
   function checkIn(login){
     if (!state.session || !configured() || navigator.onLine === false) { if (state.deviceGate && state.deviceGate.checking) set({deviceGate:null}); return Promise.resolve(null); }
     if (checking) return checking;
@@ -207,29 +162,24 @@ var Account = (function(){
       .then(function(st){ checking = null; return st; });
     return checking;
   }
-  /* Another device chose to sign this one out. */
   function kick(){
     var s = state.session;
     clearLocal();
     serverLogout(s);
     set({kicked:true, notice:{bad:false, text:SIGNED_OUT_ELSEWHERE}});
   }
-
-  /* A fresh access token, refreshed a minute before it runs out. Offline, the saved session is kept as it is. */
   var refreshing = null, spotsAsk = null;
   function token(){
     var s = state.session;
     if (!s) return Promise.reject(new Error('Please log in first.'));
     if (s.expires_at - 60 > Date.now() / 1000) return Promise.resolve(s.access_token);
-    if (fromOtherTab()) return token();   /* each key works once: another tab may already have the next one */
+    if (fromOtherTab()) return token();
     if (!refreshing) refreshing = call('/auth/v1/token?grant_type=refresh_token', {method:'POST', body:{refresh_token:s.refresh_token}})
       .then(function(d){ var ns = keepSession(d); set({session:ns}); return ns.access_token; })
       .catch(function(er){ if (er.status === 400 || er.status === 401) { if (fromOtherTab() && state.session) { refreshing = null; return token(); } clearLocal(); throw new Error('You were logged out. Please log in again.'); } throw er; })
       .then(function(t){ refreshing = null; return t; }, function(er){ refreshing = null; throw er; });
     return refreshing;
   }
-
-  /* RNJoy Prep open in two tabs: a log-in, a log-out or a new key in the other tab counts here too. True when this tab took something. */
   function fromOtherTab(){
     var raw = null; try { raw = localStorage.getItem(ACCOUNT_KEYS.session); } catch (err) { return false; }
     var s = read(ACCOUNT_KEYS.session), was = state.session;
@@ -244,7 +194,6 @@ var Account = (function(){
     if (ev.key === ACCOUNT_KEYS.session) fromOtherTab();
     else if (ev.key === ACCOUNT_KEYS.profile && state.session) { var p = read(ACCOUNT_KEYS.profile); if (p && p.id === state.session.user.id && JSON.stringify(p) !== JSON.stringify(state.profile)) { state = Object.assign({}, state, {profile:p}); emit(); } }
   });
-
   function refreshProfile(){
     if (!state.session) return Promise.resolve(null);
     return token().then(function(t){
@@ -255,23 +204,19 @@ var Account = (function(){
       return p;
     });
   }
-
   function afterSignIn(d){
     var s = keepSession(d);
     if (!s) throw new Error('Something went wrong. Please try again.');
-    set({session:s, recovery:false, kicked:false, deviceGate:{checking:true}});   /* nothing syncs until this device is checked in */
-    if (typeof tourSetPending === 'function') tourSetPending();   /* first sign-up or log-in here: the app tour shows on Home (js/tour.js) */
+    set({session:s, recovery:false, kicked:false, deviceGate:{checking:true}});
+    if (typeof tourSetPending === 'function') tourSetPending();
     return Promise.all([refreshProfile().catch(function(){ return null; }), checkIn(true)]).then(function(){ return s; });
   }
-
-  /* Links from Supabase emails come back as app.html#access_token=…&type=signup|recovery (or #error=…). Read them once, then tidy the address. */
-  /* A plan picked on the landing page before signing up: after logging in, Account shows it so they can finish upgrading. */
   function wantsPlan(){ try { return !!sessionStorage.getItem(ACCOUNT_KEYS.wantPlan) && typeof FEATURES !== 'undefined' && FEATURES.upgrades; } catch (err) { return false; } }
   function readRedirect(){
     var h = location.hash || '';
     if (!/^#(access_token|error)=|[#&](access_token|error_description)=/.test(h)) {
       var back = /[?&](checkout|portal)=(success|cancel|done)\b/.exec(location.search || '');
-      if (back) {   /* back from Stripe Checkout (Home, with the message on top) or the Customer Portal (Account, where it was opened) */
+      if (back) {
         openOnLoad = back[1] === 'checkout' ? 'home' : 'account';
         try { history.replaceState(history.state, '', location.pathname + h); } catch (err) {}
         if (back[2] === 'success') { try { sessionStorage.removeItem(ACCOUNT_KEYS.wantPlan); } catch (err) {} set({notice:{bad:false, text:'Thank you! Your payment went through. Premium is switching on…'}, waitingForPremium:true}); }
@@ -289,10 +234,10 @@ var Account = (function(){
     var p = {};
     h.slice(1).split('&').forEach(function(kv){ var i = kv.indexOf('='); if (i > 0) p[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); });
     try { history.replaceState(history.state, '', location.pathname + location.search); } catch (err) {}
-    openOnLoad = p.type === 'recovery' || wantsPlan() ? 'account' : 'home';   /* logged in from an email link: Home (Account only to choose a new password or finish a plan) */
+    openOnLoad = p.type === 'recovery' || wantsPlan() ? 'account' : 'home';
     if (p.error || p.error_description) { openOnLoad = 'login'; set({notice:{bad:true, text:friendly({error_code:p.error_code, msg:p.error_description || p.error})}}); return; }
     var s = keepSession(p);
-    if (p.type !== 'recovery' && typeof tourSetPending === 'function') tourSetPending();   /* confirmed by email link: the app tour shows on Home */
+    if (p.type !== 'recovery' && typeof tourSetPending === 'function') tourSetPending();
     set({session:s, recovery:p.type === 'recovery', kicked:false, deviceGate:{checking:true},
       notice:p.type === 'recovery' ? null : {bad:false, text:p.type === 'signup' ? 'Your email is confirmed and you’re logged in. Welcome to RNJoy Prep!' : 'You’re logged in.'}});
     call('/auth/v1/user', {token:s.access_token}).then(function(u){
@@ -300,33 +245,28 @@ var Account = (function(){
       return Promise.all([refreshProfile(), checkIn(true)]);
     }).catch(function(){ if (state.deviceGate && state.deviceGate.checking) set({deviceGate:null}); });
   }
-
   return {
     configured:configured,
     get:function(){ return state; },
     subscribe:function(fn){ listeners.push(fn); return function(){ listeners = listeners.filter(function(x){ return x !== fn; }); }; },
     readRedirect:readRedirect,
     wantsPlan:wantsPlan,
-    dropPlan:function(){ try { sessionStorage.removeItem(ACCOUNT_KEYS.wantPlan); } catch (err) {} },   /* "Skip for now": forget a plan picked on the landing page */
+    dropPlan:function(){ try { sessionStorage.removeItem(ACCOUNT_KEYS.wantPlan); } catch (err) {} },
     takeOpen:function(){ var o = openOnLoad; openOnLoad = null; return o; },
-    openAt:function(o){ openOnLoad = o; },   /* js/inapp.js: the screen the app opens on ('signup', 'login', 'account', 'home' or 'think') */
+    openAt:function(o){ openOnLoad = o; },
     clearNotice:function(){ if (state.notice) set({notice:null}); },
     setNotice:function(n){ set({notice:n, waitingForPremium:false}); },
     signedIn:function(){ return !!state.session; },
-    /* While this device is waiting to be let in (2 other devices signed in), it gets no Premium and doesn't sync. */
     blocked:function(){ return !!state.deviceGate; },
     plan:function(){ return state.session && !state.deviceGate ? planOf(state.profile) : 'free'; },
-    /* Signing up starts on the Free plan. If the project asks people to confirm their email, there's no session yet. */
     signUp:function(email, password, optIn){
-      /* program: 'rn' or 'pn' if the student already picked one in the app (for the owner's sign-up report; nothing else) */
       var meta = {email_opt_in:!!optIn};
       try { if (typeof semNow !== 'undefined' && semNow && semNow.sem && typeof semPN === 'function') meta.program = semPN() ? 'pn' : 'rn'; } catch (err) {}
       return call('/auth/v1/signup?redirect_to=' + encodeURIComponent(redirectUrl()), {method:'POST', body:{email:email, password:password, data:meta}})
         .then(function(d){
           var u = d && (d.user || d);
-          /* Supabase hides whether an email is already registered: a reply with no identities means it was */
           if (!(d && d.access_token) && u && Array.isArray(u.identities) && u.identities.length === 0) throw new Error(friendly({error_code:'user_already_exists'}));
-          if (typeof rnjoyCount === 'function') { rnjoyCount('signup_form_created'); if (IN_APP) rnjoyCount('signup_form_created_inapp'); }   /* the names only (js/tally.js); _inapp: the ones made inside TikTok, Instagram or another app's browser */
+          if (typeof rnjoyCount === 'function') { rnjoyCount('signup_form_created'); if (IN_APP) rnjoyCount('signup_form_created_inapp'); }
           if (d && d.access_token) return afterSignIn(d).then(function(){ return {signedIn:true}; });
           return {confirm:true};
         });
@@ -334,7 +274,6 @@ var Account = (function(){
     signIn:function(email, password){
       return call('/auth/v1/token?grant_type=password', {method:'POST', body:{email:email, password:password}}).then(afterSignIn);
     },
-    /* Log out on this device (it leaves the account's device list, freeing its place). Progress saved in this browser stays. */
     signOut:function(){
       var s = state.session;
       if (s && configured() && navigator.onLine !== false && s.expires_at - 5 > Date.now() / 1000) rpc('device_forget', {p_device:deviceId()}, s.access_token).catch(function(){});
@@ -344,11 +283,9 @@ var Account = (function(){
     },
     checkIn:checkIn,
     deviceId:deviceId,
-    /* This account's signed-in devices, most recently used first (Me › Settings › Your devices). */
     devices:function(){
       return token().then(function(t){ return call('/rest/v1/user_devices?select=device_id,name,last_seen&signed_out_at=is.null&order=last_seen.desc', {token:t}); });
     },
-    /* Sign out one of your devices: it logs out the next time it checks in. From the 2-device screen, this device then checks in again. */
     signOutDevice:function(id){
       return token().then(function(t){ return rpc('device_sign_out', {p_device:id}, t); })
         .then(function(){ if (state.deviceGate) { lastCheck = 0; return checkIn(true); } return null; });
@@ -362,20 +299,16 @@ var Account = (function(){
     },
     refreshProfile:refreshProfile,
     userId:function(){ return state.session && state.session.user && state.session.user.id || null; },
-    /* A signed-in request to the database (used by cloud sync, js/sync.js). */
     rest:function(path, opts){ return token().then(function(t){ return call(path, Object.assign({token:t}, opts || {})); }); },
     setEmailOptIn:function(on){
       return token().then(function(t){
         return call('/rest/v1/profiles?id=eq.' + encodeURIComponent(state.session.user.id), {method:'PATCH', token:t, headers:{Prefer:'return=representation'}, body:{email_opt_in:!!on}});
       }).then(function(rows){ if (rows && rows[0]) set({profile:rows[0]}); });
     },
-    /* Cancels any active subscription first, then deletes the account and its saved data (the server does both). */
     deleteAccount:function(){
       return token().then(function(t){ return call('/functions/v1/delete-account', {method:'POST', token:t, body:{confirm:true}, ownWords:true}); })
         .then(function(){ clearLocal(); set({notice:{bad:false, text:'Your account has been deleted. Your study progress is still saved in this browser; you can keep studying on the Free plan without an account.'}}); });
     },
-    /* Founding Member: are spots still open? The server answers only {open:true} or {open:false} (no numbers, which the app never shows).
-     * An older server answered with counts; only "any left or not" is kept from it. Asked once per visit. */
     foundingSpots:function(){
       if (!spotsAsk) spotsAsk = call('/rest/v1/rpc/founding_spots', {method:'POST', body:{}}).then(function(d){
         if (d && typeof d.open === 'boolean') return {open:d.open};
@@ -385,8 +318,6 @@ var Account = (function(){
       }).catch(function(er){ spotsAsk = null; throw er; });
       return spotsAsk;
     },
-    /* Explain It Like I’m 5: "What should we explain next?" Saved to the topic_requests table (signed-in students only, 3 a day;
-     * the server checks both, and nobody can read requests back from the app). Setup: supabase/migrations/20261109000001_topic_requests.sql */
     requestTopic:function(text){
       var topic = String(text || '').trim().slice(0, 200);
       if (!topic) return Promise.reject(new Error('Type a topic first.'));
@@ -398,19 +329,16 @@ var Account = (function(){
           throw er;
         });
     },
-    /* Stripe Checkout for a plan (monthly, quarterly or founding), connected in Stage 4. */
     checkout:function(plan){
       return token().then(function(t){ return call('/functions/v1/create-checkout', {method:'POST', token:t, body:{plan:plan, return_url:returnUrl()}, ownWords:true}); })
         .then(function(d){ if (d && d.url) return leaveFor(d.url, 'choose your plan'); else throw new Error('Upgrading isn’t open yet. Please check back soon.'); },
           function(er){ if (er.status === 404) throw new Error('Upgrading isn’t open yet. Please check back soon.'); throw er; });
     },
-    /* A code: the server checks it, uses it up and sets the plan (lifetime, or Premium until a date for a time-limited code). */
     redeem:function(code){
       return token().then(function(t){ return call('/functions/v1/redeem-code', {method:'POST', token:t, body:{code:code}, ownWords:true}); })
         .then(function(d){ return refreshProfile().catch(function(){}).then(function(){ return d && d.message; }); },
           function(er){ if (er.status === 404 && !(er.body && er.body.result)) throw new Error('Codes can’t be redeemed yet. Please check back soon.'); throw er; });
     },
-    /* Stripe's page for changing or cancelling a subscription (connected in Stage 4). */
     openPortal:function(){
       return token().then(function(t){ return call('/functions/v1/customer-portal', {method:'POST', token:t, body:{return_url:returnUrl()}, ownWords:true}); })
         .then(function(d){ if (d && d.url) return leaveFor(d.url, 'manage your subscription'); else throw new Error('Subscription management isn’t available yet.'); });
@@ -418,13 +346,10 @@ var Account = (function(){
   };
 })();
 Account.readRedirect();
-/* Devices: check in when the app opens, every minute while it's on screen, and when it comes back to the front. */
 if (Account.signedIn() && !Account.blocked()) Account.checkIn(false);
 setInterval(function(){ if (document.visibilityState !== 'hidden') Account.checkIn(false); }, DEVICE_CHECK_MS);
 window.addEventListener('focus', function(){ Account.checkIn(false); });
-/* Check the plan once when the app opens (quietly; offline, the saved plan is used). */
 if (Account.signedIn() && navigator.onLine !== false) Account.refreshProfile().catch(function(){});
-/* Just paid: Stripe tells our server a moment later, so check a few times until Premium shows up. */
 if (Account.get().waitingForPremium) (function(){
   var tries = 0;
   (function again(){
@@ -436,8 +361,6 @@ if (Account.get().waitingForPremium) (function(){
     });
   })();
 })();
-
-/* React hook: the account state, re-rendering when it changes. */
 function useAccount(){
   var s = useState(Account.get()); var st = s[0], setSt = s[1];
   useEffect(function(){ return Account.subscribe(setSt); }, []);
@@ -452,7 +375,6 @@ function useOnline(){
   }, []);
   return on;
 }
-
 var PLAN_NAMES = {free:'Free', premium:'Premium', lifetime:'Lifetime'};
 function planLabel(p){
   if (!p) return 'Free';
@@ -463,20 +385,16 @@ function fmtDate(iso){
   var d = new Date(iso); if (isNaN(d)) return '';
   return d.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
 }
-
-/* Short line for the Account card in Me. */
 function accountSummary(st){
   if (!st.session) return 'Keep your progress in sync';
   return (st.session.user.email || 'Signed in') + ' · ' + planLabel(st.profile) + ' plan';
 }
-
 function AccField(props){
   return e('div', {className:'acc-field'},
     e('label', {className:'acc-label', htmlFor:props.input.id}, props.label),
     e('input', Object.assign({className:'prog-input'}, props.input)),
     props.hint ? e('span', {className:'small muted'}, props.hint) : null);
 }
-
 function PasswordField(props){
   var s = useState(false); var show = s[0], setShow = s[1];
   return e('div', {className:'acc-field'},
@@ -486,15 +404,10 @@ function PasswordField(props){
       e('button', {type:'button', className:'link-btn acc-show', 'aria-pressed':show, 'aria-label':show ? 'Hide password' : 'Show password', onClick:function(){ setShow(!show); }}, show ? 'Hide' : 'Show')),
     props.hint ? e('span', {className:'small muted'}, props.hint) : null);
 }
-
 function Msg(props){
   if (!props.msg) return null;
   return e('div', {className:'verdict ' + (props.msg.bad ? 'bad' : 'good'), role:props.msg.bad ? 'alert' : 'status'}, props.msg.text);
 }
-
-/* Anonymous counts for the sign-up form (names only, js/tally.js), each at most once per browser tab: signup_form_shown when the Sign up
- * form is really on screen (not while the welcome message covers it), and signup_form_skip for "Skip for now: explore free".
- * A skip only counts where the form was counted, so the two can be compared. signup_form_created is counted in Account.signUp. */
 var formCounted = {};
 function formSeen(name){ try { return !!formCounted[name] || sessionStorage.getItem('rnjoy.' + name) === '1'; } catch (err) { return !!formCounted[name]; } }
 function formCount(name){
@@ -503,11 +416,7 @@ function formCount(name){
   try { sessionStorage.setItem('rnjoy.' + name, '1'); } catch (err) {}
   if (typeof rnjoyCount === 'function') rnjoyCount(name);
 }
-
-/* The same kind of count, every time, with _inapp added inside TikTok, Instagram or another app's browser. */
 function countWhere(name){ if (typeof rnjoyCount === 'function') rnjoyCount(name + (IN_APP ? '_inapp' : '')); }
-
-/* Sign up / Log in / Forgot password, for someone who isn't signed in. */
 function AccountSignedOut(props){
   var online = props.online;
   var vs = useState(props.start === 'login' ? 'login' : props.start === 'reset' ? 'reset' : 'signup'); var view = vs[0], setView = vs[1];
@@ -516,8 +425,8 @@ function AccountSignedOut(props){
   var os = useState(false); var optIn = os[0], setOptIn = os[1];
   var bs = useState(false); var busy = bs[0], setBusy = bs[1];
   var ms = useState(null); var msg = ms[0], setMsg = ms[1];
-  var ds = useState(false); var sent = ds[0], setSent = ds[1];   /* account made, waiting for them to confirm the email */
-  var cs = useState(null); var check = cs[0], setCheck = cs[1];   /* {email, fix}: "Is this right?" before the account is made, so a typo can't lock anyone out */
+  var ds = useState(false); var sent = ds[0], setSent = ds[1];
+  var cs = useState(null); var check = cs[0], setCheck = cs[1];
   useEffect(function(){ if (view === 'signup' && !props.covered) formCount('signup_form_shown'); }, [view, props.covered]);
   function skip(){ if (!sent && formSeen('signup_form_shown')) formCount('signup_form_skip'); props.onSkip(!sent); }
   function switchTo(v){ setView(v); setMsg(null); setPw(''); }
@@ -574,8 +483,6 @@ function AccountSignedOut(props){
     e('p', {className:'small muted', style:{margin:0}}, 'Have an access code? Sign up or log in first, then choose Redeem a code.'),
     view === 'signup' ? e('p', {className:'small muted'}, 'By creating an account you agree to the ', e('a', {href:'terms.html'}, 'Terms'), ' and ', e('a', {href:'privacy.html'}, 'Privacy Policy'), '.') : null);
 }
-
-/* After a password-reset link: choose the new password. */
 function AccountNewPassword(props){
   var ps = useState(''); var pw = ps[0], setPw = ps[1];
   var bs = useState(false); var busy = bs[0], setBusy = bs[1];
@@ -593,8 +500,6 @@ function AccountNewPassword(props){
     e(Msg, {msg:msg}),
     e('button', {type:'submit', className:'btn btn-primary btn-block', disabled:busy || !props.online}, busy ? 'Saving…' : 'Save my new password'));
 }
-
-/* Me → Account → Redeem a code (lifetime access, or Premium for a set number of months). */
 function RedeemCode(props){
   var os = useState(false); var open = os[0], setOpen = os[1];
   var cs = useState(''); var code = cs[0], setCode = cs[1];
@@ -618,8 +523,6 @@ function RedeemCode(props){
       e('button', {type:'button', className:'btn btn-ghost', disabled:busy, onClick:function(){ setOpen(false); setCode(''); setMsg(null); }}, 'Cancel'),
       e('button', {type:'submit', className:'btn btn-primary', disabled:busy || !props.online}, busy ? 'Checking…' : 'Redeem')));
 }
-
-/* Delete my account, with a clear confirmation step. */
 function DeleteAccount(props){
   var os = useState(false); var open = os[0], setOpen = os[1];
   var ts = useState(''); var typed = ts[0], setTyped = ts[1];
@@ -645,7 +548,6 @@ function DeleteAccount(props){
         Account.deleteAccount().catch(function(er){ setBusy(false); setMsg({bad:true, text:er.message + ' Your account has not been deleted.'}); });
       }}, busy ? 'Deleting…' : 'Delete my account')));
 }
-
 function AccountSignedIn(props){
   var st = props.st, p = st.profile, online = props.online;
   var bs = useState(false); var busy = bs[0], setBusy = bs[1];
@@ -682,11 +584,6 @@ function AccountSignedIn(props){
     p && planOf(p) === 'free' ? e(UpgradeCard, {title:'Upgrade to Premium', text:wanted && FEATURES.upgrades ? 'You picked ' + ({monthly:'Monthly', quarterly:'3 months', founding:'Founding Member'}[wanted]) + '. Choose it below to finish upgrading.' : null}) : null,
     e(DeleteAccount, {profile:p, online:online}));
 }
-
-/* ---------- Gentle sign-up invite after a quiz (Results screens in js/practise.js) ----------
- * Only for students without an account, only when accounts are switched on, and at most once every 3 days: the 3 days
- * start when the card is shown, whatever the student taps. It never blocks anything, and it never shows on the cheat
- * sheets, the print page or downloads (only the quiz results screens use it). */
 var INVITE_KEY = 'rnjoy.invite.v1', INVITE_GAP_MS = 3 * 86400000;
 function inviteDue(){
   try {
@@ -707,7 +604,6 @@ function SignupInvite(){
       e('button', {className:'btn btn-primary', onClick:function(){ ctx.openAccount('signup'); }}, 'Create account'),
       e('button', {className:'btn btn-ghost', onClick:function(){ setShow(false); }}, 'Maybe later')));
 }
-
 function AccountScreen(props){
   var st = useAccount(), online = useOnline();
   useEffect(function(){ return function(){ Account.clearNotice(); }; }, []);
@@ -722,8 +618,6 @@ function AccountScreen(props){
     st.notice ? e(Msg, {msg:st.notice}) : null,
     body);
 }
-
-/* The 2-device screen: shown instead of the app when this device logs in while 2 other devices are signed in. */
 function DeviceLimitScreen(){
   var st = useAccount(), online = useOnline();
   var bs = useState(null); var busy = bs[0], setBusy = bs[1];
@@ -750,8 +644,6 @@ function DeviceLimitScreen(){
     e('p', {className:'small muted', style:{margin:0}}, 'The device you pick is signed out the next time it’s used. Its study progress stays saved on it and in your account.'),
     e('button', {className:'link-btn', onClick:function(){ Account.signOut(); }}, 'Not now: log out on this device instead'));
 }
-
-/* Me › Settings › Your devices: every device this account is signed in on, with a sign-out button for each. */
 function YourDevices(){
   var st = useAccount(), online = useOnline();
   var ls = useState(null); var list = ls[0], setList = ls[1];

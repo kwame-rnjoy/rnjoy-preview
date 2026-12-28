@@ -1,18 +1,9 @@
-/* RNJoy Prep: "Quiz me on my exam topics" (Practice). The student types or picks the topics on their school exam blueprint
- * (autocomplete from our courses, sub-topics and Explain It topics), chooses 10, 15 or 25 questions, and gets a quiz built only
- * from the app's existing fact-checked questions that match. No uploads and nothing written by AI.
- * d.myTopics = {list:[{k:'course'|'deck'|'eli5'|'text', v:id or typed words, label}], count, set (sets taken), seen:[question ids
- * already used in earlier sets], day, n (quizzes started that day)}. It syncs whole (js/sync.js, newer copy wins).
- * Sets don't repeat a question until fewer unseen questions are left than the set needs; then the cycle starts again.
- * Free plan: 1 exam-topics quiz a day, from every matching question. Premium: unlimited. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 var MT_COUNTS = [10, 15, 25];
-var MT_FEW = 10;          /* fewer matching questions than this: say so, and point to flashcards and Explain It */
+var MT_FEW = 10;
 var MT_MAX_TOPICS = 30;
 var MT_SEEN_KEEP = 3000;
 var MT_STOP = {the:1, and:1, for:1, with:1, from:1, into:1, care:1, nursing:1, nurse:1, client:1, clients:1, patient:1, patients:1, of:1, in:1, to:1, on:1, an:1, a:1, or:1, vs:1, versus:1, its:1, their:1, your:1, about:1, management:1, disorders:1, disorder:1, conditions:1, condition:1};
-
 function mtNorm(s){ return normText(s).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
 function mtWords(s){
   return mtNorm(s).split(' ').filter(function(w){ return w.length >= 3 && !MT_STOP[w]; }).map(function(w){ return w.length > 4 && /[^s]s$/.test(w) ? w.slice(0, -1) : w; });
@@ -23,8 +14,6 @@ function mtClean(d){
     count:MT_COUNTS.indexOf(m.count) !== -1 ? m.count : 10, set:typeof m.set === 'number' ? m.set : 0,
     seen:Array.isArray(m.seen) ? m.seen : [], day:m.day || '', n:typeof m.n === 'number' ? m.n : 0};
 }
-
-/* Everything the autocomplete can offer: courses, sub-topics and Explain It topics. */
 var mtSuggestCache = null;
 function mtSuggestions(){
   if (mtSuggestCache) return mtSuggestCache;
@@ -32,7 +21,7 @@ function mtSuggestions(){
   COURSES.forEach(function(c){ out.push({k:'course', v:c.id, label:c.name, sub:'Course · ' + c.topics.length + ' sub-topics'}); });
   DECKS.forEach(function(dk){ var c = COURSES.filter(function(co){ return co.topics.indexOf(dk.id) !== -1; })[0]; out.push({k:'deck', v:dk.id, label:dk.name, tags:dk.tags || '', sub:'Sub-topic' + (c ? ' · ' + c.name : '')}); });
   (RNJOY.ELI5 || []).forEach(function(t){ out.push({k:'eli5', v:t.id, label:t.title, sub:'Explain It topic'}); });
-  out.forEach(function(s){ s.n = mtNorm(s.label + ' ' + (s.tags || '')); });   /* a sub-topic’s tags (terminology, prefix, suffix) can find it too */
+  out.forEach(function(s){ s.n = mtNorm(s.label + ' ' + (s.tags || '')); });
   mtSuggestCache = out;
   return out;
 }
@@ -43,19 +32,14 @@ function mtSuggest(query, have){
   return mtSuggestions().filter(function(s){ return !taken[s.k + ':' + s.v] && qw.every(function(w){ return (' ' + s.n).indexOf(' ' + w) !== -1; }); })
     .sort(function(a, b){ return (a.n.indexOf(q) === 0 ? 0 : 1) - (b.n.indexOf(q) === 0 ? 0 : 1) || a.label.length - b.label.length; }).slice(0, 6);
 }
-
-/* Question text, worked out once for each program's question list (LPN / PN and RN students see different lists). */
 var mtIdx = {list:null, text:null};
-/* The questions this plan can use (Free plan: free questions only, js/plan.js). */
 function mtQs(){ return planQuestions(); }
 function mtText(){
   if (mtIdx.list !== mtQs()) mtIdx = {list:mtQs(), text:mtQs().map(function(q){ return ' ' + mtNorm(q.q + ' ' + questionWords(q)) + ' '; })};
   return mtIdx.text;
 }
-/* Typed words: every word must start a word somewhere in the question or its options. */
 function mtMatchText(s){
   var txt = mtText(), out = [], phrase = ' ' + mtNorm(s);
-  /* a phrase of two or more words ("timed up and go"): the whole phrase first, then every word on its own */
   if (phrase.trim().indexOf(' ') !== -1) {
     mtQs().forEach(function(q, i){ if (txt[i].indexOf(phrase) !== -1) out.push(q.id); });
     if (out.length) return out;
@@ -78,7 +62,6 @@ function mtPool(item){
   }
   return mtMatchText(item.v);
 }
-/* Related study when a topic has few questions: its flashcards and the closest Explain It topic. */
 function mtRelated(item){
   var decks = item.k === 'deck' ? [item.v] : item.k === 'course' && COURSE[item.v] ? COURSE[item.v].topics.slice(0, 1) : [];
   var words = mtWords(item.label), cards = 0;
@@ -91,12 +74,10 @@ function mtRelated(item){
   if (!eli && words.length) {
     var best = null, bestN = 0;
     (RNJOY.ELI5 || []).forEach(function(t){ var tw = ' ' + mtNorm(t.title + ' ' + (t.tags || '')) + ' '; var n = words.filter(function(w){ return tw.indexOf(' ' + w) !== -1; }).length; if (n > bestN) { bestN = n; best = t.id; } });
-    eli = bestN === words.length ? best : null;   /* only an Explain It topic that matches every word */
+    eli = bestN === words.length ? best : null;
   }
   return {deck:decks[0] && DECK[decks[0]] ? decks[0] : null, cards:cards, eli5:eli};
 }
-
-/* Pick a set: share the questions out across the topics, skipping ones used in earlier sets. */
 function mtDraw(pools, seen, count){
   var used = {}; seen.forEach(function(id){ used[id] = 1; });
   var fresh = pools.map(function(p){ return shuffle(p.filter(function(id){ return !used[id]; })); });
@@ -112,9 +93,7 @@ function mtDraw(pools, seen, count){
   }
   return {ids:shuffle(out), restart:restart};
 }
-
 function mtFreeUsed(m){ return !isPremium() && m.day === today() && m.n >= 1; }
-
 function MyTopics(props){
   var m = mtClean(props.data);
   var qs = useState(''); var query = qs[0], setQuery = qs[1];

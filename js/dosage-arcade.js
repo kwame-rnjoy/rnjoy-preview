@@ -1,19 +1,14 @@
-/* RNJoy Prep: Dosage Math Arcade. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= DOSAGE MATH ARCADE ================= */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 function rint(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
 function choice(a){ return a[Math.floor(Math.random() * a.length)]; }
 function rnd(x, dp){ var m = Math.pow(10, dp); return Math.round((x + 1e-9) * m) / m; }
-function fmt(x){ return String(parseFloat((+x).toFixed(4))); }                 /* no trailing zeros, keeps leading zero */
-function fmtN(x){ return (+x).toLocaleString('en-US', {maximumFractionDigits:4}); }   /* thousands separators */
+function fmt(x){ return String(parseFloat((+x).toFixed(4))); }
+function fmtN(x){ return (+x).toLocaleString('en-US', {maximumFractionDigits:4}); }
 var ROUND_TXT = {0:'Round to the nearest whole number.', 1:'Round to one decimal place.'};
 function Q(q, unit, raw, dp, steps){
   var ans = dp == null ? rnd(raw, 4) : rnd(raw, dp);
   return {q:q, unit:unit, ans:ans, dp:dp, steps:steps};
 }
-
-/* Level 1: conversions */
 var G1 = [
   function(){ var x = choice([125,250,500,750,1500,2500]); return Q('Convert ' + fmtN(x) + ' mg to grams.', 'g', x / 1000, null, ['1 g = 1,000 mg, so divide by 1,000 (move the decimal point 3 places left).', fmtN(x) + ' mg ÷ 1,000 = ' + fmt(x / 1000) + ' g']); },
   function(){ var x = choice([0.1,0.25,0.5,0.75,1.5,2]); return Q('Convert ' + fmt(x) + ' g to milligrams.', 'mg', x * 1000, null, ['1 g = 1,000 mg, so multiply by 1,000 (move the decimal point 3 places right).', fmt(x) + ' g × 1,000 = ' + fmtN(rnd(x * 1000, 3)) + ' mg']); },
@@ -24,11 +19,9 @@ var G1 = [
   function(){ var lb = rint(88, 250), raw = lb / 2.2, a = rnd(raw, 1); return Q('A client weighs ' + lb + ' lb. What is their weight in kg?', 'kg', raw, 1, ['1 kg = 2.2 lb, so divide pounds by 2.2.', lb + ' ÷ 2.2 = ' + fmt(rnd(raw, 3)) + '…', 'Rounded to one decimal place: ' + fmt(a) + ' kg']); },
   function(){ var kg = rint(40, 110), raw = kg * 2.2; return Q('A client weighs ' + kg + ' kg. What is their weight in lb?', 'lb', raw, 1, ['1 kg = 2.2 lb, so multiply kilograms by 2.2.', kg + ' × 2.2 = ' + fmt(rnd(raw, 1)) + ' lb']); }
 ];
-
-/* Level 2: tablets and liquids */
-var TABS = RNJOY.TABS;   /* content: data/dosage-drugs.js */
-var LIQS = RNJOY.LIQS;   /* content: data/dosage-drugs.js */
-var INJS = RNJOY.INJS;   /* content: data/dosage-drugs.js */
+var TABS = RNJOY.TABS;
+var LIQS = RNJOY.LIQS;
+var INJS = RNJOY.INJS;
 var G2 = [
   function(){ var t = choice(TABS), H = choice(t[1]), k = choice([0.5,1,1.5,2,3]), D = H * k;
     return Q('Ordered: ' + t[0] + ' ' + fmt(D) + ' mg PO. Available: ' + fmt(H) + ' mg scored tablets. How many tablets?', 'tablets', k, null,
@@ -44,8 +37,6 @@ var G2 = [
     return Q('Ordered: ' + j[0] + ' ' + fmtN(D) + ' ' + j[2] + ' ' + j[3] + '. Available: ' + fmtN(j[1]) + ' ' + j[2] + ' per mL. How many mL?', 'mL', raw, 1,
       ['Use Desired ÷ Have × Quantity.', fmtN(D) + ' ' + j[2] + ' ÷ ' + fmtN(j[1]) + ' ' + j[2] + ' × 1 mL = ' + fmt(rnd(raw, 1)) + ' mL']); }
 ];
-
-/* Level 3: IV rates */
 var G3 = [
   function(){ var V = choice([100,250,500,750,1000,1200]), T = choice([2,4,5,6,8,10,12]), raw = V / T, a = rnd(raw, 0);
     var steps = ['mL/h = Volume (mL) ÷ Time (h).', fmtN(V) + ' mL ÷ ' + T + ' h = ' + fmt(rnd(raw, 2)) + ' mL/h'];
@@ -63,10 +54,8 @@ var G3 = [
     if (a !== rnd(raw, 2)) steps.push('Rounded to the nearest whole drop: ' + a + ' gtt/min');
     return Q('Infuse ' + V + ' mL over ' + M + ' minutes by gravity, using tubing with a drop factor of ' + DF + ' gtt/mL' + (DF === 60 ? ' (microdrip)' : '') + '. How many drops per minute?', 'gtt/min', raw, 0, steps); }
 ];
-
-/* Level 4: weight-based doses */
-var WB_ADULT = RNJOY.WB_ADULT;   /* content: data/dosage-drugs.js */
-var WB_CHILD = RNJOY.WB_CHILD;   /* content: data/dosage-drugs.js */
+var WB_ADULT = RNJOY.WB_ADULT;
+var WB_CHILD = RNJOY.WB_CHILD;
 var G4 = [
   function(){ var child = Math.random() < 0.4, d = choice(child ? WB_CHILD : WB_ADULT), W = child ? rint(8, 30) : rint(50, 110), raw = d[1] * W;
     return Q('Ordered: ' + d[0] + ' ' + d[1] + ' mg/kg. The ' + (child ? 'child' : 'client') + ' weighs ' + W + ' kg. What dose in mg?', 'mg', raw, 0,
@@ -83,8 +72,6 @@ var G4 = [
     return Q('Ordered: acetaminophen 15 mg/kg PO. The child weighs ' + W + ' kg. Available: 160 mg per 5 mL. How many mL?', 'mL', raw, 1,
       ['Dose = 15 mg/kg × ' + W + ' kg = ' + dose + ' mg', 'Volume = Desired ÷ Have × Quantity: ' + dose + ' ÷ 160 × 5 mL = ' + fmt(rnd(raw, 3)), 'Rounded to one decimal place: ' + fmt(rnd(raw, 1)) + ' mL']); }
 ];
-
-/* Level 5 extras: infusions */
 var G5X = [
   function(){ var U = choice([800,1000,1200,1500]), bag = choice([[25000,250],[25000,500]]), conc = bag[0] / bag[1], raw = U / conc;
     return Q('Ordered: heparin ' + fmtN(U) + ' units/h. The bag contains ' + fmtN(bag[0]) + ' units in ' + bag[1] + ' mL. What rate in mL/h?', 'mL/h', raw, 1,
@@ -96,12 +83,10 @@ var G5X = [
     return Q('Ordered: dopamine ' + dose + ' mcg/kg/min. The client weighs ' + W + ' kg. The bag is 400 mg in 250 mL. What rate in mL/h?', 'mL/h', raw, 1,
       ['Concentration: 400 mg ÷ 250 mL = 1.6 mg/mL = 1,600 mcg/mL', 'mcg per minute: ' + dose + ' × ' + W + ' kg = ' + fmtN(perMin) + ' mcg/min', 'mcg per hour: ' + fmtN(perMin) + ' × 60 = ' + fmtN(perH) + ' mcg/h', 'Rate: ' + fmtN(perH) + ' ÷ 1,600 = ' + fmt(rnd(raw, 3)) + ' mL/h', 'Rounded to one decimal place: ' + fmt(rnd(raw, 1)) + ' mL/h']); }
 ];
-
-/* Level 6: formula method (D ÷ H × Q) */
-var FORMULA_INJS = RNJOY.FORMULA_INJS;     /* content: data/dosage-drugs.js */
-var FORMULA_LIQS = RNJOY.FORMULA_LIQS;     /* content: data/dosage-drugs.js */
-var FORMULA_TABS = RNJOY.FORMULA_TABS;     /* content: data/dosage-drugs.js */
-var FORMULA_RECON = RNJOY.FORMULA_RECON;   /* content: data/dosage-drugs.js */
+var FORMULA_INJS = RNJOY.FORMULA_INJS;
+var FORMULA_LIQS = RNJOY.FORMULA_LIQS;
+var FORMULA_TABS = RNJOY.FORMULA_TABS;
+var FORMULA_RECON = RNJOY.FORMULA_RECON;
 function dhqVolume(d, link){
   var D = choice(d[5]), raw = D / d[1] * d[2];
   return Q('Ordered: ' + d[0] + ' ' + fmt(D) + ' ' + d[3] + ' ' + d[4] + '. Available: ' + fmt(d[1]) + ' ' + d[3] + ' ' + link + ' ' + d[2] + ' mL. How many mL will you give?', 'mL', raw, 1,
@@ -117,18 +102,14 @@ var G6 = [
     return Q('Ordered: ' + r[0] + ' ' + D + ' mg IV. After mixing, the vial label says ' + r[1] + ' g in ' + r[2] + ' mL. How many mL will you draw up?', 'mL', raw, 1,
       ['D and H must be in the same unit. 1 g = 1,000 mg, so H = ' + r[1] + ' g = ' + fmtN(H) + ' mg.', 'D = ' + D + ' mg. H = ' + fmtN(H) + ' mg. Q = ' + r[2] + ' mL.', 'D ÷ H × Q = ' + D + ' ÷ ' + fmtN(H) + ' × ' + r[2] + ' = ' + fmt(rnd(raw, 2)) + ' mL']); }
 ];
-
-/* Level 7: pediatric dosage (mg/kg/day, divided doses, safe ranges) */
-var PEDS_RANGES = RNJOY.PEDS_RANGES;   /* content: data/dosage-drugs.js */
+var PEDS_RANGES = RNJOY.PEDS_RANGES;
 function pedsRate(p){ return choice([p[1], Math.round((p[1] + p[2]) / 10) * 5, p[2]]); }
 function pedsEvery(p){ return 24 / p[3]; }
-/* An ordered dose (mg) that may be safe, too high or too low; rounded to a realistic 5 mg step. */
 function pedsOrder(p, W){
   var kind = choice(['safe','safe','high','low']);
   var rate = kind === 'high' ? p[2] * choice([1.4, 1.6, 2]) : kind === 'low' ? p[1] * 0.5 : p[1] + (p[2] - p[1]) * Math.random();
   return Math.max(5, Math.round(rate * W / p[3] / 5) * 5);
 }
-/* perKg: compare in mg/kg/day instead of mg per dose */
 function pedsVerdict(p, W, D, perKg){
   var lo = p[1] * W / p[3], hi = p[2] * W / p[3];
   var what = perKg ? fmt(rnd(D * p[3] / W, 1)) + ' mg/kg/day' : fmtN(D) + ' mg';
@@ -156,9 +137,6 @@ var G7 = [
     return Q('Ordered: ' + p[0] + ' ' + fmtN(D) + ' mg PO every ' + pedsEvery(p) + ' hours. The child weighs ' + W + ' kg. The safe range is ' + p[1] + '–' + p[2] + ' mg/kg/day. What is the ordered dose in mg/kg/day?', 'mg/kg/day', raw, 1,
       ['Daily amount ordered: ' + fmtN(D) + ' mg × ' + p[3] + ' doses = ' + fmtN(day) + ' mg per day', 'mg/kg/day = ' + fmtN(day) + ' ÷ ' + W + ' kg = ' + fmt(rnd(raw, 2)), 'Rounded to one decimal place: ' + fmt(rnd(raw, 1)) + ' mg/kg/day', pedsVerdict(p, W, D, true)]); }
 ];
-
-/* ================= FORMULA HINTS =================
- * "Hint (half points)" shows only the formula for the question, in the same words the working teaches. Never the numbers or the answer. */
 function arcHints(gens, list){ gens.forEach(function(g, i){ g.hint = list[i]; }); }
 var DHQ = 'Desired ÷ Have × Quantity';
 arcHints(G1, ['g = mg ÷ 1,000 (1 g = 1,000 mg)', 'mg = g × 1,000 (1 g = 1,000 mg)', 'mg = mcg ÷ 1,000 (1 mg = 1,000 mcg)', 'mcg = mg × 1,000 (1 mg = 1,000 mcg)',
@@ -171,14 +149,12 @@ arcHints(G5X, ['mL/h = Ordered units/h ÷ Concentration (units/mL)', 'units/h = 
 arcHints(G6, ['D ÷ H × Q (Desired ÷ Have × Quantity)', 'D ÷ H × Q (Desired ÷ Have × Quantity)', 'Convert D and H to the same unit, then D ÷ H × Q', 'Convert D and H to the same unit, then D ÷ H × Q']);
 arcHints(G7, ['kg = lb ÷ 2.2, then Daily dose = mg/kg/day × weight (kg)', 'Daily dose = mg/kg/day × weight (kg), then ÷ the number of doses a day',
   'mg per dose = mg/kg/day × weight (kg) ÷ doses a day, then ' + DHQ, 'Safe daily dose = mg/kg/day × weight (kg), then ÷ the number of doses a day', 'mg/kg/day = mg per dose × doses a day ÷ weight (kg)']);
-/* the hint for any question (levels 8–15 come from the Practice templates: see PRAC_HINTS in js/dosage-practice.js) */
 function arcHintFor(q){
   if (!q) return null;
   if (q.hint) return q.hint;
   if (typeof PRAC_HINTS !== 'undefined' && q.f) return PRAC_HINTS[q.type + '|' + q.f] || PRAC_HINTS[q.f] || null;
   return null;
 }
-
 function drawFrom(gens, n){ var out = []; var bag = []; while (out.length < n) { if (!bag.length) bag = shuffle(gens.slice()); var g = bag.pop(), q = g(); if (g.hint && !q.hint) q.hint = g.hint; out.push(q); } return out; }
 var ARC_LEVELS = [
   {n:1, name:'Basic conversions', blurb:'mg, g, mcg, mL, L, and lb to kg', time:30, gen:function(){ return shuffle(drawFrom(G1, 10)); }},
@@ -190,24 +166,19 @@ var ARC_LEVELS = [
   {n:6, name:'Formula Method', blurb:'Desired ÷ Have × Quantity, with unit conversions', time:60, gen:function(){ return shuffle(drawFrom(G6, 10)); }},
   {n:7, name:'Pediatric Dosage', blurb:'mg/kg/day, divided doses and safe dose ranges', time:90, gen:function(){ return shuffle(drawFrom(G7, 10)); }}
 ];
-
 function unitFor(n, unit){ return (Math.abs(n - 1) < 1e-9 && /^(tablets|capsules)$/.test(unit)) ? unit.slice(0, -1) : unit; }
-
 function parseAnswer(s){
   var t = String(s).replace(/,/g, '').replace(/\s+/g, '');
   if (!/^-?(\d+\.?\d*|\.\d+)$/.test(t)) return null;
   return parseFloat(t);
 }
-
-/* Arcade settings on this device: hint notice dismissed, hospital ambience on/off (both off/false at first). */
 var ARC_PREFS_KEY = 'rnjoy.arcade.prefs';
 function arcPrefs(){ try { var p = JSON.parse(localStorage.getItem(ARC_PREFS_KEY) || '{}'); return p && typeof p === 'object' ? p : {}; } catch (err) { return {}; } }
 function arcSetPref(k, v){ try { var p = arcPrefs(); p[k] = v; localStorage.setItem(ARC_PREFS_KEY, JSON.stringify(p)); } catch (err) {} }
-
 function ArcadeRun(props){
   var L = ARC_LEVELS[props.level - 1];
   var qs = useState(function(){ return L.gen(); })[0];
-  var startBest = useState(props.prevBest || 0)[0];   /* high score as it was when this run started */
+  var startBest = useState(props.prevBest || 0)[0];
   var s1 = useState(0); var idx = s1[0], setIdx = s1[1];
   var s2 = useState(''); var input = s2[0], setInput = s2[1];
   var s3 = useState(null); var res = s3[0], setRes = s3[1];
@@ -215,26 +186,24 @@ function ArcadeRun(props){
   var s5 = useState(function(){ return Date.now() + L.time * 1000; }); var deadline = s5[0], setDeadline = s5[1];
   var s6 = useState(function(){ return Date.now(); }); var now = s6[0], setNow = s6[1];
   var s7 = useState(false); var done = s7[0], setDone = s7[1];
-  var s8 = useState(false); var hinted = s8[0], setHinted = s8[1];   /* the formula hint is showing for this question (half points) */
-  var s9 = useState(false); var notice = s9[0], setNotice = s9[1];   /* the one-time “hints give half points” pop-up */
-  var s10 = useState(false); var noticeSeen = s10[0], setNoticeSeen = s10[1];   /* shown once per run unless “Don’t show again” */
+  var s8 = useState(false); var hinted = s8[0], setHinted = s8[1];
+  var s9 = useState(false); var notice = s9[0], setNotice = s9[1];
+  var s10 = useState(false); var noticeSeen = s10[0], setNoticeSeen = s10[1];
   var q = qs[idx];
   var hint = arcHintFor(q);
   function askHint(){ if (hinted || res) return; if (!noticeSeen && !arcPrefs().hintNoticeOff) { setNotice(true); return; } setHinted(true); }
   function closeNotice(forever){ if (forever) arcSetPref('hintNoticeOff', true); setNoticeSeen(true); setNotice(false); setHinted(true); }
-  if (window.__SR) window.__SR.arcadeQ = q;   /* lets the automated tests read the current question */
+  if (window.__SR) window.__SR.arcadeQ = q;
   var remaining = Math.max(0, Math.ceil((deadline - now) / 1000));
-
   useEffect(function(){
     if (res || done) return;
     var id = setInterval(function(){ setNow(Date.now()); }, 250);
     return function(){ clearInterval(id); };
   }, [idx, res, done]);
   useEffect(function(){ if (!res && !done && now >= deadline) submit(true); }, [now]);
-
   function submit(timedOut){
     if (res) return;
-    var picked = typeof timedOut === 'number' ? timedOut : null;   /* a number here is a tapped choice (safe-dose checks) */
+    var picked = typeof timedOut === 'number' ? timedOut : null;
     if (picked !== null) timedOut = false;
     var val = timedOut ? null : picked !== null ? picked : parseAnswer(input);
     if (!timedOut && val === null) return;
@@ -243,7 +212,7 @@ function ArcadeRun(props){
     var streak = ok ? tally.streak + 1 : 0;
     var pts = ok ? {base:100, speed:Math.round(50 * left / L.time), bonus:Math.min(100, 25 * (streak - 1))} : {base:0, speed:0, bonus:0};
     var total = pts.base + pts.speed + pts.bonus;
-    if (ok && hinted) { total = Math.round(total / 2); pts.half = true; }   /* the formula hint halves this question’s points */
+    if (ok && hinted) { total = Math.round(total / 2); pts.half = true; }
     var leadingZero = !timedOut && !q.choices && /^\s*\./.test(input);
     setRes({ok:ok, timedOut:timedOut, val:val, pts:pts, total:total, streak:streak, leadingZero:leadingZero});
     setTally({score:tally.score + total, streak:streak, best:Math.max(tally.best, streak), correct:tally.correct + (ok ? 1 : 0),
@@ -254,7 +223,6 @@ function ArcadeRun(props){
     setIdx(idx + 1); setInput(''); setRes(null); setHinted(false);
     var t = Date.now(); setDeadline(t + L.time * 1000); setNow(t);
   }
-
   if (done) {
     var isBest = tally.score > startBest;
     return e(React.Fragment, null,
@@ -276,7 +244,6 @@ function ArcadeRun(props){
         e('button', {className:'btn btn-ghost', onClick:props.onExit}, 'All levels'),
         e('button', {className:'btn btn-primary', onClick:props.onRestart}, 'Play again')));
   }
-
   var pctLeft = res ? 0 : Math.round(100 * Math.max(0, deadline - now) / (L.time * 1000));
   return e(React.Fragment, null,
     e('div', {className:'row between'},
@@ -298,7 +265,7 @@ function ArcadeRun(props){
         e('div', {className:'btn-pair'},
           e('button', {className:'btn btn-ghost', onClick:function(){ closeNotice(true); }}, 'Don’t show again'),
           e('button', {id:'arc-hint-ok', className:'btn btn-primary', onClick:function(){ closeNotice(false); }}, 'Got it')))) : null,
-    q.dp != null && !q.choices ? e('p', {className:'small muted'}, (q.rule ? ROUND_TXT_P : ROUND_TXT)[q.dp]) : null,   /* levels 8–15 use the Practice rounding wording */
+    q.dp != null && !q.choices ? e('p', {className:'small muted'}, (q.rule ? ROUND_TXT_P : ROUND_TXT)[q.dp]) : null,
     q.choices && !res ? e('div', {className:'opts', role:'group', 'aria-label':'Your answer'}, q.choices.map(function(c, i){
       return e('button', {key:'c' + i, className:'opt', onClick:function(){ submit(i); }}, e('span', {className:'opt-top'}, e('span', {className:'letter'}, String.fromCharCode(65 + i)), e('span', null, c)));
     })) : null,
@@ -323,14 +290,9 @@ function ArcadeRun(props){
       q.safety ? e('ul', {className:'small'}, q.safety.map(function(s, i){ return e('li', {key:'s' + i}, s); })) : null) : null,
     res ? e('button', {className:'btn btn-primary btn-block', onClick:next}, idx + 1 >= qs.length ? 'See my score' : 'Next question') : null);
 }
-
-/* ================= HOSPITAL AMBIENCE =================
- * A soft, quiet background: a low room hum and a gentle monitor beep about once a second. Made live with Web Audio (no sound files),
- * so it works offline. OFF at first; the speaker button turns it on or off and the choice is remembered (rnjoy.arcade.prefs).
- * It stops when the student leaves the arcade or the app goes to the background. */
 var ArcAmbience = (function(){
   var ctx = null, live = null, timer = null;
-  var VOL = {hum:0.05, beep:0.022, beepHz:880, every:1100};   /* keep it calm: change these to make it louder or softer */
+  var VOL = {hum:0.05, beep:0.022, beepHz:880, every:1100};
   function start(){
     if (live) return;
     try {
@@ -339,9 +301,9 @@ var ArcAmbience = (function(){
       ctx = ctx || new AC();
       if (ctx.state === 'suspended') ctx.resume();
       var master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-      master.gain.setTargetAtTime(1, ctx.currentTime, 0.8);   /* fade in */
+      master.gain.setTargetAtTime(1, ctx.currentTime, 0.8);
       var len = ctx.sampleRate * 3, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0), last = 0;
-      for (var i = 0; i < len; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }   /* soft “brown” noise */
+      for (var i = 0; i < len; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
       var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
       var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 380;
       var hum = ctx.createGain(); hum.gain.value = VOL.hum;
@@ -369,7 +331,6 @@ function ArcSoundBtn(props){
   return e('button', {type:'button', className:'chip arc-sound', 'aria-pressed':props.on, onClick:props.onToggle,
     'aria-label':props.on ? 'Hospital sound on. Turn it off' : 'Hospital sound off. Turn it on'}, props.on ? '🔊 Hospital sound on' : '🔈 Hospital sound off');
 }
-
 function Arcade(props){
   var plan = React.useContext(PlanCtx);
   var start = props.start || {};
@@ -383,7 +344,7 @@ function Arcade(props){
     document.addEventListener('visibilitychange', vis);
     return function(){ document.removeEventListener('visibilitychange', vis); };
   }, [soundOn]);
-  useEffect(function(){ return function(){ ArcAmbience.stop(); }; }, []);   /* leaving the arcade stops the sound */
+  useEffect(function(){ return function(){ ArcAmbience.stop(); }; }, []);
   var soundBar = e('div', {className:'arc-sound-row'}, e(ArcSoundBtn, {on:soundOn, onToggle:function(){ var v = !soundOn; arcSetPref('ambience', v); setSoundOn(v); }}));
   var body = arcadeBody();
   return e(React.Fragment, null, soundBar, body);

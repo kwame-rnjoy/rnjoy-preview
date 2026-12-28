@@ -1,16 +1,7 @@
-/* RNJoy Prep: My Program: all content organized by semester. It reads the student's Pick your semester choice (js/semester.js),
- * the one semester setting in the app: their semester comes first with the courses they ticked, then the other semesters with the
- * usual courses from data/semester.js. Changing it here, on Home or in Me › Settings changes it everywhere. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= MY PROGRAM ================= */
-var CASE_COURSE = RNJOY.CASE_COURSE;   /* content: data/program.js */
-var NGN_COURSE = RNJOY.NGN_COURSE;     /* content: data/program.js */
-
-/* One program entry per app course: {id, name, use:[course id]} (the shape the course screens use). */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
+var CASE_COURSE = RNJOY.CASE_COURSE;
+var NGN_COURSE = RNJOY.NGN_COURSE;
 function progEntry(id){ return {id:id, name:COURSE[id].name, use:[id]}; }
-/* The 5 semesters, built from the saved choice: the student's own semester uses the courses they ticked.
- * An LPN / PN program student gets their program as their own block, then the RN semesters for reference. */
 function semProgram(choice){
   var s = choice && choice.sem ? choice : null;
   return {semesters:SEM_CHOICES.filter(function(c){ return SEM_NUMBERED.indexOf(c[0]) !== -1 || (c[0] === 'pn' && s && s.sem === 'pn'); }).map(function(c){
@@ -28,7 +19,6 @@ function progUnused(prog){
   prog.semesters.forEach(function(s){ s.courses.forEach(function(c){ c.use.forEach(function(id){ used[id] = true; }); }); });
   return COURSES.filter(function(c){ return !used[c.id]; });
 }
-
 function ProgramEntry(props){
   var entry = props.entry, d = props.data;
   var cards = progCards(entry), m = cards.filter(function(c){ return d.mastered[c.id]; }).length;
@@ -41,7 +31,6 @@ function ProgramEntry(props){
       entry.use.length ? e('span', {className:'small muted num'}, bits.join(' · ')) : e('span', {className:'small muted'}, 'No content linked yet'),
       entry.use.length ? e(Bar, {value:pct(m, cards.length), tone:cards.length && m === cards.length ? 'good' : ''}) : null));
 }
-
 function ProgramCourse(props){
   var entry = props.entry, d = props.data;
   var topics = progTopics(entry), cards = progCards(entry), cases = progCases(entry), ngns = progNgn(entry);
@@ -91,8 +80,6 @@ function ProgramCourse(props){
             e('span', {className:'small muted num'}, nbest[c.id] != null ? 'Best score: ' + nbest[c.id] + '%' : 'Not tried yet')));
       }))) : null);
 }
-
-/* Two-step remove button: the first tap asks, the second removes. */
 function ConfirmBtn(props){
   var s = useState(false); var asking = s[0], setAsking = s[1];
   if (!asking) return e('button', {className:'btn btn-ghost btn-sm', onClick:function(){ setAsking(true); }}, props.label);
@@ -101,7 +88,6 @@ function ConfirmBtn(props){
     e('button', {className:'btn btn-review btn-sm', onClick:function(){ setAsking(false); props.onYes(); }}, props.yes),
     e('button', {className:'btn btn-ghost btn-sm', onClick:function(){ setAsking(false); }}, 'Cancel'));
 }
-
 function MyProgram(props){
   var d = props.data, st = props.view, setSt = props.setView;
   var choice = d.semester && d.semester.sem ? d.semester : null, nclex = !!(choice && (choice.sem === 'nclex' || choice.sem === 'pnclex'));
@@ -110,7 +96,6 @@ function MyProgram(props){
   function go(v){ setSt(Object.assign({}, st, v)); try { window.scrollTo(0, 0); } catch (err) {} }
   var entry = st.cid && COURSE[st.cid] ? progEntry(st.cid) : null;
   var toCourse = function(){ go({view:'course'}); };
-
   if (entry && st.view === 'cards') {
     var cards = st.deck ? CARDS.filter(function(c){ return c.deck === st.deck; }) : progCards(entry);
     return e(Flashcards, {key:'pc-' + (st.deck || 'all') + '-' + st.run, deckId:'program', cards:cards, title:st.deck ? DECK[st.deck].name : entry.name,
@@ -123,7 +108,6 @@ function MyProgram(props){
   if (entry && st.view === 'course') return e(ProgramCourse, {entry:entry, semName:st.semName, data:d, startQuiz:props.startQuiz,
     onBack:function(){ go({view:'home', cid:null}); }, onEdit:function(){ go({view:'home', cid:null}); },
     onCards:function(t){ go({view:'cards', deck:t, run:st.run + 1}); }, onCase:function(id){ go({view:'case', caseId:id, run:st.run + 1}); }, onNgn:function(id){ go({view:'ngn', ngnId:id, run:st.run + 1}); }});
-
   function semBlock(title, sub, entries, semTitle, key){
     var all = [], seen = {};
     entries.forEach(function(c){ progCards(c).forEach(function(x){ if (!seen[x.id]) { seen[x.id] = true; all.push(x); } }); });

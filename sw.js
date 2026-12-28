@@ -7,12 +7,12 @@
  * visit opens at once on any connection; the browser looks for a new sw.js by itself after every opening, and a new version refreshes the
  * page as described below. A refresh asks the server for app.html first (the way out if a saved file is ever missing), and uses the saved one offline.
  * The other pages' scripts and styles: the server first, the saved copy offline or if the server takes longer than NET_WAIT_MS. Images,
- * icons and the fonts come from the saved copy (they rarely change) and are refreshed in the background. React's files never change (the
+ * icons and the fonts (fonts.css too: the app waits for it to open) come from the saved copy (they rarely change) and are refreshed in the background. React's files never change (the
  * version is in their names), so the saved copy is used first, like b/.
  * When a new version takes over, every open RNJoy Prep page is told to refresh (see "updated" in js/launch.js). Pages from before this
  * system existed can't hear that, so they are reloaded directly.
  * After changing app files, bump CACHE so every device picks up a clean copy. */
-var CACHE = 'rnjoy-prep-v3442612280405';
+var CACHE = 'rnjoy-prep-v3442612280414';
 var NET_WAIT_MS = 4000;
 var CORE = ['manifest.webmanifest', 'logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon-180.png', 'images/icons-3d.webp', 'images/icons-3d-dark.webp',
   'images/think/windpipe.webp', 'images/think/lungs.webp', 'images/think/heart.webp', 'images/think/shield.webp', 'images/think/pyramid.svg',
@@ -117,7 +117,7 @@ self.addEventListener('fetch', function(ev){
     return;
   }
   /* the other scripts, styles and content: server first (a quick "has it changed?" check), saved copy if offline or slow */
-  if (url.origin === location.origin && !/\.(png|jpe?g|webp|gif|svg|ico|woff2)$/i.test(url.pathname)) {
+  if (url.origin === location.origin && !/\.(png|jpe?g|webp|gif|svg|ico|woff2)$|\/fonts\/fonts\.css$/i.test(url.pathname)) {
     ev.respondWith(caches.open(CACHE).then(function(cache){
       var net = fetch(req.url, {cache:'no-cache', credentials:'same-origin'}).then(function(res){ if (res.ok) cache.put(req, res.clone()); return res; });
       var slow = new Promise(function(done){ setTimeout(done, NET_WAIT_MS); }).then(function(){ return cache.match(req, {ignoreSearch:true}); });

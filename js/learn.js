@@ -1,7 +1,4 @@
-/* RNJoy Prep: Learn: a course's full sub-topic list (Study › View all) and flashcards. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= LEARN ================= */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 function LearnHome(props){
   var d = props.data;
   var decks = decksFor(props.course);
@@ -40,9 +37,8 @@ function LearnHome(props){
         e('div', {className:'list'}, g.decks.map(deckRow)));
     }));
 }
-
 function Flashcards(props){
-  var lockedN = useRef(0);   /* Free plan: how many cards in this set are Premium (not shown) */
+  var lockedN = useRef(0);
   var deckCards = useMemo(function(){
     var list;
     if (props.cards) list = props.keepOrder ? props.cards.slice() : shuffle(props.cards);
@@ -52,8 +48,8 @@ function Flashcards(props){
       list = shuffle(CARDS.filter(function(c){ return topics.indexOf(c.deck) !== -1; }));
     }
     else list = shuffle(CARDS.filter(function(c){ return c.deck === props.deckId; }));
-    if (props.deckId === 'teas') return list;   /* TEAS Prep is a Premium screen of its own */
-    var free = props.allFree ? list : list.filter(cardFree);   /* allFree: opened from the free Topic Track */
+    if (props.deckId === 'teas') return list;
+    var free = props.allFree ? list : list.filter(cardFree);
     lockedN.current = list.length - free.length;
     return free;
   }, [props.deckId]);
@@ -61,14 +57,12 @@ function Flashcards(props){
   var queue = st[0], setQueue = st[1];
   var fl = useState(false); var flipped = fl[0], setFlipped = fl[1];
   var ms = useState({}); var misses = ms[0], setMisses = ms[1];
-
   var byId = {};
   (props.cards || CARDS).forEach(function(c){ byId[c.id] = c; });
   var cur = queue.length ? byId[queue[0]] : null;
   var left = {};
   queue.forEach(function(id){ left[id] = true; });
   var done = deckCards.length - Object.keys(left).length;
-
   function gotIt(){
     var rest = queue.slice(1);
     props.onGot(queue[0]);
@@ -77,20 +71,18 @@ function Flashcards(props){
   function reviewAgain(){
     var id = queue[0];
     var rest = queue.slice(1);
-    rest.splice(Math.min(2, rest.length), 0, id); /* comes back within the next 3 cards */
+    rest.splice(Math.min(2, rest.length), 0, id);
     var m = Object.assign({}, misses); m[id] = (m[id] || 0) + 1;
     setMisses(m);
     if (props.onRate) props.onRate(id, 'again'); else props.onReview(id);
     setQueue(rest); setFlipped(false);
   }
-  /* Spaced repetition: Again comes back this session; Hard, Good and Easy schedule the next review */
   function rate(r){
     if (r === 'again') return reviewAgain();
     props.onRate(queue[0], r);
     setQueue(queue.slice(1)); setFlipped(false);
   }
-  function skip(){ setQueue(queue.slice(1)); setFlipped(false); }   /* just flipping through: nothing is saved */
-
+  function skip(){ setQueue(queue.slice(1)); setFlipped(false); }
   var title = props.title ? props.title : props.deckId === 'all' ? 'All decks' : props.deckId.indexOf('course:') === 0 ? COURSE[props.deckId.slice(7)].name : DECK[props.deckId].name;
   var locked = lockedN.current;
   var freeNote = locked ? e('p', {className:'small muted lock-note'}, e(LockIcon), ' Free plan: ' + deckCards.length + ' of ' + (deckCards.length + locked) + ' cards here. Upgrade to see all of them.') : null;
@@ -109,7 +101,6 @@ function Flashcards(props){
         e('button', {className:'btn btn-primary btn-block', onClick:props.onDone || props.onExit}, props.doneLabel || 'Choose another deck')),
       locked ? e(UpgradeCard, {title:locked + ' more ' + (locked === 1 ? 'card is' : 'cards are') + ' waiting', text:'Premium unlocks every flashcard in every course.'}) : null);
   }
-
   return e(React.Fragment, null,
     e('div', {className:'row between'},
       e(BackBtn, {onClick:props.onExit, label:props.backLabel || 'Decks'}),
@@ -137,5 +128,5 @@ function Flashcards(props){
           e('button', {className:'btn btn-review', onClick:reviewAgain}, 'Review again'),
           e('button', {className:'btn btn-good', onClick:gotIt}, '✓ Got it'))
       : e('button', {className:'btn btn-ghost btn-block', onClick:function(){ setFlipped(true); }}, 'Show answer'),
-    flipped ? e(TopicFig, {key:'fig-' + cur.id, kind:'c', id:cur.id}) : null);   /* under the buttons, so they stay in the same place */
+    flipped ? e(TopicFig, {key:'fig-' + cur.id, kind:'c', id:cur.id}) : null);
 }

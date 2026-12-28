@@ -1,9 +1,6 @@
-/* RNJoy Prep: Readiness Check (30 questions, answers shown only at the end). The Study Plan built from it is in js/study-plan.js. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= READINESS CHECK ================= */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 var READINESS_N = 30;
-var RETAKE_DAYS = 7;   /* suggest a new check this many days after the last one */
+var RETAKE_DAYS = 7;
 function readinessBand(p){
   return p >= 85 ? {tone:'good', name:'Strong', text:'Strong work on this check. Keep your weaker areas sharp.'}
     : p >= 75 ? {tone:'good', name:'On track', text:'A strong base. A little focused work on your lowest-scoring areas will keep you moving up.'}
@@ -11,11 +8,8 @@ function readinessBand(p){
     : {tone:'bad', name:'Building', text:'Every check shows you what to study next. Start with your lowest-scoring areas.'};
 }
 function barTone(p){ return p >= 75 ? 'good' : p >= 60 ? '' : 'amber'; }
-
-/* 30 single-answer questions: every course gets one, then the rest go to the NCLEX Client Needs areas with the fewest so far, so the
- * results by area (js/areas.js) have about 3 questions each. A course gets 2 at most, or 3 when an area needs it. Then shuffled. */
 function readinessQuestions(){
-  function single(list){ return list.filter(function(q){ return !q.type && q.o && q.o.length && questionFree(q); }); }   /* Free plan: free questions only */
+  function single(list){ return list.filter(function(q){ return !q.type && q.o && q.o.length && questionFree(q); }); }
   var picked = [], inCourse = {}, inArea = {}, byArea = {};
   function add(q){ var c = topicCourse(q.topic), a = PX.categoryOf(q); picked.push(q); inCourse[c] = (inCourse[c] || 0) + 1; if (a) inArea[a] = (inArea[a] || 0) + 1; }
   COURSES.forEach(function(c){ shuffle(single(poolFor(c.topics))).slice(0, 1).forEach(add); });
@@ -30,17 +24,14 @@ function readinessQuestions(){
   if (picked.length < READINESS_N) picked = picked.concat(shuffle(single(QUESTIONS).filter(function(q){ return picked.indexOf(q) === -1; })).slice(0, READINESS_N - picked.length));
   return shuffle(picked.slice(0, READINESS_N));
 }
-/* The calendar day of a saved check ("2026-11-03"). Older checks only saved a date like "Tue Nov 03 2026". */
 function checkDay(r){ if (r.day) return r.day; var d = new Date(r.date); return isNaN(d) ? '' : ymd(d); }
 function daysSinceCheck(d){ var r = (d.readiness || [])[0], day = r ? checkDay(r) : ''; return day ? -daysUntil(day) : null; }
 function retakeDue(d){ var n = daysSinceCheck(d); return n != null && n >= RETAKE_DAYS; }
-/* Per-course scores of a check, weakest first. */
 function checkCourses(r){
   var by = r.by || {};
   return COURSES.filter(function(c){ return by[c.id] && by[c.id].a; }).map(function(c, i){ return {id:c.id, name:c.name, c:by[c.id].c, a:by[c.id].a, pct:pct(by[c.id].c, by[c.id].a), order:i}; })
     .sort(function(x, y){ return x.pct - y.pct || x.order - y.order; });
 }
-
 function Readiness(props){
   var d = props.data, list = d.readiness || [], last = list[0];
   var band = last ? readinessBand(last.pct) : null, since = daysSinceCheck(d);
@@ -65,13 +56,11 @@ function Readiness(props){
     list.length ? e('p', {className:'small muted'}, 'Your past checks and your trend are in Me · Progress.') : null,
     e('p', {className:'note'}, 'Your readiness score shows your progress and what to study next, but it can’t predict your NCLEX or school exam result. Always follow your school’s teaching and your facility’s policies.'));
 }
-
-/* The check itself: pick an answer, move on. Nothing is marked until the end, and you can go back and change answers. */
 function ReadinessRun(props){
   var qs = props.questions;
   var orders = useMemo(function(){ return qs.map(function(q){ return shuffle(q.o.map(function(o, j){ return j; })); }); }, [qs]);
   var s1 = useState(0); var idx = s1[0], setIdx = s1[1];
-  var s2 = useState({}); var picks = s2[0], setPicks = s2[1];   /* question index -> original option index */
+  var s2 = useState({}); var picks = s2[0], setPicks = s2[1];
   var q = qs[idx], order = orders[idx], chosen = picks[idx];
   var letters = ['A','B','C','D','E','F'];
   function move(n){ setIdx(n); try { window.scrollTo(0, 0); } catch (err) {} }
@@ -99,7 +88,6 @@ function ReadinessRun(props){
         : e('button', {className:'btn btn-primary', disabled:chosen == null, onClick:function(){ move(idx + 1); }}, 'Next question')),
     last && chosen != null && Object.keys(picks).length < qs.length ? e('p', {className:'small bad-text'}, 'Some questions are still unanswered. Go back with Previous to answer them.') : null);
 }
-
 function ReadinessResults(props){
   var r = props.result, rec = r.rec, band = readinessBand(rec.pct), courses = checkCourses(rec);
   var so = useState(false); var showAll = so[0], setShowAll = so[1];
@@ -143,8 +131,6 @@ function ReadinessResults(props){
       e('button', {className:'btn btn-primary', onClick:props.openPlan}, 'Open my study plan')),
     e('p', {className:'note'}, 'Every item is fact-checked against current US nursing references. Always follow your school’s teaching and your facility’s policies. All clients are fictional.'));
 }
-
-/* Past checks and the trend, shown in Me · Progress. */
 function ReadinessHistory(props){
   var list = props.data.readiness || [];
   if (!list.length) return e('div', {className:'stack'},
@@ -174,8 +160,6 @@ function ReadinessHistory(props){
     })),
     e('button', {className:'btn btn-ghost btn-block', onClick:props.openCheck}, retakeDue(props.data) ? 'Time for a new check' : 'Take a Readiness Check'));
 }
-
-/* Home: the Readiness Check card above Quick Start. (The exam countdown is the card above it.) */
 function ReadinessCard(props){
   var d = props.data, last = (d.readiness || [])[0], band = last ? readinessBand(last.pct) : null;
   var since = daysSinceCheck(d), due = retakeDue(d);

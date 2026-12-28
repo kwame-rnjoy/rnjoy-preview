@@ -1,36 +1,26 @@
-/* RNJoy Prep: Career: Dream Job Planner, interview practice, resume builder, license checklist and new grad tips. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= CAREER ================= */
-var SPECIALTIES = RNJOY.SPECIALTIES;           /* content: data/career.js */
-var HOSPITAL_TYPES = RNJOY.HOSPITAL_TYPES;     /* content: data/career.js */
-var PLAN_BASE = RNJOY.PLAN_BASE;               /* content: data/career.js */
-var PLAN_PHASES = RNJOY.PLAN_PHASES;           /* content: data/career.js */
-var STAR_GUIDE = RNJOY.STAR_GUIDE;             /* content: data/career.js */
-var INTERVIEW_QS = RNJOY.INTERVIEW_QS;         /* content: data/career.js */
-var INTERVIEW_GROUPS = RNJOY.INTERVIEW_GROUPS; /* content: data/career.js */
-var LICENCE_CHECKLIST = RNJOY.LICENCE_CHECKLIST; /* content: data/career.js */
-var NEWGRAD_TIPS = RNJOY.NEWGRAD_TIPS;         /* content: data/career.js */
-var RESUME_EXAMPLE = RNJOY.RESUME_EXAMPLE;     /* content: data/career.js */
-var INTERVIEW_ASK = RNJOY.INTERVIEW_ASK, INTERVIEW_ASK_TIPS = RNJOY.INTERVIEW_ASK_TIPS;   /* content: data/career.js */
-var INTERVIEW_DAY = RNJOY.INTERVIEW_DAY, THANK_YOU_NOTE = RNJOY.THANK_YOU_NOTE;          /* content: data/career.js */
-var PRACTICE_SECS = 120;   /* Practice mode: 2 minutes to answer out loud */
-
-/* Print just one part of the page (the resume, the plan or the clinical prep sheet). Whenever a .print-area is on screen,
- * the print styles (css/styles.css) hide everything else, so nothing is switched on or off around window.print():
- * Android Chrome returns from print() and fires afterprint before the page is captured. */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
+var SPECIALTIES = RNJOY.SPECIALTIES;
+var HOSPITAL_TYPES = RNJOY.HOSPITAL_TYPES;
+var PLAN_BASE = RNJOY.PLAN_BASE;
+var PLAN_PHASES = RNJOY.PLAN_PHASES;
+var STAR_GUIDE = RNJOY.STAR_GUIDE;
+var INTERVIEW_QS = RNJOY.INTERVIEW_QS;
+var INTERVIEW_GROUPS = RNJOY.INTERVIEW_GROUPS;
+var LICENCE_CHECKLIST = RNJOY.LICENCE_CHECKLIST;
+var NEWGRAD_TIPS = RNJOY.NEWGRAD_TIPS;
+var RESUME_EXAMPLE = RNJOY.RESUME_EXAMPLE;
+var INTERVIEW_ASK = RNJOY.INTERVIEW_ASK, INTERVIEW_ASK_TIPS = RNJOY.INTERVIEW_ASK_TIPS;
+var INTERVIEW_DAY = RNJOY.INTERVIEW_DAY, THANK_YOU_NOTE = RNJOY.THANK_YOU_NOTE;
+var PRACTICE_SECS = 120;
 function printArea(){
   try { window.print(); } catch (err) {}
 }
-/* Samsung Internet's own dark mode can print these pages dark, whatever the app does. A tip next to each Print button,
- * shown only in Samsung Internet and never printed (no-print). The cheat sheet print page (cheat.html) has the same tip. */
 function isSamsungInternet(){ return /SamsungBrowser/i.test(navigator.userAgent || ''); }
 function SamsungPrintTip(){
   if (!isSamsungInternet()) return null;
   return e('p', {className:'samsung-tip no-print', role:'note'},
     'Using Samsung Internet? If the printout looks dark, tap the menu (☰), then tap ', e('b', null, 'Light sites'), ', and print again.');
 }
-/* Try the modern clipboard first; if the browser blocks it (for example on a local file), fall back to the older method. */
 function copyText(text){
   if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(function(){ return copyFallback(text); });
   return copyFallback(text);
@@ -43,11 +33,8 @@ function copyFallback(text){
     document.body.removeChild(ta);
   });
 }
-
-/* ---------- 1. Dream Job Planner ---------- */
 function DreamPlanner(props){
   var c = props.career, plan = c.plan || {}, spec = SPECIALTIES.filter(function(s){ return s.id === plan.spec; })[0], hosp = HOSPITAL_TYPES.filter(function(h){ return h.id === plan.hosp; })[0];
-  /* semesters from Pick your semester (js/semester.js); the last plan phase covers the final semesters (4th and 5th) */
   var prog = semProgram(props.data.semester), lastPhase = PLAN_PHASES.filter(function(p){ return p[0] !== 'after'; }).length - 1;
   function phaseSems(i){ return i < lastPhase ? prog.semesters.slice(i, i + 1) : prog.semesters.slice(i); }
   function setPlan(k, v){ var p = Object.assign({}, plan); p[k] = v; props.save({plan:p}); }
@@ -93,12 +80,10 @@ function DreamPlanner(props){
       }),
       e('p', {className:'small muted'}, 'Plans are general guidance. Requirements vary by school, state and employer, so check with your faculty and the employers you’re interested in.')));
 }
-
-/* ---------- 2. Interview practice ---------- */
 function InterviewPractice(props){
   var c = props.career, practised = c.practised || {}, drafts = c.drafts || {};
   var s = useState({id:null, group:null, show:false}); var st = s[0], setSt = s[1];
-  var sm = useNavState('career.ivMode', 'list'); var mode = sm[0], setMode = sm[1];   /* list, practice, star or day */
+  var sm = useNavState('career.ivMode', 'list'); var mode = sm[0], setMode = sm[1];
   var list = INTERVIEW_QS.filter(function(q){ return !st.group || q.cat === st.group; });
   var done = INTERVIEW_QS.filter(function(q){ return practised[q.id]; }).length;
   function open(id){ setSt(Object.assign({}, st, {id:id, show:false})); try { window.scrollTo(0, 0); } catch (err) {} }
@@ -158,15 +143,13 @@ function InterviewPractice(props){
       }))),
     foot);
 }
-
-/* Practice mode: a random question, a 2-minute countdown while the student answers out loud, then tips and a sample. */
 function PracticeMode(props){
   var c = props.career, practised = c.practised || {};
   var sg = useState(null); var group = sg[0], setGroup = sg[1];
   function pick(g, not){ var pool = INTERVIEW_QS.filter(function(q){ return (!g || q.cat === g) && q.id !== not; }); return pick0(pool.length ? pool : INTERVIEW_QS); }
   function pick0(pool){ return pool[Math.floor(Math.random() * pool.length)].id; }
   var sq = useState(function(){ return pick(null); }); var qid = sq[0], setQid = sq[1];
-  var sp = useState({phase:'ready', start:0}); var ph = sp[0], setPh = sp[1];   /* ready, talk or review */
+  var sp = useState({phase:'ready', start:0}); var ph = sp[0], setPh = sp[1];
   var sn = useState(Date.now()); var now = sn[0], setNow = sn[1];
   useEffect(function(){
     if (ph.phase !== 'talk') return;
@@ -202,13 +185,11 @@ function PracticeMode(props){
         e('button', {className:'btn btn-ghost', onClick:function(){ setPh({phase:'ready', start:0}); }}, 'Try it again'),
         e('button', {className:'btn btn-primary', onClick:function(){ next(); }}, 'Next random question'))) : null);
 }
-
-/* STAR builder: the student's own Situation, Task, Action, Result stories, saved in d.career.stars on this device. */
 var STAR_MAX = 30;
 function starText(x){ return (x.title ? x.title + '\n' : '') + STAR_GUIDE.map(function(g){ return g[1] + ': ' + (x[g[0].toLowerCase()] || '').trim(); }).join('\n'); }
 function StarBuilder(props){
   var c = props.career, stars = c.stars || [];
-  var se = useState(null); var edit = se[0], setEdit = se[1];   /* the story being written or edited */
+  var se = useState(null); var edit = se[0], setEdit = se[1];
   var sc = useState(''); var msg = sc[0], setMsg = sc[1];
   var starQs = INTERVIEW_QS.filter(function(q){ return q.star; });
   function blank(){ return {id:'st' + Date.now().toString(36), title:'', qid:'', s:'', t:'', a:'', r:''}; }
@@ -262,8 +243,6 @@ function StarBuilder(props){
           e(ConfirmBtn, {label:'Delete', question:'Delete this story?', yes:'Delete', onYes:function(){ props.save({stars:stars.filter(function(y){ return y.id !== x.id; })}); }})));
     })) : e('p', {className:'muted'}, 'No stories yet. Most new grads need 4–6: a patient getting worse, a mistake, a conflict, teamwork, a busy shift, and going above and beyond.'));
 }
-
-/* Interview day: questions to ask, a checklist (ticks saved in d.career.dayChecks) and a thank-you note. */
 function InterviewDay(props){
   var c = props.career, checks = c.dayChecks || {};
   var sc = useState(''); var msg = sc[0], setMsg = sc[1];
@@ -292,8 +271,6 @@ function InterviewDay(props){
       e('button', {className:'btn btn-ghost btn-block', onClick:function(){ copyText(THANK_YOU_NOTE).then(function(){ setMsg('Copied to clipboard'); }, function(){ setMsg('Couldn’t copy. Select the text instead.'); }); setTimeout(function(){ setMsg(''); }, 3000); }}, 'Copy the template'),
       msg ? e('p', {className:'small', role:'status'}, msg) : null));
 }
-
-/* ---------- 3. Resume builder ---------- */
 var RESUME_FIELDS = [
   ['name', 'Full name', 'input', ''], ['credentials', 'Title or credentials', 'input', 'e.g. Student Nurse, BSN Candidate, or RN, BSN'],
   ['location', 'City and state', 'input', ''], ['phone', 'Phone', 'input', ''], ['email', 'Email', 'input', ''], ['link', 'LinkedIn or portfolio (optional)', 'input', ''],
@@ -373,8 +350,6 @@ function ResumeBuilder(props){
         RESUME_SECTIONS.map(function(s){ return e(ResumeSection, {key:s[0], k:s[0], title:s[1], r:r}); })),
     e('p', {className:'note'}, 'Tip: to save as a PDF, choose "Save as PDF" as the printer. Keep your resume to one page as a new graduate.'));
 }
-
-/* ---------- 4. License and certification checklist ---------- */
 function LicenceChecklist(props){
   var c = props.career, checks = c.checks || {}, dates = c.dates || {};
   var total = 0, ticked = 0;
@@ -406,8 +381,6 @@ function LicenceChecklist(props){
     }),
     e('p', {className:'note'}, 'Fees, steps and timings vary by state and change over time. Always follow your state board of nursing, NCSBN and the certifying organization.'));
 }
-
-/* ---------- 5. New grad tips ---------- */
 function NewGradTips(props){
   return e(React.Fragment, null,
     e(BackBtn, {onClick:props.onBack, label:'Career'}),
@@ -416,8 +389,6 @@ function NewGradTips(props){
       return e('div', {key:s.h, className:'panel'}, e('h3', null, s.h), e('ul', {className:'debrief'}, s.tips.map(function(t, i){ return e('li', {key:'t' + i}, t); })));
     }));
 }
-
-/* ---------- main screen ---------- */
 function Career(props){
   var st = props.view, career = props.data.career || {};
   function go(v){ props.setView({view:v}); try { window.scrollTo(0, 0); } catch (err) {} }

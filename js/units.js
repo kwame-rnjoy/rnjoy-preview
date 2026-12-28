@@ -1,15 +1,8 @@
-/* RNJoy Prep: Foundations · Study by unit. Groups the Foundations flashcards, questions, Explain It topics and deep dives
- * under 8 common course units (data/found-units.js), so students can follow along with their class.
- * Nothing is moved or hidden: the usual sub-topic list stays on the Foundations page, and every item keeps its usual
- * Free/Premium rule (all Foundations cards and questions are free; Explain It past the first 5, deep dives and other
- * courses’ sub-topics use the normal Premium lock). */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 var FOUND_UNITS = RNJOY.FOUND_UNITS || [];
 var UNIT_BY = {};
 FOUND_UNITS.forEach(function(u){ UNIT_BY[u.id] = u; });
 var unitIdCache = {};
-/* every card (or question) id in a unit: its whole sub-topics first, then the picked items, no repeats */
 function unitIds(u, kind){
   var k = u.id + kind;
   if (unitIdCache[k]) return unitIdCache[k];
@@ -23,8 +16,6 @@ function unitIds(u, kind){
 }
 function unitMastered(d, u){ return unitIds(u, 'card').filter(function(id){ return d.mastered[id]; }).length; }
 function unitLabel(u){ return 'Unit ' + u.n + ' · ' + u.short; }
-
-/* One unit as a row: used on the Foundations page and the unit list. */
 function UnitRow(props){
   var u = props.unit, d = props.data;
   var cs = unitIds(u, 'card'), qs = unitIds(u, 'question'), m = unitMastered(d, u);
@@ -37,8 +28,6 @@ function UnitRow(props){
       e(Bar, {value:pct(m, cs.length), tone:cs.length && m === cs.length ? 'good' : ''})),
     e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
 }
-
-/* Foundations page (Study › View all): the "Study by unit" section above the usual sub-topic list. */
 function UnitsSection(props){
   if (!FOUND_UNITS.length) return null;
   return e('section', {className:'stack unit-section', 'aria-labelledby':'units-h'},
@@ -47,7 +36,6 @@ function UnitsSection(props){
       e('span', {className:'small muted'}, 'Follow along with your Foundations class. The same cards and questions are also in the sub-topics below.')),
     e('div', {className:'list'}, FOUND_UNITS.map(function(u){ return e(UnitRow, {key:u.id, unit:u, data:props.data, open:props.open}); })));
 }
-
 function UnitScreen(props){
   var ctx = React.useContext(PlanCtx);
   var u = UNIT_BY[props.id], d = props.data;
@@ -117,8 +105,6 @@ function UnitScreen(props){
       next ? e('button', {className:'chip', onClick:function(){ props.open(next.id); }}, 'Unit ' + next.n + ' ›') : e('span')),
     e('p', {className:'note'}, 'Your class may order or name topics a little differently. Everything here is also in the Foundations sub-topics. For study purposes only. All clients are fictional.'));
 }
-
-/* The whole screen: the list of units, one unit, or something opened from a unit (flashcards, Explain It, a deep dive). */
 function UnitsScreen(props){
   var ctx = React.useContext(PlanCtx);
   var v = props.view;

@@ -1,10 +1,4 @@
-/* RNJoy Prep: RNJoy Practice NCLEX (Simulate tab). An adaptive full-length practice exam on the NCLEX-RN or NCLEX-PN test plan
- * (from the student's program setting), using only the app's existing questions. The engine is js/practice-nclex-engine.js (PX);
- * this file has the screens: the start screen with past attempts, the disclaimer, the exam itself, breaks, results and the review.
- * The exam in progress is saved after every answer as d.pxRun and finished attempts as d.pxExams, so both sync to the account
- * and a Study mode exam can be resumed on any device. Background: PRACTICE-NCLEX-STATUS.md. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 var PX_DISCLAIMER = 'RNJoy Practice NCLEX follows the real exam’s adaptive format with original RNJoy Prep questions. It is not the official NCLEX, does not use real NCLEX questions, and is not affiliated with or endorsed by NCSBN. Your result shows where you’re strong and what to study next, but it’s an estimate and can’t predict your official NCLEX result.';
 var PX_DISCLAIMER_SHORT = 'A practice estimate with original questions. Not the official NCLEX, not affiliated with NCSBN, and it can’t predict your official result.';
 var PX_BAND = {
@@ -12,25 +6,19 @@ var PX_BAND = {
   borderline:{name:'Mixed result', tone:'amber', text:'Your result landed in the middle on this practice exam. Work on your weakest categories below, then try again.'},
   keep:{name:'Keep practicing', tone:'bad', text:'This practice exam found some gaps to work on. Start with your weakest categories below. Every exam shows you what to study next.'}
 };
-
-/* The full question bank by id (QUESTIONS is the student's view of it; the exam pool is worked out by PX.pool from the full bank). */
 var pxById = null;
 function pxQ(id){ if (!pxById) { pxById = {}; RNJOY.QUESTIONS.forEach(function(q){ pxById[q.id] = q; }); } return pxById[id] || null; }
 function pxProg(){ return semPN() ? 'pn' : 'rn'; }
-function pxPool(prog){ return PX.pool(prog, planQuestions(), RN_ONLY_Q); }   /* Free plan: free questions only (js/plan.js) */
+function pxPool(prog){ return PX.pool(prog, planQuestions(), RN_ONLY_Q); }
 function pxLeft(d){ return PX.attemptsLeft(d, isPremium(), FREE.practiceExams); }
 function pxExamName(prog){ return prog === 'pn' ? 'NCLEX-PN' : 'NCLEX-RN'; }
 function pxDate(ms){ return new Date(ms).toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric'}); }
 function pxHm(secs){ secs = Math.max(0, Math.round(secs || 0)); var h = Math.floor(secs / 3600), m = Math.floor(secs % 3600 / 60); return h ? h + ' h ' + m + ' min' : m + ' min'; }
 function pxClock(secs){ secs = Math.max(0, Math.round(secs)); var h = Math.floor(secs / 3600), m = Math.floor(secs % 3600 / 60), s = secs % 60; return h + ':' + pad(m) + ':' + pad(s); }
-/* Topics in a category, for "Practice this category". */
 function pxCatTopics(c){ return Object.keys(RNJOY.PN_TOPIC_CATEGORY).filter(function(t){ return PX.categoryOf({topic:t}) === c && DECK[t]; }); }
-
-/* ---------- the coaching report: words for the saved report (PX.coach builds it from ids and numbers) ---------- */
 var pxIdx = null;
 function pxIndex(){ return pxIdx || (pxIdx = PX.contentIndex(RNJOY)); }
 function pxNum(x){ return String(Math.round(x * 10) / 10); }
-/* What each category covers, in plain words. care differs for RN and PN. */
 var PX_CAT_WHAT = {
   care:{rn:'Management of Care is about organizing safe care: setting priorities, delegating and assigning, advocating, consent and your legal duties.',
     pn:'Coordinated Care is about working safely within your role: setting priorities, assigning tasks, advocating, consent and your legal duties.'},
@@ -43,7 +31,6 @@ var PX_CAT_WHAT = {
   hpm:'Health Promotion and Maintenance is about growth and development, pregnancy and newborn care, screening, immunizations and teaching healthy habits.',
   basic:'Basic Care and Comfort is about everyday care done well: nutrition, elimination, mobility, rest, hygiene and comfort.'
 };
-/* Study tips for each area: how to approach the questions and what to review. Strategy only, no new medical facts. */
 var PX_CAT_TIPS = {
   care:{rn:['When a question asks who to see first, rank the options: airway, breathing and circulation, then safety, then anything new or unexpected.',
     'For delegation questions, ask: is the client stable, and is the task routine? Keep assessment, teaching and judgment calls with the nurse.',
@@ -90,8 +77,6 @@ function pxPatternText(p){
   if (p.k === 'slow') return 'You slowed down later in the exam: about ' + p.a + ' seconds a question in the first third, and ' + p.b + ' in the last third. Timed practice can help you keep a steady pace.';
   return '';
 }
-
-/* One link or plan item: its words, minutes and what it opens. */
 function pxItem(x, prog, props){
   var o = props.open || {};
   function topicsOf(cs){ return [].concat.apply([], (cs || []).map(pxCatTopics)); }
@@ -101,7 +86,7 @@ function pxItem(x, prog, props){
   if (x.k === 'track' && typeof TRACK_BY !== 'undefined' && TRACK_BY[x.id]) return {label:'Topic Track: ' + TRACK_BY[x.id].title, icon:'🧭', locked:!trackFree(TRACK_BY[x.id]), go:function(){ o.track(x.id); }};
   if (x.k === 'lesson' && typeof LESSON !== 'undefined' && LESSON[x.id]) return {label:'Audio lesson: ' + LESSON[x.id].title, icon:'🎧', locked:featureLocked('lessons'), go:function(){ o.lesson(x.id); }};
   if (x.k === 'dive' && typeof DIVE !== 'undefined' && DIVE[x.id]) return {label:'Deep dive: ' + DIVE[x.id].title, icon:'🔍', locked:featureLocked('dives'), go:function(){ o.dive(x.id); }};
-  if (x.k === 'redo') {   /* the Free plan opens only its free questions (js/plan.js), so say how many */
+  if (x.k === 'redo') {
     var nFree = isPremium() ? x.ids.length : x.ids.filter(function(id){ return questionFree(pxQ(id)); }).length;
     return {label:'Redo your ' + x.ids.length + ' missed ' + PX.catName(prog, x.c) + ' questions' + (nFree < x.ids.length ? ' (' + nFree + ' open on the Free plan)' : ''), icon:'↺', locked:!nFree, go:function(){ props.startQuiz('pxmiss', x.ids, 'Your missed questions · ' + PX.catName(prog, x.c), x.ids.length); }};
   }
@@ -124,8 +109,6 @@ function PxLink(props){
     props.x.min ? e('span', {className:'small muted num'}, props.x.min + ' min') : null,
     e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
 }
-
-/* The report under the results breakdown. */
 function PxCoach(props){
   var x = props.rec, r = props.report, prog = x.prog;
   var rank = ['a great place to start', 'a good next step', 'worth a little time too'];
@@ -161,8 +144,6 @@ function PxCoach(props){
     }),
     e('p', {className:'small muted'}, 'You’ve got this. Small steps every day add up.'));
 }
-
-/* ---------- the start screen ---------- */
 function PxHome(props){
   var d = props.data, run = d.pxRun, list = d.pxExams || [], prog = pxProg(), left = pxLeft(d);
   var sm = useState('study'); var mode = sm[0], setMode = sm[1];
@@ -219,8 +200,6 @@ function PxHome(props){
       }))) : null,
     e('p', {className:'note'}, PX_DISCLAIMER));
 }
-
-/* ---------- the disclaimer, before every exam ---------- */
 function PxDisclaimer(props){
   useEffect(function(){ var b = document.getElementById('px-agree'); if (b) b.focus(); }, []);
   return e(React.Fragment, null,
@@ -231,8 +210,6 @@ function PxDisclaimer(props){
     e('button', {id:'px-agree', className:'btn btn-primary btn-block', onClick:props.onAgree}, 'I understand'),
     e('button', {className:'btn btn-ghost btn-block', onClick:props.onBack}, 'Not now'));
 }
-
-/* ---------- an optional break (Real exam mode) ---------- */
 function PxBreak(props){
   var until = props.until;
   var n = useState(Date.now()); var now = n[0], setNow = n[1];
@@ -255,8 +232,6 @@ function PxBreak(props){
       e('button', {className:'btn btn-ghost', onClick:props.onDone}, 'Skip the break'),
       e('button', {className:'btn btn-primary', onClick:props.onTake}, 'Take a break')));
 }
-
-/* ---------- the exam ---------- */
 function PxRun(props){
   var run = props.run, cur = run.cur, q = cur ? pxQ(cur.id) : null, it = q ? examItem(q) : null;
   var sa = useState({}); var ans = sa[0], setAns = sa[1];
@@ -264,10 +239,9 @@ function PxRun(props){
   var real = run.mode === 'real', left = PX.timeLeft(run, now), brk = PX.breakDue(run, now);
   useEffect(function(){ if (!real) return; var id = setInterval(function(){ setNow(Date.now()); }, 1000); return function(){ clearInterval(id); }; }, [real]);
   useEffect(function(){ if (real && left <= 0) props.onFinish(run, 'time'); }, [real && left <= 0]);
-  useEffect(function(){ if ((!cur || !q) && !(real && left <= 0)) props.onNext(run); }, [cur ? cur.id : null]);   /* resumed without a current question (or it was removed): pick one */
+  useEffect(function(){ if ((!cur || !q) && !(real && left <= 0)) props.onNext(run); }, [cur ? cur.id : null]);
   useEffect(function(){ setAns({}); try { window.scrollTo(0, 0); } catch (err) {} }, [cur ? cur.id : null]);
   if (!cur || !q || (real && left <= 0)) return e('p', {className:'muted', role:'status'}, 'Loading…');
-  /* a break in progress is saved with the exam (breakUntil), so closing the app during it doesn't offer it again */
   if (real && (brk !== -1 || run.breakUntil)) return e(React.Fragment, null,
     e(BackBtn, {onClick:props.onLeave, label:'Leave (clock keeps running)'}),
     e(PxBreak, {key:'b' + brk, which:brk, until:run.breakUntil || null, timeLeft:left,
@@ -297,8 +271,6 @@ function PxRun(props){
       e('span', {className:'small muted'}, real ? 'The clock keeps running if you leave.' : 'Save and exit keeps your place.'),
       e(ConfirmBtn, {label:'End exam', question:'End now and see results?', yes:'End', onYes:function(){ props.onFinish(run, 'ended'); }})));
 }
-
-/* ---------- results ---------- */
 function PxResults(props){
   var x = props.rec, b = PX_BAND[x.band];
   var so = useState(null); var open = so[0], setOpen = so[1];
@@ -306,7 +278,6 @@ function PxResults(props){
   var cs = PX.cats(x.prog).map(function(c){ var v = (x.cats || {})[c] || {n:0, got:0}; return {c:c, name:PX.catName(x.prog, c), n:v.n, got:v.got, p:pct(v.got, v.n)}; })
     .sort(function(a, b2){ return a.p - b2.p || b2.n - a.n; });
   var missed = x.items.filter(function(p){ return p[1] < 1 && pxQ(p[0]); });
-  /* the sub-topic missed most in a category, for its flashcards */
   function worstTopic(c){
     var by = {};
     missed.forEach(function(p){ var q = pxQ(p[0]); if (PX.categoryOf(q) === c) by[q.topic] = (by[q.topic] || 0) + 1 - p[1]; });
@@ -314,7 +285,7 @@ function PxResults(props){
     return ts[0] || null;
   }
   var early = x.n < PX.MIN_Q;
-  var report = useMemo(function(){ var r = x.report && x.report.v === 1 ? x.report : PX.coach(x, pxIndex()); return Object.assign({}, r, {plan:PX.roundPlan(r.plan)}); }, [x.id]);   /* attempts saved before the report existed get one built now */
+  var report = useMemo(function(){ var r = x.report && x.report.v === 1 ? x.report : PX.coach(x, pxIndex()); return Object.assign({}, r, {plan:PX.roundPlan(r.plan)}); }, [x.id]);
   return e(React.Fragment, null,
     e(BackBtn, {onClick:props.onBack, label:'Practice NCLEX'}),
     e('div', {className:'panel stack'},
@@ -359,15 +330,13 @@ function PxResults(props){
           e(TopicFig, {kind:'q', id:q.id, small:true}),
           e(ShowMeHow, {q:q}),
           e(StatusNote, {id:q.id}),
-          e(CoachAsk, {qkey:'px:' + x.id + ':' + q.id, topic:q.topic, compact:true}),   /* Mistake Coach: why did you miss it? (free; saved with the progress) */
+          e(CoachAsk, {qkey:'px:' + x.id + ':' + q.id, topic:q.topic, compact:true}),
           changesOften(q.topic) ? e(GuideNote, {small:true}) : null) : null);
     })) : null,
     e('div', {className:'btn-pair'},
       e('button', {className:'btn btn-ghost', onClick:props.onBack}, 'All practice exams'),
       e('button', {className:'btn btn-primary', onClick:function(){ props.go('simulate'); }}, 'Back to Simulate')));
 }
-
-/* ---------- the screen ---------- */
 function PracticeNclex(props){
   var d = props.data, st = props.view, setSt = props.setView, run = d.pxRun;
   var plan = React.useContext(PlanCtx);
@@ -386,7 +355,7 @@ function PracticeNclex(props){
   function answered(r, q, s, a){
     var r2 = PX.answer(r, s, a, Date.now()), why = PX.stopReason(r2.items);
     if (!why) { var c = PX.pick(r2, pxPool(r2.prog), PX.history(d.pxExams, r2)); if (c) r2 = Object.assign({}, r2, {cur:c}); else why = 'empty'; }
-    props.onAnswer(r2, q, s);   /* saved now, before anything else, so nothing is lost if the app closes */
+    props.onAnswer(r2, q, s);
     if (why) finish(r2, why);
   }
   if (st.view === 'agree') return e(PxDisclaimer, {mode:st.mode, onBack:function(){ view({view:'home'}); }, onAgree:function(){ begin(st.mode); }});
@@ -397,8 +366,6 @@ function PracticeNclex(props){
   return e(PxHome, {data:d, go:props.go, onStart:start, onResume:function(){ view({view:'run'}); }, onEnd:function(){ if (run) finish(run, 'ended'); },
     openResult:function(id){ view({view:'results', id:id}); }});
 }
-
-/* The card in the Simulate tab. */
 function PxCard(props){
   var run = props.data.pxRun, list = props.data.pxExams || [], last = list[0];
   return e('button', {className:'arcade-entry px-entry', onClick:props.onClick},

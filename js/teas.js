@@ -1,14 +1,5 @@
-/* RNJoy Prep: TEAS Prep for pre-nursing students: study notes, flashcards and practice questions for the four
- * TEAS 7 sections, timed sections, and a full timed practice test. Scores are saved in d.teas and shown in Progress.
- * Original practice material, not affiliated with ATI. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= TEAS PREP ================= */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 var TEAS_NOTE = 'Practice only, not affiliated with ATI. TEAS is a trademark of its owner. Questions are original and written for RNJoy Prep.';
-/* The real section lengths of the TEAS 7. */
-/* Section sizes and times match ATI’s official TEAS (Version 7) page, checked December 4, 2026:
- * https://www.atitesting.com/teas/exam-details (170 questions, 209 minutes; 150 scored + 20 unscored pretest,
- * https://help.atitesting.com/what-is-on-the-ati-teas-version-7/). Recheck there if ATI changes the test. */
 var TEAS_SECTIONS = [
   {id:'read', name:'Reading', icon:'📖', n:45, mins:55, blurb:'Main ideas, inferences, author’s purpose and reading graphics'},
   {id:'math', name:'Math', icon:'➗', n:38, mins:57, blurb:'Fractions, decimals, percentages, ratios, conversions, algebra and charts'},
@@ -19,9 +10,6 @@ var TEAS_SEC = {};
 TEAS_SECTIONS.forEach(function(s){ TEAS_SEC[s.id] = s; });
 var TEAS_QUIZ_N = 10;
 function teasTopic(id){ return 'teas-' + id; }
-
-/* Content (data/teas/*.js): questions get a topic and their passage text; cards get a deck. Each section also gets
- * a DECK entry so quizzes and flashcards can show its name (it isn't added to DECKS, so other features skip it). */
 var TEAS = {};
 TEAS_SECTIONS.forEach(function(s){
   var c = (RNJOY.TEAS || {})[s.id] || {}, passages = c.passages || {};
@@ -34,7 +22,6 @@ TEAS_SECTIONS.forEach(function(s){
     })
   };
 });
-/* Questions for a section, in a random order but keeping questions on the same passage together. */
 function teasDraw(sec, n){
   var groups = {}, order = [];
   shuffle(TEAS[sec].questions).forEach(function(q){ var k = q.pid || q.id; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(q); });
@@ -44,23 +31,19 @@ function teasDraw(sec, n){
 }
 function teasTestQuestions(sec){ return teasDraw(sec, TEAS_SEC[sec].n); }
 function teasScore(answers){ var c = answers.filter(function(a){ return a.ok; }).length; return {c:c, n:answers.length}; }
-function teasBand(p){ return p >= 80 ? {tone:'good', name:'Strong'} : p >= 65 ? {tone:'good', name:'Solid'} : p >= 50 ? {tone:'amber', name:'Developing'} : {tone:'bad', name:'Keep building'}; }   /* our own practice bands, not official TEAS levels */
+function teasBand(p){ return p >= 80 ? {tone:'good', name:'Strong'} : p >= 65 ? {tone:'good', name:'Solid'} : p >= 50 ? {tone:'amber', name:'Developing'} : {tone:'bad', name:'Keep building'}; }
 function teasOverall(rec){
   var c = 0, n = 0;
   Object.keys(rec.secs || {}).forEach(function(k){ c += rec.secs[k].c; n += rec.secs[k].n; });
   return {c:c, n:n, pct:pct(c, n)};
 }
-
 function TeasNoteBox(){ return e('p', {className:'guide-note small', role:'note'}, e('span', {'aria-hidden':'true'}, 'ⓘ'), e('span', null, TEAS_NOTE)); }
-
-/* Home and Practice: the entry tile. */
 function TeasTile(props){
   return e('button', {className:'arcade-entry', onClick:props.onClick},
     e(Icon3, {name:'teas'}),
     e('span', {className:'grow-text'}, e('b', null, 'TEAS Prep', ' ', lockMark(featureLocked('teas'))), e('span', {className:'small muted'}, 'For pre-nursing: notes, cards and a timed test')),
     e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
 }
-
 function TeasHome(props){
   var d = props.data, t = d.teas || {}, tests = (t.tests || []).filter(function(r){ return r.full; }), last = tests[0];
   var ts = d.topicStats || {};
@@ -87,7 +70,6 @@ function TeasHome(props){
     (t.tests || []).length ? e('p', {className:'small muted'}, 'Your TEAS scores are in Me · Progress.') : null,
     e('p', {className:'note'}, 'Every item is fact-checked. Check your school’s TEAS requirements and the official test details before you book.'));
 }
-
 function TeasSection(props){
   var s = TEAS_SEC[props.sec], c = TEAS[props.sec], d = props.data, st = (d.topicStats || {})[teasTopic(s.id)];
   var so = useState(-1); var open = so[0], setOpen = so[1];
@@ -123,13 +105,10 @@ function TeasSection(props){
     e(TeasNoteBox),
     e('p', {className:'note'}, 'Every item is fact-checked.'));
 }
-
-/* The full practice test: the four sections in order, each with its own timer, a break screen between them,
- * then a score per section and a review. Reuses the Quiz Builder's Exam mode for each section. */
 function TeasTest(props){
   var sv = useState(function(){ return {si:0, started:false, key:String(Date.now()), qs:TEAS_SECTIONS.map(function(s){ return teasTestQuestions(s.id); }), res:{}}; });
   var st = sv[0], setSt = sv[1];
-  var test = useTestHold(st.si < TEAS_SECTIONS.length, props.onQuit);   /* held until the results show */
+  var test = useTestHold(st.si < TEAS_SECTIONS.length, props.onQuit);
   function quit(){ test.ask(props.onQuit); }
   if (st.si >= TEAS_SECTIONS.length) return e(TeasResults, {result:st, onBack:props.onQuit, onRetake:props.onRetake});
   var s = TEAS_SEC[TEAS_SECTIONS[st.si].id], qs = st.qs[st.si];
@@ -144,7 +123,7 @@ function TeasTest(props){
     e('button', {className:'btn btn-primary btn-block', onClick:function(){ setSt(Object.assign({}, st, {started:true})); }}, 'Start ' + s.name),
     e(TeasNoteBox));
   return e(ExamQuiz, {key:st.key + '-' + st.si, session:{questions:qs, key:st.key, opts:{exam:true, secs:s.mins * 60, name:'TEAS ' + s.name}},
-    onAnswer:props.onAnswer, onExit:props.onQuit,   /* Exam mode asks before leaving */
+    onAnswer:props.onAnswer, onExit:props.onQuit,
     onFinish:function(answers){
       var res = Object.assign({}, st.res); res[s.id] = answers;
       var next = Object.assign({}, st, {si:st.si + 1, started:false, res:res});
@@ -153,7 +132,6 @@ function TeasTest(props){
       try { window.scrollTo(0, 0); } catch (err) {}
     }});
 }
-
 function TeasResults(props){
   var res = props.result.res, seed = +props.result.key % 100000;
   var so = useState(null); var open = so[0], setOpen = so[1];
@@ -194,8 +172,6 @@ function TeasResults(props){
     e(TeasNoteBox),
     e('p', {className:'note'}, 'Every item is fact-checked.'));
 }
-
-/* The TEAS screen: home, a section, or the full test. */
 function TeasPrep(props){
   var v = props.view, setView = function(x){ props.setView(x); try { window.scrollTo(0, 0); } catch (err) {} };
   if (v.view === 'test') return e(TeasTest, {key:'test-' + v.run, onAnswer:props.onAnswer, onDone:props.onTestDone,
@@ -203,8 +179,6 @@ function TeasPrep(props){
   if (v.view === 'section' && TEAS_SEC[v.sec]) return e(TeasSection, {sec:v.sec, data:props.data, setView:setView, startQuiz:props.startQuiz, startCards:props.startCards});
   return e(TeasHome, {data:props.data, go:props.go, back:props.back, setView:setView, startTest:function(){ setView({view:'test', run:Date.now()}); }});
 }
-
-/* Me · Progress: TEAS scores. */
 function TeasProgress(props){
   var d = props.data, t = d.teas || {}, tests = t.tests || [], ts = d.topicStats || {};
   var any = tests.length || TEAS_SECTIONS.some(function(s){ var x = ts[teasTopic(s.id)]; return x && x.a; }) || Object.keys(t.mastered || {}).length;

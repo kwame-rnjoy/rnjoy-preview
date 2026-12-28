@@ -1,18 +1,12 @@
-/* RNJoy Prep: Grow: Family Study Mode, Confidence Coach, International Nurse Track. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= GROW: Family Study Mode, Confidence Coach, International Nurse Track ================= */
-var INTL_CARDS = RNJOY.INTL_CARDS;   /* content: data/grow.js */
-
-var COACH_LINES = RNJOY.COACH_LINES;   /* content: data/grow.js */
-
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
+var INTL_CARDS = RNJOY.INTL_CARDS;
+var COACH_LINES = RNJOY.COACH_LINES;
 function FamilyMode(props){
   var c = useState(''); var course = c[0], setCourse = c[1];
   var s = useState(null); var cards = s[0], setCards = s[1];
   var i = useState(0); var idx = i[0], setIdx = i[1];
   var sh = useState(false); var shown = sh[0], setShown = sh[1];
   var r = useState([]); var results = r[0], setResults = r[1];
-
   function start(){
     var pool = course ? CARDS.filter(function(cd){ return COURSE[course].topics.indexOf(cd.deck) !== -1; }) : CARDS;
     setCards(shuffle(pool).slice(0, 10)); setIdx(0); setShown(false); setResults([]);
@@ -24,7 +18,6 @@ function FamilyMode(props){
     else setIdx(idx + 1);
     try { window.scrollTo(0, 0); } catch (err) {}
   }
-
   if (!cards) return e(React.Fragment, null,
     e(BackBtn, {onClick:props.onBack, label:'Grow'}),
     e(Heading, {eyebrow:'Grow · Family Study Mode', title:'Quiz me, please!', sub:'Hand your phone to a family member or friend. They don’t need any nursing knowledge: they read the question, you answer out loud, and they check the answer on screen.'}),
@@ -41,7 +34,6 @@ function FamilyMode(props){
         e('li', null, 'Tap "Show answer" and compare. Close enough counts!'),
         e('li', null, 'Tap "Got it" or "Missed it".'))),
     e('button', {className:'btn btn-primary btn-block family-big-btn', onClick:start}, 'Start 10 questions'));
-
   if (idx >= cards.length) {
     var got = results.filter(function(x){ return x.ok; }).length;
     var missed = results.filter(function(x){ return !x.ok; });
@@ -60,7 +52,6 @@ function FamilyMode(props){
         e('button', {className:'btn btn-ghost', onClick:function(){ setCards(null); }}, 'Change topics'),
         e('button', {className:'btn btn-primary', onClick:start}, 'Quiz me again')));
   }
-
   var cd = cards[idx];
   var topicName = DECK[cd.deck] ? DECK[cd.deck].name : '';
   return e(React.Fragment, null,
@@ -82,7 +73,6 @@ function FamilyMode(props){
             e('button', {className:'btn btn-good family-big-btn', onClick:function(){ mark(true); }}, '✓ Got it')))
       : e('button', {className:'btn btn-primary btn-block family-big-btn', onClick:function(){ setShown(true); }}, 'Show answer'));
 }
-
 function LineChart(props){
   var pts = props.values, W = 320, H = 170, L = 34, R = 12, T = 12, B = 28;
   var n = pts.length, iw = W - L - R, ih = H - T - B;
@@ -105,11 +95,10 @@ function LineChart(props){
     e('text', {x:x(0), y:H - 8, textAnchor:n === 1 ? 'middle' : 'start', className:'axis'}, props.firstLabel),
     n > 1 ? e('text', {x:x(n - 1), y:H - 8, textAnchor:'end', className:'axis'}, props.lastLabel) : null);
 }
-
 var BREATH_TOTAL = 120, BREATH_CYCLE = [['Breathe in', 4], ['Hold', 2], ['Breathe out', 6]];
 function Breathing(){
   var r = useState(false); var running = r[0], setRunning = r[1];
-  var a = useState(0); var acc = a[0], setAcc = a[1];          /* ms finished before the current run */
+  var a = useState(0); var acc = a[0], setAcc = a[1];
   var st = useState(0); var startAt = st[0], setStartAt = st[1];
   var n = useState(0); var now = n[0], setNow = n[1];
   useEffect(function(){
@@ -145,10 +134,9 @@ function Breathing(){
         : running ? e('button', {className:'btn btn-primary', onClick:pause}, 'Pause')
         : e('button', {className:'btn btn-primary', onClick:start}, elapsed > 0 ? 'Resume' : 'Start')));
 }
-
 function Coach(props){
   var d = props.data;
-  var hist = d.history.slice(0, 12).reverse();               /* oldest first */
+  var hist = d.history.slice(0, 12).reverse();
   var pcts = hist.map(function(h){ return pct(h.c, h.n); });
   var days = Object.keys(d.days || {}).sort().slice(-14);
   var mastered = Object.keys(d.mastered).length;
@@ -168,7 +156,6 @@ function Coach(props){
     .map(function(dk){ return {name:dk.name, p:pct(d.topicStats[dk.id].c, d.topicStats[dk.id].a)}; })
     .sort(function(a, b){ return b.p - a.p; });
   var bestSim = Object.keys(d.simBest || {}).length, bestArc = Object.keys(d.arcadeBest || {}).length, bestShift = Object.keys(d.shiftBest || {}).length;
-
   return e(React.Fragment, null,
     e(BackBtn, {onClick:props.onBack, label:'Grow'}),
     e(Heading, {eyebrow:'Grow · Confidence Coach', title:'Look how far you’ve come', sub:line}),
@@ -202,7 +189,6 @@ function Coach(props){
       e('p', {className:'small'}, 'Strongest: ' + topics[0].name + ' (' + topics[0].p + '%).' + (topics.length > 1 ? ' Most room to grow: ' + topics[topics.length - 1].name + ' (' + topics[topics.length - 1].p + '%).' : ''))) : null,
     e(Breathing, null));
 }
-
 function IntlTrack(props){
   var st = useState(false); var studying = st[0], setStudying = st[1];
   var m = props.data.intlMastered || {};
@@ -222,7 +208,6 @@ function IntlTrack(props){
     e('button', {className:'btn btn-primary btn-block', onClick:function(){ setStudying(true); }}, 'Start flashcards'),
     e('p', {className:'note'}, 'NCLEX details were last checked against NCSBN’s published rules in December 2026. NCSBN can update its rules, so check its official website before you book.'));
 }
-
 function Grow(props){
   var v = useNavState('grow.view', 'home'); var view = v[0], setView = v[1];
   function go(x){ setView(x); try { window.scrollTo(0, 0); } catch (err) {} }

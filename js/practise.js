@@ -1,7 +1,4 @@
-/* RNJoy Prep: Practice tab: hub, Custom Quiz Builder (with Exam mode and missed questions), Results page, quizzes and quiz results. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= PRACTICE ================= */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 function topicCourse(t){ var c = COURSES.filter(function(co){ return co.topics.indexOf(t) !== -1; })[0]; return c ? c.id : null; }
 function courseStats(d, c){
   var a = 0, k = 0;
@@ -14,7 +11,6 @@ function HubCard(props){
     e('span', {className:'grow-text'}, props.tag ? e('span', {className:'eyebrow hub-tag'}, props.tag) : null, e('b', null, props.title, props.locked ? ' ' : null, lockMark(props.locked)), e('span', {className:'small muted'}, props.sub), props.extra || null),
     e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
 }
-
 function PractiseHome(props){
   var d = props.data;
   var answered = 0, correct = 0;
@@ -38,20 +34,18 @@ function PractiseHome(props){
       e(HubCard, {icon3:'dosage-arcade', tag:'Practice it', title:'Dosage Math Arcade', sub:'15 timed levels, plus an endless Practice mode that adapts to you', onClick:function(){ props.go('arcade'); }}),
       props.openPriority && typeof PriorityHubCard !== 'undefined' ? e(PriorityHubCard, {data:d, onClick:props.openPriority}) : null));
 }
-
 var BUILDER_COUNTS = [5, 10, 20, 30, 50];
-var EXAM_SECS_PER_Q = 90;   /* Exam mode: 90 seconds for each question */
-/* Questions the student got wrong before (and hasn't answered right since), in the chosen sub-topics. */
+var EXAM_SECS_PER_Q = 90;
 function wrongPool(d, topics){ var w = d.wrongQs || {}; return poolFor(topics).filter(function(q){ return w[q.id]; }); }
 function QuizBuilder(props){
   var b = props.builder, set = props.setBuilder;
   var fs = useNavState('builder.filter', '', {quiet:true}); var filter = fs[0], setFilter = fs[1];
-  var pk = useNavState('builder.picker', false, {overlay:true}); var picker = pk[0], setPicker = pk[1];   /* the "Choose courses" pick-list (Back closes it) */
-  var ex = useNavState('builder.open', {}, {quiet:true}); var opened = ex[0], setOpened = ex[1];   /* which courses' sub-topics are open */
+  var pk = useNavState('builder.picker', false, {overlay:true}); var picker = pk[0], setPicker = pk[1];
+  var ex = useNavState('builder.open', {}, {quiet:true}); var opened = ex[0], setOpened = ex[1];
   function toggle(list, id){ return list.indexOf(id) !== -1 ? list.filter(function(x){ return x !== id; }) : list.concat([id]); }
   var courses = b.courses.filter(function(id){ return COURSE[id]; });
   var inCourses = courses.length ? [].concat.apply([], courses.map(function(id){ return COURSE[id].topics; })) : DECKS.map(function(dk){ return dk.id; });
-  var chosen = b.topics.filter(function(t){ return inCourses.indexOf(t) !== -1; });   /* drop sub-topics outside the chosen courses */
+  var chosen = b.topics.filter(function(t){ return inCourses.indexOf(t) !== -1; });
   var topics = chosen.length ? chosen : (courses.length ? inCourses : []);
   var allWrong = wrongPool(props.data, []).length;
   var pool = (b.wrongOnly ? wrongPool(props.data, topics) : poolFor(topics)).filter(questionFree), left = questionsLeftToday(), n = Math.min(b.count, pool.length, left);
@@ -60,7 +54,6 @@ function QuizBuilder(props){
   var groups = (courses.length ? COURSES.filter(function(c){ return courses.indexOf(c.id) !== -1; }) : COURSES).map(function(c){
     return {course:c, decks:c.topics.map(function(t){ return DECK[t]; }).filter(function(dk){ return dk && (!f || dk.name.toLowerCase().indexOf(f) !== -1 || c.name.toLowerCase().indexOf(f) !== -1); })};
   }).filter(function(g){ return g.decks.length; });
-  /* the picked courses in a few words: "All courses", "Med-Surg, Pharmacology" or "Med-Surg, Pharmacology +2 more" */
   var picks = COURSES.filter(function(c){ return courses.indexOf(c.id) !== -1; }).map(function(c){ return c.name; });
   var courseSummary = !picks.length ? 'All courses' : picks.length <= 2 ? picks.join(', ') : picks.slice(0, 2).join(', ') + ' +' + (picks.length - 2) + ' more';
   return e(React.Fragment, null,
@@ -76,7 +69,7 @@ function QuizBuilder(props){
       e(TopicFilter, {id:'builder-filter', value:filter, onChange:setFilter}),
       groups.length ? null : e(NoTopics),
       e('div', {className:'bq-groups'}, groups.map(function(g){
-        var isOpen = !!f || !!opened[g.course.id] || groups.length === 1;   /* searching, or only one course picked: open */
+        var isOpen = !!f || !!opened[g.course.id] || groups.length === 1;
         var n = g.decks.filter(function(dk){ return chosen.indexOf(dk.id) !== -1; }).length;
         return e('div', {key:g.course.id, className:'bq-group'},
           e('button', {type:'button', className:'bq-head', 'aria-expanded':isOpen, 'aria-controls':'bq-' + g.course.id, disabled:!!f || groups.length === 1,
@@ -111,12 +104,9 @@ function QuizBuilder(props){
     isPremium() ? null : e('p', {className:'small muted lock-note'}, e(LockIcon), ' Free plan: the first ' + FREE.questionsPerCourse + ' questions of each course and every Foundations question, ' + FREE.questionsPerDay + ' a day. ' + (left ? left + ' left today.' : 'You’ve used today’s ' + FREE.questionsPerDay + '.')),
     e('button', {className:'btn btn-primary btn-block', disabled:!n && !!left, onClick:function(){ props.startQuiz('custom', topics, (b.wrongOnly ? 'Missed questions · ' : '') + label, b.count, {exam:!!b.exam, wrongOnly:!!b.wrongOnly}); }}, left ? 'Start ' + n + (n === 1 ? ' question' : ' questions') : 'Start quiz'));
 }
-
-/* A line chevron (opens a list or a pick-list); up when it's open */
 function ChevDown(props){
   return e('svg', {className:'pick-chev' + (props && props.up ? ' up' : ''), viewBox:'0 0 24 24', width:20, height:20, fill:'none', stroke:'currentColor', strokeWidth:2, strokeLinecap:'round', strokeLinejoin:'round', 'aria-hidden':'true', focusable:'false'}, e('path', {d:'m6 9 6 6 6-6'}));
 }
-/* Quiz Builder: "Choose courses" pick-list with a checkbox for each course. All courses (nothing picked) is the default. */
 function CoursePicker(props){
   var picked = props.courses;
   useEffect(function(){
@@ -139,7 +129,6 @@ function CoursePicker(props){
         COURSES.map(function(c){ return row(c.id, c.name, picked.indexOf(c.id) !== -1, function(){ props.onToggle(c.id); }); })),
       e('button', {className:'btn btn-primary btn-block', onClick:props.onClose}, 'Done')));
 }
-
 function Scores(props){
   var d = props.data;
   var op = useState(null); var open = op[0], setOpen = op[1];
@@ -194,7 +183,6 @@ function Scores(props){
           e('span', {className:'grow'}, e('span', {className:'row between'}, e('b', null, x.title), e('span', {className:'num'}, x.pct + '%')), e('span', {className:'small muted'}, 'Latest attempt · ' + x.date)));
       }))) : null);
 }
-
 function Quiz(props){
   var questions = props.session.questions;
   var s1 = useState(0); var idx = s1[0], setIdx = s1[1];
@@ -204,10 +192,8 @@ function Quiz(props){
   var opts = useMemo(function(){
     return q.o ? shuffle(q.o.map(function(o, j){ return {text:o[0], why:o[1], correct:j === 0}; })) : [];
   }, [q.id]);
-  var s4 = useState({}); var ans = s4[0], setAns = s4[1];   /* Next Gen answer, e.g. {sel:[...]} or {m:{...}} */
+  var s4 = useState({}); var ans = s4[0], setAns = s4[1];
   var s5 = useState(false); var submitted = s5[0], setSubmitted = s5[1];
-
-  /* Next Gen questions (select all, matrix, drop-down, highlight, bowtie) reuse the exit exam components and scoring. */
   if (q.type) {
     var sc = submitted ? ngnScore(exitNgnQ(q), exitCs(q), ans) : null, full = sc && sc.pts === sc.max;
     var submit = function(){
@@ -241,7 +227,6 @@ function Quiz(props){
       submitted ? e('button', {className:'btn btn-primary btn-block', onClick:nextNgn}, idx + 1 >= questions.length ? 'See my results' : 'Next question')
         : e('button', {className:'btn btn-primary btn-block', disabled:!ngnReady(exitNgnQ(q), ans), onClick:submit}, 'Submit answer'));
   }
-
   function choose(k){
     if (picked !== -1) return;
     setPicked(k);
@@ -257,7 +242,6 @@ function Quiz(props){
   var shown = picked !== -1;
   var right = shown && opts[picked].correct;
   var letters = ['A','B','C','D'];
-
   return e(React.Fragment, null,
     e('div', {className:'q-top'}, e('div', {className:'row between'},
       e(BackBtn, {onClick:props.onExit, label:'Quit'}),
@@ -270,7 +254,6 @@ function Quiz(props){
     e('p', {className:'stem'}, q.q)),
     changesOften(q.topic) ? e(GuideNote) : null,
     shown ? e(StrategyTip, {q:q}) : e(HintBtn, {key:'hint-' + q.id, q:q}),
-    /* a wrong answer: name the student's own choice above the options; its reason shows once, under that option */
     shown && !right ? e('p', {className:'chose-why', role:'status'},
       e('span', {className:'chose-letter', 'aria-hidden':'true'}, '✕'),
       e('span', null, e('b', null, 'You chose ' + letters[picked] + '.'), ' Why it’s wrong is under that answer below.')) : null,
@@ -286,19 +269,14 @@ function Quiz(props){
           o.why) : null);
     })),
     shown ? e('div', {className:'verdict ' + (right ? 'good' : 'bad')}, right ? '✓ Correct. Nice clinical reasoning.' : '✕ Not quite. Read the reasons above, then keep going.') : null,
-    shown ? e(TopicFig, {key:'fig-' + q.id, kind:'q', id:q.id}) : null,   /* one simple picture and the Key takeaway (js/topic-figs.js) */
+    shown ? e(TopicFig, {key:'fig-' + q.id, kind:'q', id:q.id}) : null,
     shown ? e(StatusNote, {id:q.id}) : null,
     shown ? e(ShowMeHow, {key:'how-' + q.id, q:q}) : null,
     shown && !right ? e(CoachAsk, {key:'coach-' + q.id, qkey:'q:' + props.session.key + ':' + q.id, topic:q.topic}) : null,
     shown && !right ? e(DeepDiveBtn, {key:'dd-' + q.id, q:q}) : null,
     shown ? e('button', {className:'btn btn-primary btn-block', onClick:next}, idx + 1 >= questions.length ? 'See my results' : 'Next question') : null);
 }
-
-/* "Try 10 more" after a free 10-question set from the landing page (normal browsers; in TikTok and Instagram the landing page's own
- * panel does the same, js/landing.js): the next of the 7 free topics, in the landing page's card order, that this browser tab hasn't
- * finished yet. Finished sets are kept for this visit only (sessionStorage). Counts: landing_more_tap, and landing_more_finish when
- * a set started here is finished (js/app.js onFinish). */
-var TRY10_KEY = 'medications';   /* the set ?try10 opens: the same one as the landing page's main button (#hero-quiz, index.html) */
+var TRY10_KEY = 'medications';
 var MORE_ORDER = ['medications', 'labs', 'abgs', 'medical-terms', 'vitals', 'priority', 'heart-failure'], MORE_SAVE = 'rnjoy.moreDone';
 function moreDone(){ try { return JSON.parse(sessionStorage.getItem(MORE_SAVE) || '[]') || []; } catch (err) { return []; } }
 function moreMark(key){ try { var d = moreDone(); if (d.indexOf(key) === -1) sessionStorage.setItem(MORE_SAVE, JSON.stringify(d.concat([key]))); } catch (err) {} }
@@ -321,9 +299,7 @@ function TryMore(props){
     }}, e('span', null, 'Try 10 more'), e('small', null, 'Next topic: ' + z.label)) : e('p', {style:{margin:0}}, 'A free account saves your progress. Every course has free questions to practice in Study.'),
     guest ? e(SaveProgressBtn, {main:!next}) : null);
 }
-/* After every free 10-question set, for someone without an account: the sign-up offer first, by itself. "Skip for now" shows what was
- * there before ("Try 10 more"). The landing page's quiz panel does the same (js/landing.js quizEnd). */
-var offerSeen = {};   /* a finished set's key: 'shown', then 'skipped'. Coming Back to the same results doesn't count or ask again. */
+var offerSeen = {};
 function SetOffer(props){
   var plan = React.useContext(PlanCtx);
   React.useLayoutEffect(function(){ props.onOffer(true); return function(){ props.onOffer(false); }; }, []);
@@ -334,7 +310,6 @@ function SetOffer(props){
     e('p', {className:'muted', style:{margin:0, textAlign:'center'}}, 'Free, no credit card'),
     e('button', {className:'link-btn', style:{alignSelf:'center'}, onClick:function(){ offerSeen[props.k] = 'skipped'; countWhere('quiz_offer_skip'); props.onSkip(); }}, 'Skip for now'));
 }
-/* The sign-up button at the end of every free 10-question set. Its count, signup_tap_quizend, is shared with the landing page's quiz panel. */
 function SaveProgressBtn(props){
   var plan = React.useContext(PlanCtx);
   if (typeof Account === 'undefined' || !Account.configured() || Account.signedIn()) return null;
@@ -343,7 +318,6 @@ function SaveProgressBtn(props){
     plan.openAccount('signup');
   }}, 'Save your progress: create a free account');
 }
-
 function Results(props){
   var answers = props.result.answers;
   var correct = answers.filter(function(a){ return a.ok; }).length;
@@ -356,9 +330,8 @@ function Results(props){
   });
   var weak = Object.keys(byTopic).filter(function(t){ return pct(byTopic[t].c, byTopic[t].a) < 70; });
   var msg = p >= 80 ? 'Excellent shift. That’s strong thinking.' : p >= 60 ? 'Solid result. A quick review of the weak spots will lift it further.' : 'Every miss shows you exactly what to study next. Review and try again.';
-
   var kind = props.result.kind, moreKey = kind === 'sheet' && MORE_ORDER.indexOf((props.result.topics || [])[0]) !== -1 ? props.result.topics[0] : '';
-  if (moreKey) moreMark(moreKey);   /* this free topic is done for this visit */
+  if (moreKey) moreMark(moreKey);
   var sk = useState(offerSeen[props.result.key] === 'skipped'), offer = kind === 'sheet' && !sk[0] && typeof Account !== 'undefined' && Account.configured() && !Account.signedIn();
   var back = {program:['program', 'My Program'], favorites:['favorites', 'Favorites'], search:['home', 'Search'],
     custom:['builder', 'Quiz Builder'], mytopics:['mytopics', 'My exam topics'], area:['scores', 'Results'], pile:['piles', 'My piles'], pxcat:['pxexam', 'Practice NCLEX'], pxmiss:['pxexam', 'Practice NCLEX'], dive:['dives', 'Deep dives'], story:['simulate', 'Patients You Follow'], body:['bodymap', 'Body Map'], prep:['prep', 'Prep sheet'], coach:['coach', 'Mistake Coach'], coachq:['coach', 'Mistake Coach'], studyplan:['studyplan', 'Study plan'], h2t:['h2t', 'Head-to-Toe'], teas:['teas', 'TEAS Prep'], strategy:['strategies', 'Strategies'], track:['tracks', 'Topic Track'], unit:['units', 'Study by unit']}[kind] || ['practise', 'Practice'];
@@ -387,28 +360,24 @@ function Results(props){
         : kind === 'mytopics' ? e('button', {className:'btn btn-primary', onClick:function(){ props.go('mytopics'); }}, 'Next set')
         : e('button', {className:'btn ' + (offer || moreKey ? 'btn-ghost' : 'btn-primary'), onClick:function(){ props.startQuiz(kind, props.result.topics, props.result.label, props.result.count, props.result.opts && props.result.opts.more ? Object.assign({}, props.result.opts, {more:false}) : props.result.opts); }}, kind === 'pile' ? 'Next set' : 'Try again')));
 }
-
-/* Exam mode (Quiz Builder): a countdown of 90 seconds per question, no answers until the end. Uses the exit exam
- * answer pieces, so Next Gen questions work too. You can go back and change answers until time runs out. */
-/* A reading passage, table or experiment shown above a question (TEAS Prep). */
 function Passage(props){ return e('div', {className:'passage', tabIndex:0, role:'region', 'aria-label':'Passage'}, props.text); }
 function examItem(q){ return q.type ? q : Object.assign({type:'mc'}, q); }
 function ExamQuiz(props){
   var qs = props.session.questions, seed = +props.session.key % 100000;
-  var total = props.session.opts && props.session.opts.secs || qs.length * EXAM_SECS_PER_Q;   /* TEAS sections set their own time */
+  var total = props.session.opts && props.session.opts.secs || qs.length * EXAM_SECS_PER_Q;
   var st = useRef(Date.now());
   var s1 = useState(0); var idx = s1[0], setIdx = s1[1];
   var s2 = useState({}); var ans = s2[0], setAns = s2[1];
   var s3 = useState(Date.now()); var now = s3[0], setNow = s3[1];
   var doneRef = useRef(false);
-  var test = useTestHold(true, props.onExit);   /* tapping a tab, Quit or the browser's Back asks "Leave the test?" */
+  var test = useTestHold(true, props.onExit);
   var left = Math.max(0, total - Math.round((now - st.current) / 1000));
   useEffect(function(){ var id = setInterval(function(){ setNow(Date.now()); }, 1000); return function(){ clearInterval(id); }; }, []);
   function finish(timedOut){
     if (doneRef.current) return; doneRef.current = true;
     var answers = qs.map(function(q){
       var it = examItem(q), a = ans[q.id], ok = !!a && exitScore(it, a) === 1;
-      if (a) props.onAnswer(q.topic, ok, q.id);   /* unanswered questions score 0 but don't change your stats */
+      if (a) props.onAnswer(q.topic, ok, q.id);
       return {topic:q.topic, ok:ok, q:q, a:a || null};
     });
     props.onFinish(answers.map(function(x){ return Object.assign(x, {timedOut:!!timedOut, secs:Math.min(total, Math.round((Date.now() - st.current) / 1000)), total:total}); }));
@@ -439,7 +408,6 @@ function ExamQuiz(props){
       e('span', {className:'small muted num'}, nDone + ' of ' + qs.length + ' answered'),
       last ? null : e(ConfirmBtn, {label:'Finish early', question:'Finish now? Unanswered questions score 0.', yes:'Finish', onYes:function(){ finish(false); }})));
 }
-
 function ExamQuizResults(props){
   var r = props.result, answers = r.answers, seed = +r.key % 100000;
   var c = answers.filter(function(x){ return x.ok; }).length, p = pct(c, answers.length), info = answers[0] || {};
@@ -483,7 +451,7 @@ function ExamQuizResults(props){
         e(ShowMeHow, {q:x.q}),
         x.a ? e(StatusNote, {id:x.q.id}) : null,
         !x.ok && x.a ? e(CoachAsk, {qkey:'q:' + r.key + ':' + x.q.id, topic:x.q.topic, compact:true}) : null,
-        !x.ok ? e(DeepDiveBtn, {q:x.q}) : null,   /* exam review only: never during the timed exam */
+        !x.ok ? e(DeepDiveBtn, {q:x.q}) : null,
         changesOften(x.q.topic) ? e(GuideNote, {small:true}) : null);
     }),
     e('div', {className:'btn-pair'},

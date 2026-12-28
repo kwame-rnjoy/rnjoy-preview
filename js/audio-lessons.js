@@ -1,24 +1,15 @@
-/* RNJoy Prep: Audio lessons: short spoken lessons (5 per course) read aloud with the browser's built-in text-to-speech,
- * with the transcript highlighted sentence by sentence and 3 quick check questions at the end.
- * Content: data/audio-lessons/<course>.js. Uses speakable(), speechChunks(), audioVoice() and the listening settings from js/audio.js. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= AUDIO LESSONS ================= */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 var AUDIO_LESSONS = RNJOY.AUDIO_LESSONS || [];
 var LESSON = {}; AUDIO_LESSONS.forEach(function(l){ LESSON[l.id] = l; });
 var LESSON_SPEEDS = [0.75, 1, 1.25, 1.5];
-var LESSON_WPM = 150;   /* words a minute at 1× (typical text-to-speech pace), for time estimates */
-var LESSON_THINK = 6000;   /* thinking time after each quick check question */
-var LESSON_SKIP = 15;   /* seconds for the skip back and forward buttons */
-
+var LESSON_WPM = 150;
+var LESSON_THINK = 6000;
+var LESSON_SKIP = 15;
 function lessonsFor(course){ return AUDIO_LESSONS.filter(function(l){ return l.course === course; }); }
 function wordCount(t){ return String(t).split(/\s+/).filter(function(w){ return /[A-Za-z0-9]/.test(w); }).length; }
 function lessonWords(l){ return wordCount(l.text.join(' ')); }
 function lessonMins(l){ return Math.max(1, Math.round(lessonWords(l) / LESSON_WPM)); }
 function splitSentences(p){ return p.replace(/([.?!][”’]?)\s+(?=[“A-Z0-9])/g, '$1\n').split('\n').map(function(s){ return s.trim(); }).filter(Boolean); }
-
-/* The lesson as a list of segments, played one at a time: transcript sentences, then the quick check.
- * opts: each check's options, already shuffled ({text, why, correct}). */
 function lessonSegments(l, opts){
   var segs = [];
   l.text.forEach(function(p, pi){ splitSentences(p).forEach(function(s){ segs.push({kind:'text', para:pi, say:s}); }); });
@@ -33,9 +24,6 @@ function lessonSegments(l, opts){
 }
 function segSecs(seg, rate){ return seg.kind === 'wait' ? LESSON_THINK / 1000 : wordCount(seg.say) * 60 / (LESSON_WPM * rate); }
 function firstCheckSeg(segs){ for (var i = 0; i < segs.length; i++) if (segs[i].kind === 'cue') return i; return segs.length; }
-
-/* Plays segments with speech. Pause cancels the speech and remembers the segment, so Play restarts that sentence cleanly
- * (browsers’ own speech pause and resume are unreliable). */
 function LessonEngine(onChange){
   this.segs = []; this.i = 0; this.playing = false; this.rate = 1; this.token = 0; this.timer = null; this.utt = null; this.lock = null;
   this.onChange = onChange; this.onEnd = null;
@@ -46,11 +34,10 @@ LessonEngine.prototype.halt = function(){
   if (this.timer) { clearTimeout(this.timer); this.timer = null; }
   try { window.speechSynthesis.cancel(); } catch (err) {}
 };
-LessonEngine.prototype.keepAwake = AudioEngine.prototype.keepAwake;   /* keeps the screen on while playing (js/audio.js) */
+LessonEngine.prototype.keepAwake = AudioEngine.prototype.keepAwake;
 LessonEngine.prototype.play = function(){ if (this.i >= this.segs.length) this.i = 0; this.playing = true; this.keepAwake(true); this.run(); };
 LessonEngine.prototype.stop = function(){ this.playing = false; this.halt(); this.keepAwake(false); this.emit(); };
 LessonEngine.prototype.seek = function(i){ this.halt(); this.i = Math.max(0, Math.min(this.segs.length - 1, i)); if (this.playing) this.run(); else this.emit(); };
-/* Skip about 15 seconds: whole sentences, using the estimated time of each at the current speed. */
 LessonEngine.prototype.skip = function(dir){
   var t = 0, j = this.i;
   if (dir > 0) { while (j < this.segs.length - 1 && t < LESSON_SKIP) { t += segSecs(this.segs[j], this.rate); j++; } }
@@ -72,13 +59,11 @@ LessonEngine.prototype.run = function(){
     var v = audioVoice(); if (v) { u.voice = v; u.lang = v.lang; }
     u.onend = function(){ if (tok === self.token) setTimeout(sayNext, 120); };
     u.onerror = function(ev){ if (tok === self.token && ev.error !== 'interrupted' && ev.error !== 'canceled') setTimeout(sayNext, 120); };
-    self.utt = u;   /* hold a reference: some browsers drop the end event otherwise */
+    self.utt = u;
     try { window.speechSynthesis.speak(u); } catch (err) { self.stop(); }
   }
   sayNext();
 };
-
-/* English voices the device offers (they can load a moment after the page). */
 function useVoices(){
   var vs = useState(function(){ return englishVoices(); }); var voices = vs[0], setVoices = vs[1];
   useEffect(function(){
@@ -90,14 +75,12 @@ function useVoices(){
   }, []);
   return voices;
 }
-/* US voices first, better-quality voices first, then the rest by name; novelty voices left out. */
 function englishVoices(){
   try {
     return (window.speechSynthesis.getVoices() || []).filter(function(v){ return /^en/i.test(v.lang) && !VOICE_NOVELTY.test(v.name || ''); })
       .sort(function(a, b){ return (isUsVoice(b) ? 1 : 0) - (isUsVoice(a) ? 1 : 0) || voiceScore(b) - voiceScore(a) || a.name.localeCompare(b.name); });
   } catch (err) { return []; }
 }
-/* Me › Settings: one voice for everything read aloud, remembered (it travels with the listening settings). */
 function VoiceSetting(){
   var voices = useVoices();
   var ps = useState(loadAudioPrefs); var prefs = ps[0], setPrefs = ps[1];
@@ -125,8 +108,6 @@ function VoiceSetting(){
       ? 'Used when Explain It, Dosage Math lessons, Audio and Your Patient Is Crashing read aloud. Read aloud stays off until you turn it on.'
       : 'This device hasn’t listed its voices yet. Read aloud will use its default voice.'));
 }
-
-/* Voice picker, shown when the device offers more than one English voice (also used in Audio Mode). */
 function VoicePick(props){
   var voices = useVoices();
   if (voices.length < 2) return null;
@@ -149,8 +130,6 @@ function LessonSettings(props){
       e('input', {type:'checkbox', checked:p.lauto, onChange:function(){ props.set({lauto:!p.lauto}); }}),
       e('span', null, e('b', null, 'Autoplay the next lesson'), e('br'), e('span', {className:'small'}, 'When a lesson ends, the next one in the course starts on its own.'))));
 }
-
-/* The list of lessons, by course. */
 function LessonsHome(props){
   var d = props.data, done = d.lessons || {};
   var cs = useState(props.course || COURSES[0].id); var course = cs[0], setCourse = cs[1];
@@ -182,13 +161,11 @@ function LessonsHome(props){
     })) : e('p', {className:'muted'}, 'Lessons for this course are coming soon.'),
     e('p', {className:'note'}, 'Keep this screen open while you listen: most phones stop the speech when the screen locks or you switch apps. The app keeps the screen awake while a lesson plays where the browser allows it.'));
 }
-/* The most recent lesson started but not finished. */
 function lessonResume(d){
   var st = d.lessons || {}, best = null;
   Object.keys(st).forEach(function(id){ var s = st[id]; if (LESSON[id] && !s.done && s.pos > 0 && (!best || (s.at || 0) > (st[best].at || 0))) best = id; });
   return best ? LESSON[best] : null;
 }
-
 function LessonPlayer(props){
   var l = LESSON[props.id], saved = (props.data.lessons || {})[props.id] || {};
   var ps = useState(loadAudioPrefs); var prefs = ps[0], setPrefs = ps[1];
@@ -204,7 +181,6 @@ function LessonPlayer(props){
   var nowRef = useRef(null);
   var nextL = (function(){ var ls = lessonsFor(l.course), k = ls.indexOf(l); return ls[k + 1] || null; })();
   var ok = audioSupported();
-
   useEffect(function(){
     if (props.autostart && ok) eng.play();
     return function(){ eng.stop(); eng.onEnd = null; };
@@ -217,7 +193,7 @@ function LessonPlayer(props){
     props.onPos(l.id, 0, true);
     if (prefs.lauto && nextL) setTimeout(function(){ if (eng.onEnd) props.open(nextL.id, true); }, 2500);
   }; }, [prefs.lauto, nextL]);
-  useEffect(function(){   /* remember where the student is, and mark the lesson finished once the teaching part has been heard */
+  useEffect(function(){
     if (pos.i >= firstCheck && !saved.done) props.onPos(l.id, pos.i, true);
     else if (pos.i > 0 && pos.i < segs.length) props.onPos(l.id, pos.i, false);
     if (nowRef.current && pos.playing) { try { nowRef.current.scrollIntoView({block:'nearest', behavior:'smooth'}); } catch (err) {} }
@@ -231,10 +207,9 @@ function LessonPlayer(props){
       if (Object.keys(np).length === l.checks.length) props.onScore(l.id, l.checks.filter(function(c, m){ return opts[m][np[m]].correct; }).length);
       return np;
     });
-    var cur = segs[pos.i];   /* answered during the thinking time: go straight to the answer */
+    var cur = segs[pos.i];
     if (cur && cur.kind === 'wait' && cur.k === k) eng.seek(pos.i + 1);
   }
-
   var seg = segs[pos.i] || segs[segs.length - 1], ended = pos.i >= segs.length;
   var curK = seg && seg.k != null ? seg.k : -1;
   var inChecks = pos.i >= firstCheck;
@@ -244,8 +219,7 @@ function LessonPlayer(props){
     : !pos.playing ? (pos.i > 0 ? 'Paused' : 'Ready')
     : seg.kind === 'wait' ? 'Thinking time… tap your answer'
     : inChecks ? 'Quick check' : 'Playing';
-  var si = 0;   /* sentence number while drawing the transcript */
-
+  var si = 0;
   return e(React.Fragment, null,
     e('div', {className:'row between'},
       e(BackBtn, {onClick:props.onExit, label:props.backLabel || 'Lessons'}),
@@ -272,7 +246,7 @@ function LessonPlayer(props){
     e('div', {className:'stack'},
       e('h2', null, 'Quick check'),
       l.checks.map(function(c, k){
-        var mine = picks[k], shown = mine != null || pos.i >= firstCheck + 3 + k * 3 || ended;   /* after the answer starts being read */
+        var mine = picks[k], shown = mine != null || pos.i >= firstCheck + 3 + k * 3 || ended;
         return e('div', {key:'c' + k, className:'panel audio-card' + (curK === k && pos.playing ? ' al-current' : '')},
           e('span', {className:'eyebrow'}, 'Question ' + (k + 1)),
           e('p', {className:'stem'}, c.q),
@@ -289,8 +263,6 @@ function LessonPlayer(props){
     changesOften(l.deck) ? e(GuideNote) : null,
     e('p', {className:'note'}, 'For study purposes only. Always follow your course materials, current guidelines and your facility’s policies.'));
 }
-
-/* Progress: lessons finished, by course, and a button to carry on. */
 function LessonStats(props){
   var st = props.data.lessons || {}, done = AUDIO_LESSONS.filter(function(l){ return st[l.id] && st[l.id].done; }).length;
   if (!AUDIO_LESSONS.length) return null;

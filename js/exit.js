@@ -1,26 +1,17 @@
-/* RNJoy Prep: Exit Exam Prep: full-length timed practice exams, results breakdown and a strategy guide. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= EXIT EXAM PREP ================= */
-var EXIT_EXAMS = RNJOY.EXIT_EXAMS;         /* content: data/exit-exams.js */
-var EXAM_STRATEGY = RNJOY.EXAM_STRATEGY;   /* content: data/exit-exams.js */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
+var EXIT_EXAMS = RNJOY.EXIT_EXAMS;
+var EXAM_STRATEGY = RNJOY.EXAM_STRATEGY;
 var EXIT_BY = {};
 EXIT_EXAMS.forEach(function(x){ EXIT_BY[x.id] = x; });
 var EXIT_MINUTES = 90;
 var EXIT_TYPE = {mc:'Multiple choice', multi:'Select all that apply', order:'Ordered response', calc:'Calculation', matrix:'Matrix grid', dropdown:'Drop-down', highlight:'Highlight', bowtie:'Bowtie'};
-
-/* A small seeded random number generator, so a saved exam reopens with the same order. */
 function seededRandom(seed){ var s = seed >>> 0; return function(){ s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function seededShuffle(list, seed){ var r = seededRandom(seed), b = list.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
 function range(n){ var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
 function examOrder(exam, seed){ return seededShuffle(range(exam.items.length), seed); }
 function itemOrder(it, seed, n){ return seededShuffle(range(n), seed + 7919 * (it.id.length + n)); }
-
-/* Highlight items reuse the Next Gen components, which read the text from a chart note. */
 function exitNgnQ(it){ return it.type === 'highlight' ? Object.assign({note:0}, it) : it; }
 function exitCs(it){ return it.type === 'highlight' ? {chart:{notes:[{time:it.time, segs:it.segs}]}} : null; }
-
-/* Every item is worth 1: partial credit on Next Gen items follows the same rules as the case studies. */
 function exitScore(it, a){
   a = a || {};
   if (it.type === 'mc') return a.o === 0 ? 1 : 0;
@@ -38,7 +29,6 @@ function exitReady(it, a){
 }
 var TOPIC_COURSE = {};
 COURSES.forEach(function(c){ c.topics.forEach(function(t){ TOPIC_COURSE[t] = c.id; }); });
-
 function examResults(exam, answers){
   var byC = {}, byT = {}, got = 0;
   exam.items.forEach(function(it){
@@ -54,8 +44,6 @@ function examResults(exam, answers){
     weak:topics.filter(function(t){ return t.p < 70; }).slice(0, 6)};
 }
 function mmss(secs){ secs = Math.max(0, Math.round(secs)); var m = Math.floor(secs / 60), s = secs % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
-
-/* ---------- answering one item ---------- */
 function ExitOrder(props){
   var it = props.it, order = props.a.order || itemOrder(it, props.seed, it.steps.length), done = props.done;
   function move(i, by){ var j = i + by; if (j < 0 || j >= order.length) return; var n = order.slice(); var t = n[i]; n[i] = n[j]; n[j] = t; props.set({order:n}); }
@@ -103,15 +91,12 @@ function ExitItem(props){
   if (it.type === 'highlight') return e(NgnHighlight, p);
   return e(NgnBowtie, p);
 }
-/* The model answer for item types whose components don’t explain themselves. */
 function ExitWhy(props){
   var it = props.it;
   if (it.type === 'order') return e('div', {className:'panel'}, e('b', null, 'Correct order'), e('ol', {className:'steps'}, it.steps.map(function(s, i){ return e('li', {key:'s' + i}, s); })), e('p', {className:'small'}, it.why));
   if (it.type === 'calc') return e('div', {className:'panel'}, e('b', null, 'Answer: ' + fmtN(it.ans) + ' ' + it.unit), e('p', {className:'small'}, it.why));
   return null;
 }
-
-/* ---------- taking an exam ---------- */
 function ExitRun(props){
   var run = props.run, exam = EXIT_BY[run.exam];
   var order = useMemo(function(){ return examOrder(exam, run.seed); }, [run.exam, run.seed]);
@@ -145,14 +130,12 @@ function ExitRun(props){
       e('span', {className:'small muted'}, 'You can’t go back to earlier questions.'),
       e(ConfirmBtn, {label:'Finish early', question:'Finish now? Unanswered questions score 0.', yes:'Finish', onYes:function(){ props.onFinish(false); }})));
 }
-
-/* ---------- results ---------- */
 function ExitResults(props){
   var exam = EXIT_BY[props.examId], rec = props.rec;
   var r = useMemo(function(){ return examResults(exam, rec.answers); }, [rec]);
   var sa = useState(false); var allTopics = sa[0], setAll = sa[1];
   var op = useState(null); var open = op[0], setOpen = op[1];
-  var coach = React.useContext(CoachCtx);   /* timed exams don't interrupt: Mistake Coach asks here, in the review */
+  var coach = React.useContext(CoachCtx);
   var order = examOrder(exam, rec.seed);
   var band = r.pct >= 80 ? 'Strong result on this practice exam. Keep your weak spots sharp.' : r.pct >= 70 ? 'Good base. Focused work on the areas below should lift your score.' : 'Keep building. Start with the "Study these next" list below.';
   var shown = allTopics ? r.topics : r.topics.slice(0, 8);
@@ -218,8 +201,6 @@ function ExitResults(props){
       e('button', {className:'btn btn-ghost', onClick:props.onBack}, 'All exams'),
       e('button', {className:'btn btn-primary', onClick:props.onRetake}, 'Retake this exam')));
 }
-
-/* ---------- strategy guide ---------- */
 function ExitStrategy(props){
   return e(React.Fragment, null,
     e(BackBtn, {onClick:props.onBack, label:'Exit Exam Prep'}),
@@ -232,8 +213,6 @@ function ExitStrategy(props){
     }),
     e('button', {className:'btn btn-primary btn-block', onClick:props.onBack}, 'Back to the exams'));
 }
-
-/* ---------- main screen ---------- */
 function ExitPrep(props){
   var d = props.data, st = props.view, setSt = props.setView, run = d.exitRun;
   function go(v){ setSt(Object.assign({}, v)); try { window.scrollTo(0, 0); } catch (err) {} }
@@ -273,7 +252,6 @@ function ExitPrep(props){
   if (st.view === 'run' && run && EXIT_BY[run.exam]) return e(ExitRun, {key:run.exam + '-' + run.seed, run:run, onRun:props.onRun, onFinish:finish, onLeave:function(){ go({view:'home'}); }});
   if (st.view === 'results' && results[st.exam] && results[st.exam][st.at || 0]) return e(ExitResults, {key:st.exam + '-' + (st.at || 0), examId:st.exam, rec:results[st.exam][st.at || 0],
     startCards:props.startCards, startQuiz:props.startQuiz, onBack:function(){ go({view:'home'}); }, onRetake:function(){ go({view:'intro', exam:st.exam}); }});
-
   var runLeft = run ? Math.round((run.endsAt - Date.now()) / 1000) : 0;
   return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ props.go('practise'); }, label:'Practice'}),

@@ -1,16 +1,8 @@
-/* RNJoy Prep: Deep dives: deeper explanations of the hardest high-yield topics (10 per course), shown after a wrong answer
- * in practice quizzes, in Study › Deep dives, and as personal weak spots in Progress (built from the "questions I got wrong" list).
- * Content: data/deep-dives/<course>.js. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= DEEP DIVES ================= */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 var DEEP_DIVES = RNJOY.DEEP_DIVES || [];
 var DIVE = {}; DEEP_DIVES.forEach(function(d){ DIVE[d.id] = d; });
-var diveQMap = null;   /* question id → deep dive id, built on first use */
-
+var diveQMap = null;
 function qText(q){ return (q.q + ' ' + (q.o ? q.o.map(function(o){ return o[0]; }).join(' ') : '')).toLowerCase(); }
-/* A question belongs to a deep dive if the question names it (dive:'dd-…'), or the dive lists it, or else if it is in the
- * same course and mentions the dive’s key words (the dive with the most key words found wins). */
 function buildDiveMap(){
   diveQMap = {};
   QUESTIONS.forEach(function(q){ if (q.dive && DIVE[q.dive]) diveQMap[q.id] = q.dive; });
@@ -24,21 +16,19 @@ function buildDiveMap(){
     if (best) diveQMap[q.id] = best.id;
   });
 }
-function diveFor(q){ if (!q || !DEEP_DIVES.length) return null; if (!diveQMap) buildDiveMap(); return DIVE[diveQMap[q.id]] || null; }
+function diveFor(q){ if (!q || !DEEP_DIVES.length || !textReady()) return null;
+  if (!diveQMap) buildDiveMap(); return DIVE[diveQMap[q.id]] || null; }
 function divePool(d){ if (!diveQMap) buildDiveMap(); return QUESTIONS.filter(function(q){ return diveQMap[q.id] === d.id; }); }
-/* 10 questions on a deep dive’s topic: the ones the student got wrong first, then others. */
 function divePractice(d, data, n){
   var w = (data && data.wrongQs) || {}, pool = divePool(d);
   var wrong = shuffle(pool.filter(function(q){ return w[q.id]; })), rest = shuffle(pool.filter(function(q){ return !w[q.id]; }));
   var out = wrong.concat(rest).slice(0, n || 10);
-  if (out.length < (n || 10)) {   /* a small topic: top up from the same sub-topic */
+  if (out.length < (n || 10)) {
     var have = {}; out.forEach(function(q){ have[q.id] = 1; });
     out = out.concat(shuffle(QUESTIONS.filter(function(q){ return q.topic === d.deck && !have[q.id]; })).slice(0, (n || 10) - out.length));
   }
   return out.map(function(q){ return q.id; });
 }
-/* The student’s weakest deep-dive topics: questions still on their “got wrong” list, counted by topic. Ties go to the topic
- * with the lower accuracy in its sub-topic. */
 function weakDives(data, n){
   var w = data.wrongQs || {}, count = {};
   if (!diveQMap) buildDiveMap();
@@ -47,8 +37,6 @@ function weakDives(data, n){
   return Object.keys(count).map(function(id){ return {d:DIVE[id], wrong:count[id]}; })
     .sort(function(a, b){ return b.wrong - a.wrong || acc(a.d) - acc(b.d); }).slice(0, n || 5);
 }
-
-/* The deep dive itself. inline: shown inside a quiz, so the links (which leave the quiz) are left out. */
 function DeepDiveBody(props){
   var d = props.dive;
   return e('div', {className:'stack dd-body'},
@@ -73,9 +61,8 @@ function DeepDiveLinks(props){
       d.questions.length ? e('button', {className:'btn btn-ghost btn-block', onClick:function(){ props.startQuiz('dive', d.questions.slice(), 'Deep dive · ' + d.title + ' (key questions)'); }}, '❓ ' + d.questions.length + ' key quiz questions') : null,
       lesson ? e('button', {className:'btn btn-ghost btn-block', onClick:function(){ props.openLesson(lesson.id); }}, '🎧 Audio lesson: ' + lesson.title) : null));
 }
-
-/* After a wrong answer in a practice quiz: offer the deep dive for the question’s topic, opened right there. */
 function DeepDiveBtn(props){
+  useText();
   var d = diveFor(props.q);
   var os = useState(false); var open = os[0], setOpen = os[1];
   if (!d) return null;
@@ -86,8 +73,6 @@ function DeepDiveBtn(props){
       e('p', {className:'small muted'}, 'Flashcards, practice questions and the audio lesson for this topic are in Study › Deep dives.'),
       e(ReportLink, {kind:'dive', id:d.id, title:d.title})) : null);
 }
-
-/* Study › Deep dives: every deep dive, grouped by course. */
 function DeepDivesHome(props){
   var fs = useNavState('dives.filter', '', {quiet:true}); var filter = fs[0], setFilter = fs[1];
   var f = filter.trim().toLowerCase();
@@ -127,8 +112,6 @@ function DeepDiveScreen(props){
     e(ReportLink, {kind:'dive', id:d.id, title:d.title}),
     e('p', {className:'note'}, 'For study purposes only. Always follow your course materials, current guidelines, provider orders and facility policy. All clients are fictional.'));
 }
-
-/* Progress: the 5 topics with the most questions still on the student’s “got wrong” list. */
 function WeakSpots(props){
   if (!DEEP_DIVES.length) return null;
   var weak = weakDives(props.data, 5);

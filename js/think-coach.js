@@ -1,18 +1,9 @@
-/* RNJoy Prep: Think it through, step 2: retests, the thinking pattern, My thinking profile and My week.
- * Everything here is worked out from the saved answers (data.thinkLog, js/think.js) and the labels in data/think-sets.js, so nothing extra is
- * stored, a better rule also fixes old results, and it works offline and before data/think.js is loaded.
- *   rt:'waited' on a record = it was answered as a retest of that skill. With rp:1 as well = a case the student had seen before (30 or more days
- *   ago): it can clear a retest, but like every rp record it is left out of scores, the pattern, the profile and My week.
- * A chance at a skill = a case with a choice that carries that skill's trap, answered right, or answered with that trap. A miss for another
- * reason says nothing about the skill, so it isn't counted.
- * Free: the top pattern and one retest a day. Premium: retests any time, the profile, My week, and thinking tasks in My Study Plan. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-var THINK_PUZZLE = ['clue', 'waited', 'before', 'normal', 'sign', 'role'];   /* the 6 skills, in the order they are shown */
-var THINK_NEED = 8, THINK_LAST = 10;     /* chances before a skill gets a label, and how many of the newest ones count */
-var THINK_PATTERN_LAST = 30;             /* the pattern looks at this many of the newest cases */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
+var THINK_PUZZLE = ['clue', 'waited', 'before', 'normal', 'sign', 'role'];
+var THINK_NEED = 8, THINK_LAST = 10;
+var THINK_PATTERN_LAST = 30;
 var THINK_AGAIN_DAYS = 0 /* test copy: no wait */, THINK_CHECK_DAYS = 7;
-var THINK_TASK_N = 4, THINK_TASK_GAP = 3;   /* a Study Plan task: up to 4 cases, at most every third day */
+var THINK_TASK_N = 4, THINK_TASK_GAP = 3;
 var THINK_LEVELS = [{n:'Not enough yet', c:'none'}, {n:'Focus here', c:'amber'}, {n:'Getting there', c:''}, {n:'Strong', c:'good'}];
 var THINK_COACH = {
   clue:{you:'You tend to miss the most urgent clue.', focus:'Let’s work on finding the most urgent clue.', now:['The most urgent clue sometimes slips by.', 'You find the urgent clue more often than not.', 'You see what matters most in a busy story.'],
@@ -28,31 +19,22 @@ var THINK_COACH = {
   role:{you:'You tend to pick a step that’s unsafe or outside the nurse’s role.', focus:'Let’s work on safe steps within your role.', now:['Unsafe steps, or steps outside your role, sometimes catch you.', 'You pick a safe step in your role more often than not.', 'You choose safe steps within your role.'],
     ic:'M9 4.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500a6.500 6.500 0 0 1 3.500 5.500'}
 };
-
-/* ---------- reading the saved answers ---------- */
 function thinkDay(at){ return ymd(new Date(at)); }
-function thinkTags(id){ return ((RNJOY.THINK_TAGS || {})[id] || '-').split(' '); }   /* [system, label of wrong choice 1, 2, 3] */
+function thinkTags(id){ return ((RNJOY.THINK_TAGS || {})[id] || '-').split(' '); }
 function thinkSys(id){ return thinkTags(id)[0]; }
 function thinkSysName(s){ return (RNJOY.THINK_SYSTEMS || {})[s] || 'Another case'; }
-function thinkSlip(r){ return r.p ? thinkTags(r.q)[r.p] || null : null; }           /* the label of the choice this student picked, or null when right */
+function thinkSlip(r){ return r.p ? thinkTags(r.q)[r.p] || null : null; }
 function thinkHas(id, skill){ return thinkTags(id).indexOf(skill, 1) !== -1; }
-/* The first try at each case, newest first: no replays, and each case once. A case can have two saved answers that aren't replays (answered on two devices
- * before they synced, or in an early test version); only the oldest one is the first try. Everything that counts answers starts here. */
 function thinkReal(d){
   var first = {}; (d.thinkLog || []).forEach(function(r){ if (!r.rp && (!first[r.q] || r.at < first[r.q].at)) first[r.q] = r; });
   return (d.thinkLog || []).filter(function(r){ return first[r.q] === r && (RNJOY.THINK_TAGS || {})[r.q]; });
 }
-
-/* {n: chances, miss: misses in the newest 10, level: 0 not enough, 1 focus, 2 getting there, 3 strong} */
 function thinkSkill(d, skill){
   var all = thinkReal(d).filter(function(r){ return r.p ? thinkSlip(r) === skill : thinkHas(r.q, skill); }), miss = all.slice(0, THINK_LAST).filter(function(r){ return r.p; }).length;
   return {id:skill, n:all.length, miss:miss, level:all.length < THINK_NEED ? 0 : miss >= 3 ? 1 : miss === 2 ? 2 : 3};
 }
 function thinkProfile(d){ return THINK_PUZZLE.map(function(k){ return thinkSkill(d, k); }); }
-/* the skill to work on: "Focus here" with the most misses, unless retests have cleared it since (new answers will move its label); null when there is none */
 function thinkFocus(d){ var l = thinkProfile(d).filter(function(s){ return s.level === 1 && thinkRetest(d, s.id).state === 'open'; }).sort(function(a, b){ return b.miss - a.miss; }); return l.length ? l[0].id : null; }
-
-/* The top pattern: the same trap 3 or more times, on 2 or more days, in the newest 30 cases. A skill cleared by retests since then, or Strong by now, is left out. */
 function thinkPattern(d){
   var l = thinkReal(d).slice(0, THINK_PATTERN_LAST), of = l.filter(function(r){ return r.p; }).length, best = null;
   THINK_PUZZLE.forEach(function(k){
@@ -62,10 +44,6 @@ function thinkPattern(d){
   });
   return best;
 }
-
-/* ---------- retests ---------- */
-/* Where one skill is, counted from its newest miss: open (right in fewer than 2 other body systems since), cleared, check (a week later: one more), kept.
- * none = never missed. q = the case missed, from = its body system; ok = the systems got right since, in order. */
 function thinkRetest(d, skill){
   var real = thinkReal(d), log = (d.thinkLog || []).filter(function(r){ return (RNJOY.THINK_TAGS || {})[r.q] && (r.rt === skill || real.indexOf(r) !== -1); });
   var last = log.filter(function(r){ return thinkSlip(r) === skill; })[0];
@@ -80,26 +58,22 @@ function thinkRetest(d, skill){
   out.state = ok.length < 2 ? 'open' : kept ? 'kept' : today() >= out.due ? 'check' : 'cleared';
   return out;
 }
-/* Cases for retesting a skill, best first: a system not used yet for it, never seen before, from the sets furthest from being played. Then cases last seen
- * 30 or more days ago, oldest first. Only cases this student's plan can open (thinkFree in js/plan.js). seen = the student has met it before. */
 function thinkCases(d, skill){
   var st = thinkRetest(d, skill), skip = st.ok.concat(st.from || []), last = {}, old = addDays(today(), -THINK_AGAIN_DAYS);
   (d.thinkLog || []).forEach(function(r){ last[r.q] = Math.max(last[r.q] || 0, r.at); });
-  if (st.state === 'check' || st.state === 'cleared' || st.state === 'kept') skip = st.ok.slice(-1);   /* cleared: any system but the last one */
+  if (st.state === 'check' || st.state === 'cleared' || st.state === 'kept') skip = st.ok.slice(-1);
   var newest = (d.thinkLog || []).filter(function(r){ return r.rt === skill; })[0], prev = newest ? thinkSys(newest.q) : '';
   var can = THINK_IDS.filter(function(id){ return thinkFree(id) && thinkHas(id, skill) && thinkSys(id) !== '-' && skip.indexOf(thinkSys(id)) === -1; });
   function ready(id){ return !last[id] || thinkDay(last[id]) <= old; }
-  if (can.some(function(id){ return thinkSys(id) !== prev && ready(id); })) can = can.filter(function(id){ return thinkSys(id) !== prev; });   /* not the system of the last retest, while another one has a case ready */
+  if (can.some(function(id){ return thinkSys(id) !== prev && ready(id); })) can = can.filter(function(id){ return thinkSys(id) !== prev; });
   return can.filter(function(id){ return !last[id]; }).reverse().map(function(id){ return {id:id, seen:false}; })
     .concat(can.filter(function(id){ return last[id] && thinkDay(last[id]) <= old; }).sort(function(a, b){ return last[a] - last[b]; }).map(function(id){ return {id:id, seen:true}; }));
 }
-/* n cases for a Study Plan task: a different body system each time while there are enough */
 function thinkTaskCases(d, skill, n){
   var all = thinkCases(d, skill), used = {}, first = [], rest = [];
   all.forEach(function(c){ var s = thinkSys(c.id); if (used[s]) rest.push(c); else { used[s] = 1; first.push(c); } });
   return first.concat(rest).slice(0, n);
 }
-/* My Study Plan's task (js/study-plan.js): the skill that says "Focus here", or null when no skill does or no case is ready */
 function thinkTask(d){
   var k = thinkFocus(d), n = k ? thinkTaskCases(d, k, THINK_TASK_N).length : 0;
   return n ? {key:'think', kind:'think', label:'Think it through', sub:THINK_SKILLS[k].n, skill:k, n:n, min:n * 2} : null;
@@ -107,14 +81,11 @@ function thinkTask(d){
 function thinkTaskDone(d, skill){ return (d.thinkLog || []).filter(function(r){ return r.rt === skill && thinkDay(r.at) === today(); }).length; }
 function thinkRetestsToday(d){ return (d.thinkLog || []).filter(function(r){ return r.rt && thinkDay(r.at) === today(); }).length; }
 function thinkRetestLeft(d){ return isPremium() || thinkRetestsToday(d) < FREE.retestsPerDay; }
-/* The retest to offer: a check that is due, then the pattern, then the skill missed most recently. null when nothing is waiting. */
 function thinkRetestNext(d){
   var l = THINK_PUZZLE.map(function(k){ return Object.assign({id:k}, thinkRetest(d, k)); }), pat = thinkPattern(d);
   var dues = l.filter(function(x){ return x.state === 'check'; }), due = dues.filter(function(x){ return thinkCases(d, x.id).length; })[0], open = l.filter(function(x){ return x.state === 'open'; }).sort(function(a, b){ return b.missed - a.missed; });
   return due || open.filter(function(x){ return pat && x.id === pat.id; })[0] || open[0] || dues[0] || null;
 }
-
-/* ---------- weeks, Sunday to Saturday ---------- */
 function thinkWeekOf(day){ return addDays(day, -parseDay(day).getDay()); }
 function thinkWeek(d, start){
   var end = addDays(start, 6), l = thinkReal(d).filter(function(r){ var k = thinkDay(r.at); return k >= start && k <= end; });
@@ -127,7 +98,6 @@ function thinkWeek(d, start){
   });
   return w;
 }
-/* the weeks that can be opened, newest first: this week, then every earlier week with an answer in it */
 function thinkWeeks(d){
   var now = thinkWeekOf(today()), seen = {}; seen[now] = 1;
   thinkReal(d).forEach(function(r){ var k = thinkWeekOf(thinkDay(r.at)); if (k < now) seen[k] = 1; });
@@ -137,17 +107,12 @@ function thinkWeekName(w){
   var a = parseDay(w.start), b = parseDay(w.end);
   return MONTHS[a.getMonth()] + ' ' + a.getDate() + ' to ' + (a.getMonth() === b.getMonth() ? '' : MONTHS[b.getMonth()] + ' ') + b.getDate();
 }
-
-/* ---------- small pieces ---------- */
 function thinkLower(t){ return t.charAt(0).toLowerCase() + t.slice(1); }
 function ThinkSkillIcon(props){ return e('span', {className:'ti-si' + (props.focus ? ' focus' : '')}, e('svg', {viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', strokeWidth:2, strokeLinecap:'round', strokeLinejoin:'round', 'aria-hidden':'true', focusable:'false'}, e('path', {d:THINK_COACH[props.skill].ic}))); }
-/* Which case the "Missed" box is about: the newest miss of this skill, from any set. Sets have their own themes ("Medicine safety"), so the set and case are
- * named, and the box is called a body system: without that, "Blood and immune system" after a medicine set looked like a mistake. */
 function thinkMissedLine(st){
   var at = ''; (RNJOY.THINK_SETS || []).forEach(function(ids, i){ var k = ids.indexOf(st.q); if (k !== -1) at = 'set ' + (i + 1) + ', case ' + (k + 1); });
   return 'Your latest miss like this: ' + (at || 'an earlier case') + '.' + ((RNJOY.THINK_SYSTEMS || {})[st.from] ? ' Body system in that case: ' + thinkLower(thinkSysName(st.from)) + '.' : '');
 }
-/* the systems so far: the miss, what was right since, what is still to come */
 function ThinkChain(props){
   var st = props.st, cells = [];
   if (st.state === 'none') return null;
@@ -157,7 +122,6 @@ function ThinkChain(props){
   if (st.ok.length === 1) cells.push(['next', 'New system', 'Up next']);
   return e(React.Fragment, null, e('p', {className:'small ti-from'}, thinkMissedLine(st)), e('ul', {className:'ti-chain'}, cells.map(function(c, i){ return e('li', {key:i, className:c[0]}, e('b', null, c[1]), e('span', null, c[2])); })));
 }
-/* The retest button, with an honest line when there is nothing to open today */
 function ThinkRetestBtn(props){
   var d = props.data, k = props.skill, left = thinkRetestLeft(d), any = thinkCases(d, k).length, ctx = React.useContext(PlanCtx);
   if (!left) return e('div', {className:'stack', style:{gap:'4px'}}, e('p', {className:'muted'}, 'You’ve done today’s free retest. Your next one is ready tomorrow.'),
@@ -165,11 +129,10 @@ function ThinkRetestBtn(props){
   if (!any) return e('p', {className:'muted'}, 'No case is ready for this skill right now. Cases come back 30 days after you last saw them.');
   return e('button', {className:'btn ' + (props.ghost ? 'btn-ghost' : 'btn-primary') + ' btn-block' + (props.main ? ' btn-main' : ''), onClick:function(){ props.retest(k); }}, props.label || 'Retest this skill');
 }
-/* Your thinking pattern (free), or the retest that is waiting, or how the pattern works. Shown on the start screen, after a set and in the Mistake Coach. */
 function ThinkPatternCard(props){
   var d = props.data, pat = thinkPattern(d), next = thinkRetestNext(d), any = thinkReal(d).length;
   if (!any) return null;
-  if (pat && !(next && next.state === 'check' && thinkCases(d, next.id).length)) {   /* a one-week check that is due comes first */
+  if (pat && !(next && next.state === 'check' && thinkCases(d, next.id).length)) {
     var st = thinkRetest(d, pat.id);
     return e('section', {className:'panel ti-pattern'}, e('span', {className:'pill amber'}, 'Your thinking pattern'), e('h2', null, THINK_COACH[pat.id].you),
       e('p', null, 'This was behind ' + pat.n + ' of your last ' + pat.of + ' misses. ', e('b', null, 'Try this: '), thinkLower(THINK_SKILLS[pat.id].tip)),
@@ -181,8 +144,6 @@ function ThinkPatternCard(props){
     next.state === 'check' ? null : e(ThinkChain, {st:next}), e(ThinkRetestBtn, {data:d, skill:next.id, retest:props.retest, main:props.main}));
   return e('section', {className:'panel ti-pattern'}, e('h2', null, 'Your thinking pattern'), e('p', null, 'No pattern right now. We show one when the same slip comes up 3 times in your last 30 cases, on 2 or more days.'));
 }
-
-/* ---------- after a retest, or a Study Plan task ---------- */
 function ThinkRetested(props){
   var v = props.view, d = props.data, k = v.skill, name = THINK_SKILLS[k].n, st = thinkRetest(d, k), ids = v.ids || [];
   var recs = ids.map(function(id){ return (d.thinkLog || []).filter(function(r){ return r.q === id && r.rt === k && r.at >= v.run; })[0]; }).filter(Boolean);
@@ -202,10 +163,8 @@ function ThinkRetested(props){
       st.state === 'open' || st.state === 'check' ? e(ThinkRetestBtn, {data:d, skill:k, retest:props.retest, main:true, label:'Try another case'}) : null,
     v.plan ? null : e('button', {className:'btn btn-block ' + (st.state === 'open' || st.state === 'check' ? 'btn-ghost' : 'btn-primary'), onClick:props.back}, 'Back to ' + props.backLabel));
 }
-
-/* ---------- My thinking profile ---------- */
 function thinkPetal(L){ var y = 136, t = y - L * .88, w = 10 + L * .26; return 'M150 ' + y + 'C' + (150 - w) + ' ' + (y - L * .25) + ' ' + (150 - w) + ' ' + (t + L * .1) + ' 150 ' + t + 'C' + (150 + w) + ' ' + (t + L * .1) + ' ' + (150 + w) + ' ' + (y - L * .25) + ' 150 ' + y + 'Z'; }
-function ThinkFlower(props){   /* one petal a skill: the longer the petal, the stronger the skill */
+function ThinkFlower(props){
   return e('svg', {className:'ti-flower', viewBox:'0 0 300 300', role:'img', 'aria-label':'Your 6 thinking skills. ' + props.list.map(function(s){ return THINK_SKILLS[s.id].n + ': ' + THINK_LEVELS[s.level].n; }).join('. ')},
     props.list.map(function(s, i){
       var a = i * 60, L = [0, 44, 70, 98][s.level], x = 150 + 128 * Math.sin(a * Math.PI / 180), y = 150 - 128 * Math.cos(a * Math.PI / 180);
@@ -215,7 +174,7 @@ function ThinkFlower(props){   /* one petal a skill: the longer the petal, the s
         e('g', {transform:'translate(' + (x - 13) + ' ' + (y - 13) + ') scale(1.08)', fill:'none', stroke:s.level === 1 ? '#E9B451' : s.level ? '#D5F1EA' : '#7FA39D', strokeWidth:2, strokeLinecap:'round', strokeLinejoin:'round'}, e('path', {d:THINK_COACH[s.id].ic})));
     }), e('circle', {cx:150, cy:150, r:9, fill:'#F3FAF7'}));
 }
-function ThinkSplit(props){   /* judgment and facts, as one bar */
+function ThinkSplit(props){
   var w = props.week;
   if (!w.judgment && !w.facts) return null;
   return e('div', {className:'ti-split', role:'img', 'aria-label':w.judgment + ' about judgment, ' + w.facts + ' about facts'},
@@ -243,9 +202,6 @@ function ThinkProfile(props){
       e('button', {className:'btn btn-ghost btn-block', onClick:props.openWeek}, 'See my week')),
     e('p', {className:'note'}, 'Labels use your last ' + THINK_LAST + ' answers for each skill. Playing a question again doesn’t change them. This shows what to practice next. It can’t predict a test result.'));
 }
-
-/* ---------- My week ----------
- * Every number and list is about the one week on screen (thinkWeek). It opens on this week; Earlier and Later open the others. */
 function ThinkWeekList(props){
   return e('details', {className:'panel ti-fold'}, e('summary', null, e('span', {className:'ti-tx'}, e('span', null, props.list.length + ' · ' + props.title), e('span', {className:'small muted'}, props.sub)), e(ThinkLine, {name:'down'})),
     e('div', {className:'ti-in'}, e('div', {className:'list'}, props.list.map(function(r){

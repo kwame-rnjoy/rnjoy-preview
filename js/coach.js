@@ -1,9 +1,4 @@
-/* RNJoy Prep: Mistake Coach. After a wrong answer the student can tap why they missed it (optional, with Skip).
- * Timed exit exams, Exam mode quizzes and RNJoy Practice NCLEX ask in the end-of-exam review instead. The Me tab shows the reasons over time, coaching tips
- * for the most common one, and a "Fix my weak spots" quiz built from the most-missed sub-topics. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26000); }, 1000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-
-/* ================= MISTAKE COACH ================= */
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 var MISTAKE_TYPES = [
   {id:'misread', icon:'👀', name:'Misread the question', short:'Misread it',
     tips:['Slow down: read the whole stem before you look at the options.', 'Underline (or jot down) key words such as first, priority, best, initial and further teaching.', 'Reread the last sentence of the stem. It tells you exactly what is being asked.', 'Watch for negative stems ("needs further teaching", "should question"): the answer is the incorrect or unsafe statement.', 'Before choosing, say the question back to yourself in your own words.']},
@@ -16,10 +11,7 @@ var MISTAKE_TYPES = [
 ];
 var MISTAKE_BY = {}; MISTAKE_TYPES.forEach(function(m){ MISTAKE_BY[m.id] = m; });
 var MISTAKE_MAX = 1000;
-
-/* The App provides {on, get(key), record(key, reason, topic)}; quizzes and exam reviews read it. */
 var CoachCtx = React.createContext(null);
-
 function cleanMistakes(list){
   if (!Array.isArray(list)) return [];
   return list.filter(function(m){ return m && typeof m.k === 'string' && MISTAKE_BY[m.r] && typeof m.topic === 'string' && typeof m.d === 'string'; }).slice(0, MISTAKE_MAX);
@@ -35,14 +27,12 @@ function topMistake(list){
   MISTAKE_TYPES.forEach(function(m){ if (c[m.id] && (!best || c[m.id] > c[best])) best = m.id; });
   return best;
 }
-/* Sub-topics with the most missed questions (all quizzes and exams), most misses first. */
 function weakSpotTopics(d, n){
   var ts = d.topicStats || {};
   return Object.keys(ts).filter(function(t){ return DECK[t] && ts[t].a - ts[t].c > 0 && QUESTIONS.some(function(q){ return q.topic === t; }); })
     .sort(function(a, b){ return (ts[b].a - ts[b].c) - (ts[a].a - ts[a].c) || pct(ts[a].c, ts[a].a) - pct(ts[b].c, ts[b].a); })
     .slice(0, n || 4);
 }
-/* Sub-topics the student most often tagged as "didn't know the content". */
 function knowledgeTopics(list){
   var c = {};
   list.forEach(function(m){ if (m.r === 'knowledge' && DECK[m.topic]) c[m.topic] = (c[m.topic] || 0) + 1; });
@@ -57,8 +47,6 @@ function priorityQuestions(){
   var more = QUESTIONS.filter(function(q){ return PRIORITY_TOPICS.indexOf(q.topic) === -1 && PRIORITY_RX.test(q.q); });
   return shuffle(core).slice(0, 6).concat(shuffle(more).slice(0, 4)).map(function(q){ return q.id; });
 }
-
-/* The quick tap question. Optional: Skip hides it, and the student can switch it off in Me › Settings. */
 function CoachAsk(props){
   var ctx = React.useContext(CoachCtx);
   var sk = useState(false); var skipped = sk[0], setSkipped = sk[1];
@@ -77,13 +65,11 @@ function CoachAsk(props){
     chosen ? e('p', {className:'small coach-tip'}, '✓ Noted. Tip: ' + MISTAKE_BY[chosen].tips[0]) : null,
     !props.compact && !chosen ? e('p', {className:'small muted'}, 'Optional. You can turn this off in Me › Settings.') : null);
 }
-
 function CoachToggle(props){
   return e('label', {className:'check-item check-toggle' + (props.on ? ' on' : '')},
     e('input', {type:'checkbox', checked:props.on, onChange:function(){ props.setOn(!props.on); }}),
     e('span', null, e('b', null, 'Mistake Coach'), e('span', {className:'small muted'}, ' · after a wrong answer, ask why I missed it (in timed exams and practice NCLEX exams, ask in the review at the end)')));
 }
-
 function MistakeCoach(props){
   var d = props.data, list = d.mistakes || [], on = !d.coachOff;
   var top = topMistake(list), weak = weakSpotTopics(d, 4);
