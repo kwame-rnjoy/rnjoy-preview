@@ -241,7 +241,7 @@ var rnjoyInapp = (function(){
   function app(screen, notice){
     if (starting) return Promise.resolve();
     starting = true;
-    return load().then(function(){ return fetch('app.html', {cache:'no-cache'}); }).then(function(r){ if (!r.ok) throw new Error('app'); return r.text(); }).then(function(html){
+    return load().then(function(){ return Promise.race([fetch('app.html', {cache:'no-cache'}), new Promise(function(ok, no){ setTimeout(function(){ no(new Error('slow')); }, 25000); })]); }).then(function(r){ if (!r.ok) throw new Error('app'); return r.text(); }).then(function(html){
       var d = new DOMParser().parseFromString(html, 'text/html');
       if (!d.getElementById('root')) throw new Error('app');
       if (screen) Account.openAt(screen);

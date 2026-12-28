@@ -1,7 +1,7 @@
 /* RNJoy Prep: accounts (Supabase Auth): sign up, log in, log out, forgot password, the Account screen in Me, and deleting an account.
  * No libraries: it talks to Supabase with fetch. Studying never needs an account or the internet; only signing in and upgrading do.
  * Study progress always stays in this browser: logging out and deleting an account never remove it. While signed in, js/sync.js also keeps a copy in the account. */
-"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); }, 2000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
+"use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 2) setTimeout(function(){ location.reload(); }, n * 1500); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 25000); }, 2000); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
 
 /* The Supabase project "rnjoyprep". Both values are public by design (they are in every visitor's browser);
  * the database rules from Stage 1 decide what they can do. The secret service key is never put here. */
@@ -149,6 +149,9 @@ var Account = (function(){
   }
   function offlineError(){ var er = new Error('You’re offline. Signing in needs the internet, but you can keep studying.'); er.offline = true; return er; }
 
+  var CALL_WAIT_MS = 20000;
+  function slowError(){ return new Error('This is taking too long. Check your connection and try again.'); }
+
   /* ownWords: our own server functions write messages for people, so show them as they are */
   function call(path, opts){
     opts = opts || {};
@@ -156,8 +159,12 @@ var Account = (function(){
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return Promise.reject(offlineError());
     var headers = Object.assign({apikey:SUPABASE.key, 'Content-Type':'application/json'}, opts.headers || {});
     if (opts.token) headers.Authorization = 'Bearer ' + opts.token;
-    return fetch(SUPABASE.url.replace(/\/$/, '') + path, {method:opts.method || 'GET', headers:headers, body:opts.body ? JSON.stringify(opts.body) : undefined, cache:'no-store'})
-      .catch(function(){ throw offlineError(); })
+    /* A connection that hangs: stop waiting for an answer, so no button or sync waits forever. A big save on a slow phone gets longer. Once the answer has
+       started to arrive (a Premium pack can be large) it isn't cut off. */
+    var body = opts.body ? JSON.stringify(opts.body) : undefined, stop = typeof AbortController === 'function' ? new AbortController() : null, late = false, t = null;
+    var wait = new Promise(function(ok, no){ t = setTimeout(function(){ late = true; no(slowError()); if (stop) stop.abort(); }, CALL_WAIT_MS + (body ? body.length / 10 : 0)); });
+    return Promise.race([wait, fetch(SUPABASE.url.replace(/\/$/, '') + path, Object.assign({method:opts.method || 'GET', headers:headers, body:body, cache:'no-store'}, stop ? {signal:stop.signal} : {}))])
+      .then(function(res){ clearTimeout(t); return res; }, function(){ clearTimeout(t); throw late ? slowError() : offlineError(); })
       .then(function(res){
         return res.text().then(function(t){
           var body = null; try { body = t ? JSON.parse(t) : null; } catch (err) { body = {message:t}; }
@@ -214,12 +221,29 @@ var Account = (function(){
     var s = state.session;
     if (!s) return Promise.reject(new Error('Please log in first.'));
     if (s.expires_at - 60 > Date.now() / 1000) return Promise.resolve(s.access_token);
+    if (fromOtherTab()) return token();   /* each key works once: another tab may already have the next one */
     if (!refreshing) refreshing = call('/auth/v1/token?grant_type=refresh_token', {method:'POST', body:{refresh_token:s.refresh_token}})
       .then(function(d){ var ns = keepSession(d); set({session:ns}); return ns.access_token; })
-      .catch(function(er){ if (er.status === 400 || er.status === 401) { clearLocal(); throw new Error('You were logged out. Please log in again.'); } throw er; })
+      .catch(function(er){ if (er.status === 400 || er.status === 401) { if (fromOtherTab() && state.session) { refreshing = null; return token(); } clearLocal(); throw new Error('You were logged out. Please log in again.'); } throw er; })
       .then(function(t){ refreshing = null; return t; }, function(er){ refreshing = null; throw er; });
     return refreshing;
   }
+
+  /* RNJoy Prep open in two tabs: a log-in, a log-out or a new key in the other tab counts here too. True when this tab took something. */
+  function fromOtherTab(){
+    var raw = null; try { raw = localStorage.getItem(ACCOUNT_KEYS.session); } catch (err) { return false; }
+    var s = read(ACCOUNT_KEYS.session), was = state.session;
+    if (!s) { if (raw || !was) return false; state = Object.assign({}, state, {session:null, profile:null, recovery:false, deviceGate:null}); emit(); return true; }
+    if (!s.user || was && was.refresh_token === s.refresh_token) return false;
+    var same = !!was && was.user.id === s.user.id;
+    state = Object.assign({}, state, {session:s, profile:read(ACCOUNT_KEYS.profile)}, same ? {} : {recovery:false, kicked:false, deviceGate:{checking:true}}); emit();
+    if (!same) { refreshProfile().catch(function(){}); checkIn(false); }
+    return true;
+  }
+  if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('storage', function(ev){
+    if (ev.key === ACCOUNT_KEYS.session) fromOtherTab();
+    else if (ev.key === ACCOUNT_KEYS.profile && state.session) { var p = read(ACCOUNT_KEYS.profile); if (p && p.id === state.session.user.id && JSON.stringify(p) !== JSON.stringify(state.profile)) { state = Object.assign({}, state, {profile:p}); emit(); } }
+  });
 
   function refreshProfile(){
     if (!state.session) return Promise.resolve(null);

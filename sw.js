@@ -11,7 +11,7 @@
  * When a new version takes over, every open RNJoy Prep page is told to refresh (see "updated" in js/launch.js). Pages from before this
  * system existed can't hear that, so they are reloaded directly.
  * After changing app files, bump CACHE so every device picks up a clean copy. */
-var CACHE = 'rnjoy-prep-v3432612271348';
+var CACHE = 'rnjoy-prep-v3442612272210';
 var NET_WAIT_MS = 4000;
 var CORE = ['manifest.webmanifest', 'logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon-180.png', 'images/icons-3d.webp', 'images/icons-3d-dark.webp',
   'images/think/windpipe.webp', 'images/think/lungs.webp', 'images/think/heart.webp', 'images/think/shield.webp', 'images/think/pyramid.svg',
@@ -89,6 +89,13 @@ self.addEventListener('activate', function(ev){
       .then(function(){ return tellPages(old); });
   }));
 });
+/* the plain links (think/, try10/, patient/N/, sheet/<name>/) with no connection: the same place in the saved copy */
+function plainLink(key){
+  var m = /^(think|try10)\/$/.exec(key); if (m) return 'app.html?' + m[1] + '=1';
+  if ((m = /^patient\/(\d+)\/$/.exec(key))) return 'app.html#crash-' + m[1];
+  if ((m = /^sheet\/([a-z0-9-]+)\/$/.exec(key))) return 'cheat.html?id=cs-' + ({'drug-endings':'endings', 'medical-words':'words'}[m[1]] || m[1]) + '&noprint=1';
+  return '';
+}
 self.addEventListener('fetch', function(ev){
   var req = ev.request;
   if (req.method !== 'GET') return;
@@ -98,7 +105,7 @@ self.addEventListener('fetch', function(ev){
     var back = lateLink(url); if (back) { ev.respondWith(Response.redirect(back, 302)); return; }
     var key = url.href.split(/[?#]/)[0].slice(self.registration.scope.length) || './';   /* '/' is the landing page, 'app.html' the app, and so on */
     ev.respondWith(fetch(req.url, {cache:'no-cache', credentials:'same-origin'}).then(function(res){ if (res.ok && PAGES.indexOf(key) === -1) { var c = res.clone(); caches.open(CACHE).then(function(cache){ cache.put(key, c); }); } return res; })
-      .catch(function(){ return caches.match(key).then(function(r){ return r || (/^(think|try10)\/$/.test(key) ? Response.redirect('app.html?' + key.slice(0, -1) + '=1', 302) : caches.match('app.html')); }); }));
+      .catch(function(){ return caches.match(key).then(function(r){ return r || (plainLink(key) ? Response.redirect(plainLink(key), 302) : caches.match('app.html')); }); }));
     return;
   }
   /* this version's own folder, and React: the saved copy, or the server (a newer page than the saved one, before its version is installed) */
