@@ -68,7 +68,7 @@
 </head>
 <body><div id="test-site-banner" role="note" style="background:#7A1F0C;color:#fff;text-align:center;font:600 15px/1.35 system-ui,sans-serif;padding:8px 12px">TEST SITE, not the real RNJoy Prep.</div><style>@media print{#test-site-banner{display:none!important}}</style><div id="test-trace" style="position:relative;z-index:50;text-align:left;background:#4A1408;color:#fff;font:14px/1.4 ui-monospace,monospace;padding:6px 12px;word-break:break-all"></div><script>(function(){ try {
   var k = 'test.trace', l = JSON.parse(localStorage.getItem(k) || '[]'), n = (performance.getEntriesByType('navigation')[0] || {}).type, tab = sessionStorage.getItem(k); sessionStorage.setItem(k, '1');
-  l.unshift(new Date().toTimeString().slice(0, 8) + ' ' + "v347 22:19" + ' app.html' + (((window.RNJOY_VIA ? ' via ' + window.RNJOY_VIA + ' ' : '') + location.search + location.hash).replace(/((?:fbclid|igsh|utm_[a-z]+)=)[^&#]*/g, '$1..') || ' (no link)').slice(0, 70) + ' ' + n + (tab ? '' : ', new window')); l = l.slice(0, 3); localStorage.setItem(k, JSON.stringify(l));
+  l.unshift(new Date().toTimeString().slice(0, 8) + ' ' + "v348 22:56" + ' app.html' + (((window.RNJOY_VIA ? ' via ' + window.RNJOY_VIA + ' ' : '') + location.search + location.hash).replace(/((?:fbclid|igsh|utm_[a-z]+)=)[^&#]*/g, '$1..') || ' (no link)').slice(0, 70) + ' ' + n + (tab ? '' : ', new window')); l = l.slice(0, 3); localStorage.setItem(k, JSON.stringify(l));
   document.getElementById('test-trace').innerHTML = ''; l.forEach(function(x, i){ var d = document.createElement('div'); d.textContent = (i ? 'before: ' : 'now: ') + x; document.getElementById('test-trace').appendChild(d); });
 } catch (e) {} })();</script>
 <div id="root"></div>
