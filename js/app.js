@@ -278,6 +278,7 @@ function App(){
     });
   }
   function onQotd(day, q, k, ok){
+    countWhere('qotd_answered');
     setData(function(d){
       if (d.qotd && d.qotd.log && d.qotd.log[day.key]) return d;
       var ts = Object.assign({}, d.topicStats), cur = ts[q.topic] || {c:0, a:0};
@@ -338,7 +339,13 @@ function App(){
     var entry = {label:label, c:c, n:answers.length, date:new Date().toDateString()};
     setData(function(d){ return Object.assign({}, d, {history:[entry].concat(d.history).slice(0, 20)}); });
   }
+  function setStep(step){
+    if (!session || session.kind !== 'sheet' || session.questions.length !== 10) return;
+    countWhere('set10_' + step);
+    if (session.opts && session.opts.daily) { countWhere('daily_set_' + step); try { sessionStorage.removeItem('rnjoy.dailySet'); } catch (err) {} }
+  }
   function onFinish(answers){
+    setStep('finished');
     if (typeof rnjoyCount === 'function') rnjoyCount('quiz_finished');
     if (session && session.kind === 'sheet' && typeof rnjoyCount === 'function') rnjoyCount('sheet_quiz_finish');
     if (session && session.kind === 'sheet' && session.opts && session.opts.more && typeof rnjoyCount === 'function') rnjoyCount('landing_more_finish');
@@ -583,6 +590,7 @@ function App(){
       }
     } catch (err) {}
   }
+  function fromDaily(key){ try { var n = JSON.parse(sessionStorage.getItem('rnjoy.dailySet') || 'null'); return !!n && n.k === key && Date.now() - n.t < 6e5; } catch (err) { return false; } }
   useEffect(function(){
     var key = sheetLink.current;
     if (!key) return;
@@ -593,7 +601,7 @@ function App(){
       if (waiting) { t = setTimeout(tryStart, 300); return; }
       if (!textReady() && !(key === TRY10_KEY && !isPremium())) { RNJOY_TEXT.wait(function(){ if (!gone) tryStart(); }); return; }
       sheetLink.current = '';
-      if (typeof cheatQuizByKey === 'function' && cheatQuizByKey(key)) { if (try10.current && !LinkKeep.again() && typeof rnjoyTry10 === 'function') rnjoyTry10(); startQuiz('sheet', [key], null, 10, try10.current ? {try10:true} : undefined); }
+      if (typeof cheatQuizByKey === 'function' && cheatQuizByKey(key)) { if (try10.current && !LinkKeep.again() && typeof rnjoyTry10 === 'function') rnjoyTry10(); startQuiz('sheet', [key], null, 10, try10.current ? {try10:true} : fromDaily(key) ? {daily:true} : undefined); }
     }
     tryStart();
     return function(){ gone = true; if (t) clearTimeout(t); };
@@ -668,7 +676,7 @@ function App(){
   else if (screen === 'piles') body = e(MyPiles, {data:data, go:go, back:pilesBack, startPile:startPile, startPileCards:startPileCards});
   else if (screen === 'scores') body = e(Scores, {openPiles:function(){ openPiles('scores'); }, data:data, go:go, startQuiz:startQuiz, startCards:startCards, openExit:openExit});
   else if (screen === 'quiz' && session && session.exam) body = e(ExamQuiz, {key:session.key, session:session, onAnswer:onAnswer, onFinish:onFinish, onExit:function(){ go(QUIZ_BACK[session.kind] || 'practise'); }});
-  else if (screen === 'quiz' && session) body = e(Quiz, {key:session.key, session:session, onAnswer:onAnswer, onFinish:onFinish, onExit:function(){ askLeave(QUIZ_LEAVE, function(){ go(QUIZ_BACK[session.kind] || 'practise', session.kind === 'search'); }); }});
+  else if (screen === 'quiz' && session) body = e(Quiz, {key:session.key, session:session, onAnswer:onAnswer, onStep:setStep, onFinish:onFinish, onExit:function(){ askLeave(QUIZ_LEAVE, function(){ go(QUIZ_BACK[session.kind] || 'practise', session.kind === 'search'); }); }});
   else if (screen === 'results' && result && result.exam) body = e(ExamQuizResults, {result:result, go:go, startQuiz:startQuiz, startCards:startCards});
   else if (screen === 'results' && result) body = e(Results, {onOffer:setOfferUp, result:result, pileLeft:result.kind === 'pile' && pileDraw(data, result.topics, 1, (result.opts || {}).pile).length && questionsLeftToday() > 0, go:go, startQuiz:startQuiz, startCards:startCards});
   else if (screen === 'resetdata') body = e(ResetScreen, {data:data, go:go, onReset:resetProgress});

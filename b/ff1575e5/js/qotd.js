@@ -124,7 +124,7 @@ function QotdCard(props){
         e('h2', {id:'qotd-h', className:'home-h'}, 'Question of the Day'),
         e('span', {className:'small muted'}, (prog === 'pn' ? 'NCLEX-PN' : 'NCLEX-RN') + ' · ' + (DECK[q.topic] ? DECK[q.topic].name : '') + ' · Free'))),
     e('p', {className:'stem'}, q.q),
-    !open ? e('button', {className:'btn btn-primary btn-block', onClick:function(){ setOpened(true); setTimeout(function(){ var b = document.querySelector('.qotd .opt'); if (b) b.focus(); }, 0); }, 'aria-expanded':false}, 'Answer it') : null,
+    !open ? e('button', {className:'btn btn-primary btn-block', onClick:function(){ if (typeof countWhere === 'function') countWhere('qotd_opened'); setOpened(true); setTimeout(function(){ var b = document.querySelector('.qotd .opt'); if (b) b.focus(); }, 0); }, 'aria-expanded':false}, 'Answer it') : null,
     open ? e(React.Fragment, null,
     shown && !right ? e('p', {className:'chose-why', role:'status'},
       e('span', {className:'chose-letter', 'aria-hidden':'true'}, '✕'),

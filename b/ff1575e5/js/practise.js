@@ -194,15 +194,17 @@ function Quiz(props){
   }, [q.id]);
   var s4 = useState({}); var ans = s4[0], setAns = s4[1];
   var s5 = useState(false); var submitted = s5[0], setSubmitted = s5[1];
+  function step(at, name){ if (idx === at && props.onStep) props.onStep(name); }
   if (q.type) {
     var sc = submitted ? ngnScore(exitNgnQ(q), exitCs(q), ans) : null, full = sc && sc.pts === sc.max;
     var submit = function(){
       var ok = ngnScore(exitNgnQ(q), exitCs(q), ans); ok = ok.pts === ok.max;
-      setSubmitted(true); setAnswers(answers.concat([{topic:q.topic, ok:ok}])); props.onAnswer(q.topic, ok, q.id);
+      setSubmitted(true); setAnswers(answers.concat([{topic:q.topic, ok:ok}])); props.onAnswer(q.topic, ok, q.id); step(0, 'answered');
     };
     var nextNgn = function(){
       if (idx + 1 >= questions.length) { props.onFinish(answers); return; }
       setIdx(idx + 1); setPicked(-1); setAns({}); setSubmitted(false);
+      step(3, 'q5');
       try { window.scrollTo(0, 0); } catch (err) {}
     };
     return e(React.Fragment, null,
@@ -233,10 +235,12 @@ function Quiz(props){
     var ok = opts[k].correct;
     setAnswers(answers.concat([{topic:q.topic, ok:ok}]));
     props.onAnswer(q.topic, ok, q.id);
+    step(0, 'answered');
   }
   function next(){
     if (idx + 1 >= questions.length) { props.onFinish(answers); return; }
     setIdx(idx + 1); setPicked(-1); setAns({}); setSubmitted(false);
+    step(3, 'q5');
     try { window.scrollTo(0, 0); } catch (err) {}
   }
   var shown = picked !== -1;
@@ -358,7 +362,7 @@ function Results(props){
       e('button', {className:'btn btn-ghost', onClick:function(){ props.go('scores'); }}, 'All results'),
       kind === 'pile' && !props.pileLeft ? e('button', {className:'btn btn-primary', onClick:function(){ props.go('piles'); }}, 'Open My piles')
         : kind === 'mytopics' ? e('button', {className:'btn btn-primary', onClick:function(){ props.go('mytopics'); }}, 'Next set')
-        : e('button', {className:'btn ' + (offer || moreKey ? 'btn-ghost' : 'btn-primary'), onClick:function(){ props.startQuiz(kind, props.result.topics, props.result.label, props.result.count, props.result.opts && props.result.opts.more ? Object.assign({}, props.result.opts, {more:false}) : props.result.opts); }}, kind === 'pile' ? 'Next set' : 'Try again')));
+        : e('button', {className:'btn ' + (offer || moreKey ? 'btn-ghost' : 'btn-primary'), onClick:function(){ props.startQuiz(kind, props.result.topics, props.result.label, props.result.count, props.result.opts && (props.result.opts.more || props.result.opts.daily) ? Object.assign({}, props.result.opts, {more:false, daily:false}) : props.result.opts); }}, kind === 'pile' ? 'Next set' : 'Try again')));
 }
 function Passage(props){ return e('div', {className:'passage', tabIndex:0, role:'region', 'aria-label':'Passage'}, props.text); }
 function examItem(q){ return q.type ? q : Object.assign({type:'mc'}, q); }

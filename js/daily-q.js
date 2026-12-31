@@ -89,7 +89,10 @@ function rnjoyKeep(change){
   more.setAttribute('data-sheet-quiz', set.key); more.setAttribute('data-quiz-label', set.label); more.setAttribute('data-dq', '');
   more.appendChild(el('span', null, 'Try 10 more like this'));
   more.appendChild(el('small', null, '10 free questions: ' + set.label));
-  more.addEventListener('click', function(){ count('daily_q_more_tap'); });
+  more.addEventListener('click', function(){
+    count('daily_q_more_tap');
+    if (!INAPP) try { sessionStorage.setItem('rnjoy.dailySet', JSON.stringify({k:set.key, t:Date.now()})); } catch (err) {}   /* tells the app, in this tab only, where this set was opened (daily_set_ counts, js/app.js) */
+  });
   after.appendChild(more);
   var up = el('a', 'btn btn-ghost dq-signup', 'Save your progress: create a free account'); up.href = 'app.html?account=signup'; up.setAttribute('data-cta', 'signup'); up.setAttribute('data-spot', 'dailyq');
   after.appendChild(up);

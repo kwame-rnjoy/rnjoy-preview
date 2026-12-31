@@ -230,6 +230,8 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
     function quizKeepSet(label, st, byId){
       if (typeof rnjoyKeep === 'function') rnjoyKeep(function(s){ s.sets.push({label:'Test yourself: ' + label, c:st.ids.filter(function(id, i){ return quizRight(byId[id], st, i); }).length, n:st.ids.length, t:Date.now()}); });
     }
+    /* where students stop in a set (set10_ and daily_set_ in js/tally.js). st.drop: a set of 10 started since these counts exist */
+    function quizStep(st, step){ if (!st.drop) return; count('set10_' + step); if (st.daily) count('daily_set_' + step); }
     function quizRender(focusTop){
       var data = (window.RNJOY_SHEET_QUIZ || {})[quizKey], body = quizPanel.querySelector('.iq-body');
       body.textContent = '';
@@ -274,7 +276,7 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
         });
         if (!answered) {
           var chk = el('button', 'btn btn-primary btn-block', 'Check answer'); chk.type = 'button'; chk.disabled = !quizSel.length;
-          chk.addEventListener('click', function(){ st.ans[i] = quizSel.slice().sort(); quizSel = []; quizSave(quizKey, st); quizKeep(q, st, i); quizRender(false); quizAfter(); });
+          chk.addEventListener('click', function(){ st.ans[i] = quizSel.slice().sort(); quizSel = []; quizSave(quizKey, st); quizKeep(q, st, i); if (i === 0) quizStep(st, 'answered'); quizRender(false); quizAfter(); });
           body.appendChild(chk);
         }
       } else {
@@ -287,7 +289,7 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
           var t = el('span', 'otext'); t.appendChild(el('span', null, o[0]));
           if (answered) { var w = el('span', 'owhy'); w.appendChild(el('b', null, j === 0 ? 'Right: ' : 'Not this one: ')); w.appendChild(document.createTextNode(o[1])); t.appendChild(w); }
           b.appendChild(t);
-          if (!answered) b.addEventListener('click', function(){ st.ans[i] = j; quizSave(quizKey, st); quizKeep(q, st, i); quizRender(false); quizAfter(); });
+          if (!answered) b.addEventListener('click', function(){ st.ans[i] = j; quizSave(quizKey, st); quizKeep(q, st, i); if (i === 0) quizStep(st, 'answered'); quizRender(false); quizAfter(); });
           opts.appendChild(b);
         });
       }
@@ -302,8 +304,8 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
         var last = i === st.ids.length - 1, nx = el('button', 'btn btn-primary btn-block iq-next', last ? 'See my score' : 'Next question');
         nx.type = 'button';
         nx.addEventListener('click', function(){
-          if (last) { st.done = true; if (!st.counted) { st.counted = true; quizKeepSet(data.label, st, r.byId); if (typeof rnjoyCount === 'function') { rnjoyCount('quiz_finished'); rnjoyCount('sheet_quiz_finish'); if (st.more) rnjoyCount('landing_more_finish' + (INAPP ? '_inapp' : '')); if (st.try10) rnjoyCount('try10_finish' + (INAPP ? '_inapp' : '')); } } }   /* st.more: a set started with "Try 10 more" (count() isn't used here: in this function count is the question counter) */
-          else st.i = i + 1;
+          if (last) { st.done = true; if (!st.counted) { st.counted = true; quizKeepSet(data.label, st, r.byId); quizStep(st, 'finished'); if (typeof rnjoyCount === 'function') { rnjoyCount('quiz_finished'); rnjoyCount('sheet_quiz_finish'); if (st.more) rnjoyCount('landing_more_finish' + (INAPP ? '_inapp' : '')); if (st.try10) rnjoyCount('try10_finish' + (INAPP ? '_inapp' : '')); } } }   /* st.more: a set started with "Try 10 more" (count() isn't used here: in this function count is the question counter) */
+          else { st.i = i + 1; if (st.i === 4) quizStep(st, 'q5'); }
           quizSel = []; quizSave(quizKey, st); quizRender(true);
         });
         body.appendChild(nx);
@@ -368,7 +370,7 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
       rnjoySpot.back(b);
     }
     /* more: started with "Try 10 more" on the end screen. It swaps the set in the panel that's already open (no new history step). */
-    function openQuiz(key, fallbackLabel, more, try10){
+    function openQuiz(key, fallbackLabel, more, try10, daily){
       if (!/^[a-z0-9-]+$/.test(key)) return;
       var wasOpen = !!(quizPanel && !quizPanel.hidden);
       rnjoySpot.keep();
@@ -398,6 +400,8 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
         if (!data || !data.questions || !data.questions.length) { body.innerHTML = '<p class="iq-hint">These questions aren’t here. Close this and pick another sheet.</p>'; return; }
         var r = quizState(key, data);
         if (r.fresh && typeof rnjoyCount === 'function') rnjoyCount('sheet_quiz_start');   /* a new set, not a return to one */
+        if (r.fresh && r.st.ids.length === QUIZ_N) { r.st.drop = true; quizSave(key, r.st); }
+        if (daily && r.st.drop && r.st.ans[0] == null) { r.st.daily = true; quizSave(key, r.st); }   /* opened from the question of the day, before anything in it was answered */
         if (more && !r.st.more) { r.st.more = true; quizSave(key, r.st); }   /* its finish also counts landing_more_finish */
         if (try10 && !r.st.try10 && !r.st.done) { r.st.try10 = true; quizSave(key, r.st); }   /* its finish also counts try10_finish */
         quizRender(true);
@@ -424,7 +428,7 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
         ev.preventDefault();
         if (a.id !== 'hero-quiz' && a.id !== 'ct-quiz' && !a.hasAttribute('data-menu') && !a.hasAttribute('data-dq') && typeof rnjoyCount === 'function') rnjoyCount('sheet_quiz_tap_inapp');   /* the main button and the one after Patient #1 have their own count (landing_quiz_tap_inapp), and so do the ☰ menu (menu_quiz_inapp, js/site-menu.js) and the question of the day's "Try 10 more like this" (daily_q_more_tap_inapp, js/daily-q.js) */
         quizFrom = a;
-        openQuiz(tapKey, a.getAttribute('data-quiz-label'));
+        openQuiz(tapKey, a.getAttribute('data-quiz-label'), false, false, a.hasAttribute('data-dq'));
         return;
       }
       /* the Think it through banner: the app opens right here, on Think it through (TikTok blocks a move to app.html) */
