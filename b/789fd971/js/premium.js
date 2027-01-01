@@ -138,13 +138,28 @@ var PremiumPacks = (function(){
       if (resumable()) start();
     });
   }
+  var AT = 'rnjoy.premiumAt', AUTO = 'rnjoy.premiumAuto';
+  function open(screen){
+    try { if (screen) sessionStorage.setItem(AT, JSON.stringify({screen:screen, t:Date.now()})); } catch (err) {}
+    location.reload();
+  }
+  function autoOpen(screen){
+    try { if (sessionStorage.getItem(AUTO) === P.version) return; sessionStorage.setItem(AUTO, P.version); if (sessionStorage.getItem(AUTO) !== P.version) return; } catch (err) { return; }
+    open(screen);
+  }
+  function takeOpen(){
+    try {
+      var n = JSON.parse(sessionStorage.getItem(AT) || 'null'); sessionStorage.removeItem(AT);
+      return n && RNJOY_PACKS.ready && Date.now() - n.t < 60000 ? n.screen : null;
+    } catch (err) { return null; }
+  }
   return {
     on:function(){ return on; },
     waiting:function(){ return on && planPremium() && !RNJOY_PACKS.ready; },
     state:function(){ return state; },
     subscribe:function(fn){ listeners.push(fn); return function(){ listeners = listeners.filter(function(f){ return f !== fn; }); }; },
     retry:function(){ if (state.phase === 'storage') anyway = true; start(); },
-    open:function(){ location.reload(); },
+    open:open, autoOpen:autoOpen, takeOpen:takeOpen,
     inAppBrowser:inAppBrowser
   };
 })();
@@ -155,11 +170,12 @@ function usePremiumPacks(){
   return s;
 }
 function PremiumPacksNote(props){
-  var s = usePremiumPacks(), ctx = React.useContext(PlanCtx);
+  var s = usePremiumPacks(), ctx = React.useContext(PlanCtx), screen = props && props.screen;
+  useEffect(function(){ if (screen && s.phase === 'downloaded' && PremiumPacks.waiting()) PremiumPacks.autoOpen(screen); }, [screen, s.phase]);
   if (!PremiumPacks.waiting()) return null;
   var pct = s.total ? Math.round(100 * s.done / s.total) + '%' : '', text, more = null, action = null;
   function btn(label, fn, primary){ return e('button', {className:'btn btn-sm ' + (primary ? 'btn-primary' : 'btn-ghost'), onClick:fn}, label); }
-  if (s.phase === 'downloaded') { text = 'Your Premium content is ready.'; action = btn('Open it now', PremiumPacks.open, true); }
+  if (s.phase === 'downloaded') { text = 'Your Premium content is ready.'; action = btn('Open it now', function(){ PremiumPacks.open(screen); }, true); }
   else if (s.phase === 'paused' && s.reason === 'interrupted') {
     text = 'The download paused while RNJoy Prep was in the background (' + pct + ' done). It carries on by itself when you’re back.';
     action = btn('Continue now', PremiumPacks.retry); }
@@ -177,7 +193,7 @@ function PremiumPacksNote(props){
     action = btn(s.inApp ? 'Try here anyway' : 'Try again', PremiumPacks.retry); }
   else {
     text = 'Getting your Premium content ready on this device…' + (s.phase === 'downloading' && pct ? ' ' + pct : '');
-    more = 'Keep RNJoy Prep open for a minute while your Premium content downloads.'; }
+    more = 'Keep RNJoy Prep open for a minute while your Premium content downloads.' + (screen ? ' This screen opens by itself when it’s ready.' : ''); }
   return e('div', {className:'panel stack' + (props && props.className ? ' ' + props.className : ''), role:'status', style:{gap:'8px'}},
     e('p', {style:{margin:0}}, e('b', null, 'Premium'), ' · ', text),
     more ? e('p', {className:'small muted', style:{margin:0}}, more) : null,

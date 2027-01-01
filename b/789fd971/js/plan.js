@@ -177,6 +177,6 @@ function LockedScreen(props){
   return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ props.go(props.back || 'home'); }, label:backName}),
     e(Heading, {eyebrow:'Premium', title:props.title || f.name, sub:props.text || f.what}),
-    typeof PremiumPacks !== 'undefined' && PremiumPacks.waiting() ? e(PremiumPacksNote) : e(UpgradeCard, {title:props.title ? 'Unlock everything with Premium' : 'Unlock ' + f.name}),
+    typeof PremiumPacks !== 'undefined' && PremiumPacks.waiting() ? e(PremiumPacksNote, {screen:props.screen}) : e(UpgradeCard, {title:props.title ? 'Unlock everything with Premium' : 'Unlock ' + f.name}),
     props.feature === 'careplans' && !props.title ? e('p', {className:'small'}, e('a', {href:'care-plans/'}, 'Free to read now: 10 written care plans')) : null);
 }

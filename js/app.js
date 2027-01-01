@@ -139,6 +139,11 @@ function App(){
     var first = thinkSets()[0].ids[0], was = thinkLatest(data)[first];
     if (was && was.at < LinkKeep.since()) replayThink(1, first); else startThink(1);
   }, []);
+  useEffect(function(){
+    var at = typeof PremiumPacks !== 'undefined' ? PremiumPacks.takeOpen() : null;
+    if (!at || !PREMIUM_FEATURES[at] || LinkKeep.on()) return;
+    if (/^teas/.test(at)) openTeas('home'); else go(at);
+  }, []);
   var linkAt = useRef(LinkKeep.home() ? 'home' : '');
   useEffect(function(){
     if (!LinkKeep.on()) return;
@@ -755,7 +760,7 @@ function App(){
     if (!whole || screen === 'home' && sheetLink.current) body = e(TextWait, {key:'text-wait'});
   }
   if (screen === 'locked' && locked) body = e(LockedScreen, {key:'locked-' + locked.feature + locked.title, feature:locked.feature, back:locked.back, title:locked.title, text:locked.text, go:go});
-  else if (PREMIUM_FEATURES[screen] && !isPremium()) body = e(LockedScreen, {key:'locked-' + screen, feature:screen, back:SCREEN_TAB[screen] || 'home', go:go});
+  else if (PREMIUM_FEATURES[screen] && !isPremium()) body = e(LockedScreen, {key:'locked-' + screen, feature:screen, screen:screen, back:SCREEN_TAB[screen] || 'home', go:go});
   if (acctNow.session && acctNow.deviceGate && acctNow.deviceGate.devices) body = e(DeviceLimitScreen, {key:'device-limit'});
   var tab = /^ready/.test(screen) ? (readyBack === 'practise' ? 'practise' : 'home') : screen === 'ngn' && ngnOpen ? 'home' : tabOf(screen, session, opened, flashBack);
   if (screen === 'locked' && locked) tab = SCREEN_TAB[locked.back] || locked.back || 'home';
