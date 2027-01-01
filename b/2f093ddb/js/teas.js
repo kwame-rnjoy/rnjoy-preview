@@ -12,13 +12,14 @@ var TEAS_QUIZ_N = 10;
 function teasTopic(id){ return 'teas-' + id; }
 var TEAS = {};
 TEAS_SECTIONS.forEach(function(s){
-  var c = (RNJOY.TEAS || {})[s.id] || {}, passages = c.passages || {};
+  var c = (RNJOY.TEAS || {})[s.id] || {}, passages = c.passages || {}, tips = c.tips || {};
   DECK[teasTopic(s.id)] = {id:teasTopic(s.id), name:'TEAS ' + s.name};
   TEAS[s.id] = {
     notes:c.notes || [],
     cards:(c.cards || []).map(function(x){ return {id:x.id, deck:teasTopic(s.id), front:x.front, back:x.back}; }),
     questions:(c.questions || []).filter(function(q){ return q.o && q.o.length >= 2; }).map(function(q){
-      return {id:q.id, topic:teasTopic(s.id), skill:q.skill, q:q.q, o:q.o, passage:q.p ? passages[q.p] || null : null, pid:q.p || null};
+      return {id:q.id, topic:teasTopic(s.id), skill:q.skill, q:q.q, o:q.o, passage:q.p ? passages[q.p] || null : null, pid:q.p || null,
+        teasTip:tips[q.id] ? {name:s.name.split(' ')[0], tip:tips[q.id]} : null};
     })
   };
 });
@@ -163,6 +164,7 @@ function TeasResults(props){
         e('div', {className:'row between'}, e('span', {className:'pill'}, 'Q' + a.k + (a.q.skill ? ' · ' + a.q.skill : '')), e('span', {className:'pill ' + (a.ok ? 'good' : 'bad')}, a.ok ? '✓ Correct' : a.a ? '✕ Missed' : 'Not answered')),
         a.q.passage ? e(Passage, {text:a.q.passage}) : null,
         e('p', {className:'stem'}, a.q.q),
+        e(StrategyTip, {q:a.q, small:true}),
         e(ExitItem, {it:it, a:a.a || {}, set:function(){}, seed:seed, done:true}));
     }),
     open && !shown.length ? e('p', {className:'muted'}, 'No missed questions in this section. Great work.') : null,

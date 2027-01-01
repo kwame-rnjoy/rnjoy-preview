@@ -23,11 +23,12 @@ function hintFor(q){
   return {name:st.s.name, lines:st.s.hint.filter(function(x){ return x !== skip; }).map(function(x){ return typeof x === 'number' ? st.s.how[x] : x; })};
 }
 function StrategyTip(props){
-  var st = qStrategy(props.q);
-  if (!st) return null;
+  var st = qStrategy(props.q), teas = props.q && props.q.teasTip;
+  if (!st && !teas) return null;
   return e('div', {className:'strat-tip' + (props.small ? ' small' : ''), role:'note'},
     e('span', {className:'eyebrow'}, 'How to think about this'),
-    e('p', null, e('b', null, st.s.name + (st.id === 'sata' ? ': ' : ' question: ')), st.tip));
+    st ? e('p', null, e('b', null, st.s.name + (st.id === 'sata' ? ': ' : ' question: ')), st.tip)
+      : e('p', null, e('b', null, teas.name + ' question: '), teas.tip));
 }
 function HintBtn(props){
   var hs = useState(false); var open = hs[0], setOpen = hs[1];

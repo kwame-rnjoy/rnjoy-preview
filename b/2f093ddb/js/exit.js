@@ -192,6 +192,7 @@ function ExitResults(props){
               e('span', {className:'small muted'}, DECK[it.topic].name + (tag ? ' · ' + MISTAKE_BY[tag].icon + ' ' + MISTAKE_BY[tag].short : '')))),
           isOpen ? e('div', {className:'exit-review-body stack'},
             e('p', {className:'stem'}, it.q),
+            e(StrategyTip, {q:it, small:true}),
             e(ExitItem, {it:it, a:rec.answers[it.id] || {}, set:function(){}, seed:rec.seed, done:true}),
             e(ExitWhy, {it:it}),
             rec.answers[it.id] ? e(StatusNote, {id:it.id}) : null,
