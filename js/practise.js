@@ -222,7 +222,7 @@ function Quiz(props){
       e(ExitItem, {key:q.id, it:q, a:ans, set:submitted ? function(){} : setAns, seed:1, done:submitted}),
       submitted ? e('div', {className:'verdict ' + (full ? 'good' : 'bad')}, full ? '✓ Correct. Every part right.'
         : sc.pts ? '◐ Partly right: ' + sc.pts + ' of ' + sc.max + ' points. Read the reasons above, then keep going.' : '✕ Not quite. Read the reasons above, then keep going.') : null,
-      submitted ? e(TopicFig, {key:'fig-' + q.id, kind:'q', id:q.id}) : null,
+      submitted ? e(TopicFig, {key:'fig-' + q.id, kind:'q', id:q.id}) : null, submitted ? e(VideoLink, {key:'vid-' + q.id, id:q.id}) : null,
       submitted ? e(StatusNote, {id:q.id}) : null,
       submitted && !full ? e(CoachAsk, {key:'coach-' + q.id, qkey:'q:' + props.session.key + ':' + q.id, topic:q.topic}) : null,
       submitted && !full ? e(DeepDiveBtn, {key:'dd-' + q.id, q:q}) : null,
@@ -273,7 +273,7 @@ function Quiz(props){
           o.why) : null);
     })),
     shown ? e('div', {className:'verdict ' + (right ? 'good' : 'bad')}, right ? '✓ Correct. Nice clinical reasoning.' : '✕ Not quite. Read the reasons above, then keep going.') : null,
-    shown ? e(TopicFig, {key:'fig-' + q.id, kind:'q', id:q.id}) : null,
+    shown ? e(TopicFig, {key:'fig-' + q.id, kind:'q', id:q.id}) : null, shown ? e(VideoLink, {key:'vid-' + q.id, id:q.id}) : null,
     shown ? e(StatusNote, {id:q.id}) : null,
     shown ? e(ShowMeHow, {key:'how-' + q.id, q:q}) : null,
     shown && !right ? e(CoachAsk, {key:'coach-' + q.id, qkey:'q:' + props.session.key + ':' + q.id, topic:q.topic}) : null,
@@ -464,7 +464,7 @@ function ExamQuizResults(props){
         e(ReportLink, {kind:'question', id:x.q.id, title:x.q.q.slice(0, 120)}),
         e(StrategyTip, {q:x.q, small:true}),
         e(ExitItem, {it:it, a:x.a || {}, set:function(){}, seed:seed, done:true}),
-        e(TopicFig, {kind:'q', id:x.q.id, small:true}),
+        e(TopicFig, {kind:'q', id:x.q.id, small:true}), e(VideoLink, {key:'vid-' + x.q.id, id:x.q.id}),
         e(ShowMeHow, {q:x.q}),
         x.a ? e(StatusNote, {id:x.q.id}) : null,
         !x.ok && x.a ? e(CoachAsk, {qkey:'q:' + r.key + ':' + x.q.id, topic:x.q.topic, compact:true}) : null,

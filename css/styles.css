@@ -1976,3 +1976,34 @@ button.px-plan-item:hover{border-color:var(--teal)}
 .piles-what p{margin:0 0 var(--s3)}
 .seg.seg-2{grid-template-columns:1fr 1fr}
 .piles-what[open] .chev{transform:rotate(90deg)}
+
+/* ---------- Skills tab and Learn videos (js/skills.js) ---------- */
+.nav-in{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:400px){.nav button{padding-left:0;padding-right:0}}
+.vid-box{display:block;position:relative;width:100%;max-width:340px;aspect-ratio:9/16;margin:0 auto;padding:0;border:0;border-radius:var(--r-card);overflow:hidden;background:#0F2A26;box-shadow:var(--shadow)}
+.vid-start{cursor:pointer}
+.vid-start img{display:block;width:100%;height:100%;object-fit:cover}
+.vid-start:focus-visible,.vid-link-btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.vid-play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,38,34,.82);color:#fff;border:2px solid #fff}
+.vid-time{position:absolute;right:10px;bottom:10px;padding:2px 8px;border-radius:8px;background:rgba(10,38,34,.85);color:#fff;font-size:var(--fs-caption);font-weight:600}
+.vid-failed{aspect-ratio:auto;padding:var(--s5) var(--s4);text-align:center;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.vid-failed p{margin:0 0 var(--s3)}
+.vid-ai{text-align:center;max-width:420px;margin:0 auto}
+.vid-part h2{margin-bottom:0}
+.vid-thumb{width:64px;height:64px;flex:none;border-radius:12px;object-fit:cover;background:var(--mint)}
+.vid-none{display:flex;align-items:center;justify-content:center;color:var(--teal)}
+.vid-row .grow{gap:2px}
+.vid-link-btn{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:var(--btn-h);padding:var(--s2) var(--s3);text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-btn);cursor:pointer}
+.vid-link-btn .vid-thumb{width:48px;height:48px;border-radius:10px}
+.vid-link-btn .small{display:block}
+.vid-link{display:flex;flex-direction:column;gap:var(--s3);margin-top:var(--s3)}
+.skill-head{align-items:center;gap:var(--s3)}
+.skill-head h2{margin:0}
+.skill-steps{list-style:none;margin:0;padding:0}
+.skill-steps li{padding:var(--s2) var(--s4) var(--s3);border-bottom:1px solid var(--line)}
+.skill-steps li:last-child{border-bottom:0}
+.skill-steps li.on{background:var(--mint)}
+.skill-do{display:flex;gap:var(--s3);align-items:flex-start;min-height:44px;padding:var(--s2) 0;font-weight:600;cursor:pointer}
+.skill-do input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--teal)}
+.skill-n{color:var(--teal)}
+.skill-why{margin:0;padding-left:calc(24px + var(--s3))}

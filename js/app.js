@@ -45,6 +45,8 @@ function App(){
   var no = useState(null); var ngnOpen = no[0], setNgnOpen = no[1];
   var ddv = useState({id:null, back:'learn', run:0}); var diveView = ddv[0], setDiveView = ddv[1];
   var dlv = useState({id:null, run:0}); var doseView = dlv[0], setDoseView = dlv[1];
+  var skv = useState({id:null, run:0}); var skillView = skv[0], setSkillView = skv[1];
+  var viv = useState({id:null, run:0}); var videoView = viv[0], setVideoView = viv[1];
   var e5v = useState({id:null, back:'learn', run:0}); var eli5View = e5v[0], setEli5View = e5v[1];
   var lsv = useState({id:null, back:'audio', autostart:false, run:0}); var lessonView = lsv[0], setLessonView = lsv[1];
   var ast = useState({run:0}); var arcadeStart = ast[0], setArcadeStart = ast[1];
@@ -626,6 +628,7 @@ function App(){
   function openDives(back){ setDiveView(function(v){ return {id:null, back:back || v.back, run:v.run + 1}; }); go('dives'); }
   function openDive(id, back){ setDiveView(function(v){ return {id:id, back:back || v.back, run:v.run + 1}; }); go('dives'); }
   function openEli5(back){ setEli5View(function(v){ return {id:null, back:back || v.back, run:v.run + 1}; }); go('eli5'); }
+  function openTopicFrom(back){ return function(id){ setEli5View(function(v){ return {id:id, back:back, run:v.run + 1}; }); go('eli5'); }; }
   function openEli5Topic(id){ setEli5View(function(v){ return {id:id, back:v.back, run:v.run + 1}; }); go('eli5'); }
   function openDoseLesson(id){
     var n = DOSE_LESSONS.map(function(L){ return L.id; }).indexOf(id) + 1;
@@ -654,7 +657,7 @@ function App(){
   var openProgram = function(){ setProgView({view:'home', run:0}); go('program'); };
   var openCareer = function(){ setCareerView({view:'home'}); go('career'); };
   var QUIZ_BACK = {pile:'piles', sheet:'cheats', mytopics:'mytopics', body:'bodymap', program:'program', favorites:'favorites', search:'home', custom:'builder', readiness:'readiness', track:'tracks', unit:'units', prep:'prep', coach:'coach', coachq:'coach', studyplan:'studyplan', h2t:'h2t', teas:'teas', strategy:'strategies', dive:'dives', eli5:'eli5', area:'scores', pxcat:'pxexam', pxmiss:'pxexam'};
-  if (screen === 'learn') body = e(StudyHome, {data:data, go:go, courseId:studyAt, setCourseId:setStudyAt, openDives:function(){ openDives('learn'); }, openEli5:function(){ openEli5('learn'); }, openTracks:function(id){ openTracks('learn', id); }, openTips:function(){ setTipsView({course:null, open:null, back:'learn'}); go('tips'); }, openCheats:function(){ setCheatView({open:null, back:'learn'}); go('cheats'); }, openSurvival:function(){ setGuideView({open:null, back:'learn'}); go('survival'); }, openLessons:function(){ openLessons('learn'); }, openH2t:function(){ setH2tView({mode:'guide', ticks:h2tView.ticks}); go('h2t'); }, startCards:startCards, openProgram:openProgram, openCourse:function(id){ setCourse(id); go('course'); }, startReview:function(){ startReview('learn'); }, openTeas:function(){ openTeas('learn'); }, onRescue:function(){ go('rescue'); }});
+  if (screen === 'learn') body = e(StudyHome, {data:data, go:go, courseId:studyAt, setCourseId:setStudyAt, openDives:function(){ openDives('learn'); }, openEli5:function(){ openEli5('learn'); }, openVideos:function(){ setVideoView(function(v){ return {id:null, run:v.run + 1}; }); go('videos'); }, openTracks:function(id){ openTracks('learn', id); }, openTips:function(){ setTipsView({course:null, open:null, back:'learn'}); go('tips'); }, openCheats:function(){ setCheatView({open:null, back:'learn'}); go('cheats'); }, openSurvival:function(){ setGuideView({open:null, back:'learn'}); go('survival'); }, openLessons:function(){ openLessons('learn'); }, openH2t:function(){ setH2tView({mode:'guide', ticks:h2tView.ticks}); go('h2t'); }, startCards:startCards, openProgram:openProgram, openCourse:function(id){ setCourse(id); go('course'); }, startReview:function(){ startReview('learn'); }, openTeas:function(){ openTeas('learn'); }, onRescue:function(){ go('rescue'); }});
   else if (screen === 'strategies') body = e(StrategyGuide, {data:data, go:go, startQuiz:startQuiz});
   else if (screen === 'course') body = e(LearnHome, {data:data, go:go, startCards:startCards, course:course, setCourse:setCourse, openUnit:openUnit});
   else if (screen === 'units') body = e(UnitsScreen, {data:data, go:go, view:unitView, setView:setUnitView, startQuiz:startQuiz, startCards:function(id){ startCards(id, 'units'); },
@@ -751,9 +754,15 @@ function App(){
   else if (screen === 'cheats') body = e(CheatSheetsScreen, {go:go, view:cheatView, setView:setCheatView, startQuiz:startQuiz});
   else if (screen === 'survival') body = e(SurvivalScreen, {go:go, view:guideView, setView:setGuideView, openScreen:openGuideLink});
   else if (screen === 'eli5') body = eli5View.id && ELI5_BY[eli5View.id]
-    ? e(Eli5Topic, {key:eli5View.id + '-' + eli5View.run, id:eli5View.id, open:openEli5Topic, startQuiz:startQuiz, openCards:function(ids){ openCards(ids, 'eli5'); }, openDive:function(id){ openDive(id, 'eli5'); }, backLabel:eli5View.back === 'pxexam' ? 'Practice NCLEX' : eli5View.back === 'mytopics' ? 'My exam topics' : eli5View.back === 'studyplan' ? 'Study plan' : null,
-        onExit:function(){ if (eli5View.back === 'pxexam' || eli5View.back === 'mytopics' || eli5View.back === 'studyplan') { go(eli5View.back); return; } setEli5View(function(v){ return Object.assign({}, v, {id:null}); }); }})
+    ? e(Eli5Topic, {key:eli5View.id + '-' + eli5View.run, id:eli5View.id, open:openEli5Topic, startQuiz:startQuiz, openCards:function(ids){ openCards(ids, 'eli5'); }, openDive:function(id){ openDive(id, 'eli5'); }, backLabel:eli5View.back === 'pxexam' ? 'Practice NCLEX' : eli5View.back === 'mytopics' ? 'My exam topics' : eli5View.back === 'studyplan' ? 'Study plan' : eli5View.back === 'skills' ? 'Skills' : eli5View.back === 'videos' ? 'Learn videos' : null,
+        onExit:function(){ if (eli5View.back === 'pxexam' || eli5View.back === 'mytopics' || eli5View.back === 'studyplan' || eli5View.back === 'skills' || eli5View.back === 'videos') { go(eli5View.back); return; } setEli5View(function(v){ return Object.assign({}, v, {id:null}); }); }})
     : e(Eli5Home, {go:go, back:eli5View.back, open:openEli5Topic});
+  else if (screen === 'skills') body = skillView.id && SKILL_BY[skillView.id] && videoFree(SKILL_BY[skillView.id])
+    ? e(SkillPage, {key:skillView.id + '-' + skillView.run, id:skillView.id, openTopic:openTopicFrom('skills'), onExit:function(){ setSkillView(function(v){ return {id:null, run:v.run + 1}; }); }})
+    : e(SkillsHome, {open:function(id){ setSkillView(function(v){ return {id:id, run:v.run + 1}; }); }});
+  else if (screen === 'videos') body = videoView.id && VIDEO_BY[videoView.id] && videoFree(VIDEO_BY[videoView.id])
+    ? e(VideoPage, {key:videoView.id + '-' + videoView.run, id:videoView.id, openTopic:openTopicFrom('videos'), onExit:function(){ setVideoView(function(v){ return {id:null, run:v.run + 1}; }); }})
+    : e(VideosHome, {go:go, open:function(id){ setVideoView(function(v){ return {id:id, run:v.run + 1}; }); }});
   else if (screen === 'lessons') body = lessonView.id && LESSON[lessonView.id]
     ? e(LessonPlayer, {key:lessonView.id + '-' + lessonView.run, id:lessonView.id, autostart:lessonView.autostart, data:data, onPos:onLessonPos, onScore:onLessonScore,
         open:function(id, auto){ openLesson(id, auto); }, backLabel:lessonView.back === 'pxexam' ? 'Practice NCLEX' : null, onExit:function(){ if (lessonView.back === 'pxexam') { go('pxexam'); return; } setLessonView(function(v){ return Object.assign({}, v, {id:null, autostart:false}); }); }})
@@ -775,7 +784,7 @@ function App(){
   if (screen === 'review') tab = reviewRun && reviewRun.from === 'learn' ? 'learn' : reviewRun && reviewRun.from === 'piles' ? 'practise' : 'home';
   if (screen === 'teas' || screen === 'teasflash' || /^(quiz|results)$/.test(screen) && session && session.kind === 'teas') tab = teasBack;
   if (tab === 'home' && planBack === 'me' && (screen === 'studyplan' || flashBack === 'studyplan' && screen === 'flash' || session && session.kind === 'studyplan' && /^(quiz|results)$/.test(screen))) tab = 'me';
-  var nav = [['home','Home'],['learn','Study'],['practise','Practice'],['simulate','Simulate'],['me','Me']];
+  var nav = [['home','Home'],['learn','Study'],['skills','Skills'],['practise','Practice'],['simulate','Simulate'],['me','Me']];
   var navParts = [['screen', screen, setScreen], ['deck', deck, setDeck], ['course', course, setCourse], ['flashBack', flashBack, setFlashBack],
     ['session', session, setSession, 'ref'], ['result', result, setResult, 'ref'], ['opened', opened, setOpened, 'ref'], ['searchQ', searchQ, setSearchQ, 'quiet'],
     ['careerView', careerView, setCareerView], ['exitView', exitView, setExitView], ['progView', progView, setProgView],
@@ -783,7 +792,7 @@ function App(){
     ['teasBack', teasBack, setTeasBack], ['teasDeck', teasDeck, setTeasDeck], ['planBack', planBack, setPlanBack],
     ['prepView', prepView, setPrepView, function(v){ return v.view; }], ['readyRun', readyRun, setReadyRun, 'ref'], ['readyResult', readyResult, setReadyResult, 'ref'],
     ['readyBack', readyBack, setReadyBack], ['ngnOpen', ngnOpen, setNgnOpen], ['diveView', diveView, setDiveView], ['doseView', doseView, setDoseView],
-    ['eli5View', eli5View, setEli5View], ['lessonView', lessonView, setLessonView], ['arcadeStart', arcadeStart, setArcadeStart], ['pxView', pxView, setPxView],
+    ['eli5View', eli5View, setEli5View], ['skillView', skillView, setSkillView], ['videoView', videoView, setVideoView], ['lessonView', lessonView, setLessonView], ['arcadeStart', arcadeStart, setArcadeStart], ['pxView', pxView, setPxView],
     ['crashStart', crashStart, setCrashStart], ['trackView', trackView, setTrackView], ['unitView', unitView, setUnitView], ['studyAt', studyAt, setStudyAt], ['cheatView', cheatView, setCheatView],
     ['guideView', guideView, setGuideView], ['tipsView', tipsView, setTipsView, function(v){ return {open:v.open, back:v.back}; }], ['prioView', prioView, setPrioView], ['thinkView', thinkView, setThinkView],
     ['reviewRun', reviewRun, setReviewRun, 'ref'], ['locked', locked, setLocked, 'ref'], ['accountStart', accountStart, setAccountStart]];
@@ -817,7 +826,7 @@ function App(){
     e('nav', {className:'nav', 'aria-label':'Main'},
       e(Brand, {className:'nav-brand'}),
       e('div', {className:'nav-in'}, nav.map(function(n){
-        return e('button', {key:n[0], 'data-tab':n[0], className:tab === n[0] ? 'on' : '', 'aria-current':tab === n[0] ? 'page' : null, onClick:function(){ testCtx.ask(function(){ setNavTap(function(x){ return x + 1; }); setStudyAt(null); go(n[0]); }); }},
+        return e('button', {key:n[0], 'data-tab':n[0], className:tab === n[0] ? 'on' : '', 'aria-current':tab === n[0] ? 'page' : null, onClick:function(){ testCtx.ask(function(){ setNavTap(function(x){ return x + 1; }); setStudyAt(null); if (n[0] === 'skills') setSkillView(function(v){ return {id:null, run:v.run + 1}; }); go(n[0]); }); }},
           e(NavIcon, {name:n[0]}), e('span', {className:'nav-label'}, n[1]));
       })))))))));
 }
@@ -828,7 +837,7 @@ var READY_LEAVE = {title:'Leave this quiz?', text:'Your Readiness Check answers 
 var NAV_ON = {studyAt:['learn'], deck:['flash'], flashBack:['flash'], course:['course', 'units', 'progress'], session:['quiz', 'results'], result:['results'], opened:['item'],
   careerView:['career'], exitView:['exit'], progView:['program'], h2tView:['h2t'], careView:['careplans'], teasView:['teas'], teasBack:['teas', 'teasflash'],
   teasDeck:['teasflash'], planBack:['studyplan'], prepView:['prep'], readyRun:['readycheck'], readyResult:['readyresults'], readyBack:['readiness', 'readycheck', 'readyresults'],
-  ngnOpen:['ngn'], diveView:['dives'], doseView:['dosemath'], eli5View:['eli5'], lessonView:['lessons'], arcadeStart:['arcade'], pxView:['pxexam'], crashStart:['crash'],
+  ngnOpen:['ngn'], diveView:['dives'], doseView:['dosemath'], eli5View:['eli5'], skillView:['skills'], videoView:['videos'], lessonView:['lessons'], arcadeStart:['arcade'], pxView:['pxexam'], crashStart:['crash'],
   trackView:['tracks'], unitView:['units'], cheatView:['cheats'], guideView:['survival'], tipsView:['tips'], prioView:['priority'], thinkView:['think', 'thinkrun'], reviewRun:['review'], pilesBack:['piles'], locked:['locked'],
   accountStart:['account']};
 var navRefIds = typeof WeakMap === 'function' ? new WeakMap() : null, navRefN = 0;
@@ -837,7 +846,7 @@ function navRefId(o){
   if (!navRefIds.has(o)) navRefIds.set(o, ++navRefN);
   return navRefIds.get(o);
 }
-var SCREEN_TAB = {learn:'learn', course:'learn', strategies:'learn', bodymap:'learn', audio:'learn', lessons:'learn', dives:'learn', eli5:'learn', tracks:'learn', units:'learn', tips:'learn', cheats:'learn', survival:'learn', program:'learn', h2t:'learn', rescue:'learn', careplans:'simulate',
+var SCREEN_TAB = {learn:'learn', course:'learn', strategies:'learn', bodymap:'learn', audio:'learn', lessons:'learn', dives:'learn', eli5:'learn', videos:'learn', skills:'skills', tracks:'learn', units:'learn', tips:'learn', cheats:'learn', survival:'learn', program:'learn', h2t:'learn', rescue:'learn', careplans:'simulate',
   studyplan:'home',
   practise:'practise', builder:'practise', mytopics:'practise', piles:'practise', scores:'practise', quiz:'practise', results:'practise', arcade:'practise', dosemath:'practise', priority:'practise', think:'practise', thinkrun:'practise', ngn:'practise', exit:'practise',
   simulate:'simulate', document:'simulate', prep:'simulate', crash:'simulate', pxexam:'simulate',
@@ -858,6 +867,8 @@ var NAV_PATHS = {
   home:['M3 11.5 12 4l9 7.5', 'M5.5 10v9.5h5v-5.5h3v5.5h5V10'],
   learn:['M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z', 'M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5', 'M8 7.5h8'],
   practise:['M4 4h16v16H4z', 'm8 12 3 3 5-6'],
+  skills:['m18 2 4 4', 'm17 7 3-3', 'M19 9 8.7 19.3a2 2 0 0 1-2.8 0l-1.2-1.2a2 2 0 0 1 0-2.8L15 5z', 'm9 11 4 4', 'm5 19-3 3', 'm14 4 6 6'],
+  video:['M3.5 5.5h17v13h-17z', 'm10 9 5 3-5 3z'],
   quiz:['M4 20h4L19 9l-4-4L4 16z', 'm13.5 6.5 4 4'],
   cards:['M8 8h12v12H8z', 'M4 16V4h12'],
   patient:['M9 3.5h6v3H9z', 'M8 5H5.5v15.5h13V5H16', 'M8 13.5h2l1.5-2.5 1.5 4 1-1.5H16'],

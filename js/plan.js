@@ -173,7 +173,7 @@ function UpgradeCard(props){
 }
 function LockedScreen(props){
   var f = PREMIUM_FEATURES[props.feature] || {name:'Premium', what:''};
-  var backName = {learn:'Study', practise:'Practice', simulate:'Simulate', me:'Me', home:'Home', strategies:'Strategies', favorites:'Favorites', readiness:'Readiness Check', course:'View all', ngn:'Case studies', arcade:'Arcade', crash:'Crashing', studyplan:'Study plan', results:'Results', scores:'Results', progress:'Progress', builder:'Quiz Builder', home2:'Home', eli5:'Explain It', tracks:'Topic Tracks', tips:'Quick Tips', cheats:'Cheat Sheets', survival:'Survival Guide', dosemath:'Dosage lessons', priority:'Priority Trainer', think:'Think it through', coach:'Mistake Coach'}[props.back] || 'Back';
+  var backName = {learn:'Study', practise:'Practice', simulate:'Simulate', me:'Me', home:'Home', strategies:'Strategies', favorites:'Favorites', readiness:'Readiness Check', course:'View all', ngn:'Case studies', arcade:'Arcade', crash:'Crashing', studyplan:'Study plan', results:'Results', scores:'Results', progress:'Progress', builder:'Quiz Builder', home2:'Home', eli5:'Explain It', skills:'Skills', videos:'Learn videos', tracks:'Topic Tracks', tips:'Quick Tips', cheats:'Cheat Sheets', survival:'Survival Guide', dosemath:'Dosage lessons', priority:'Priority Trainer', think:'Think it through', coach:'Mistake Coach'}[props.back] || 'Back';
   return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ props.go(props.back || 'home'); }, label:backName}),
     e(Heading, {eyebrow:'Premium', title:props.title || f.name, sub:props.text || f.what}),

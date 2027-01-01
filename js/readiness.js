@@ -121,7 +121,7 @@ function ReadinessResults(props){
           mine ? e('span', {className:'why'}, mine[1]) : null),
         e('div', {className:'opt correct'}, e('span', {className:'opt-top'}, e('span', {className:'letter'}, '✓'), e('span', null, e('b', null, 'Correct answer: '), right[0])),
           e('span', {className:'why'}, right[1])),
-        e(TopicFig, {kind:'q', id:q.id, small:true}),
+        e(TopicFig, {kind:'q', id:q.id, small:true}), e(VideoLink, {key:'vid-' + q.id, id:q.id}),
         e(ShowMeHow, {q:q}),
         mine ? e(StatusNote, {id:q.id}) : null,
         changesOften(q.topic) ? e(GuideNote, {small:true}) : null);

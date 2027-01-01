@@ -327,7 +327,7 @@ function PxResults(props){
           e('p', {className:'stem'}, q.q),
           e(StrategyTip, {q:q, small:true}),
           e(ExitItem, {it:it, a:a, set:function(){}, seed:x.seed || 1, done:true}),
-          e(TopicFig, {kind:'q', id:q.id, small:true}),
+          e(TopicFig, {kind:'q', id:q.id, small:true}), e(VideoLink, {key:'vid-' + q.id, id:q.id}),
           e(ShowMeHow, {q:q}),
           e(StatusNote, {id:q.id}),
           e(CoachAsk, {qkey:'px:' + x.id + ':' + q.id, topic:q.topic, compact:true}),

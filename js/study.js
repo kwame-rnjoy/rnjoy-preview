@@ -290,6 +290,7 @@ function StudyHome(props){
       e('span', {className:'grow-text'}, e('b', null, 'Deep dives', ' ', lockMark(featureLocked('dives'))), e('span', {className:'small muted'}, 'The hardest topics, explained in depth')),
       e('span', {className:'chev', 'aria-hidden':'true'}, '›')),
     props.openEli5 && typeof Eli5Tile !== 'undefined' ? e(Eli5Tile, {onClick:props.openEli5, study:true}) : null,
+    props.openVideos && typeof VideosTile !== 'undefined' ? e(VideosTile, {onClick:props.openVideos}) : null,
     e('button', {className:'arcade-entry', onClick:props.openLessons},
       e(Icon3, {name:'audio-lessons'}),
       e('span', {className:'grow-text'}, e('b', null, 'Audio lessons', ' ', lockMark(featureLocked('lessons'))), e('span', {className:'small muted'}, 'Short spoken lessons, 5 per course')),

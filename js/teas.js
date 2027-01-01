@@ -213,37 +213,3 @@ function TeasProgress(props){
     e('button', {className:'btn btn-ghost btn-block', onClick:props.openTeas}, 'Open TEAS Prep'),
     e('p', {className:'small muted'}, TEAS_NOTE));
 }
-
-/* TEST SITE ONLY (added to the end of js/teas.js by scripts/make-preview.sh, never part of the real app): "Try the samples" for the new exams.
- * Kwame answers a few questions from each new exam and sees the reasons and the tip right away. Only ids here; the questions come from the Premium packs. */
-var SAMPLES = {
-  exit:[['Practice Exam 4', ['exit4-28', 'exit4-73', 'exit4-127', 'exit4-22', 'exit4-30']], ['Practice Exam 5', ['exit5-41', 'exit5-5', 'exit5-21', 'exit5-3', 'exit5-75']]],
-  teas:[['TEAS Practice Test 1', 1], ['TEAS Practice Test 2', 2]]
-};
-function sampleList(kind, pick){
-  if (kind === 'exit') return EXIT_EXAMS.reduce(function(a, x){ return a.concat(x.items || []); }, []).filter(function(q){ return pick.indexOf(q.id) >= 0; });
-  return ['read', 'math', 'sci', 'sci', 'eng'].map(function(s, i){ return teasTestQuestions(s, pick)[i === 3 ? 7 : 2]; }).filter(Boolean);
-}
-function SampleRun(props){
-  var s1 = useState(0), i = s1[0], s2 = useState({}), a = s2[0], s3 = useState(false), done = s3[0], it = examItem(props.list[i]);
-  function next(){ s1[1](i + 1); s2[1]({}); s3[1](false); window.scrollTo(0, 0); }
-  return e('div', {className:'stack'},
-    e(BackBtn, {onClick:props.onBack, label:'Back'}),
-    e('span', {className:'eyebrow'}, props.name + ' · sample ' + (i + 1) + ' of ' + props.list.length),
-    it.passage ? e(Passage, {text:it.passage}) : null,
-    e('p', {className:'stem'}, it.q),
-    e(ExitItem, {key:it.id, it:it, a:a, set:s2[1], seed:7, done:done}),
-    done ? e(React.Fragment, null, e(ExitWhy, {it:it}), e(StrategyTip, {q:it})) : null,
-    !done ? e('button', {className:'btn btn-primary btn-block', disabled:!exitReady(it, a), onClick:function(){ s3[1](true); }}, 'Check my answer')
-      : e('button', {className:'btn btn-primary btn-block', onClick:i + 1 < props.list.length ? next : props.onBack}, i + 1 < props.list.length ? 'Next sample' : 'Finish'));
-}
-function withSamples(kind, Screen){
-  return function(props){
-    var s = useState(null), run = s[0], list = SAMPLES[kind].map(function(x){ return [x[0], sampleList(kind, x[1])]; }).filter(function(x){ return x[1].length; });
-    if (run) return e(SampleRun, {name:run[0], list:run[1], onBack:function(){ s[1](null); window.scrollTo(0, 0); }});
-    return e(React.Fragment, null, list.length && (!props.view || !props.view.view || props.view.view === 'home') ? e('div', {className:'panel'}, e('b', null, 'Test site only: samples'), e('p', {className:'small muted'}, 'Answer 5 questions from each new exam. Reasons and tips show right away.'),
-      list.map(function(x){ return e('button', {key:x[0], className:'btn btn-primary btn-block', style:{marginTop:'8px'}, onClick:function(){ s[1](x); window.scrollTo(0, 0); }}, 'Try 5 from ' + x[0]); })) : null, e(Screen, props));
-  };
-}
-TeasHome = withSamples('teas', TeasHome);
-ExitPrep = withSamples('exit', ExitPrep);
