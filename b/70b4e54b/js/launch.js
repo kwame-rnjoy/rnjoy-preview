@@ -206,6 +206,12 @@ if (typeof window !== 'undefined') {
     };
     if (document.readyState === 'complete') saveSoon(); else window.addEventListener('load', saveSoon);
     var LOADED_AT = Date.now(), updatePending = false;
+    function alreadyOn(cache){
+      var base = window.RNJOY_BASE;
+      if (!base || !cache || !window.caches) return Promise.resolve(false);
+      return caches.open(cache).then(function(c){ return c.match('app.html'); }).then(function(r){ return r ? r.text() : ''; })
+        .then(function(t){ return t.indexOf('RNJOY_BASE = ' + JSON.stringify(base)) !== -1; }).catch(function(){ return false; });
+    }
     function refreshNow(){ try { location.reload(); } catch (err) {} }
     function showUpdateBar(){
       if (document.getElementById('update-bar')) return;
@@ -218,8 +224,11 @@ if (typeof window !== 'undefined') {
     navigator.serviceWorker.addEventListener('message', function(ev){
       if (!ev.data || ev.data.type !== 'rnjoy-updated') return;
       try { if (ev.source && ev.source.postMessage) ev.source.postMessage({type:'rnjoy-ack', keeps:typeof LinkKeep !== 'undefined'}); } catch (err) {}
-      if (document.visibilityState === 'hidden' || Date.now() - LOADED_AT < 20000) { refreshNow(); return; }
-      updatePending = true; showUpdateBar();
+      alreadyOn(ev.data.cache).then(function(same){
+        if (same) return;
+        if ((document.visibilityState === 'hidden' || Date.now() - LOADED_AT < 20000) && (!window.rnjoyAuto || rnjoyAuto())) { refreshNow(); return; }
+        updatePending = true; showUpdateBar();
+      });
     });
     document.addEventListener('visibilitychange', function(){ if (updatePending && document.visibilityState === 'visible') refreshNow(); });
   }

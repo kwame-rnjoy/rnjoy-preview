@@ -144,7 +144,7 @@ var PremiumPacks = (function(){
     location.reload();
   }
   function autoOpen(screen){
-    try { if (sessionStorage.getItem(AUTO) === P.version) return; sessionStorage.setItem(AUTO, P.version); if (sessionStorage.getItem(AUTO) !== P.version) return; } catch (err) { return; }
+    try { if (sessionStorage.getItem(AUTO) === P.version || window.rnjoyAuto && !rnjoyAuto()) return; sessionStorage.setItem(AUTO, P.version); if (sessionStorage.getItem(AUTO) !== P.version) return; } catch (err) { return; }
     open(screen);
   }
   function takeOpen(){
