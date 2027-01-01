@@ -59,6 +59,7 @@ var CHEAT_QUIZ_NOT = {
 };
 Object.keys(CHEAT_QUIZ_NOT).forEach(function(id){ if (CHEAT_QUIZ[id]) CHEAT_QUIZ[id].not = CHEAT_QUIZ_NOT[id]; });
 if (typeof RNJOY !== 'undefined' && RNJOY.SHEET_QUIZ_TOPUP) Object.keys(RNJOY.SHEET_QUIZ_TOPUP).forEach(function(id){ if (CHEAT_QUIZ[id]) CHEAT_QUIZ[id].topUp = RNJOY.SHEET_QUIZ_TOPUP[id]; });
+var TRY10_FIRST = 'Q397';
 function cheatQuizTopUp(z, q){ return !!(z && z.topUp && q && z.topUp.indexOf(q.id) !== -1); }
 var CHEAT_QUIZ_CALC = /\bcalculat|\bhow many (mL|milliliters|tablets|capsules|units|mg|mcg|micrograms|drops|mEq|grams?|teaspoons|tablespoons)\b|\bgtt\/min|\bdrops? per minute|\bround(ed)? (to|your answer)|\(round|\bwhat (flow )?rate\b|\bset the (pump|infusion|IV)\b|\bmL per (hour|hr)\b[^.?!]*\?\s*$/i;
 function cheatQuizStem(q){ return [q.q, q.stem, q.scenario].filter(Boolean).join(' '); }

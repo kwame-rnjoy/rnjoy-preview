@@ -200,6 +200,10 @@ function App(){
   function go(s, keepSearch){ if (s === 'home' && !keepSearch) setSearchQ(''); if (s === 'ngn') setNgnOpen(null); setScreen(s); }
   function startCards(id, from){ if (/^teas-/.test(id)) { setTeasDeck(id.slice(5)); setScreen('teasflash'); return; } setDeck(id); setFlashBack(from || 'learn'); setScreen('flash');
     if ((!from || from === 'learn' || from === 'course') && id !== 'all' && CARDS.some(function(c){ return cardFree(c) && (id.indexOf('course:') === 0 ? COURSE[id.slice(7)].topics.indexOf(c.deck) !== -1 : c.deck === id); })) setData(function(d){ return Object.assign({}, d, {lastCards:{id:id, at:Date.now()}}); }); }
+  function easyFirst(qs, count){
+    var f = QUESTIONS.filter(function(q){ return q.id === TRY10_FIRST && hasText(q); })[0];
+    return f ? [f].concat(qs.filter(function(q){ return q.id !== f.id; })).slice(0, count || 10) : qs;
+  }
   function startQuiz(kind, topics, customLabel, count, opts){
     var qs, label;
     opts = opts || {};
@@ -217,6 +221,7 @@ function App(){
       label = customLabel || 'TEAS ' + TEAS_SEC[picked[0]].name;
     } else if (kind === 'sheet') {
       qs = shuffle(sheetQuizPool(picked[0])).slice(0, count || 10);
+      if (opts.try10) qs = easyFirst(qs, count);
       label = customLabel || sheetQuizLabel(picked[0]);
     } else if (kind === 'strategy') {
       qs = shuffle(stratPool(picked[0])).slice(0, count || 10);
@@ -241,6 +246,7 @@ function App(){
         var freePool = kind === 'strategy' ? stratPool(picked[0]).filter(questionFree) : kind === 'sheet' ? sheetQuizPool(picked[0]).filter(function(q){ return sheetQuizFree(picked[0], q); }) : refill ? (opts.wrongOnly ? wrongPool(data, picked) : poolFor(picked)).filter(questionFree) : qs.filter(questionFree);
         qs = refill ? shuffle(freePool).slice(0, count || 10) : kind === 'track' && opts.pass ? qs : qs.filter(questionFree);
       }
+      if (opts.try10) qs = easyFirst(qs, count);
       if (!qs.length) { showLocked('questions', backTab, 'These questions are Premium', 'On the Free plan you get the first ' + FREE.questionsPerCourse + ' questions of each course, and every Foundations question.'); return; }
       var leftToday = questionsLeftToday();
       if (!leftToday) { showLocked('questions', backTab, 'That’s today’s ' + FREE.questionsPerDay + ' free questions', 'Come back tomorrow for ' + FREE.questionsPerDay + ' more, or upgrade for unlimited practice. Flashcards and everything else free stay open.'); return; }
@@ -345,6 +351,7 @@ function App(){
     setData(function(d){ return Object.assign({}, d, {history:[entry].concat(d.history).slice(0, 20)}); });
   }
   function setStep(step){
+    if (step === 'answered' && session && session.opts && session.opts.try10 && typeof rnjoyTry10Step === 'function') rnjoyTry10Step('q1_answered');
     if (!session || session.kind !== 'sheet' || session.questions.length !== 10) return;
     countWhere('set10_' + step);
     if (session.opts && session.opts.daily) { countWhere('daily_set_' + step); try { sessionStorage.removeItem('rnjoy.dailySet'); } catch (err) {} }
@@ -611,6 +618,7 @@ function App(){
     tryStart();
     return function(){ gone = true; if (t) clearTimeout(t); };
   }, [acctNow.session, acctNow.deviceGate]);
+  useEffect(function(){ if (screen === 'quiz' && session && session.opts && session.opts.try10 && typeof rnjoyTry10Seen === 'function') rnjoyTry10Seen('.q-top .stem', '.opts .opt'); }, [screen, session && session.key]);
   if (try10.current && !sheetLink.current && !/^(home|quiz|results|account)$/.test(screen)) try10.current = false;
   var try10Set = try10.current && (!!sheetLink.current || screen === 'quiz');
   var noticeUp = showNotice && !(try10.current && (sheetLink.current || screen !== 'home'));

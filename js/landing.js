@@ -208,11 +208,13 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
     }
     function shuffled(n){ var a = []; for (var i = 0; i < n; i++) a.push(i); for (var j = n - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)), t = a[j]; a[j] = a[k]; a[k] = t; } return a; }
     /* the visitor's set for this sheet: picked once per visit, or a fresh one if the questions changed since */
-    function quizState(key, data){
-      var byId = {}; data.questions.forEach(function(q){ byId[q.id] = q; });
+    function quizState(key, data, easy){   /* easy: the boost link's set, which starts with data.first (TRY10_FIRST, js/cheat-render.js) */
+      var byId = {}; data.questions.concat(data.first || []).forEach(function(q){ byId[q.id] = q; });
       var st = quizStates()[key] || quizMem[key];
       if (st && st.ids && st.ids.every(function(id){ return byId[id]; })) return {st:st, byId:byId, fresh:false};
-      var pick = shuffled(data.questions.length).slice(0, QUIZ_N).map(function(i){ return data.questions[i]; });
+      var pick = shuffled(data.questions.length).map(function(i){ return data.questions[i]; });
+      if (easy && data.first) pick.unshift(data.first);
+      pick = pick.slice(0, QUIZ_N);
       st = {ids:pick.map(function(q){ return q.id; }), order:pick.map(function(q){ return q.type === 'multi' ? null : shuffled(q.o.length); }),
         ans:pick.map(function(){ return null; }), i:0, done:false};
       quizSave(key, st);
@@ -231,12 +233,20 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
       if (typeof rnjoyKeep === 'function') rnjoyKeep(function(s){ s.sets.push({label:'Test yourself: ' + label, c:st.ids.filter(function(id, i){ return quizRight(byId[id], st, i); }).length, n:st.ids.length, t:Date.now()}); });
     }
     /* where students stop in a set (set10_ and daily_set_ in js/tally.js). st.drop: a set of 10 started since these counts exist */
-    function quizStep(st, step){ if (!st.drop) return; count('set10_' + step); if (st.daily) count('daily_set_' + step); }
+    function quizStep(st, step){ if (step === 'answered' && st.try10 && typeof rnjoyTry10Step === 'function') rnjoyTry10Step('q1_answered'); if (!st.drop) return; count('set10_' + step); if (st.daily) count('daily_set_' + step); }
+    /* the strip at the top: the boost link's set has the logo, "10 free questions · no sign-up" and a small X; every other set its topic and Close */
+    function quizBar(st){
+      var b = quizPanel.querySelector('.iq-bar'), t = b.querySelector('.iq-title'), x = b.querySelector('.ia-close'), on = !!(st && st.try10);
+      b.classList.toggle('iq-boost', on); b.querySelector('.iq-brand').hidden = !on;
+      t.textContent = on ? '10 free questions' + (st.done ? '' : ' · no sign-up') : quizPanel.getAttribute('aria-label');
+      x.textContent = on ? '✕' : '✕ Close'; x.setAttribute('aria-label', 'Close');
+    }
     function quizRender(focusTop){
       var data = (window.RNJOY_SHEET_QUIZ || {})[quizKey], body = quizPanel.querySelector('.iq-body');
       body.textContent = '';
       if (!data) return;
       var r = quizState(quizKey, data), st = r.st;
+      quizBar(st);
       if (st.done) return quizEnd(body, data, st, r.byId);
       var i = st.i, q = r.byId[st.ids[i]], answered = st.ans[i] != null, multi = q.type === 'multi';
       var count = el('div', 'iq-count'), bar = el('div', 'iq-progress');
@@ -377,15 +387,15 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
       if (!quizPanel) {
         quizPanel = el('div', 'ia-quiz');
         quizPanel.setAttribute('role', 'dialog'); quizPanel.setAttribute('aria-modal', 'true');
-        quizPanel.innerHTML = '<div class="iq-bar"><p class="iq-title"></p><button type="button" class="ia-close">✕ Close</button></div><div class="iq-body"></div>';
+        quizPanel.innerHTML = '<div class="iq-bar"><span class="iq-brand" hidden><img src="logo.svg" alt="" width="26" height="26"><b>RNJoy Prep</b></span><p class="iq-title"></p><button type="button" class="ia-close">✕ Close</button></div><div class="iq-body"></div>';
         document.body.appendChild(quizPanel);
         quizPanel.querySelector('.ia-close').addEventListener('click', function(){ closeQuiz(false); });
         window.addEventListener('popstate', function(){ if (!(history.state && history.state.rnjoyQuiz === quizMark)) closeQuiz(true); });   /* the phone's back button */
       }
       quizKey = key; quizSel = [];
       var z = typeof cheatQuizByKey === 'function' && cheatQuizByKey(key), label = z ? z.label : fallbackLabel || 'this topic';   /* the landing page's main button names its topic itself */
-      quizPanel.querySelector('.iq-title').textContent = 'Test yourself: ' + label;
       quizPanel.setAttribute('aria-label', 'Test yourself: ' + label);
+      quizBar({try10:try10});
       var body = quizPanel.querySelector('.iq-body');
       body.innerHTML = '<p class="iq-hint">Loading 10 free questions…</p>';
       quizPanel.hidden = false; quizPanel.scrollTop = 0;
@@ -398,13 +408,14 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
         if (quizPanel.hidden || quizKey !== key) return;
         var data = (window.RNJOY_SHEET_QUIZ || {})[key];
         if (!data || !data.questions || !data.questions.length) { body.innerHTML = '<p class="iq-hint">These questions aren’t here. Close this and pick another sheet.</p>'; return; }
-        var r = quizState(key, data);
+        var r = quizState(key, data, try10);
         if (r.fresh && typeof rnjoyCount === 'function') rnjoyCount('sheet_quiz_start');   /* a new set, not a return to one */
         if (r.fresh && r.st.ids.length === QUIZ_N) { r.st.drop = true; quizSave(key, r.st); }
         if (daily && r.st.drop && r.st.ans[0] == null) { r.st.daily = true; quizSave(key, r.st); }   /* opened from the question of the day, before anything in it was answered */
         if (more && !r.st.more) { r.st.more = true; quizSave(key, r.st); }   /* its finish also counts landing_more_finish */
         if (try10 && !r.st.try10 && !r.st.done) { r.st.try10 = true; quizSave(key, r.st); }   /* its finish also counts try10_finish */
         quizRender(true);
+        if (try10 && r.st.try10 && r.st.i === 0 && r.st.ans[0] == null && typeof rnjoyTry10Seen === 'function') rnjoyTry10Seen('.ia-quiz .iq-q', '.ia-quiz .opts .opt');
       }, function(){
         if (quizKey === key) body.innerHTML = '<p class="iq-hint">The questions didn’t load. Check your connection, close this and tap the button again.</p>';
       });
