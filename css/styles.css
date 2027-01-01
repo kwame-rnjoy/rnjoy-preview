@@ -147,7 +147,13 @@ p{margin:0}
 /* "How to think about this" strategy tips on quiz questions */
 .strat-tip{background:var(--mint);border:1px solid var(--teal-soft);border-left:4px solid var(--teal);border-radius:var(--r-btn);padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:var(--s1)}
 .strat-tip p{margin:0}
-.strat-tip.small p{font-size:var(--fs-small)}
+.strat-tip.small p,.strat-tip.small .tip-not{font-size:var(--fs-small)}
+.strat-tip .tip-hook{font-family:var(--f-display);font-size:var(--fs-section);font-weight:700;line-height:1.25}
+.strat-tip.small .tip-hook{font-size:var(--fs-card)}
+.tip-not{list-style:none;margin:var(--s2) 0 0;padding:0}
+.tip-not li{padding:var(--s2) 0;border-top:1px solid var(--teal-soft)}
+.tip-not li:last-child{padding-bottom:0}
+.tip-not b{color:var(--teal-deep)}
 .hint-btn{align-self:flex-start}
 .hint-list{margin:0;padding-left:var(--s5);display:flex;flex-direction:column;gap:var(--s1)}
 .strat-ex{background:var(--mint);border-radius:var(--r-btn);padding:var(--s3) var(--s4)}

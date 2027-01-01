@@ -139,7 +139,7 @@ function QotdCard(props){
         shown ? e('span', {className:'why'}, e('b', {className:o.correct ? 'ok' : 'no'}, o.correct ? 'Why it’s right: ' : 'Why it’s wrong: '), o.why) : null);
     })),
     shown ? e('div', {className:'verdict ' + (right ? 'good' : 'bad')}, right ? '✓ Correct. Nice clinical reasoning.' : '✕ Not quite. The reasons above show why, and that’s how it sticks.') : null,
-    shown && st ? e('div', {className:'strat-tip', role:'note'}, e('span', {className:'eyebrow'}, 'NCLEX tip · ' + st.s.name), e('p', null, st.tip)) : null,
+    shown && st ? e('div', {className:'strat-tip', role:'note'}, e('span', {className:'eyebrow'}, 'NCLEX tip · ' + st.s.name), hookTip(st.tip) ? e(HookTip, {tip:st.tip}) : e('p', null, st.tip)) : null,
     shown ? e(TopicFig, {key:'fig-' + q.id, kind:'q', id:q.id, small:true}) : null,
     shown ? e('p', {className:'small muted'}, 'A new question tomorrow. Today’s answer counts toward your daily goal.') : null,
     shown ? e(StatusNote, {id:q.id}) : null,

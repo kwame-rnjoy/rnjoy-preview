@@ -22,12 +22,25 @@ function hintFor(q){
   var skip = (st.s.hintSkip || {})[q.id];
   return {name:st.s.name, lines:st.s.hint.filter(function(x){ return x !== skip; }).map(function(x){ return typeof x === 'number' ? st.s.how[x] : x; })};
 }
+function hookTip(tip){
+  var l = String(tip || '').split('\n');
+  return l.length < 2 ? null : {hook:l[0], why:l[1], not:l.slice(2).map(function(x){ var i = x.indexOf(': '); return [x.slice(2, i), x.slice(i + 2)]; })};
+}
+function HookTip(props){
+  var h = hookTip(props.tip);
+  return e(React.Fragment, null,
+    e('p', {className:'tip-hook'}, h.hook),
+    e('p', null, h.why),
+    h.not.length ? e('ul', {className:'tip-not', 'aria-label':'Why not'}, h.not.map(function(x, i){
+      return e('li', {key:'n' + i}, e('b', null, 'Why not “' + x[0] + '”? '), x[1]); })) : null);
+}
 function StrategyTip(props){
   var st = qStrategy(props.q), teas = props.q && props.q.teasTip;
   if (!st && !teas) return null;
   return e('div', {className:'strat-tip' + (props.small ? ' small' : ''), role:'note'},
     e('span', {className:'eyebrow'}, 'How to think about this'),
-    st ? e('p', null, e('b', null, st.s.name + (st.id === 'sata' ? ': ' : ' question: ')), st.tip)
+    st && hookTip(st.tip) ? e(HookTip, {tip:st.tip})
+      : st ? e('p', null, e('b', null, st.s.name + (st.id === 'sata' ? ': ' : ' question: ')), st.tip)
       : e('p', null, e('b', null, teas.name + ' question: '), teas.tip));
 }
 function HintBtn(props){

@@ -260,9 +260,18 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
       if (multi && !answered) body.appendChild(el('p', 'iq-hint', 'Tick every answer that’s right, then tap Check answer.'));
       /* the test-taking tip, only after answering: the same place and words as in the app (StrategyTip, js/strategy.js) */
       if (answered && q.tip) {
-        var tip = el('div', 'iq-tip'), tp = el('p'); tip.setAttribute('role', 'note');
+        var tip = el('div', 'iq-tip'), tp = el('p'), lines = q.tip[1].split('\n'); tip.setAttribute('role', 'note');
         tip.appendChild(el('span', 'eyebrow', 'How to think about this'));
-        tp.appendChild(el('b', null, q.tip[0] + ': ')); tp.appendChild(document.createTextNode(q.tip[1])); tip.appendChild(tp);
+        if (lines.length > 1) {   /* a hook tip: hook, why, then "- Choice: why not" lines (hookTip, js/strategy.js) */
+          tip.appendChild(el('p', 'tip-hook', lines[0])); tip.appendChild(el('p', null, lines[1]));
+          if (lines.length > 2) {
+            var nots = el('ul', 'tip-not'); nots.setAttribute('aria-label', 'Why not');
+            lines.slice(2).forEach(function(x){
+              var at = x.indexOf(': '), li = el('li'); li.appendChild(el('b', null, 'Why not “' + x.slice(2, at) + '”? ')); li.appendChild(document.createTextNode(x.slice(at + 2))); nots.appendChild(li);
+            });
+            tip.appendChild(nots);
+          }
+        } else { tp.appendChild(el('b', null, q.tip[0] + ': ')); tp.appendChild(document.createTextNode(q.tip[1])); tip.appendChild(tp); }
         body.appendChild(tip);
       }
       var opts = el('div', 'opts'); opts.setAttribute('role', 'group'); opts.setAttribute('aria-labelledby', 'iq-q');
