@@ -80,9 +80,9 @@ function countQuestionAnswered(){
 }
 var PREMIUM_FEATURES = {
   coach:{name:'Mistake Coach', what:'See why you miss questions, with tips and quizzes on your weak spots.'},
-  exit:{name:'Exit Exam Prep', what:'Timed 75-question practice exams in HESI and ATI style.'},
-  teas:{name:'TEAS Prep', what:'Reading, Math, Science and English practice, with a full timed test.'},
-  teasflash:{name:'TEAS Prep', what:'Reading, Math, Science and English practice, with a full timed test.'},
+  exit:{name:'Exit Exam Prep', what:'5 timed practice exams: four with 75 questions and one with 150.'},
+  teas:{name:'TEAS Prep', what:'Reading, Math, Science and English practice, with full timed tests.'},
+  teasflash:{name:'TEAS Prep', what:'Reading, Math, Science and English practice, with full timed tests.'},
   program:{name:'My Program', what:'Your courses by semester, with the cards, quizzes and cases for each.'},
   career:{name:'Career', what:'Dream job plan, interview practice, resume builder and license checklist.'},
   grow:{name:'Grow', what:'Family quiz, Confidence Coach, calm breathing and the International track.'},

@@ -4,6 +4,7 @@ var EXAM_STRATEGY = RNJOY.EXAM_STRATEGY;
 var EXIT_BY = {};
 EXIT_EXAMS.forEach(function(x){ EXIT_BY[x.id] = x; });
 var EXIT_MINUTES = 90;
+var EXIT_SIZES = '5 timed practice exams: four with 75 questions and one with 150';
 function exitMins(x){ return x && x.mins || EXIT_MINUTES; }
 var EXIT_TYPE = {mc:'Multiple choice', multi:'Select all that apply', order:'Ordered response', calc:'Calculation', matrix:'Matrix grid', dropdown:'Drop-down', highlight:'Highlight', bowtie:'Bowtie'};
 function seededRandom(seed){ var s = seed >>> 0; return function(){ s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -147,7 +148,7 @@ function ExitResults(props){
       e('div', {className:'big num'}, r.pct + '%'),
       e('p', {className:'muted num'}, (Math.round(r.got * 10) / 10) + ' of ' + r.n + ' points · time used ' + mmss(rec.secs) + ' · ' + rec.date),
       e('p', null, band),
-      e('p', {className:'small muted'}, 'Practice scores show your progress but can’t predict your HESI, ATI or NCLEX result.')),
+      e('p', {className:'small muted'}, 'Practice scores show your progress but can’t predict your exit exam or NCLEX result.')),
     e('div', {className:'stack'},
       e('h2', null, 'Study these next'),
       r.weak.length ? e('div', {className:'list'}, r.weak.map(function(t){
@@ -236,7 +237,7 @@ function ExitPrep(props){
     x.items.forEach(function(it){ counts[it.type] = (counts[it.type] || 0) + 1; });
     return e(React.Fragment, null,
       e(BackBtn, {onClick:function(){ go({view:'home'}); }, label:'Exit Exam Prep'}),
-      e(Heading, {eyebrow:'Exit Exam Prep', title:x.title, sub:x.items.length + ' questions mixed across all courses, in the style of HESI and ATI exit exams. All questions are original.'}),
+      e(Heading, {eyebrow:'Exit Exam Prep', title:x.title, sub:x.items.length + ' questions mixed across all courses. All questions are original.'}),
       e('div', {className:'panel'},
         e('h3', null, 'Before you start'),
         e('ul', {className:'debrief'},
@@ -257,7 +258,7 @@ function ExitPrep(props){
   var runLeft = run ? Math.round((run.endsAt - Date.now()) / 1000) : 0;
   return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ props.go('practise'); }, label:'Practice'}),
-    e(Heading, {eyebrow:'Practice · Exit Exam Prep', title:'Exit Exam Prep', sub:'75-question timed practice exams with original questions, styled after HESI and ATI exit exams. Each covers every course and mixes classic and Next Gen NCLEX question types.'}),
+    e(Heading, {eyebrow:'Practice · Exit Exam Prep', title:'Exit Exam Prep', sub:EXIT_SIZES + ', all with original questions. Each covers every course and mixes classic and Next Gen NCLEX question types.'}),
     e('button', {className:'arcade-entry', onClick:function(){ go({view:'strategy'}); }},
       e('span', {className:'arcade-icon', 'aria-hidden':'true'}, '✓'),
       e('span', {className:'grow-text'}, e('b', null, 'Test-taking strategy guide'), e('span', {className:'small muted'}, 'ABCs, Maslow, safety first and how to eliminate wrong answers')),
@@ -276,5 +277,5 @@ function ExitPrep(props){
             hist.length ? e('button', {className:'btn btn-ghost btn-sm', onClick:function(){ go({view:'results', exam:x.id, at:0}); }}, 'Last results') : null),
           other ? e('span', {className:'small muted'}, 'Finish the exam in progress first.') : null));
     })),
-    e('p', {className:'note'}, 'All questions and clients are original and fictional. Practice scores show your progress but can’t predict your HESI, ATI or NCLEX result.'));
+    e('p', {className:'note'}, 'All questions and clients are original and fictional. Practice scores show your progress but can’t predict your exit exam or NCLEX result.'));
 }

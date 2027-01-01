@@ -1,6 +1,6 @@
 "use strict";
-var PX_DISCLAIMER = 'RNJoy Practice NCLEX follows the real exam’s adaptive format with original RNJoy Prep questions. It is not the official NCLEX, does not use real NCLEX questions, and is not affiliated with or endorsed by NCSBN. Your result shows where you’re strong and what to study next, but it’s an estimate and can’t predict your official NCLEX result.';
-var PX_DISCLAIMER_SHORT = 'A practice estimate with original questions. Not the official NCLEX, not affiliated with NCSBN, and it can’t predict your official result.';
+var PX_DISCLAIMER = 'RNJoy Practice NCLEX follows the real exam’s adaptive format with original RNJoy Prep questions. It is not the official NCLEX, does not use real NCLEX questions, and is not affiliated with or endorsed by the organization that makes the NCLEX. Your result shows where you’re strong and what to study next, but it’s an estimate and can’t predict your official NCLEX result.';
+var PX_DISCLAIMER_SHORT = 'A practice estimate with original questions. Not the official NCLEX, not affiliated with the organization that makes it, and it can’t predict your official result.';
 var PX_BAND = {
   ready:{name:'Strong result', tone:'good', text:'This is a strong result on this practice exam. Right answers bring harder questions, and you kept reaching them. Keep your weaker categories sharp.'},
   borderline:{name:'Mixed result', tone:'amber', text:'Your result landed in the middle on this practice exam. Work on your weakest categories below, then try again.'},

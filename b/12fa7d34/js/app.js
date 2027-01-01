@@ -440,11 +440,11 @@ function App(){
     else if (it.kind === 'px') openPractice();
   }
   function openTeas(from){ setTeasBack(from === 'practise' || from === 'learn' ? from : 'home'); setTeasView({view:'home'}); go('teas'); }
-  function onTeasTestDone(res){
+  function onTeasTestDone(res, test){
     var now = new Date(), secs = {}, c = 0, n = 0;
     Object.keys(res).forEach(function(k){ var sc = teasScore(res[k]); secs[k] = sc; c += sc.c; n += sc.n; });
-    var rec = {date:now.toDateString(), day:today(), full:true, secs:secs};
-    setData(function(d){ return bumpStreak(Object.assign({}, d, {history:[{label:'TEAS practice test', c:c, n:n, date:now.toDateString()}].concat(d.history).slice(0, 20)},
+    var rec = {date:now.toDateString(), day:today(), full:true, test:test || 0, secs:secs};
+    setData(function(d){ return bumpStreak(Object.assign({}, d, {history:[{label:teasTestName(test), c:c, n:n, date:now.toDateString()}].concat(d.history).slice(0, 20)},
       {teas:Object.assign({}, d.teas, {tests:[rec].concat((d.teas || {}).tests || []).slice(0, 50)})}), n); });
   }
   function onTeasCard(id, got){

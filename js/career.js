@@ -379,7 +379,7 @@ function LicenceChecklist(props){
           e('input', {id:'date-' + g.id, type:'date', className:'prog-input check-date', value:dates[g.id] || '', onChange:function(ev){ var n = Object.assign({}, dates); n[g.id] = ev.target.value; props.save({dates:n}); }}),
           dd == null ? null : e('span', {className:'pill' + (dd < 0 ? ' bad' : dd <= 90 ? ' amber' : '')}, dd < 0 ? (g.id === 'nclex' ? 'Date has passed' : 'Expired') : dd === 0 ? 'Today' : dd + ' days to go')) : null);
     }),
-    e('p', {className:'note'}, 'Fees, steps and timings vary by state and change over time. Always follow your state board of nursing, NCSBN and the certifying organization.'));
+    e('p', {className:'note'}, 'Fees, steps and timings vary by state and change over time. Always follow your state board of nursing and the certifying organization.'));
 }
 function NewGradTips(props){
   return e(React.Fragment, null,

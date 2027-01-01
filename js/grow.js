@@ -206,7 +206,7 @@ function IntlTrack(props){
         e('li', null, 'US medicine names and care team roles'),
         e('li', null, 'NCLEX format, key words and select-all-that-apply'))),
     e('button', {className:'btn btn-primary btn-block', onClick:function(){ setStudying(true); }}, 'Start flashcards'),
-    e('p', {className:'note'}, 'NCLEX details were last checked against NCSBN’s published rules in December 2026. NCSBN can update its rules, so check its official website before you book.'));
+    e('p', {className:'note'}, 'NCLEX details were last checked against the official published rules in December 2026. The rules can change, so check the official NCLEX website before you book.'));
 }
 function Grow(props){
   var v = useNavState('grow.view', 'home'); var view = v[0], setView = v[1];

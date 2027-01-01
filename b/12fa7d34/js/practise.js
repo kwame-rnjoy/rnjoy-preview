@@ -27,8 +27,8 @@ function PractiseHome(props){
     e('h2', null, 'More practice'),
     e('div', {className:'hub-list'},
       e(PilesCard, {data:d, onOpen:props.openPiles}),
-      e(HubCard, {icon3:'teas', title:'TEAS Prep', locked:featureLocked('teas'), sub:'For pre-nursing students: Reading, Math, Science and English, with a full timed practice test', onClick:props.openTeas}),
-      e(HubCard, {icon3:'exit-exam', title:'Exit Exam Prep', locked:featureLocked('exit'), sub:d.exitRun ? 'You have a practice exam in progress. Tap to resume.' : '3 timed 75-question practice exams in HESI and ATI style', onClick:props.openExit}),
+      e(HubCard, {icon3:'teas', title:'TEAS Prep', locked:featureLocked('teas'), sub:'For pre-nursing students: Reading, Math, Science and English, with full timed practice tests', onClick:props.openTeas}),
+      e(HubCard, {icon3:'exit-exam', title:'Exit Exam Prep', locked:featureLocked('exit'), sub:d.exitRun ? 'You have a practice exam in progress. Tap to resume.' : EXIT_SIZES, onClick:props.openExit}),
       e(HubCard, {icon3:'next-gen', title:'Next Gen NCLEX Case Studies', sub:'Read a patient chart, then answer 6 clinical judgment questions', onClick:function(){ props.go('ngn'); }}),
       e(HubCard, {icon3:'dosage-steps', tag:'Learn it', title:'Dosage Math, Step by Step', sub:'10 short lessons from decimals to drip rates, each with a worked example and practice. Lessons 1 and 2 are free.', onClick:props.openDoseLessons}),
       e(HubCard, {icon3:'dosage-arcade', tag:'Practice it', title:'Dosage Math Arcade', sub:'15 timed levels, plus an endless Practice mode that adapts to you', onClick:function(){ props.go('arcade'); }}),
@@ -364,7 +364,20 @@ function Results(props){
         : kind === 'mytopics' ? e('button', {className:'btn btn-primary', onClick:function(){ props.go('mytopics'); }}, 'Next set')
         : e('button', {className:'btn ' + (offer || moreKey ? 'btn-ghost' : 'btn-primary'), onClick:function(){ props.startQuiz(kind, props.result.topics, props.result.label, props.result.count, props.result.opts && (props.result.opts.more || props.result.opts.daily) ? Object.assign({}, props.result.opts, {more:false, daily:false}) : props.result.opts); }}, kind === 'pile' ? 'Next set' : 'Try again')));
 }
-function Passage(props){ return e('div', {className:'passage', tabIndex:0, role:'region', 'aria-label':'Passage'}, props.text); }
+function Passage(props){
+  var parts = [];
+  String(props.text).split('\n').forEach(function(line){
+    var row = line.indexOf(' | ') > 0, last = parts[parts.length - 1];
+    if (last && last.row === row) last.lines.push(line); else parts.push({row:row, lines:[line]});
+  });
+  return e('div', {className:'passage', tabIndex:0, role:'region', 'aria-label':'Passage'}, parts.map(function(p, i){
+    if (!p.row) return e(React.Fragment, {key:i}, p.lines.join('\n').replace(/^\n+|\n+$/g, parts.length > 1 ? '' : '$&'));
+    var rows = p.lines.map(function(l){ return l.split(' | '); });
+    return e('div', {key:i, className:'ngn-scroll'}, e('table', {className:'ngn-table num'},
+      e('thead', null, e('tr', null, rows[0].map(function(c, k){ return e('th', {key:k, scope:'col'}, c); }))),
+      e('tbody', null, rows.slice(1).map(function(r, j){ return e('tr', {key:j}, r.map(function(c, k){ return e(k ? 'td' : 'th', k ? {key:k} : {key:k, scope:'row'}, c); })); }))));
+  }));
+}
 function examItem(q){ return q.type ? q : Object.assign({type:'mc'}, q); }
 function ExamQuiz(props){
   var qs = props.session.questions, seed = +props.session.key % 100000;

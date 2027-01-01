@@ -789,6 +789,12 @@ button.ngn-slot:hover{border-color:var(--bad)}
 .care-ints{margin:0;padding-left:var(--s5);display:flex;flex-direction:column;gap:var(--s3)}
 .care-ints li{display:flex;flex-direction:column;gap:var(--s1)}
 .passage{white-space:pre-line;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:var(--r-btn);padding:var(--s3) var(--s4);line-height:1.55;max-height:46vh;overflow:auto;font-size:var(--fs-body)}
+.passage .ngn-scroll{white-space:normal;margin:var(--s2) 0}
+.passage .ngn-table th,.passage .ngn-table td{padding:var(--s2) 5px}
+.passage .ngn-table th:first-child{padding-left:0}
+.passage .ngn-table td:last-child,.passage .ngn-table th:last-child{padding-right:0}
+.passage .ngn-table th{text-transform:none;letter-spacing:0;font-size:var(--fs-small);white-space:normal}
+.passage .ngn-table thead th{color:var(--ink);border-bottom:2px solid var(--teal);vertical-align:bottom}
 .practice-q{gap:var(--s3)}
 .practice-timer{font-family:var(--f-display);font-size:var(--fs-display);font-weight:700;text-align:center;color:var(--teal-deep);padding:var(--s2) 0}
 .practice-timer.hurry{color:var(--bad)}

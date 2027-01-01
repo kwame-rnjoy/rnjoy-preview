@@ -156,7 +156,7 @@ function BackupScreen(props){
 }
 var NOTICE_POINTS = ['Every item is fact-checked against current US nursing references. RNJoy Prep is a study tool, not medical advice, so it never replaces your instructors, your clinical judgment or a provider’s order.',
   'Nursing guidelines change, and schools and facilities do some things differently. If something looks off, tap ⚑ Report a problem on that flashcard, question, case or deep dive, or email ' + REPORT_EMAIL + ', and we’ll review it. Always follow your school’s teaching and your facility’s policies.',
-  'Practice scores show your progress but can’t predict your official NCLEX result. RNJoy Prep is not affiliated with or endorsed by NCSBN (the NCLEX), ATI or Elsevier (HESI). All clients in the app are fictional.'];
+  'Practice scores show your progress but can’t predict your official NCLEX result. RNJoy Prep is not affiliated with or endorsed by the makers of the NCLEX, the TEAS or any nursing exit exam. All clients in the app are fictional.'];
 var PRIVACY_POINTS = ['Your study progress is saved on this device, in this browser. If you’re logged in, a copy is also kept with your account so it syncs to your other devices; only you can read it.',
   'An account is optional. If you make one, we keep your email address, your plan and your email opt-in choice. You can delete it in Me › Account.',
   'Payments are handled by Stripe; we never see your card number. There are no ads, and we never sell your information.',
