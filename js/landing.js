@@ -314,7 +314,7 @@ try { var _f = JSON.parse(localStorage.getItem('rnjoy.features') || '{}'); if (_
         var last = i === st.ids.length - 1, nx = el('button', 'btn btn-primary btn-block iq-next', last ? 'See my score' : 'Next question');
         nx.type = 'button';
         nx.addEventListener('click', function(){
-          if (last) { st.done = true; if (!st.counted) { st.counted = true; quizKeepSet(data.label, st, r.byId); quizStep(st, 'finished'); if (typeof rnjoyCount === 'function') { rnjoyCount('quiz_finished'); rnjoyCount('sheet_quiz_finish'); if (st.more) rnjoyCount('landing_more_finish' + (INAPP ? '_inapp' : '')); if (st.try10) rnjoyCount('try10_finish' + (INAPP ? '_inapp' : '')); } } }   /* st.more: a set started with "Try 10 more" (count() isn't used here: in this function count is the question counter) */
+          if (last) { st.done = true; if (!st.counted) { st.counted = true; quizKeepSet(data.label, st, r.byId); quizStep(st, 'finished'); if (typeof rnjoyCount === 'function') { rnjoyCount('quiz_finished'); rnjoyCount('sheet_quiz_finish'); if (st.more) rnjoyCount('landing_more_finish' + (INAPP ? '_inapp' : '')); if (st.try10) { rnjoyCount('try10_finish' + (INAPP ? '_inapp' : '')); if (typeof rnjoyBoost === 'function') rnjoyBoost('finish'); } } } }   /* st.more: a set started with "Try 10 more" (count() isn't used here: in this function count is the question counter) */
           else { st.i = i + 1; if (st.i === 4) quizStep(st, 'q5'); }
           quizSel = []; quizSave(quizKey, st); quizRender(true);
         });

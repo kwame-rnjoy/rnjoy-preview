@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><script>window.RNJOY_SIDE = 'trust';</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10 free NCLEX-style questions | RNJoy Prep</title>
+<meta name="description" content="Answer 10 free questions on drug families and endings, with the reason for every answer. No sign-up needed.">
+<meta name="theme-color" content="#062F30">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RNJoy Prep">
+<meta property="og:title" content="10 free NCLEX-style questions | RNJoy Prep">
+<meta property="og:description" content="Answer 10 free questions on drug families and endings, with the reason for every answer. No sign-up needed.">
+<meta property="og:url" content="https://www.rnjoyprep.com/try10/">
+<meta property="og:image" content="https://www.rnjoyprep.com/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- A link for posts, ads and messages: www.rnjoyprep.com/try10/ . Instagram on Android removes everything after the ? of a link before the page opens (found on
+     Kwame's phone, December 27, 2026), so this link has nothing after its path. Everything is relative, so it also works on the test site.
+     An app's own browser (TikTok blocks a page that moves on without a tap): the landing page, with the 10 questions open, is opened on this same page, under its own address.
+     A normal browser simply goes to the app. -->
+<!-- 50/50 test (January 2027): half of the visitors see the short trust page below first (side "trust"), half go straight to question 1 (side "direct"). The side is
+     picked once and kept in this browser (localStorage rnjoy.boost), so a visitor who comes back stays on it. Each side is counted in js/tally.js (rnjoyBoost).
+     window.RNJOY_SIDE: only on the test site, whose try10/trust/ and try10/direct/ always show one side (scripts/make-preview.sh). -->
+<link rel="preload" href="../../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){
+  var MORE = location.search.replace(/^\?/, '').split('&').filter(function(x){ return x && !/^(think|try10|quiz|landing)(=|$)/i.test(x); }).map(function(x){ return '&' + x; }).join('');
+  var APP = '../../app.html?try10=1' + MORE, HERE = '../../?try10=1' + MORE, K = 'rnjoy.boost';
+  var INAPP = /musical_ly|Bytedance|TikTok|trill_|Instagram|FBAN|FBAV|FB_IAB|Snapchat|LinkedInApp|Pinterest/i.test(navigator.userAgent) && !!window.fetch;
+  var me = null, side = window.RNJOY_SIDE, page = null, tally = new Promise(function(ok){ window.rnjoyTallyReady = ok; setTimeout(ok, 2500); });
+  try { me = JSON.parse(localStorage.getItem(K) || 'null'); } catch (err) {}
+  if (!side) side = me && /^(trust|direct)$/.test(me.side) ? me.side : Math.random() < .5 ? 'trust' : 'direct';
+  if (!me || me.side !== side) { try { localStorage.setItem(K, JSON.stringify({side:side})); } catch (err) {} }
+  function load(){   /* the landing page, which opens the 10 questions in its panel */
+    if (!page) {
+      page = fetch('../../index.html', {cache:'no-cache'}).then(function(r){ if (!r.ok) throw new Error('page'); return r.text(); }).then(function(html){ if (html.indexOf('id="hero-quiz"') === -1) throw new Error('page'); return html; });
+      page.catch(function(){ page = null; });
+    }
+    return page;
+  }
+  function open(html){
+    window.RNJOY_VIA = '/try10/';
+    history.replaceState(null, '', HERE);
+    document.open(); document.write(html); document.close();
+  }
+  if (side === 'direct') {
+    if (!INAPP) { location.replace(APP); return; }
+    Promise.all([load(), tally]).then(function(x){ open(x[0]); }).catch(function(){ location.replace(APP); });
+    return;
+  }
+  document.documentElement.className = 'trust';
+  /* once the trust page is on screen, fetch what question 1 needs, so the tap opens it at once */
+  window.addEventListener('load', function(){ if (INAPP) { load().catch(function(){}); ['css/landing.css', 'fonts/fonts.css', 'js/landing.js', 'js/daily-q.js', 'js/sheet-quiz/medications.js'].forEach(function(f){ fetch('../../' + f).catch(function(){}); }); } });
+  window.rnjoyStart = function(b){
+    if (!INAPP) { location.href = APP; return; }
+    if (b.getAttribute('aria-busy')) return;
+    b.setAttribute('aria-busy', 'true'); b.textContent = 'Opening question 1…';
+    load().then(open).catch(function(){ b.removeAttribute('aria-busy'); b.textContent = 'Couldn’t load. Tap to try again'; });
+  };
+  window.addEventListener('pageshow', function(ev){ var b = document.getElementById('go'); if (ev.persisted && b) { b.removeAttribute('aria-busy'); b.textContent = 'Start 10 free questions'; } });
+})();
+</script>
+<style>
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(../../fonts/figtree.woff2) format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;background:#062F30;color:#F3FAF7;font:500 16px/1.35 Figtree,system-ui,sans-serif;text-align:center}
+.tp{display:none}
+.wait{padding:36vh 24px 0;font-size:18px} .wait a{display:inline-block;margin-top:12px;padding:12px 24px;border-radius:12px;background:#FF7457;color:#062F30;font-weight:700;text-decoration:none}
+.trust .wait{display:none}
+/* the trust page: everything on one phone screen; the app picture takes whatever height is left */
+.trust body{display:flex;flex-direction:column;height:100vh;height:100svh;min-height:420px;background:radial-gradient(120% 60% at 50% 0,#0B5352 0,#062F30 70%) #062F30}
+.trust .tp{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(8px,2vh,16px);width:100%;max-width:440px;margin:0 auto;padding:clamp(10px,2.2vh,20px) 16px calc(8px + env(safe-area-inset-bottom,0px))}
+.tp > *{flex:none;margin:0}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(1.3rem,3.6vh,1.7rem);font-weight:800;letter-spacing:-.01em} .brand img{display:block;width:clamp(32px,6vh,46px);height:auto;border-radius:11px;box-shadow:0 0 0 2px rgba(165,235,219,.35)} .brand i{font-style:normal;color:#FF8A70}
+h1{font-size:clamp(1.12rem,3.5vh,1.6rem);line-height:1.18;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0;list-style:none}
+.tiles li{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:clamp(7px,1.5vh,13px) 4px;border-radius:16px;color:#062F30;font-size:.84rem;line-height:1.15;font-weight:700}
+.tiles b{font-size:clamp(1.35rem,4vh,1.75rem);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+.tiles li:nth-child(1){background:#2FD0BF} .tiles li:nth-child(2){background:#A5EBDB} .tiles li:nth-child(3){background:#E6FAF3}
+.tp .peek{flex:1 1 0;min-height:64px;overflow:hidden;width:min(100%,340px);margin:0 auto;border:5px solid #0E7470;border-bottom:0;border-radius:24px 24px 0 0;background:#F5F3EE;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)} .peek img{display:block;width:100%;height:auto}
+.free{font-size:1.08rem;font-weight:700;color:#A5EBDB}
+#go{width:100%;min-height:clamp(56px,10vh,68px);padding:10px 16px;border:0;border-radius:18px;background:#FF7457;color:#062F30;font:800 1.3rem/1.2 Figtree,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(255,116,87,.35);-webkit-tap-highlight-color:transparent} #go:active{background:#F2603F} #go:focus-visible{outline:3px solid #A5EBDB;outline-offset:3px}
+.note{font-size:.75rem;line-height:1.3;color:#B4D0CA}
+</style>
+</head>
+<body><div id="test-site-banner" role="note" style="background:#7A1F0C;color:#fff;text-align:center;font:600 15px/1.35 system-ui,sans-serif;padding:8px 12px">TEST SITE, not the real RNJoy Prep.</div><style>@media print{#test-site-banner{display:none!important}}</style>
+<main class="tp">
+<p class="brand"><img src="../../logo.svg" alt="" width="46" height="46"><span>RN<i>Joy</i> Prep</span></p>
+<h1>NCLEX and nursing school prep that shows you the why</h1>
+<ul class="tiles"><li><b>8,900+</b>practice questions</li><li><b>300</b>step-by-step cases</li><li><b>Free</b>cheat sheets</li></ul>
+<div class="peek"><img src="../../images/landing/peek.webp" width="780" height="1161" alt="A heart failure question in RNJoy Prep, with how to think about it and the reason for the right answer"></div>
+<p class="free">10 free questions · no sign-up</p>
+<button type="button" id="go" onclick="rnjoyStart(this)">Start 10 free questions</button>
+<p class="note">Not affiliated with or endorsed by NCSBN (the NCLEX), ATI or Elsevier (HESI). Free and Premium plans.</p>
+</main>
+<div class="wait"><p role="status">Opening RNJoy Prep…</p><a href="../../app.html?try10=1">Start the 10 questions</a></div>
+<script>(function(){ var s = document.createElement('script'); s.src = '../../js/tally.js'; s.onload = function(){ rnjoyTry10(); rnjoyTallyReady(); }; s.onerror = rnjoyTallyReady; document.body.appendChild(s); })();   /* opened: counted here for both sides */</script>
+</body>
+</html>

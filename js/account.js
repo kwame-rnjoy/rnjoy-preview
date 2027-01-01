@@ -266,7 +266,7 @@ var Account = (function(){
         .then(function(d){
           var u = d && (d.user || d);
           if (!(d && d.access_token) && u && Array.isArray(u.identities) && u.identities.length === 0) throw new Error(friendly({error_code:'user_already_exists'}));
-          if (typeof rnjoyCount === 'function') { rnjoyCount('signup_form_created'); if (IN_APP) rnjoyCount('signup_form_created_inapp'); }
+          if (typeof rnjoyCount === 'function') { rnjoyCount('signup_form_created'); if (IN_APP) rnjoyCount('signup_form_created_inapp'); if (typeof rnjoyBoost === 'function') rnjoyBoost('signup'); }
           if (d && d.access_token) return afterSignIn(d).then(function(){ return {signedIn:true}; });
           return {confirm:true};
         });

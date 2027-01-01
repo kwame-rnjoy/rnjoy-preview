@@ -361,7 +361,7 @@ function App(){
     if (typeof rnjoyCount === 'function') rnjoyCount('quiz_finished');
     if (session && session.kind === 'sheet' && typeof rnjoyCount === 'function') rnjoyCount('sheet_quiz_finish');
     if (session && session.kind === 'sheet' && session.opts && session.opts.more && typeof rnjoyCount === 'function') rnjoyCount('landing_more_finish');
-    if (session && session.opts && session.opts.try10) countWhere('try10_finish');
+    if (session && session.opts && session.opts.try10) { countWhere('try10_finish'); if (typeof rnjoyBoost === 'function') rnjoyBoost('finish'); }
     var c = answers.filter(function(a){ return a.ok; }).length;
     var now = new Date();
     var entry = {label:session.label, c:c, n:answers.length, date:now.toDateString()};
