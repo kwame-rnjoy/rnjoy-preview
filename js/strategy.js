@@ -39,7 +39,7 @@ function StrategyTip(props){
   if (!st && !teas) return null;
   return e('div', {className:'strat-tip' + (props.small ? ' small' : ''), role:'note'},
     e('span', {className:'eyebrow'}, 'How to think about this'),
-    st && hookTip(st.tip) ? e(HookTip, {tip:st.tip})
+    hookTip(st ? st.tip : teas.tip) ? e(HookTip, {tip:st ? st.tip : teas.tip})
       : st ? e('p', null, e('b', null, st.s.name + (st.id === 'sata' ? ': ' : ' question: ')), st.tip)
       : e('p', null, e('b', null, teas.name + ' question: '), teas.tip));
 }

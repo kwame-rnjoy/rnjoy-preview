@@ -4,6 +4,7 @@ var EXAM_STRATEGY = RNJOY.EXAM_STRATEGY;
 var EXIT_BY = {};
 EXIT_EXAMS.forEach(function(x){ EXIT_BY[x.id] = x; });
 var EXIT_MINUTES = 90;
+function exitMins(x){ return x && x.mins || EXIT_MINUTES; }
 var EXIT_TYPE = {mc:'Multiple choice', multi:'Select all that apply', order:'Ordered response', calc:'Calculation', matrix:'Matrix grid', dropdown:'Drop-down', highlight:'Highlight', bowtie:'Bowtie'};
 function seededRandom(seed){ var s = seed >>> 0; return function(){ s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function seededShuffle(list, seed){ var r = seededRandom(seed), b = list.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
@@ -66,7 +67,7 @@ function ExitMC(props){
     if (done) cls += oi === 0 ? ' correct' : (pickd === oi ? ' wrong' : ' dim');
     return e('button', {key:'o' + oi, className:cls, disabled:done, 'aria-pressed':pickd === oi, onClick:function(){ props.set({o:oi}); }},
       e('span', {className:'opt-top'}, e('span', {className:'letter'}, letters[k]), e('span', null, it.o[oi][0])),
-      done && (oi === 0 || pickd === oi) ? e('span', {className:'why'}, e('b', {className:oi === 0 ? 'ok' : 'no'}, oi === 0 ? 'Right: ' : 'Not this one: '), it.o[oi][1]) : null);
+      done ? e('span', {className:'why'}, e('b', {className:oi === 0 ? 'ok' : 'no'}, oi === 0 ? 'Right: ' : 'Not this one: '), it.o[oi][1]) : null);
   }));
 }
 function ExitCalc(props){
@@ -218,13 +219,13 @@ function ExitPrep(props){
   var d = props.data, st = props.view, setSt = props.setView, run = d.exitRun;
   function go(v){ setSt(Object.assign({}, v)); try { window.scrollTo(0, 0); } catch (err) {} }
   var results = d.exitResults || {};
-  function start(id){ var t = Date.now(); props.onRun({exam:id, seed:t % 1000000007, idx:0, answers:{}, started:t, endsAt:t + EXIT_MINUTES * 60000}); go({view:'run'}); }
+  function start(id){ var t = Date.now(); props.onRun({exam:id, seed:t % 1000000007, idx:0, answers:{}, started:t, endsAt:t + exitMins(EXIT_BY[id]) * 60000}); go({view:'run'}); }
   function finish(timedOut, answersNow){
     var r = d.exitRun; if (!r) return;
     var answers = answersNow || r.answers, exam = EXIT_BY[r.exam];
     var res = examResults(exam, answers);
     var rec = {date:new Date().toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric'}), seed:r.seed, answers:answers,
-      secs:Math.min(EXIT_MINUTES * 60, Math.round((Date.now() - r.started) / 1000)), pct:res.pct, timedOut:!!timedOut};
+      secs:Math.min(exitMins(exam) * 60, Math.round((Date.now() - r.started) / 1000)), pct:res.pct, timedOut:!!timedOut};
     var per = exam.items.map(function(it){ return {topic:it.topic, ok:exitScore(it, answers[it.id]) === 1, id:answers[it.id] ? it.id : null}; });
     props.onDone(r.exam, rec, per);
     go({view:'results', exam:r.exam, at:0});
@@ -239,7 +240,7 @@ function ExitPrep(props){
       e('div', {className:'panel'},
         e('h3', null, 'Before you start'),
         e('ul', {className:'debrief'},
-          e('li', null, 'You have ' + EXIT_MINUTES + ' minutes. The timer keeps running even if you leave this screen.'),
+          e('li', null, 'You have ' + exitMins(x) + ' minutes. The timer keeps running even if you leave this screen.'),
           e('li', null, 'Questions come one at a time and you can’t go back, as on many exit exams.'),
           e('li', null, 'Your answers are saved as you go, so you can return if the page closes.'),
           e('li', null, 'Unanswered questions score 0 when time runs out.'),
@@ -248,7 +249,7 @@ function ExitPrep(props){
         e('h3', null, 'Question types'),
         e('div', {className:'chips'}, Object.keys(EXIT_TYPE).filter(function(k){ return counts[k]; }).map(function(k){ return e('span', {key:k, className:'pill'}, EXIT_TYPE[k] + ' × ' + counts[k]); }))),
       e('button', {className:'btn btn-ghost btn-block', onClick:function(){ go({view:'strategy'}); }}, 'Read the strategy guide first'),
-      e('button', {className:'btn btn-primary btn-block', onClick:function(){ start(x.id); }}, 'Start the ' + EXIT_MINUTES + '-minute exam'));
+      e('button', {className:'btn btn-primary btn-block', onClick:function(){ start(x.id); }}, 'Start the ' + exitMins(x) + '-minute exam'));
   }
   if (st.view === 'run' && run && EXIT_BY[run.exam]) return e(ExitRun, {key:run.exam + '-' + run.seed, run:run, onRun:props.onRun, onFinish:finish, onLeave:function(){ go({view:'home'}); }});
   if (st.view === 'results' && results[st.exam] && results[st.exam][st.at || 0]) return e(ExitResults, {key:st.exam + '-' + (st.at || 0), examId:st.exam, rec:results[st.exam][st.at || 0],
@@ -266,7 +267,7 @@ function ExitPrep(props){
       var mine = run && run.exam === x.id, other = run && run.exam !== x.id;
       return e('div', {key:x.id, className:'li review'},
         e('span', {className:'grow'},
-          e('span', {className:'row between'}, e('b', null, x.title), e('span', {className:'small muted num'}, x.items.length + ' questions · ' + EXIT_MINUTES + ' min')),
+          e('span', {className:'row between'}, e('b', null, x.title), e('span', {className:'small muted num'}, x.items.length + ' questions · ' + exitMins(x) + ' min')),
           e('span', {className:'small muted num'}, hist.length ? 'Last: ' + hist[0].pct + '% · Best: ' + best + '% · ' + hist.length + (hist.length === 1 ? ' attempt' : ' attempts') : 'Not taken yet'),
           mine ? e('span', {className:'small num'}, 'In progress: question ' + (run.idx + 1) + ' of ' + x.items.length + ' · ' + (runLeft > 0 ? mmss(runLeft) + ' left' : 'time is up')) : null,
           e('span', {className:'row'},

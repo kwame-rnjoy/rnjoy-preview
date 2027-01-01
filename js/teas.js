@@ -18,12 +18,15 @@ TEAS_SECTIONS.forEach(function(s){
     notes:c.notes || [],
     cards:(c.cards || []).map(function(x){ return {id:x.id, deck:teasTopic(s.id), front:x.front, back:x.back}; }),
     questions:(c.questions || []).filter(function(q){ return q.o && q.o.length >= 2; }).map(function(q){
-      return {id:q.id, topic:teasTopic(s.id), skill:q.skill, q:q.q, o:q.o, passage:q.p ? passages[q.p] || null : null, pid:q.p || null,
+      return {id:q.id, test:q.test || 0, topic:teasTopic(s.id), skill:q.skill, q:q.q, o:q.o, passage:q.p ? passages[q.p] || null : null, pid:q.p || null,
         teasTip:tips[q.id] ? {name:s.name.split(' ')[0], tip:tips[q.id]} : null};
     })
   };
+  TEAS[s.id].fixed = TEAS[s.id].questions.filter(function(q){ return q.test; });
+  TEAS[s.id].questions = TEAS[s.id].questions.filter(function(q){ return !q.test; });
 });
 function teasDraw(sec, n){
+  if (sec === 'samples') return TEAS_SECTIONS.reduce(function(a, s){ return a.concat(TEAS[s.id].fixed); }, []);
   var groups = {}, order = [];
   shuffle(TEAS[sec].questions).forEach(function(q){ var k = q.pid || q.id; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(q); });
   var out = [];
@@ -68,6 +71,10 @@ function TeasHome(props){
       e('p', {className:'small muted'}, 'Answers are shown at the end, with a score for each section and a full review. You can take a short break between sections. Stay on the test screen: leaving it ends the test.'),
       last ? e('p', {className:'small'}, 'Last test: ' + teasOverall(last).pct + '% · ' + last.date) : null,
       e('button', {className:'btn btn-primary btn-block', onClick:props.startTest}, last ? 'Take another practice test' : 'Start the practice test')),
+    TEAS.sci.fixed.length ? e('div', {className:'panel'},
+      e('h2', {style:{margin:0}}, 'New practice tests: 5 samples'),
+      e('p', null, 'One anatomy, one biology, one chemistry, one math and one reading question. Answers, reasons and tips show as you go.'),
+      e('button', {className:'btn btn-primary btn-block', onClick:function(){ props.startQuiz('teas', ['samples'], 'TEAS · 5 new samples', 5); }}, 'Try the 5 samples')) : null,
     (t.tests || []).length ? e('p', {className:'small muted'}, 'Your TEAS scores are in Me · Progress.') : null,
     e('p', {className:'note'}, 'Every item is fact-checked. Check your school’s TEAS requirements and the official test details before you book.'));
 }
@@ -179,7 +186,7 @@ function TeasPrep(props){
   if (v.view === 'test') return e(TeasTest, {key:'test-' + v.run, onAnswer:props.onAnswer, onDone:props.onTestDone,
     onQuit:function(){ setView({view:'home'}); }, onRetake:function(){ setView({view:'test', run:Date.now()}); }});
   if (v.view === 'section' && TEAS_SEC[v.sec]) return e(TeasSection, {sec:v.sec, data:props.data, setView:setView, startQuiz:props.startQuiz, startCards:props.startCards});
-  return e(TeasHome, {data:props.data, go:props.go, back:props.back, setView:setView, startTest:function(){ setView({view:'test', run:Date.now()}); }});
+  return e(TeasHome, {startQuiz:props.startQuiz, data:props.data, go:props.go, back:props.back, setView:setView, startTest:function(){ setView({view:'test', run:Date.now()}); }});
 }
 function TeasProgress(props){
   var d = props.data, t = d.teas || {}, tests = t.tests || [], ts = d.topicStats || {};
