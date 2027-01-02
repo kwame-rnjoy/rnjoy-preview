@@ -102,7 +102,7 @@ var PREMIUM_FEATURES = {
   arcadePractice:{name:'Dosage Math Arcade: Practice mode and levels 6 and up', what:'Endless practice that adapts to you, and every advanced level.'},
   crashShift:{name:'Your Patient Is Crashing: Shift mode', what:'5 patients in a row, with a shift score.'},
   crashAll:{name:'Every crashing patient', what:'All 175 patients, not just #1–#3.'},
-  pxMore:{name:'More RNJoy Practice NCLEX exams', what:'Take as many adaptive practice exams as you like, with questions you haven’t seen first each time.'},
+  pxMore:{name:'More RNJoy CAT-Style Practice NCLEX exams', what:'Take as many adaptive practice exams as you like, with questions you haven’t seen first each time.'},
   readinessMore:{name:'More Readiness Checks', what:'Take the check again as often as you like, and rebuild your study plan.'},
   thinkCases:{name:'Every Think it through case', what:'All the cases, not just the first ' + FREE.thinkCases + ', plus unlimited practice questions and every other tool.'},
   thinkRetests:{name:'Retests any time', what:'Retest a thinking skill as often as you like, with cases from different body systems. The Free plan has one retest a day.'},
@@ -111,7 +111,7 @@ var PREMIUM_FEATURES = {
   questions:{name:'Unlimited practice questions', what:'Every question in every course, with no daily limit.'},
   cards:{name:'Every flashcard', what:'All the flashcards in every course.'},
   sims:{name:'Every patient case', what:'All the patient cases in every course.'},
-  ngnAll:{name:'Every Next Gen case study', what:'All the case studies in every course.'}
+  ngnAll:{name:'Every NGN-style case study', what:'All the case studies in every course.'}
 };
 function featureLocked(key){ return !isPremium() && !!PREMIUM_FEATURES[key]; }
 var PlanCtx = React.createContext({openAccount:function(){}, showLocked:function(){}});

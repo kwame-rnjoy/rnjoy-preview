@@ -102,7 +102,7 @@ function caseSystems(){
 }
 function SimHome(props){
   return e(React.Fragment, null,
-    e(Heading, {eyebrow:'Simulate', title:'Practice real situations', sub:'Patient cases, full shifts, connected stories and charting practice. All patients are fictional.'}),
+    e(Heading, {eyebrow:'Simulate', title:'Sim Lab', sub:'Practice real situations: patient cases, full shifts, connected stories and charting practice. All patients are fictional.'}),
     props.openPractice ? e(PxCard, {data:props.data, onClick:props.openPractice}) : null,
     props.openCrash ? e(CrashTile, {onClick:props.openCrash, sub:CRASH.length + ' patients. What do you do FIRST?'}) : null,
     e('button', {className:'arcade-entry', onClick:props.openCases},

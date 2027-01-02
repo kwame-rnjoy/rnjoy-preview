@@ -245,7 +245,7 @@ function ExitPrep(props){
           e('li', null, 'Questions come one at a time and you can’t go back, as on many exit exams.'),
           e('li', null, 'Your answers are saved as you go, so you can return if the page closes.'),
           e('li', null, 'Unanswered questions score 0 when time runs out.'),
-          e('li', null, 'Next Gen items give partial credit, as in the case studies.'))),
+          e('li', null, 'NGN-style items give partial credit, as in the case studies.'))),
       e('div', {className:'panel'},
         e('h3', null, 'Question types'),
         e('div', {className:'chips'}, Object.keys(EXIT_TYPE).filter(function(k){ return counts[k]; }).map(function(k){ return e('span', {key:k, className:'pill'}, EXIT_TYPE[k] + ' × ' + counts[k]); }))),
@@ -258,7 +258,7 @@ function ExitPrep(props){
   var runLeft = run ? Math.round((run.endsAt - Date.now()) / 1000) : 0;
   return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ props.go('practise'); }, label:'Practice'}),
-    e(Heading, {eyebrow:'Practice · Exit Exam Prep', title:'Exit Exam Prep', sub:EXIT_SIZES + ', all with original questions. Each covers every course and mixes classic and Next Gen NCLEX question types.'}),
+    e(Heading, {eyebrow:'Practice · Exit Exam Prep', title:'Exit Exam Prep', sub:EXIT_SIZES + ', all with original questions. Each covers every course and mixes classic and NGN-style question types.'}),
     e('button', {className:'arcade-entry', onClick:function(){ go({view:'strategy'}); }},
       e('span', {className:'arcade-icon', 'aria-hidden':'true'}, '✓'),
       e('span', {className:'grow-text'}, e('b', null, 'Test-taking strategy guide'), e('span', {className:'small muted'}, 'ABCs, Maslow, safety first and how to eliminate wrong answers')),

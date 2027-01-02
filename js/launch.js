@@ -5,7 +5,7 @@ var APP_KEY = 'rnjoy.app.v1';
 function appPrefs(){ try { var s = JSON.parse(localStorage.getItem(APP_KEY) || '{}'); return s && typeof s === 'object' ? s : {}; } catch (err) { return {}; } }
 function setAppPref(k, v){ var p = appPrefs(); p[k] = v; try { localStorage.setItem(APP_KEY, JSON.stringify(p)); } catch (err) {} }
 var REPORT_REASONS = [['wrong', 'Wrong answer'], ['typo', 'Typo'], ['confusing', 'Confusing'], ['other', 'Other']];
-var REPORT_KIND = {card:'Flashcard', question:'Quiz question', case:'Case', dive:'Deep dive', ngn:'Next Gen case'};
+var REPORT_KIND = {card:'Flashcard', question:'Quiz question', case:'Case', dive:'Deep dive', ngn:'NGN-style case'};
 var ReportCtx = React.createContext(null);
 function reportMailto(r){
   var reason = (REPORT_REASONS.filter(function(x){ return x[0] === r.reason; })[0] || ['', 'Other'])[1];

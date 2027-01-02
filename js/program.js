@@ -71,7 +71,7 @@ function ProgramCourse(props){
             e('span', {className:'small muted num'}, best[c.id] != null ? 'Best score: ' + best[c.id] + '%' : 'Not tried yet')));
       }))) : null,
     ngns.length ? e('div', {className:'stack'},
-      e('h2', null, 'Next Gen NCLEX case studies'),
+      e('h2', null, 'NGN-style case studies'),
       e('div', {className:'list'}, ngns.map(function(c){
         return e('button', {key:c.id, className:'li', onClick:function(){ props.onNgn(c.id); }},
           e('span', {className:'grow'},
@@ -127,7 +127,7 @@ function MyProgram(props){
   var unused = nclex ? [] : progUnused(prog);
   var skills = [
     ['÷', 'Dosage Math Arcade', 'Dosage calculation practice for every semester', 'arcade'],
-    ['📋', 'Next Gen NCLEX Case Studies', 'Clinical judgment practice with full patient charts', 'ngn'],
+    ['📋', 'NGN-Style Case Studies', 'Clinical judgment practice with full patient charts', 'ngn'],
     ['4', 'Shift Mode and Patients You Follow', 'Prioritize a full shift, or follow patients whose story builds as your choices carry forward', 'simulate'],
     ['✎', 'Document', 'Charting lessons, Chart Detective and SBAR', 'document'],
     ['♡', 'Body Map', 'Conditions, assessments and medicines by body system', 'bodymap'],

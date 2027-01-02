@@ -184,7 +184,7 @@ function planCaseItem(d, cid, room, used, done, date){
   used['last:' + id] = date;
   var k = id.slice(2);
   if (id.charAt(0) === 'c') return {key:'case', kind:'case', label:'Patient case', sub:CASE[k].title, caseId:k, min:10};
-  return {key:'ngn', kind:'ngn', label:'Next Gen case', sub:NGN[k].title, ngnId:k, min:15};
+  return {key:'ngn', kind:'ngn', label:'NGN-style case', sub:NGN[k].title, ngnId:k, min:15};
 }
 /* One short read or drill a day, taking turns: an Explain It topic, a cheat sheet, a Priority Trainer drill. */
 function planLearnItem(d, cid, idx, used, kinds){
@@ -216,7 +216,7 @@ function planLockedItem(cid, idx){
   var useN = ngn.length && (!sims.length || idx % 2 === 1), list = useN ? ngn : sims;
   if (!list.length) return null;
   var x = list[Math.floor(idx / 2) % list.length];
-  return {key:'locked', kind:'locked', feature:useN ? 'ngnAll' : 'sims', label:useN ? 'Next Gen case' : 'Patient case', sub:x.title, min:useN ? 15 : 10};
+  return {key:'locked', kind:'locked', feature:useN ? 'ngnAll' : 'sims', label:useN ? 'NGN-style case' : 'Patient case', sub:x.title, min:useN ? 15 : 10};
 }
 /* A missed task placed on a later day: the same task, never longer than half of a normal day. */
 function planCarry(it, mins){

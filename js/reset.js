@@ -3,7 +3,7 @@ var RESET_CHOICES = [
   {id:'all', name:'Reset everything', sub:'Start fresh. Your settings, favorites and plans stay.'},
   {id:'course', name:'One course', sub:'Clear the flashcards and quiz scores for a single course.'},
   {id:'cards', name:'Flashcards only', sub:'Put every course flashcard back to new. TEAS and International cards stay.'},
-  {id:'px', name:'Practice exam history', sub:'Clear your RNJoy Practice NCLEX attempts and coaching reports.'}
+  {id:'px', name:'Practice exam history', sub:'Clear your RNJoy CAT-Style Practice NCLEX attempts and coaching reports.'}
 ];
 function resetWhat(kind, courseName){
   if (kind === 'all') return {erase:[
@@ -11,8 +11,8 @@ function resetWhat(kind, courseName){
       'Quiz scores, recent results, the list of questions you got wrong, and every item’s Learning, Reviewing or Mastered status',
       'Your streak and today’s count toward your daily goal',
       'Readiness Checks, exit exam results and TEAS progress',
-      'Your RNJoy Practice NCLEX history, coaching reports and any exam in progress',
-      'Badges, and best scores in patient cases, Shift Mode, Patients You Follow, Next Gen cases and the Dosage Math Arcade',
+      'Your RNJoy CAT-Style Practice NCLEX history, coaching reports and any exam in progress',
+      'Badges, and best scores in patient cases, Shift Mode, Patients You Follow, NGN-style cases and the Dosage Math Arcade',
       'Topic Track steps, dosage lesson and audio lesson progress, International track cards',
       'Mistake Coach tags and accuracy by test-taking strategy'],
     keep:'Your semester and courses, favorites, study plan and exam dates, career work, prep sheets, reports and settings.'};
@@ -24,7 +24,7 @@ function resetWhat(kind, courseName){
     keep:'Everything for your other courses, and your streak, badges, Readiness Checks, exams and settings.'};
   if (kind === 'cards') return {erase:['Every flashcard you know, in every course', 'Your flashcard review schedule (Daily review starts over, and every course card goes back to Not started)'],
     keep:'Quiz scores, your streak, badges, exams, practice exam history and settings.'};
-  return {erase:['Every RNJoy Practice NCLEX attempt and its coaching report', 'Any practice exam in progress', 'The record of which exam questions you’ve already seen, so earlier questions can come back'],
+  return {erase:['Every RNJoy CAT-Style Practice NCLEX attempt and its coaching report', 'Any practice exam in progress', 'The record of which exam questions you’ve already seen, so earlier questions can come back'],
     keep:'Everything else. On the Free plan, an exam you’ve already taken still counts toward your 1 free exam.'};
 }
 function ResetScreen(props){

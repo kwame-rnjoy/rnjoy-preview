@@ -106,7 +106,7 @@ function MistakeCoach(props){
       e('ul', {className:'debrief'}, MISTAKE_BY[top].tips.map(function(t, i){ return e('li', {key:i}, t); })),
       action(top))
       : e('div', {className:'panel'}, e('h2', {style:{margin:0}}, 'No mistakes tagged yet'),
-          e('p', {className:'muted'}, on ? 'Next time you get a quiz question wrong, tap the reason under the answer. In timed exams and RNJoy Practice NCLEX, tag your misses in the review at the end.' : 'Mistake Coach is turned off. Turn it on below to start tracking why you miss questions.')),
+          e('p', {className:'muted'}, on ? 'Next time you get a quiz question wrong, tap the reason under the answer. In timed exams and RNJoy CAT-Style Practice NCLEX, tag your misses in the review at the end.' : 'Mistake Coach is turned off. Turn it on below to start tracking why you miss questions.')),
     total ? e('div', {className:'stack'},
       e('h2', null, 'Your mistakes over time'),
       e('div', {className:'panel'},

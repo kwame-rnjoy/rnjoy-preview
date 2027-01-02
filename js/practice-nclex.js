@@ -1,5 +1,5 @@
 "use strict"; if (window.RNJOY_APP_SCRIPTS && !window.RNJOY_BASE) { (function(){ if (window.rnjoyRefresh) return; var KEY = 'rnjoy.refreshes', busy = false; window.rnjoyAuto = function(){    try { var t = +sessionStorage.getItem('rnjoy.autoAt') || 0, now = Date.now(); if (t && now - t >= 0 && now - t < 30000) return false; sessionStorage.setItem('rnjoy.autoAt', String(now)); return sessionStorage.getItem('rnjoy.autoAt') === String(now); } catch (err) { return false; } }; function again(){ try { sessionStorage.removeItem(KEY); } catch (err) {} location.reload(); } function ask(){ if (!document.body) { document.addEventListener('DOMContentLoaded', ask); return; } if (document.getElementById('rnjoy-again')) return; var box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'); box.id = 'rnjoy-again'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#062F30;color:#F3FAF7;font:18px/1.5 system-ui,sans-serif;text-align:center'; p.style.cssText = 'margin:0;max-width:22em'; p.textContent = 'RNJoy Prep didn’t finish loading. Your progress is safe. Check your connection, then try again.'; b.type = 'button'; b.textContent = 'Try again'; b.style.cssText = 'min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; b.onclick = again; box.appendChild(p); box.appendChild(b); document.body.appendChild(box); } window.rnjoyRefresh = function(){ if (busy) return; busy = true; var n = 9; try { n = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(n + 1)); } catch (err) { n = 9; }    if (n < 1 && window.rnjoyAuto()) location.reload(); else ask(); }; if (window.RNJOY_BASE) setTimeout(function(){ var r = document.getElementById('root'); if (!r || r.firstChild) return; var p = document.createElement('p'); p.setAttribute('role', 'status'); p.textContent = 'Opening RNJoy Prep…'; p.style.cssText = 'margin:0;padding:40vh 24px 0;text-align:center;font:18px/1.5 system-ui,sans-serif'; r.appendChild(p); setTimeout(function(){    if (!p.parentNode) return; var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.onclick = again; b.style.cssText = 'display:block;min-height:48px;margin:20px auto 0;padding:0 32px;border:0;border-radius:12px;background:#FF7457;color:#062F30;font:700 18px system-ui,sans-serif'; p.textContent = 'This is taking a while. Check your connection. Your progress is safe.'; p.appendChild(b); }, 26500); }, 500); window.addEventListener('error', function(ev){ var t = ev.target; if (t && t.getAttribute && t.getAttribute('data-later')) return;    var u = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' && t.rel === 'stylesheet' ? t.href : ''); if (u && window.RNJOY_BASE && (u.indexOf('/' + window.RNJOY_BASE) !== -1 || /\/react(-dom)?\//.test(u))) window.rnjoyRefresh(); }, true); })(); window.rnjoyRefresh(); }
-var PX_DISCLAIMER = 'RNJoy Practice NCLEX follows the real exam’s adaptive format with original RNJoy Prep questions. It is not the official NCLEX, does not use real NCLEX questions, and is not affiliated with or endorsed by the organization that makes the NCLEX. Your result shows where you’re strong and what to study next, but it’s an estimate and can’t predict your official NCLEX result.';
+var PX_DISCLAIMER = 'RNJoy CAT-Style Practice NCLEX follows the real exam’s adaptive format with original RNJoy Prep questions. It is not the official NCLEX, does not use real NCLEX questions, and is not affiliated with or endorsed by the organization that makes the NCLEX. Your result shows where you’re strong and what to study next, but it’s an estimate and can’t predict your official NCLEX result.';
 var PX_DISCLAIMER_SHORT = 'A practice estimate with original questions. Not the official NCLEX, not affiliated with the organization that makes it, and it can’t predict your official result.';
 var PX_BAND = {
   ready:{name:'Strong result', tone:'good', text:'This is a strong result on this practice exam. Right answers bring harder questions, and you kept reaching them. Keep your weaker categories sharp.'},
@@ -151,7 +151,7 @@ function PxHome(props){
   var chrono = list.slice(0, 12).reverse();
   return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ props.go('simulate'); }, label:'Simulate'}),
-    e(Heading, {eyebrow:'Simulate · Practice exam', title:'RNJoy Practice NCLEX', sub:'An NCLEX-style CAT simulator (Computerized Adaptive Testing) on the ' + pxExamName(prog) + ' test plan. Questions get harder when you’re right and easier when you’re wrong, and the test stops anywhere from 85 to 150 questions, just like the real exam’s format.'}),
+    e(Heading, {eyebrow:'Simulate · Practice exam', title:'RNJoy CAT-Style Practice NCLEX', sub:'An NCLEX-style CAT simulator (Computerized Adaptive Testing) on the ' + pxExamName(prog) + ' test plan. Questions get harder when you’re right and easier when you’re wrong, and the test stops anywhere from 85 to 150 questions, just like the real exam’s format.'}),
     e('p', {className:'small muted', style:{margin:0}}, 'Using the ' + pxExamName(prog) + ' test plan from your program setting' + (prog === 'pn' ? ', with RN-only questions left out' : '') + '. Change your program in Me › Settings.'),
     run ? e('div', {className:'panel stack'},
       e('div', {className:'row between'}, e('span', {className:'eyebrow'}, 'Exam in progress'), e('span', {className:'pill'}, run.mode === 'real' ? 'Real exam mode' : 'Study mode')),
@@ -175,7 +175,7 @@ function PxHome(props){
       e('h3', null, 'How it works'),
       e('ul', {className:'debrief'},
         e('li', null, 'It starts at medium difficulty. A right answer makes the next question a bit harder, a wrong one a bit easier.'),
-        e('li', null, 'Questions follow the ' + pxExamName(prog) + ' test plan categories and mix in Next Gen types: select all, matrix, drop-down, highlight and bowtie.'),
+        e('li', null, 'Questions follow the ' + pxExamName(prog) + ' test plan categories and mix in NGN-style types: select all, matrix, drop-down, highlight and bowtie.'),
         e('li', null, 'It asks at least 85 questions. Then it stops once it has a clear picture of your level, or at 150 questions.'),
         e('li', null, 'No going back to earlier questions, like the real exam. Answers and explanations are shown at the end.'),
         e('li', null, 'Each exam picks questions you haven’t seen in earlier practice exams first.'),
@@ -204,7 +204,7 @@ function PxDisclaimer(props){
   useEffect(function(){ var b = document.getElementById('px-agree'); if (b) b.focus(); }, []);
   return e(React.Fragment, null,
     e(BackBtn, {onClick:props.onBack, label:'Practice NCLEX'}),
-    e(Heading, {eyebrow:'RNJoy Practice NCLEX · ' + (props.mode === 'real' ? 'Real exam mode' : 'Study mode'), title:'Before you start'}),
+    e(Heading, {eyebrow:'RNJoy CAT-Style Practice NCLEX · ' + (props.mode === 'real' ? 'Real exam mode' : 'Study mode'), title:'Before you start'}),
     e('div', {className:'panel stack', role:'note'},
       e('p', null, PX_DISCLAIMER)),
     e('button', {id:'px-agree', className:'btn btn-primary btn-block', onClick:props.onAgree}, 'I understand'),
@@ -260,7 +260,7 @@ function PxRun(props){
         : e('span', {className:'small muted'}, 'Study mode')),
     e('div', {className:'row between'},
       e('span', {className:'small muted num'}, 'Question ' + (run.items.length + 1) + ' · 85 to 150'),
-      q.type ? e('span', {className:'pill amber'}, 'Next Gen · ' + EXIT_TYPE[q.type]) : null),
+      q.type ? e('span', {className:'pill amber'}, 'NGN-style · ' + EXIT_TYPE[q.type]) : null),
     e('div', {className:'progress-line'}, e('i', {style:{width:Math.min(100, pct(run.items.length, PX.MIN_Q)) + '%'}})),
     e('p', {className:'stem'}, q.q),
     changesOften(q.topic) ? e(GuideNote) : null,
@@ -289,7 +289,7 @@ function PxResults(props){
   return e(React.Fragment, null,
     e(BackBtn, {onClick:props.onBack, label:'Practice NCLEX'}),
     e('div', {className:'panel stack'},
-      e('span', {className:'eyebrow'}, 'RNJoy Practice NCLEX · ' + pxExamName(x.prog) + ' plan · ' + pxDate(x.start)),
+      e('span', {className:'eyebrow'}, 'RNJoy CAT-Style Practice NCLEX · ' + pxExamName(x.prog) + ' plan · ' + pxDate(x.start)),
       e('div', null, e('span', {className:'pill px-band ' + b.tone}, b.name)),
       e('p', null, early ? 'You ended before 85 questions, so there wasn’t enough to estimate where you stand. Finish a full exam for an estimate. Your weakest categories so far are below.' : b.text),
       e('div', {className:'px-stats'},
@@ -342,7 +342,7 @@ function PracticeNclex(props){
   var plan = React.useContext(PlanCtx);
   function view(v){ setSt(v); try { window.scrollTo(0, 0); } catch (err) {} }
   function start(mode){
-    if (!pxLeft(d)) { plan.showLocked('pxMore', 'simulate', 'You’ve used your free practice exam', 'Your results and past exams stay in RNJoy Practice NCLEX. Upgrade to take as many practice exams as you like, with fresh questions each time.'); return; }
+    if (!pxLeft(d)) { plan.showLocked('pxMore', 'simulate', 'You’ve used your free practice exam', 'Your results and past exams stay in RNJoy CAT-Style Practice NCLEX. Upgrade to take as many practice exams as you like, with fresh questions each time.'); return; }
     view({view:'agree', mode:mode});
   }
   function begin(mode){
@@ -371,9 +371,9 @@ function PxCard(props){
   return e('button', {className:'arcade-entry px-entry', onClick:props.onClick},
     e(Icon3, {name:'practice-nclex'}),
     e('span', {className:'grow-text'},
-      e('b', null, 'RNJoy Practice NCLEX', ' ', lockMark(!run && !pxLeft(props.data))),
+      e('b', null, 'RNJoy CAT-Style Practice NCLEX', ' ', lockMark(!run && !pxLeft(props.data))),
       e('span', {className:'small muted'}, run ? 'Exam in progress: ' + run.items.length + ' questions answered. Tap to resume.'
-        : 'A full ' + pxExamName(pxProg()) + '-style practice exam.'),
+        : 'Adaptive: questions get harder or easier as you go, like the real exam.'),
       last && !run ? e('span', {className:'pill ' + PX_BAND[last.band].tone}, 'Last: ' + PX_BAND[last.band].name) : null),
     e('span', {className:'chev', 'aria-hidden':'true'}, '›'));
 }

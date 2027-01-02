@@ -206,7 +206,7 @@ function StoryRun(props){
       chartEl,
       task.because ? e(BecauseNote, {items:[{note:task.because}]}) : null,
       e('div', {className:'panel'},
-        e('div', {className:'row'}, e('span', {className:'pill'}, 'Next Gen'), e('span', {className:'pill amber'}, kind)),
+        e('div', {className:'row'}, e('span', {className:'pill'}, 'NGN-style'), e('span', {className:'pill amber'}, kind)),
         e('h2', {className:'ngn-prompt'}, task.prompt),
         task.trend ? e(NgnTrend, {trend:task.trend}) : null,
         e(input, {key:'in' + st.idx, q:task, cs:cs, a:st.ngn, set:function(v){ upd({ngn:v}); }, done:st.done}),
@@ -302,7 +302,7 @@ function StoryMode(props){
   }
   return e(React.Fragment, null,
     e(BackBtn, {onClick:props.onExit, label:'Simulate'}),
-    e(Heading, {eyebrow:'Simulate · Patients You Follow', title:'Follow a patient’s journey', sub:STORIES.length + ' patients, each with 5 connected chapters that unlock in order. Each chapter has a growing chart, Next Gen items and choices that carry forward.'}),
+    e(Heading, {eyebrow:'Simulate · Patients You Follow', title:'Follow a patient’s journey', sub:STORIES.length + ' patients, each with 5 connected chapters that unlock in order. Each chapter has a growing chart, NGN-style items and choices that carry forward.'}),
     isPremium() ? null : e('p', {className:'small muted lock-note'}, e(LockIcon), ' Free plan: ' + storyLockMsg()),
     e('div', {className:'list'}, STORIES.map(function(story){
       var done = story.chapters.filter(function(id){ return best[id] != null; }).length, n = story.chapters.length, free = storyFree(story);

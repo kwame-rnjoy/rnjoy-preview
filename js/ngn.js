@@ -294,7 +294,7 @@ function NgnHome(props){
   function card(c){
     var bow = c.qs.map(function(q){ return q.type; }).indexOf('bowtie'), trend = c.qs.some(function(q){ return q.trend; });
     return e('button', {key:c.id, className:'li', onClick:function(){
-        if (!ngnFree(c.id)) { plan.showLocked('ngnAll', 'ngn', 'This case study is Premium', 'On the Free plan you get one Next Gen case study in each course, and every Foundations case study.'); return; }
+        if (!ngnFree(c.id)) { plan.showLocked('ngnAll', 'ngn', 'This case study is Premium', 'On the Free plan you get one NGN-style case study in each course, and every Foundations case study.'); return; }
         setSt({id:c.id, run:st.run + 1}); try { window.scrollTo(0, 0); } catch (err) {} }},
       e('span', {className:'grow'},
         e('span', {className:'row between'}, e('b', null, c.title, ' ', lockMark(!ngnFree(c.id))), e('span', {className:'small muted num'}, ngnTotalMax(c) + ' points')),
@@ -310,7 +310,7 @@ function NgnHome(props){
   if (rest.length) groups.push({course:{id:'other', name:'More cases'}, cases:rest});
   return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ props.go('practise'); }, label:'Practice'}),
-    e(Heading, {eyebrow:'Practice · Next Gen NCLEX', title:'Case studies', sub:'Read a patient’s chart, then answer 6 questions that build on the chart. You get partial credit, and every answer is explained.'}),
+    e(Heading, {eyebrow:'Practice · NGN-style', title:'Case studies', sub:'Read a patient’s chart, then answer 6 questions that build on the chart. You get partial credit, and every answer is explained.'}),
     e('ol', {className:'ngn-steps'}, NGN_STEPS.map(function(n, i){ return e('li', {key:n}, e('span', {className:'level-badge num'}, i + 1), e('span', {className:'grow-text'}, e('span', null, n))); })),
     e('p', {className:'small muted'}, 'Question types include highlight, matrix grid, drop-down sentence, multiple select, bowtie and trend items.'),
     groups.map(function(g){

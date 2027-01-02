@@ -29,7 +29,7 @@ function PractiseHome(props){
       e(PilesCard, {data:d, onOpen:props.openPiles}),
       e(HubCard, {icon3:'teas', title:'TEAS Prep', locked:featureLocked('teas'), sub:'For pre-nursing students: Reading, Math, Science and English, with full timed practice tests', onClick:props.openTeas}),
       e(HubCard, {icon3:'exit-exam', title:'Exit Exam Prep', locked:featureLocked('exit'), sub:d.exitRun ? 'You have a practice exam in progress. Tap to resume.' : EXIT_SIZES, onClick:props.openExit}),
-      e(HubCard, {icon3:'next-gen', title:'Next Gen NCLEX Case Studies', sub:'Read a patient chart, then answer 6 clinical judgment questions', onClick:function(){ props.go('ngn'); }}),
+      e(HubCard, {icon3:'next-gen', title:'NGN-Style Case Studies', sub:'Read a patient chart, then answer 6 clinical judgment questions', onClick:function(){ props.go('ngn'); }}),
       e(HubCard, {icon3:'dosage-steps', tag:'Learn it', title:'Dosage Math, Step by Step', sub:'10 short lessons from decimals to drip rates, each with a worked example and practice. Lessons 1 and 2 are free.', onClick:props.openDoseLessons}),
       e(HubCard, {icon3:'dosage-arcade', tag:'Practice it', title:'Dosage Math Arcade', sub:'15 timed levels, plus an endless Practice mode that adapts to you', onClick:function(){ props.go('arcade'); }}),
       props.openPriority && typeof PriorityHubCard !== 'undefined' ? e(PriorityHubCard, {data:d, onClick:props.openPriority}) : null));
@@ -213,7 +213,7 @@ function Quiz(props){
         e('span', {className:'small muted num'}, 'Question ' + (idx + 1) + ' of ' + questions.length)),
       e('div', {className:'progress-line'}, e('i', {style:{width:pct(idx + (submitted ? 1 : 0), questions.length) + '%'}})),
       e('div', {className:'row between'},
-        e('span', {className:'row'}, e('span', {className:'pill'}, DECK[q.topic].name), e('span', {className:'pill amber'}, 'Next Gen · ' + EXIT_TYPE[q.type])),
+        e('span', {className:'row'}, e('span', {className:'pill'}, DECK[q.topic].name), e('span', {className:'pill amber'}, 'NGN-style · ' + EXIT_TYPE[q.type])),
         e('span', {className:'row'}, e('span', {className:'small muted'}, props.session.label), e(StarBtn, {type:'question', id:q.id}), e(ReportLink, {kind:'question', id:q.id, title:q.q.slice(0, 120)}))),
       q.passage ? e(Passage, {text:q.passage}) : null,
       e('p', {className:'stem'}, q.q)),

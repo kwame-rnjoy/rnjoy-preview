@@ -499,7 +499,7 @@ function App(){
   }
   function onPxFinish(rec){
     if (rec.n) planFinish('px');
-    var entry = {label:'RNJoy Practice NCLEX', c:Math.round(rec.items.reduce(function(t, p){ return t + p[1]; }, 0)), n:rec.n, date:new Date().toDateString()};
+    var entry = {label:'RNJoy CAT-Style Practice NCLEX', c:Math.round(rec.items.reduce(function(t, p){ return t + p[1]; }, 0)), n:rec.n, date:new Date().toDateString()};
     setData(function(d){
       if (!rec.n) return Object.assign({}, d, {pxRun:null});
       var dn = Object.assign({}, d.pxDone || {}); dn[rec.id] = true;
