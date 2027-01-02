@@ -3346,11 +3346,28 @@ CSV_DRAW['e5-safe-handling'] = function(f){
 })();
 
 "use strict";
+function ddpAt(x, y, s, d, tf){ return e5pIn(d, s, 'translate(' + x + ' ' + y + ')' + (tf || '')); }
+function ddpFoot(out, t){ var l = e5pFit(t, 326, 15), y = out.h + 8; return {h:y + l.length * 19 + 20, s:out.s + e5pIn(9, csvRect(4, y, 352, l.length * 19 + 16, 'ddp-footbg', 12) + csvText(180, y + 23, l, {fs:15, a:'middle', c:'csv-tb', lh:19}))}; }
+function ddpLead(d){ return e5pLine(d, 'e5p-lead'); }
+function ddpBadge(x, y, t, r){ return e5pDot(x, y, r || 11, 'ddp-badge') + csvText(x, y + 5.4, t, {fs:15, a:'middle', c:'csv-tw'}); }
+function ddpPart(name, s){ return '<g data-part="' + name + '">' + s + '</g>'; }
+function ddpPoint(x, y, t, lx, ly, tx, ty, part, o){ return '<path d="M' + lx + ' ' + ly + ' L' + tx + ' ' + ty + '" class="e5p-lead" data-to="' + part + '"/>' + e5pLab(x, y, t, o); }
+function ddpPaper(w, h){ var a = '', b = '', k; for (k = 0; k <= w / 4; k++) if (k % 5) a += 'M' + k * 4 + ' 0V' + h; for (k = 0; k <= h / 4; k++) if (k % 5) a += 'M0 ' + k * 4 + 'H' + w; for (k = 0; k <= w / 20; k++) b += 'M' + k * 20 + ' 0V' + h; for (k = 0; k <= h / 20; k++) b += 'M0 ' + k * 20 + 'H' + w; return csvRect(0, 0, w, h, 'e5p-white', 0) + e5pLine(a, 'ddp-grid', .5) + '<path d="' + b + '" class="ddp-grid big" data-box="20"/>'; }
+function ddpStrip(x, top, w, h, path, o){ o = o || {}; return '<svg class="ddp-strip" x="' + x + '" y="' + top + '" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"' + (o.name != null ? ' data-strip="' + o.name + '"' : '') + '>' + ddpPaper(w, h) + '<path d="' + path + '" class="ddp-trace" style="stroke-width:2.2"' + (o.rate ? ' data-rate="' + o.rate + '"' : '') + '/>' + (o.over || '') + '</svg>'; }
+function ddpEcg(w, o){
+  var b = o.b, q = o.q || 8, pr = o.pr || 16, st = o.st || 0, R = o.r || 33, T = o.t == null ? 9 : o.t, tw = o.tw || 18, P = o.p == null ? 5 : o.p, x = o.r0 - 2 * o.rr, d = 'M' + (x - 40) + ' ' + b;
+  function n(v){ return Math.round(v * 10) / 10; }
+  for (; x < w + 2 * o.rr; x += o.rr) { var a = x - q * .55, z = a + q, t0 = z + (o.seg == null ? 8 : o.seg);
+    if (P) d += ' L' + n(a - pr) + ' ' + b + ' Q' + n(a - pr + 5) + ' ' + n(b - P * 2) + ' ' + n(a - pr + 10) + ' ' + b;
+    d += ' L' + n(a) + ' ' + b + ' L' + n(a + q * .22) + ' ' + n(b + 3) + ' L' + n(x) + ' ' + n(b - R) + ' L' + n(x + q * .28) + ' ' + n(b + (st > 0 ? -st : 6)) + ' L' + n(z) + ' ' + n(b - st) + ' L' + n(t0) + ' ' + n(b - st);
+    if (o.tent) d += ' C' + n(t0 + tw * .3) + ' ' + n(b - T * .1) + ' ' + n(t0 + tw * .46) + ' ' + n(b - T * .7) + ' ' + n(t0 + tw * .55) + ' ' + n(b - T * 1.3) + ' C' + n(t0 + tw * .64) + ' ' + n(b - T * .7) + ' ' + n(t0 + tw * .8) + ' ' + n(b - T * .1) + ' ' + n(t0 + tw) + ' ' + b;
+    else d += ' C' + n(t0 + tw * .35) + ' ' + n(b - st - T * .2) + ' ' + n(t0 + tw * .35) + ' ' + n(b - st - T * 1.3) + ' ' + n(t0 + tw * .55) + ' ' + n(b - st - T * 1.3) + ' C' + n(t0 + tw * .75) + ' ' + n(b - st - T * 1.3) + ' ' + n(t0 + tw * .8) + ' ' + b + ' ' + n(t0 + tw) + ' ' + b;
+    if (o.u) d += ' Q' + n(t0 + tw + 6) + ' ' + n(b - o.u * 2) + ' ' + n(t0 + tw + 12) + ' ' + b; }
+  return d + ' H' + n(x + 200);
+}
+function ddpCount(x, top, from, to, t){ return ddpLead('M' + (x + from) + ' ' + (top - 1) + ' V' + (top - 8) + ' H' + (x + to) + ' V' + (top - 1)) + csvText(x + to + 7, top - 5, t, {fs:15, c:'csv-tb'}); }
 (function(){
-  function at(x, y, s, d, tf){ return e5pIn(d, s, 'translate(' + x + ' ' + y + ')' + (tf || '')); }
-  function foot(out, t){ var l = e5pFit(t, 326, 15), y = out.h + 8; return {h:y + l.length * 19 + 20, s:out.s + e5pIn(9, csvRect(4, y, 352, l.length * 19 + 16, 'ddp-footbg', 12) + csvText(180, y + 23, l, {fs:15, a:'middle', c:'csv-tb', lh:19}))}; }
-  function lead(d){ return e5pLine(d, 'e5p-lead'); }
-  function badge(x, y, t, r){ return e5pDot(x, y, r || 11, 'ddp-badge') + csvText(x, y + 5.4, t, {fs:15, a:'middle', c:'csv-tw'}); }
+  var at = ddpAt, foot = ddpFoot, lead = ddpLead, badge = ddpBadge;
   CSV_DRAW['dd-patho-3'] = function(f){
     var BODY = 'M-7 34 V44 C-9 52 -40 50 -42 66 L-36 112 C-32 128 -34 140 -36 152 L-30 200 L-27 240 C-30 248 -28 250 -22 250 H-12 C-8 250 -9 244 -10 238 L-8 200 L0 164 L8 200 L10 238 C9 244 8 250 12 250 H22 C28 250 30 248 27 240 L30 200 L36 152 C34 140 32 128 36 112 L42 66 C40 50 9 52 7 44 V34 Z';
     var out = e5pTwo({a:f.a, b:f.b}, 244, [1, 1], function(x, i, d){
@@ -3395,8 +3412,7 @@ CSV_DRAW['e5-safe-handling'] = function(f){
     return foot({h:y - 16, s:out.s}, f.foot);
   };
   CSV_DRAW['dd-crit-7'] = function(f){
-    var X = 10, N = 17, s = '', y = 0, k, GR;
-    function grid(){ var a = '', b = ''; for (k = 0; k <= 85; k++) if (k % 5) a += 'M' + k * 4 + ' 0V60'; for (k = 0; k <= 15; k++) if (k % 5) a += 'M0 ' + k * 4 + 'H340'; for (k = 0; k <= N; k++) b += 'M' + k * 20 + ' 0V60'; for (k = 0; k <= 3; k++) b += 'M0 ' + k * 20 + 'H340'; return csvRect(0, 0, 340, 60, 'e5p-white', 0) + e5pLine(a, 'ddp-grid', .5) + '<path d="' + b + '" class="ddp-grid big" data-box="20"/>'; }
+    var X = 10, s = '', y = 0, GR;
     var VF = [[-6.0,-19.4],[8.9,21.2],[20.7,-11.1],[32.9,6.7],[44.3,-0.5],[50.4,12.3],[58.3,-10.2],[69.3,7.3],[80.0,-18.3],[93.3,12.7],[101.6,-17.6],[113.1,7.7],[119.1,-4.2],[127.0,5.6],[133.4,-2.4],[139.4,6.2],[150.9,-26.7],[157.8,4.2],[167.1,-21.1],[179.4,1.8],[190.8,-17.7],[203.8,0.3],[215.4,-10.5],[227.3,17.0],[239.7,-24.3],[245.2,6.0],[253.6,-28.2],[262.4,18.0],[273.9,-13.6],[281.0,21.3],[288.9,-22.3],[296.5,25.6],[303.3,-6.2],[310.1,26.2],[315.3,-9.0],[326.4,24.9],[333.3,-3.4],[342.4,14.0]];
     function trace(i, b){
       var p, x, j;
@@ -3410,8 +3426,8 @@ CSV_DRAW['e5-safe-handling'] = function(f){
         p += ' L' + x + ' ' + b + ' Q' + (x + 5) + ' ' + (b - 8) + ' ' + (x + 10) + ' ' + b + ' L' + (x + 16) + ' ' + b + ' L' + (x + 18) + ' ' + (b + 3) + ' L' + (x + 20.5) + ' ' + (b - 33) + ' L' + (x + 23) + ' ' + (b + 7) + ' L' + (x + 25) + ' ' + b + ' L' + (x + 33) + ' ' + b + ' Q' + (x + 42) + ' ' + (b - 17) + ' ' + (x + 51) + ' ' + b; }
       return p;
     }
-    function strip(i, top){ return '<svg x="' + X + '" y="' + top + '" width="340" height="60" viewBox="0 0 340 60" class="ddp-strip" data-strip="' + i + '">' + grid() + '<path d="' + trace(i, [30, 40, 30, 42][i]) + '" class="ddp-trace" style="stroke-width:2.2"' + (f.rows[i].rate ? ' data-rate="' + f.rows[i].rate + '"' : '') + '/></svg>'; }
-    function count(i, top, from, to, t){ return e5pLine('M' + (X + from) + ' ' + (top - 1) + ' V' + (top - 8) + ' H' + (X + to) + ' V' + (top - 1), 'e5p-lead') + csvText(X + to + 7, top - 5, t, {fs:15, c:'csv-tb'}); }
+    function strip(i, top){ return ddpStrip(X, top, 340, 60, trace(i, [30, 40, 30, 42][i]), {name:i, rate:f.rows[i].rate}); }
+    function count(i, top, from, to, t){ return ddpCount(X, top, from, to, t); }
     [f.yes, f.no].forEach(function(t, g){
       var top = y + 4;
       GR = e5pIn(g * 4, csvRect(4, top, 352, 256, g ? 'e5p-bg' : 'ddp-coralbg', 16) + csvRect(4, top, 352, 32, g ? 'e5p-teal' : 'ddp-coralhead', 16) + csvRect(4, top + 16, 352, 16, g ? 'e5p-teal' : 'ddp-coralhead', 0)) + csvText(180, top + 22, t, {fs:16.5, a:'middle', c:'csv-tw'});
@@ -3467,5 +3483,1955 @@ CSV_DRAW['e5-safe-handling'] = function(f){
     f.cols.forEach(function(c){ var l = e5pFit(c.cap, 228, 15); s += csvText(8, y, c.t, {fs:15, c:'csv-th'}) + csvText(124, y, l, {fs:15, lh:19}); y += l.length * 19 + 8; });
     var out = {h:y - 14, s:s};
     return foot(out, f.foot);
+  };
+})();
+
+"use strict";
+(function(){
+  var at = ddpAt, foot = ddpFoot, badge = ddpBadge, part = ddpPart, point = ddpPoint, T = csvText, I = e5pIn, S = e5pShape, L = e5pLine, D = e5pDot, A = e5pArrow, R = csvRect;
+  function r1(n){ return Math.round(n * 10) / 10; }
+  function tag(x, y, w, t, c){ return R(x - w / 2, y, w, 24, c || 'e5p-teal', 12) + T(x, y + 17, t, {fs:15, a:'middle', c:'csv-tw'}); }
+  CSV_DRAW['dd-ap-1'] = function(f){
+    var out = e5pThree(f.steps, 92, [0, 0, 0], function(x, i, d){
+      var s = '', c = x + 56, k = i ? 3 : 15, top = 56, bot = 98;
+      s += S('M' + x + ' ' + top + ' C' + (c - 30) + ' ' + top + ' ' + (c - 24) + ' ' + (top + k) + ' ' + c + ' ' + (top + k) + ' C' + (c + 24) + ' ' + (top + k) + ' ' + (c + 30) + ' ' + top + ' ' + (x + 112) + ' ' + top + ' V' + bot + ' C' + (c + 30) + ' ' + bot + ' ' + (c + 24) + ' ' + (bot - k) + ' ' + c + ' ' + (bot - k) + ' C' + (c - 24) + ' ' + (bot - k) + ' ' + (c - 30) + ' ' + bot + ' ' + x + ' ' + bot + ' Z', 'e5p-white');
+      s += part('wall-top-' + i, L('M' + (x + 3) + ' ' + top + ' C' + (c - 30) + ' ' + top + ' ' + (c - 24) + ' ' + (top + k) + ' ' + c + ' ' + (top + k) + ' C' + (c + 24) + ' ' + (top + k) + ' ' + (c + 30) + ' ' + top + ' ' + (x + 109) + ' ' + top, 'e5p-line', 6));
+      s += part('wall-low-' + i, L('M' + (x + 3) + ' ' + bot + ' C' + (c - 34) + ' ' + bot + ' ' + (c - 28) + ' ' + (bot - k) + ' ' + (c - 15) + ' ' + (bot - k) + ' M' + (c + 15) + ' ' + (bot - k) + ' C' + (c + 28) + ' ' + (bot - k) + ' ' + (c + 34) + ' ' + bot + ' ' + (x + 109) + ' ' + bot, 'e5p-line', 6));
+      if (i < 2) s += (i ? [[c + 1, 115]] : [[c - 4, 96], [c + 5, 106], [c - 1, 116]]).map(function(q){ return S('M' + q[0] + ' ' + (q[1] - 7) + ' C' + (q[0] + 5) + ' ' + q[1] + ' ' + (q[0] + 4) + ' ' + (q[1] + 4) + ' ' + q[0] + ' ' + (q[1] + 4) + ' C' + (q[0] - 4) + ' ' + (q[1] + 4) + ' ' + (q[0] - 5) + ' ' + q[1] + ' ' + q[0] + ' ' + (q[1] - 7) + ' Z', 'ddp-coral'); }).join('');
+      var P = [[-13, 90], [-4, 89], [5, 90], [14, 89], [-9, 98], [0, 97], [9, 98], [-5, 82], [4, 82]];
+      if (i) s += part('plug-' + i, P.map(function(q){ return '<circle cx="' + (c + q[0]) + '" cy="' + q[1] + '" r="6" class="ddp-badge" style="stroke-width:1.4"/>'; }).join(''));
+      else s += D(x + 20, 77, 5, 'ddp-badge') + D(x + 88, 76, 5, 'ddp-badge');
+      if (i === 2) s += part('mesh', L('M' + (c - 24) + ' 84 L' + (c - 4) + ' 104 M' + (c - 18) + ' 76 L' + (c + 10) + ' 104 M' + (c - 4) + ' 74 L' + (c + 24) + ' 102 M' + (c + 24) + ' 84 L' + (c + 4) + ' 104 M' + (c + 18) + ' 76 L' + (c - 10) + ' 104 M' + (c + 4) + ' 74 L' + (c - 24) + ' 102', 'e5p-line', 2));
+      return I(d, s);
+    });
+    var y = out.h + 26, s = out.s + T(180, y, f.labs, {fs:16.5, a:'middle', c:'csv-th'}), b = y + 12;
+    s += I(3, R(4, b, 352, 232, 'e5p-bg', 16)) + T(14, b + 22, f.ex, {fs:15.5, c:'csv-tb'}) + T(346, b + 22, f['in'], {fs:15.5, a:'end', c:'csv-tb'});
+    s += I(4, tag(62, b + 30, 96, f.pt)) + I(5, tag(312, b + 30, 68, f.aptt));
+    var X = [180, b + 138], EX = [[80, b + 82], [130, b + 110]], IN = [[331, b + 76], [294, b + 91.5], [256, b + 107], [218, b + 122.5]];
+    s += I(4, L('M' + EX[0] + ' L' + EX[1] + ' L' + X + ' M' + IN[0] + ' L' + X + ' V' + (b + 218), 'e5p-line', 5));
+    function bead(p, t, name, i, big){ return I(i, part(name, '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (big ? 19 : 17) + '" class="' + (big ? 'ddp-badge' : 'ddp-body') + '"/>') + T(p[0], p[1] + 5.4, t, {fs:15, a:'middle', c:big ? 'csv-tw' : 'csv-tb'})); }
+    f.exb.forEach(function(t, i){ s += bead(EX[i], t, 'ex-' + i, 4 + i); });
+    f.inb.forEach(function(t, i){ s += bead(IN[i], t, 'in-' + i, 5 + i); });
+    s += bead(X, f.x, 'factor-x', 7, 1);
+    s += I(8, part('thrombin', R(130, b + 166, 100, 24, 'ddp-body', 12)) + T(180, b + 183, f.thr, {fs:15, a:'middle', c:'csv-tb'}) + part('fibrin', R(130, b + 200, 100, 24, 'e5p-teal', 12)) + T(180, b + 217, f.fib, {fs:15, a:'middle', c:'csv-tw'}));
+    s += e5pLab(14, b + 175, f.war, {a:'start', c:'csv-t'}) + e5pLab(346, b + 167, f.hep, {a:'end', c:'csv-t'});
+    return foot({h:b + 232, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-ap-2'] = function(f){
+    var out = e5pThree(f.cols, 132, [0, 0, 0], function(x, i, d){
+      var s = '', k = [1.06, .92, .78][i], w = [7, 10, 13][i];
+      function q(n){ return r1(n * k); }
+      var IN = 'M' + q(-29) + ' -14 C' + q(-38) + ' ' + q(14) + ' ' + q(-20) + ' ' + q(44) + ' 0 ' + q(48) + ' C' + q(20) + ' ' + q(44) + ' ' + q(38) + ' ' + q(14) + ' ' + q(29) + ' -14 Z';
+      s += S('M4 -52 L4 -14 H' + Math.max(24, q(29)) + ' L30 -52 Z', 'e5p-soft') + S('M-25 -54 H-5 V-14 H-25 Z', 'e5p-soft');
+      s += part('room-' + i, S(IN, 'e5p-soft')) + part('wall-' + i, L('M' + q(-29) + ' -14 C' + q(-38) + ' ' + q(14) + ' ' + q(-20) + ' ' + q(44) + ' 0 ' + q(48) + ' C' + q(20) + ' ' + q(44) + ' ' + q(38) + ' ' + q(14) + ' ' + q(29) + ' -14', 'e5p-line', w));
+      s += L('M0 -52 V-15 M31 -52 L' + Math.max(24, q(29)) + ' -15', 'e5p-line', 3) + L('M-27 -54 V-15', 'e5p-line', 3);
+      if (i === 1) s += part('tight', S('M-27 -54 C-16 -48 -16 -38 -27 -32 Z M0 -54 C-13 -48 -13 -38 0 -32 Z', 'ddp-coral'));
+      s += i ? L('M3 -14 L15 -8 L' + Math.max(24, q(29)) + ' -14', 'e5p-line', 3) + L('M-26 -14 L-23 -25 M-1 -14 L-4 -25', 'e5p-line', 2.6) : L('M-26 -14 L-13 -9 L0 -14', 'e5p-line', 3) + L('M3 -14 L6 -3 M28 -14 L25 -3', 'e5p-line', 2.6);
+      if (i === 0) s += part('flow-0', A(16, -50, 16, 12, 'e5p-deep', 8)) + part('stretch-a', A(-37, 14, -54, 14, 'e5p-deep', 7)) + part('stretch-b', A(37, 14, 54, 14, 'e5p-deep', 7));
+      if (i === 1) s += part('flow-1', A(-13.5, 24, -13.5, -28, 'e5p-deep', 9));
+      if (i === 2) s += part('flow-2', A(-11, 14, -15, -52, 'e5p-deep', 6.5)) + part('squeeze-a', A(-50, 12, -24, 12, 'e5p-deep', 7)) + part('squeeze-b', A(50, 12, 24, 12, 'e5p-deep', 7)) + part('squeeze-c', A(0, 64, 0, 40, 'e5p-deep', 7));
+      return at(x + 56, 96, s, d);
+    });
+    var y = out.h + 10, s = out.s;
+    [f.up, f.down].forEach(function(g, j){
+      var n = Math.max.apply(0, g.rows.map(function(t){ return t.split('\n').length; })), h = 34 + n * 18;
+      s += I(j + 5, R(4, y, 352, h, 'e5p-bg', 14)) + T(192, y + 20, g.t, {fs:15.5, a:'middle', c:'csv-th'}) + I(j + 5, j ? A(140, y + 7, 140, y + 23, 'e5p-teal', 6) : A(140, y + 23, 140, y + 7, 'e5p-teal', 6));
+      g.rows.forEach(function(t, i){ s += e5pLab(60 + i * 120, y + 40, t, {c:'csv-t'}); });
+      y += h + 8;
+    });
+    return foot({h:y - 8, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-ap-3'] = function(f){
+    var s = '', a = 94, b = 132, j;
+    s += I(0, S('M4 ' + a + ' H356 V' + b + ' H4 Z', 'e5p-white') + part('cap-top', '<path d="M4 ' + a + ' H356" class="e5p-line" style="stroke-width:5;stroke-dasharray:15 7;stroke-linecap:butt"/>') + part('cap-low', '<path d="M4 ' + b + ' H356" class="e5p-line" style="stroke-width:5;stroke-dasharray:15 7;stroke-linecap:butt"/>'));
+    for (j = 0; j < 8; j++) s += I(1, D(118 + (j % 4) * 41, j < 4 ? 105 : 121, 5, 'e5p-deep'));
+    s += T(14, 27, f.art, {fs:15.5, c:'csv-tb'}) + T(346, 27, f.vein, {fs:15.5, a:'end', c:'csv-tb'}) + T(14, 46, f.pushw, {fs:15, c:'csv-th'}) + T(346, 46, f.pullw, {fs:15, a:'end', c:'csv-th'});
+    s += I(2, part('push-art', A(40, 110, 40, 54, 'e5p-teal', 12)) + part('pull-art', A(76, 74, 76, 104, 'ddp-body', 11)));
+    s += I(3, part('push-vein', A(284, 104, 284, 84, 'e5p-teal', 12)) + part('pull-vein', A(320, 74, 320, 104, 'ddp-body', 11)));
+    s += T(180, 72, f.flow, {fs:15, a:'middle', c:'csv-tm'}) + I(4, A(134, 82, 226, 82, 'e5p-muted', 4));
+    s += I(5, part('lymph', S('M355 158 H150 C136 158 136 178 150 178 H355', 'ddp-bone')) + part('lymph-in', A(112, 142, 146, 166, 'e5p-teal', 7)) + A(262, 168, 340, 168, 'e5p-teal', 6)) + T(158, 173, f.lymph, {fs:15, c:'csv-tb'}) + e5pLab(60, 158, f.extra, {a:'start', c:'csv-t'});
+    var out = e5pOne(192, 0, s), y = 216;
+    out.s += I(2, A(18, y + 5, 18, y - 11, 'e5p-teal', 8)) + T(36, y + 2, f.push, {fs:15}) + I(2, A(18, y + 11, 18, y + 29, 'ddp-body', 8)) + T(36, y + 25, f.pull, {fs:15});
+    y += 52; out.s += T(180, y, f.ways, {fs:16.5, a:'middle', c:'ddp-ct'}); y += 12;
+    f.four.forEach(function(r, i){
+      var x = i % 2 ? 184 : 4, t = y + (i > 1 ? 86 : 0), m = '';
+      function wall(u, dash){ return '<path d="M0 ' + u + ' H50" class="e5p-line" style="stroke-width:4;stroke-linecap:butt' + (dash ? ';stroke-dasharray:10 10' : '') + '"/>'; }
+      if (i < 3) m += R(0, 28, 50, 24, 'e5p-white', 0) + wall(28, i === 2) + wall(52, i === 2);
+      if (i === 0) m += A(25, 48, 25, 0, 'ddp-coral', 15);
+      if (i === 1) m += A(25, 8, 25, 30, 'ddp-coralbox', 8) + D(25, 41, 5, 'e5p-deep');
+      if (i === 2) m += A(15, 40, 15, 8, 'ddp-coral', 7) + A(35, 40, 35, 8, 'ddp-coral', 7) + A(15, 42, 15, 70, 'ddp-coral', 7) + A(35, 42, 35, 70, 'ddp-coral', 7);
+      if (i === 3) m += S('M50 27 H14 C-2 27 -2 51 14 51 H50 Z', 'ddp-bone') + R(24, 22, 9, 34, 'ddp-coral', 2) + [[6, 12], [22, 8], [38, 13], [8, 66], [24, 70], [40, 65]].map(function(q){ return D(q[0], q[1], 4, 'ddp-coral'); }).join('');
+      out.s += I(i + 5, R(x, t, 172, 80, 'ddp-coralbg', 14)) + at(x + 8, t + 3, part('way-' + i, m), i + 5) + T(x + 66, t + 21, r.t, {fs:15, c:'ddp-ct'}) + e5pLab(x + 66, t + 40, r.cap, {a:'start', c:'csv-t'});
+    });
+    return foot({h:y + 166, s:out.s}, f.foot);
+  };
+  CSV_DRAW['dd-ap-4'] = function(f){
+    var s = '';
+    s += I(0, S('M58 206 L62 178 C50 178 37 177 36 168 C34 162 37 158 35 154 C31 152 33 148 34 146 C29 145 31 140 33 136 C27 135 20 132 23 127 C27 119 33 110 33 98 C33 58 62 34 98 34 C140 34 162 62 160 98 C158 126 147 140 143 156 C141 172 146 190 152 206 Z', 'ddp-body'));
+    s += I(1, S('M46 92 C42 62 72 44 98 46 C130 46 150 66 149 92 C148 108 136 114 124 112 C118 122 106 120 102 113 C94 116 84 112 76 110 C60 112 48 106 46 92 Z', 'e5p-soft') + L('M62 66 C72 72 70 82 62 86 M86 52 C90 64 84 74 92 82 M116 52 C112 64 120 72 114 84 M138 74 C130 78 130 88 138 94', 'e5p-tline', 2.4));
+    s += I(2, part('hypo', '<ellipse cx="92" cy="104" rx="12" ry="8" class="e5p-teal"/>') + L('M89 111 L86 121', 'e5p-tline', 4) + part('pit', '<ellipse cx="85" cy="127" rx="9" ry="7" class="e5p-deep"/>') + part('thy', '<path d="M66 184 C58 182 58 202 68 202 C77 200 76 184 66 184 Z" class="e5p-teal"/>'));
+    s += I(3, point(184, 50, f.hypo, 180, 50, 100, 101, 'hypo', {a:'start'}) + point(184, 117, f.pit, 180, 116, 91, 127, 'pit', {a:'start'}) + point(184, 189, f.thy, 180, 188, 71, 193, 'thy', {a:'start'}));
+    s += I(4, part('down-1', A(194, 60, 194, 98, 'e5p-teal', 8)) + e5pLab(208, 76, f.trh, {a:'start', c:'csv-t'}) + part('down-2', A(194, 127, 194, 170, 'e5p-teal', 8)) + T(208, 153, f.tsh, {fs:15, c:'csv-t'}));
+    s += I(5, '<path d="M246 184 H332 V45 H308" class="e5p-ring" style="stroke-width:2.6"/><path d="M332 112 H270" class="e5p-ring" style="stroke-width:2.6"/>' + part('off-1', A(310, 45, 290, 45, 'e5p-deep', 5)) + part('off-2', A(282, 112, 254, 112, 'e5p-deep', 5)) + D(332, 150, 11, 'e5p-deep') + R(326, 148.4, 12, 3.2, 'e5p-white', 1));
+    s += T(344, 203, f.t4, {fs:15, a:'end', c:'csv-th'});
+    var out = e5pOne(212, 0, s), y = 244;
+    out.s += T(180, y, f.read, {fs:16.5, a:'middle', c:'csv-th'}) + R(106, y + 12, 24, 12, 'ddp-body', 3) + T(138, y + 23, f.band, {fs:15});
+    y += 34;
+    f.labs.forEach(function(p, i){
+      var x = 4 + i * 120, b = y + 138, v = [[88, 20], [12, 88], [14, 20]][i];
+      out.s += I(i + 5, R(x, y, 112, 162, 'ddp-coralbg', 14)) + e5pLab(x + 56, y + 19, p.t, {c:'ddp-ct'}) + I(i + 5, part('band-' + i, '<rect x="' + (x + 8) + '" y="' + (b - 58) + '" width="96" height="26" rx="3" class="ddp-body" style="stroke-width:1.4"/>'));
+      [0, 1].forEach(function(j){ out.s += I(i + 6, part('bar-' + i + '-' + j, R(x + (j ? 66 : 20), b - v[j], 26, v[j], 'ddp-coral', 3))) + T(x + (j ? 79 : 33), b + 17, j ? f.nt4 : f.ntsh, {fs:15, a:'middle', c:'csv-tb'}); });
+      out.s += e5pLab(x + 56, y + 181, p.cap, {c:'csv-t'});
+    });
+    return foot({h:y + 205, s:out.s}, f.foot);
+  };
+  CSV_DRAW['dd-ap-5'] = function(f){
+    var s = '', B = 'M79 78 V92 C74 102 40 100 31 112 C22 124 18 168 15 214 L13 270 H30 L36 214 L43 168 C46 200 43 224 38 250 L36 318 H148 L146 250 C141 224 138 200 141 168 L148 214 L154 270 H171 L169 214 C166 168 162 124 153 112 C144 100 110 102 105 92 V78 Z';
+    s += I(0, S(B, 'ddp-body') + '<ellipse cx="92" cy="55" rx="25" ry="31" class="ddp-body"/>');
+    s += I(1, part('belly', S('M50 232 C50 206 134 206 134 232 V268 C134 298 50 298 50 268 Z', 'ddp-coralbg')) + part('gut', L('M66 236 H112 C124 236 124 250 112 250 H72 C60 250 60 264 72 264 H112 C124 264 124 278 112 278 H80', 'e5p-sline e5p-teals', 8)));
+    s += I(2, part('stomach', S('M108 168 C114 176 130 168 132 184 C133 202 116 212 100 206 C96 204 97 199 101 198 C112 198 112 184 105 172 Z', 'ddp-mint')));
+    s += I(3, part('portal', L('M100 240 C96 226 92 216 88 190', 'ddp-cline', 6)) + part('liver', S('M46 160 C56 146 78 148 96 154 C108 157 118 160 122 165 C116 178 100 180 88 190 C76 200 62 208 50 206 C43 196 43 172 46 160 Z', 'ddp-coral')) + part('portal-flow', A(98, 234, 90, 203, 'ddp-coral', 7)));
+    s += I(2, D(83, 53, 3.4, 'e5p-gold') + D(101, 53, 3.4, 'e5p-gold') + L('M86 70 C90 72 94 72 98 70', 'e5p-line', 2));
+    s += I(4, part('bruise', S('M152 176 C158 172 164 178 162 186 C160 194 152 192 151 186 Z', 'ddp-coral')));
+    s += e5pLab(12, 26, f.right, {a:'start'}) + e5pLab(172, 26, f.left, {a:'end'});
+    [[92, 36], [110, 62], [157, 205], [92, 304], [63, 180]].forEach(function(p, i){ s += I(i + 5, part('spot-' + (i + 1), badge(p[0], p[1], f.rows[i].n, 10))); });
+    var out = {h:334, s:I(0, R(4, 4, 176, 326, 'e5p-bg', 16)) + s}, y = 4;
+    f.rows.forEach(function(r, i){ out.s += I(i + 5, R(186, y, 170, 60, 'ddp-coralbg', 12) + badge(202, y + 21, r.n, 11)) + T(220, y + 26, r.sign, {fs:15, c:'ddp-ct'}) + T(220, y + 46, r.job, {fs:15}); y += 66.5; });
+    out.s += I(9, A(20, 356, 20, 340, 'ddp-coral', 6)) + T(36, 353, f.portal, {fs:15, lh:19});
+    return foot({h:out.h + 46, s:out.s}, f.foot);
+  };
+  CSV_DRAW['dd-ap-7'] = function(f){
+    var s = '', C = [62, 180, 298];
+    s += I(0, S('M168 12 H192 V72 H168 Z', 'ddp-bone') + L('M168 24 H192 M168 36 H192 M168 48 H192 M168 60 H192', 'e5p-tline', 1.6));
+    s += I(0, part('thyroid', S('M176 40 C166 24 156 14 148 20 C138 30 142 62 154 68 C164 70 170 58 180 56 C190 58 196 70 206 68 C218 62 222 30 212 20 C204 14 194 24 184 40 Z', 'ddp-mint')));
+    s += I(1, [[150, 32], [151, 54], [210, 32], [209, 54]].map(function(q){ return part('para', D(q[0], q[1], 5.5, 'e5p-deep')); }).join(''));
+    s += point(236, 30, f.para, 232, 32, 213, 32, 'para', {a:'start'}) + e5pLab(14, 30, f.low, {a:'start', c:'ddp-ct'}) + I(1, A(112, 35, 136, 35, 'ddp-coral', 7));
+    s += I(2, part('pth-bone', A(160, 80, 92, 110, 'e5p-deep', 7)) + part('pth-kid', A(180, 78, 180, 108, 'e5p-deep', 7))) + T(192, 96, f.pth, {fs:15.5, c:'csv-th'});
+    s += I(3, part('bone', e5pPart('bone', C[0], 136, 1.05)) + part('kidney', e5pPart('kidney', C[1], 142, .98)) + part('gut', e5pPart('gut', C[2], 140, 1)));
+    s += I(4, part('vitd', A(208, 142, 264, 142, 'e5p-deep', 7))) + T(236, 128, f.vitd, {fs:15.5, a:'middle', c:'csv-th'}) ;
+    [f.bone, f.kid, f.gut].forEach(function(t, i){ s += e5pLab(C[i], 190, t, {c:'csv-t'}) + I(i + 5, part('to-blood-' + i, A(C[i], 218, C[i], 242, 'e5p-teal', 8))); });
+    s += I(6, part('blood', S('M4 246 H356 V274 H4 Z', 'e5p-teal')) + T(180, 266, f.blood, {fs:15.5, a:'middle', c:'csv-tw'}));
+    var out = e5pOne(282, 0, s), y = 312;
+    out.s += T(180, y, f.nerve, {fs:16.5, a:'middle', c:'csv-th'}); y += 12;
+    [f.lo, f.hi].forEach(function(p, i){
+      var x = i ? 184 : 4, n = i ? 2 : 9, g = 152 / n, d = 'M' + (x + 10) + ' ' + (y + 66), j, c;
+      for (j = 0; j < n; j++) { c = x + 10 + g * (j + .5); d += ' H' + r1(c - 4) + ' L' + r1(c) + ' ' + (y + 32) + ' L' + r1(c + 3) + ' ' + (y + 72) + ' L' + r1(c + 5) + ' ' + (y + 66); }
+      out.s += I(i + 7, R(x, y, 172, 78, 'ddp-coralbg', 14) + part('nerve-' + i, '<path d="' + d + ' H' + (x + 162) + '" class="ddp-trace" style="stroke-width:2.2"/>')) + T(x + 86, y + 21, p.t, {fs:15.5, a:'middle', c:'ddp-ct'}) + e5pLab(x + 86, y + 98, p.cap, {c:'csv-t'});
+    });
+    return foot({h:y + 122, s:out.s}, f.foot);
+  };
+  CSV_DRAW['dd-ap-8'] = function(f){
+    var s = '', H = 316, TP = 52;
+    [0, 1].forEach(function(i){ var x = i ? 230 : 4; s += I(i, R(x, 4, 126, 40, i ? 'e5p-teal' : 'e5p-deep', 12)) + T(x + 63, 21, f[i ? 'b' : 'a'].t, {fs:15, a:'middle', c:'csv-tw'}) + T(x + 63, 38, f[i ? 'b' : 'a'].sub, {fs:15, a:'middle', c:'csv-tw'}) + I(i, R(x, TP, 126, H, 'e5p-bg', 14)); });
+    s += I(1, S('M171 76 V88 C168 96 146 96 142 106 C137 118 135 170 134 232 L133 268 H144 L150 176 C152 210 150 240 148 262 V362 H212 V262 C210 240 208 210 210 176 L216 268 H227 L226 232 C225 170 223 118 218 106 C214 96 192 96 189 88 V76 Z', 'ddp-body') + '<ellipse cx="180" cy="54" rx="19" ry="25" class="ddp-body"/>');
+    s += I(2, [172, 188].map(function(x){ return part('eye', D(x, 52, 4, 'e5p-deep')); }).join('') + L('M175 66 C178 68 182 68 185 66', 'e5p-line', 1.8));
+    s += I(2, part('airway', L('M180 90 V120 M180 120 L168 134 M180 120 L192 134', 'e5p-line', 5)) + S('M172 112 C160 108 154 128 155 150 C160 154 170 152 173 144 Z M188 112 C200 108 206 128 205 150 C203 154 200 152 198 150 L188 138 Z', 'ddp-mint') + part('airway', L('M180 90 V120 L170 132 M180 120 L190 132', 'e5p-tline', 4)));
+    s += I(2, part('heart', S('M184 172 C172 164 170 152 176 148 C181 145 184 148 185 152 C188 147 194 147 197 152 C200 160 194 166 184 172 Z', 'e5p-deep')));
+    s += I(2, part('gut', L('M162 212 H194 C203 212 203 224 194 224 H166 C157 224 157 236 166 236 H194 C203 236 203 248 194 248 H172', 'e5p-sline e5p-teals', 7)) + part('bladder', S('M168 300 C166 284 194 284 192 300 C192 314 184 318 180 324 C176 318 168 314 168 300 Z', 'e5p-gold')) + part('vessel', L('M146 120 C142 150 141 200 139 256', 'e5p-tline', 3.4)));
+    function ico(k, i, x, y){
+      if (k === 0) return S('M' + (x - 17) + ' ' + y + ' C' + (x - 8) + ' ' + (y - 13) + ' ' + (x + 8) + ' ' + (y - 13) + ' ' + (x + 17) + ' ' + y + ' C' + (x + 8) + ' ' + (y + 13) + ' ' + (x - 8) + ' ' + (y + 13) + ' ' + (x - 17) + ' ' + y + ' Z', 'ddp-body') + part('pupil-' + i, D(x, y, i ? 2.6 : 7, 'e5p-deep'));
+      if (k === 1) return D(x, y, 16, 'e5p-teal') + part('bore-' + i, D(x, y, i ? 5 : 12, 'e5p-white'));
+      if (k === 2) { var n = i ? 2 : 5, g = 34 / n, d = 'M' + (x - 17) + ' ' + (y + 6), j; for (j = 0; j < n; j++) d += ' H' + r1(x - 17 + g * j + g / 2 - 2.4) + ' L' + r1(x - 17 + g * j + g / 2) + ' ' + (y - 13) + ' L' + r1(x - 17 + g * j + g / 2 + 2.4) + ' ' + (y + 6); return part('beat-' + i, '<path d="' + d + ' H' + (x + 17) + '" class="ddp-trace" style="stroke-width:2"/>'); }
+      if (k === 3) return e5pLine('M' + (x - 12) + ' ' + (y - 11) + ' H' + (x + 6) + ' C' + (x + 14) + ' ' + (y - 11) + ' ' + (x + 14) + ' ' + y + ' ' + (x + 6) + ' ' + y + ' H' + (x - 6) + ' C' + (x - 14) + ' ' + y + ' ' + (x - 14) + ' ' + (y + 11) + ' ' + (x - 6) + ' ' + (y + 11) + ' H' + (x + 12), i ? 'e5p-tline' : 'e5p-mline', i ? 7 : 4);
+      return i ? S('M' + (x - 11) + ' ' + (y - 8) + ' C' + (x - 12) + ' ' + (y - 20) + ' ' + (x + 12) + ' ' + (y - 20) + ' ' + (x + 11) + ' ' + (y - 8) + ' C' + (x + 10) + ' ' + y + ' ' + (x + 4) + ' ' + y + ' ' + x + ' ' + (y + 4) + ' C' + (x - 4) + ' ' + y + ' ' + (x - 10) + ' ' + y + ' ' + (x - 11) + ' ' + (y - 8) + ' Z', 'e5p-gold') + part('void', A(x, y + 5, x, y + 19, 'e5p-gold', 5)) : D(x, y, 15, 'e5p-deep') + part('lumen', D(x, y, 5, 'e5p-white'));
+    }
+    var TO = [[[168, 52], 'eye', [192, 52], 'eye'], [[179, 112], 'airway', [181, 104], 'airway'], [[178, 158], 'heart', [194, 158], 'heart'], [[166, 236], 'gut', [194, 236], 'gut'], [[140, 232], 'vessel', [188, 302], 'bladder']];
+    f.a.rows.forEach(function(r, k){ [r, f.b.rows[k]].forEach(function(q, i){
+      var y = TP + 32 + k * 62, x = i ? 253 : 26, e = i ? 234 : 126, t = TO[k];
+      s += I(k + 3, ico(k, i, x, y)) + '<path d="M' + e + ' ' + y + ' L' + t[i * 2][0] + ' ' + t[i * 2][1] + '" class="e5p-lead" data-to="' + t[i * 2 + 1] + '"/>' + e5pLab(x + 22, y - (q.r ? 12 : 3), q.t, {a:'start'}) + (q.r ? T(x + 22, y + 24, q.r, {fs:15, c:'csv-tm'}) : ''); }); });
+    return foot({h:TP + H, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-ap-9'] = function(f){
+    function flat(d){ return '<path d="' + d + '" class="e5p-line" style="stroke-width:27;stroke-linecap:butt"/><path d="' + d + '" class="e5p-sline e5p-softs" style="stroke-width:21;stroke-linecap:butt"/>'; }
+    var s = '', V = 'M4 176 C44 176 54 166 72 156 C96 140 128 140 150 156 C168 168 184 168 206 160';
+    s += I(0, part('sac', S('M100 12 V46 C78 46 62 62 62 86 C62 112 84 130 111 130 C138 130 160 112 160 86 C160 62 144 46 122 46 V12', 'ddp-body')));
+    s += I(1, part('vein-in', flat(V)) + part('to-tissue', flat('M246 168 C264 190 276 196 300 196 H356')));
+    s += I(2, part('heart', '<g transform="translate(226 146) scale(1.25)">' + S('M0 28 C-19 15 -29 4 -29 -8 C-29 -19 -21 -26 -13 -26 C-7 -26 -2 -22 0 -17 C2 -22 7 -26 13 -26 C21 -26 29 -19 29 -8 C29 4 19 15 0 28 Z', 'e5p-teal') + '</g>'));
+    function o2(x, y){ return D(x, y, 4, 'e5p-oxy'); }
+    function rbc(x, y, full){ return '<ellipse cx="' + x + '" cy="' + y + '" rx="10" ry="7" class="e5p-deep"/>' + (full ? o2(x - 5, y - 1) + o2(x + 5, y - 1) : o2(x, y - 1)); }
+    s += I(3, [[94, 70], [126, 66], [84, 92], [138, 90], [111, 84], [98, 108], [126, 108]].map(function(q){ return o2(q[0], q[1]); }).join(''));
+    s += I(4, part('empty', rbc(20, 176) + rbc(48, 171)) + part('full', rbc(164, 163, 1) + rbc(278, 193, 1) + rbc(304, 197, 1) + rbc(330, 197, 1)));
+    s += I(5, part('air-in', A(111, 14, 111, 56, 'e5p-teal', 8)) + part('cross', A(111, 118, 111, 150, 'e5p-teal', 8)));
+    s += I(6, [[282, 138], [312, 128], [338, 146]].map(function(q){ return part('tissue', D(q[0], q[1], 16, 'ddp-body')) + D(q[0], q[1], 5, 'e5p-teal'); }).join('') + part('deliver', A(312, 184, 312, 152, 'e5p-teal', 8)));
+    s += T(312, 100, f.tissue, {fs:15, a:'middle', c:'csv-tb'}) + T(132, 26, f.air, {fs:15, c:'csv-tb'}) + point(186, 62, f.sac, 184, 62, 154, 72, 'sac', {a:'start'}) ;
+    [[86, 26], [26, 148], [138, 124], [188, 190], [226, 140]].forEach(function(q, i){ s += I(i + 4, part('link-' + (i + 1), badge(q[0], q[1], f.rows[i].n, 11))); });
+    var out = e5pOne(214, 0, s), y = 232;
+    f.rows.forEach(function(r, i){ out.s += I(i + 5, badge(18, y + 7, r.n, 11)) + T(38, y + 12, r.t, {fs:15, c:'csv-th'}) + T(38, y + 31, r.cap, {fs:15, c:r.ok ? 'csv-t' : 'ddp-ct'}); y += 45; });
+    return foot({h:y - 4, s:out.s}, f.foot);
+  };
+  CSV_DRAW['dd-ap-10'] = function(f){
+    var s = '', SEG = ['M78 62 C92 62 86 34 101 34 C117 34 106 84 122 84 C138 84 128 40 143 40 C156 40 156 66 156 92', 'M156 92 V204 C156 224 182 224 182 204 V176', 'M182 176 V92', 'M182 92 C182 62 188 44 202 44 C218 44 210 84 227 84 C244 84 236 52 256 52 H286', 'M286 52 C298 52 300 60 300 74 V258'], W = [14, 9, 17, 14, 18];
+    function line(d, w, c){ return '<path d="' + d + '" class="' + c + '" style="stroke-width:' + w + ';stroke-linecap:butt"/>'; }
+    s += I(0, S('M4 124 H356 V248 C356 258 350 266 340 266 H20 C10 266 4 258 4 248 Z', 'e5p-soft')) + T(14, 144, f.salty, {fs:15, c:'csv-tb'});
+    s += I(1, line('M4 62 H34', 9, 'e5p-line') + part('cup', L('M74 46 C58 30 30 36 28 62 C30 88 58 94 74 78', 'e5p-line', 5)) + part('tuft', L('M34 62 C40 46 54 46 52 56 C50 66 40 60 46 74 C54 82 64 72 58 64 C54 56 66 52 66 62', 'e5p-tline', 5)));
+    SEG.forEach(function(d, i){ s += I(i + 1, part('seg-' + i, line(d, W[i] + 5, 'e5p-line') + line(d, W[i], 'e5p-wline'))); });
+    s += I(6, part('urine', A(300, 228, 300, 256, 'e5p-gold', 8)));
+    s += I(3, part('take-1', A(122, 86, 122, 114, 'e5p-teal', 9))) + I(4, part('take-3', A(192, 140, 222, 140, 'e5p-teal', 9)));
+    s += I(5, part('take-adh', A(290, 212, 260, 212, 'e5p-teal', 9)) + part('take-na', A(310, 102, 338, 102, 'e5p-teal', 8)) + part('lose-k', A(338, 168, 310, 168, 'ddp-coral', 8)));
+    s += e5pLab(202, 167, f.nakcl, {a:'start', c:'csv-t'}) + e5pLab(254, 208, f.water, {a:'end', c:'csv-t'}) + T(348, 88, f.na, {fs:15, a:'end', c:'csv-t'}) + T(348, 154, f.k, {fs:15, a:'end', c:'ddp-ct'});
+    [[182, 104], [214, 64], [300, 132]].forEach(function(q, i){ s += I(7, part('block-' + (i + 2), e5pPart('cross', q[0], q[1], .3))); });
+    s += I(3, badge(62, 22, f.rows[0].n, 10) + badge(96, 102, f.rows[1].n, 10) + badge(182, 134, f.rows[2].n, 10) + badge(227, 107, f.rows[3].n, 10) + badge(300, 192, f.rows[4].n, 10));
+    var out = e5pOne(262, 0, s), y = 292;
+    f.rows.forEach(function(r, i){ var l = e5pFit(r.cap, 318, 15);
+      out.s += I(i + 4, badge(18, y - 5, r.n, 11)) + T(38, y, r.t, {fs:15, c:'csv-th'}) + (r.drug ? e5pPart('cross', 222, y - 5, .24) + T(234, y, r.drug, {fs:15, c:'ddp-ct'}) : '') + T(38, y + 19, l, {fs:15, lh:18}); y += 26 + l.length * 18; });
+    return foot({h:y - 16, s:out.s}, f.foot);
+  };
+  CSV_DRAW['dd-pharm-1'] = function(f){
+    var X0 = 30, U = 52, Y0 = 196, V = 62, K = Math.LN2, KA = 14, s = '';
+    function one(t){ return t < 0 ? 0 : (Math.exp(-K * t) - Math.exp(-KA * t)) * KA / (KA - K); }
+    function lev(t, load){ var v = one(t) * load, n; for (n = 1; n <= 6; n++) v += one(t - n); return v; }
+    function line(load){ var p = '', t; for (t = 0; t <= 5.981; t += .02) p += (p ? ' L' : 'M') + r1(X0 + U * t) + ' ' + Math.round((Y0 - V * lev(t, load)) * 100) / 100; return p; }
+    s += I(0, part('toxic', R(X0, 10, 318, 27, 'ddp-coralbox', 4)) + part('range', R(X0, 68, 318, 76, 'e5p-white', 4)));
+    s += T(X0 + 8, 29, f.toxic, {fs:15, c:'ddp-ct'}) + I(1, part('steady', R(X0 + 4 * U, 68, U, Y0 - 68, 'e5p-soft', 0)));
+    s += L('M' + X0 + ' 10 V' + Y0 + ' H350', 'e5p-line', 2.4);
+    s += I(3, part('loaded', '<path d="' + line(2) + '" class="e5p-tline" style="stroke-width:2.4;stroke-dasharray:5 6"/>')) + I(2, part('plain', '<path d="' + line(1) + '" class="ddp-trace" style="stroke-width:2.8"/>'));
+    var k; for (k = 0; k < 6; k++) s += I(1, part('dose', S('M' + (X0 + U * k - 5) + ' ' + (Y0 + 12) + ' h10 l-5 -10 Z', 'e5p-teal')));
+    for (k = 0; k < 6; k++) s += T(X0 + U * k, Y0 + 28, f.ticks[k], {fs:15, a:'middle', c:'csv-tm'});
+    s += T(186, Y0 + 46, f.axis, {fs:15, a:'middle', c:'csv-t'});
+    var tp = .05, py; while (lev(3 + tp + .005, 1) > lev(3 + tp, 1)) tp += .005;
+    py = Y0 - V * lev(3 + tp, 1); var ty = Y0 - V * lev(3.98, 1);
+    s += I(5, part('peak', D(r1(X0 + U * (3 + tp)), r1(py), 5, 'e5p-deep')) + part('trough', D(r1(X0 + U * 3.98), r1(ty), 5, 'e5p-deep')));
+    s += point(150, 58, f.peak, 169, 55, r1(X0 + U * (3 + tp)), r1(py) - 2, 'peak') + point(152, 180, f.trough, 176, 174, r1(X0 + U * 3.98) - 2, r1(ty) + 2, 'trough');
+    var out = e5pOne(246, 0, s), y = 272;
+    out.s += '<path d="M10 ' + (y - 5) + ' H36" class="ddp-trace" style="stroke-width:2.8"/>' + T(44, y, f.same, {fs:15}) + '<path d="M10 ' + (y + 16) + ' H36" class="e5p-tline" style="stroke-width:2.4;stroke-dasharray:5 6"/>' + T(44, y + 21, f.load, {fs:15}) + R(12, y + 30, 22, 14, 'e5p-soft', 2) + T(44, y + 42, f.steady, {fs:15}) + R(12, y + 51, 22, 14, 'ddp-body', 2) + T(44, y + 63, f.works, {fs:15});
+    y += 90; out.s += T(180, y, f.stop, {fs:16.5, a:'middle', c:'csv-th'}) + I(6, R(4, y + 10, 352, 118, 'e5p-bg', 16));
+    f.left.forEach(function(t, i){ var h = 64 / Math.pow(2, i), x = 16 + i * 56; out.s += I(i + 6, part('left-' + i, R(x, y + 106 - h, 46, h, 'e5p-teal', 0))) + T(x + 23, y + 100 - h, t, {fs:15, a:'middle', c:'csv-tb'}) + T(x + 23, y + 122, f.ticks[i], {fs:15, a:'middle', c:'csv-tm'}); });
+    out.s += T(180, y + 146, f.axis2, {fs:15, a:'middle', c:'csv-t'});
+    return foot({h:y + 150, s:out.s}, f.foot);
+  };
+  CSV_DRAW['dd-pharm-4'] = function(f){
+    var s = '', y = 0;
+    function pump(x, m, dig, n){ return part('pump-' + n, S('M' + (x - 30) + ' ' + (m - 22) + ' H' + (x - 21) + ' V' + (m - 8) + ' H' + (x - 3) + ' V' + (m - 22) + ' H' + (x + 30) + ' C' + (x + 35) + ' ' + m + ' ' + (x + 35) + ' ' + (m + 8) + ' ' + (x + 30) + ' ' + (m + 24) + ' H' + (x - 30) + ' C' + (x - 35) + ' ' + (m + 8) + ' ' + (x - 35) + ' ' + m + ' ' + (x - 30) + ' ' + (m - 22) + ' Z', dig ? 'e5p-muted' : 'ddp-bone')); }
+    function dig(x, m){ return R(x - 8, m - 8, 16, 16, 'ddp-coral', 2); }
+    [f.a, f.b].forEach(function(p, i){
+      var top = y + 26, m = top + 76, B = i ? [0, 1, 1, 1] : [0, 0, 0, 1], K = i ? [[24, 34], [170, 26]] : [[22, 34], [72, 22], [104, 40], [140, 20], [178, 40], [214, 18], [262, 18]];
+      s += T(8, y + 17, p.t, {fs:16, c:i ? 'ddp-ct' : 'csv-th'}) + I(i * 3, R(4, top, 352, 128, i ? 'ddp-coralbg' : 'e5p-bg', 14) + R(4, m - 8, 352, 18, 'e5p-white', 0) + L('M4 ' + (m - 8) + ' H356 M4 ' + (m + 10) + ' H356', 'e5p-line', 2));
+      B.forEach(function(d, j){ var x = 62 + j * 82;
+        s += I(i * 3 + 1, pump(x, m, d, i + '-' + j) + (d ? part('dig-on-' + i, dig(x - 12, m - 16)) : ''));
+        if (!d) s += I(i * 3 + 2, part('k-in-' + i, A(x - 12, m - 30, x - 12, m + 20, 'ddp-body', 6)) + part('na-out-' + i, A(x + 12, m + 20, x + 12, m - 30, 'e5p-deep', 7))); });
+      K.forEach(function(q){ s += part('k-' + i, D(q[0], top + q[1], 7, 'ddp-body')); });
+      if (!i) s += part('dig-free', dig(40, top + 20)) + part('dig-free', dig(264, top + 42));
+      s += T(348, top + 19, f.out, {fs:15, a:'end', c:'csv-tm'}) + T(348, top + 120, f['in'], {fs:15, a:'end', c:'csv-tm'}) + T(14, top + 120, p.cap, {fs:15, c:'csv-tb'});
+      y = top + 134;
+    });
+    s += I(6, D(14, y + 10, 7, 'ddp-body') + A(32, y + 1, 32, y + 19, 'ddp-body', 6) + A(166, y + 19, 166, y + 1, 'e5p-deep', 6) + dig(278, y + 10)) + T(45, y + 15, f.kk, {fs:15}) + T(179, y + 15, f.nk, {fs:15}) + T(292, y + 15, f.dk, {fs:15});
+    y += 46; s += T(180, y, f.which, {fs:16.5, a:'middle', c:'csv-th'}); y += 10;
+    [f.down, f.up].forEach(function(g, i){ var x = i ? 184 : 4; s += I(i + 7, R(x, y, 172, 72, i ? 'e5p-bg' : 'ddp-coralbg', 14) + part(i ? 'k-up' : 'k-down', i ? A(x + 20, y + 54, x + 20, y + 16, 'e5p-teal', 10) : A(x + 20, y + 16, x + 20, y + 54, 'ddp-coral', 10))) + e5pLab(x + 42, y + 21, g, {a:'start', c:'csv-t'}); });
+    return foot({h:y + 72, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-pharm-5'] = function(f){
+    var X0 = 26, U = 13.4, s = '', C = [[.25, 1.25, 4, 46], [.5, 3, 7, 40], [2, 7, 16, 32]], i;
+    function x(h){ return r1(X0 + U * h); }
+    for (i = 0; i <= 24; i += 2) s += '<path d="M' + x(i) + ' 12 V312" class="e5p-lead" style="stroke-width:.7;opacity:' + (i % 6 ? .12 : .3) + '"/>';
+    f.rows.forEach(function(r, k){
+      var b = 78 + k * 74, c = C[k], d;
+      if (c) { var a = c[0], p = c[1], e = c[2], h = b - c[3]; d = 'M' + x(a) + ' ' + b + ' C' + x(a + (p - a) * .5) + ' ' + b + ' ' + x(a + (p - a) * .55) + ' ' + h + ' ' + x(p) + ' ' + h + ' C' + x(p + (e - p) * .35) + ' ' + h + ' ' + x(p + (e - p) * .45) + ' ' + b + ' ' + x(e) + ' ' + b + ' Z'; }
+      else d = 'M' + x(1) + ' ' + b + ' C' + x(1.8) + ' ' + b + ' ' + x(2) + ' ' + (b - 12) + ' ' + x(3.4) + ' ' + (b - 12) + ' H' + x(24) + ' V' + b + ' Z';
+      s += I(k + 1, part('curve-' + k, S(d, 'e5p-teal')) + L('M' + x(0) + ' ' + b + ' H' + x(24), 'e5p-line', 2));
+      if (c) s += I(k + 2, part('peak-' + k, D(x(c[1]), b - c[3], 6, 'ddp-coral')));
+      var tx = [112, 142, 236, 112][k]; s += T(tx, b - 40 + (k === 3 ? 1 : k === 2 ? -7 : 0), r.t, {fs:15.5, c:'csv-th'}) + e5pLab(tx, b - 21 + (k === 3 ? 1 : k === 2 ? -7 : 0), r.cap, {a:'start', c:'csv-t'});
+    });
+    f.ticks.forEach(function(t, j){ s += T(x(j * 6), 320, t, {fs:15, a:'middle', c:'csv-tb'}); });
+    s += T(x(12), 339, f.axis, {fs:15, a:'middle', c:'csv-t'});
+    var out = e5pOne(344, 0, s), y = 372;
+    out.s += D(18, y - 5, 6, 'ddp-coral') + T(32, y, f.peak, {fs:15, c:'ddp-ct'}) + T(8, y + 22, f.vary, {fs:15, c:'csv-tm'});
+    return foot({h:y + 26, s:out.s}, f.foot);
+  };
+})();
+
+"use strict";
+(function(){
+  var at = ddpAt, foot = ddpFoot, part = ddpPart, point = ddpPoint, L = e5pLine, S = e5pShape, D = e5pDot, C = {c:'ddp-ct'};
+  function limb(d, w, c){ return L(d, 'e5p-line', w) + L(d, c || 'e5p-wline', w - 4.5); }
+  function pairs(rows, y){ return rows.map(function(r, i){ var t = y + i * 47; return e5pIn(i + 5, csvRect(4, t, 172, 42, 'e5p-bg', 10) + csvRect(184, t, 172, 42, 'e5p-bg', 10) + [90, 270].map(function(x, j){ return csvText(x, t + 17, r[0], {fs:15, a:'middle', c:'csv-tm'}) + csvText(x, t + 35, r[j + 1], {fs:15, a:'middle', c:'csv-tb'}); }).join('')); }).join(''); }
+  CSV_DRAW['dd-assess-4'] = function(f){
+    var out = e5pTwo(f, 200, [1, 1], function(x, i, d){
+      var s = S(i ? 'M64 0 C60 20 64 36 64 50 L62 112 C58 134 54 144 40 152 C26 158 12 163 11 172 C10 179 18 180 26 180 H108 C118 180 119 170 117 160 C114 148 116 138 114 124 C112 106 122 86 120 56 C119 36 112 20 114 0' : 'M66 0 C62 20 66 36 66 50 L70 128 C70 142 62 148 46 154 C30 160 14 164 12 172 C11 179 18 180 26 180 H104 C112 180 114 172 110 162 C106 150 104 140 104 128 C104 108 120 86 118 56 C117 36 110 20 112 0', 'ddp-body');
+      s += L('M24 180 C30 176 30 169 25 166', 'e5p-line', 2);
+      if (!i) {
+        s += '<g data-flow="in">' + L('M90 10 V52', 'e5p-sline e5p-teals', 14) + '</g>' + L('M90 66 C90 84 86 104 86 128 C84 148 62 158 38 166', 'e5p-sline e5p-teals', 3);
+        s += part('plaque', S('M82 40 C90 46 87 58 88.6 66 L82 74 C80 62 80 50 82 40 Z M98 40 C90 46 93 58 91.4 66 L98 74 C100 62 100 50 98 40 Z', 'ddp-coral'));
+        s += e5pArrow(90, 11, 90, 38, 'e5p-white', 5) + part('toe ulcer', D(18, 172, 5.5, 'ddp-coral'));
+      } else {
+        s += '<g opacity=".75">' + part('stain', S('M62 112 C78 106 100 106 114 118 C115 134 114 146 116 156 C100 164 70 162 46 149 C56 142 60 130 62 112 Z', 'e5p-brown')) + '</g>';
+        s += L('M94 8 V34', 'e5p-sline e5p-teals', 8) + part('vein', L('M94 36 C86 44 100 54 94 66 C87 78 99 88 93 100 C90 106 90 110 90 116', 'ddp-cline', 15));
+        s += D(94, 142, 8, 'e5p-white') + part('ankle ulcer', D(94, 142, 6, 'ddp-coral')) + e5pArrow(94, 58, 93, 98, 'e5p-white', 5);
+      }
+      var r = at(x + (i ? 4 : 20), 34, s, d);
+      if (!i) r += e5pIn(d + 2, point(x + 36, 66, f.artery, x + 66, 72, x + 103, 90, 'plaque', C) + point(x + 32, 156, f.toe, x + 32, 180, x + 37, 202, 'toe ulcer', C));
+      else r += e5pIn(d + 2, point(x + 36, 66, f.vein, x + 62, 72, x + 93, 84, 'vein', C) + point(x + 30, 126, f.ankle, x + 52, 140, x + 95, 175, 'ankle ulcer', C) + point(x + 148, 132, f.stain, x + 140, 155, x + 114, 168, 'stain'));
+      return r;
+    });
+    return foot({h:out.h + 4 + 186, s:out.s + pairs(f.rows, out.h + 2)}, f.foot);
+  };
+  CSV_DRAW['dd-assess-5'] = function(f){
+    var s = '', T = 'e5p-sline e5p-teals', k;
+    s += part('lung', S('M164 62 C142 40 114 70 102 130 C93 175 91 214 98 230 C118 214 146 208 166 214 C171 180 169 150 169 112 Z', 'ddp-body') + S('M196 62 C218 40 246 70 258 130 C267 175 269 214 262 230 C242 214 226 210 212 210 C220 188 206 166 194 154 C191 138 191 124 191 112 Z', 'ddp-body'));
+    s += L('M148 126 C140 138 136 152 134 172 M148 126 C138 126 130 120 126 108 M134 172 L122 192 M134 172 L146 192 M218 120 C228 132 234 146 236 166 M218 120 C228 116 234 108 236 96 M236 166 L228 184 M236 166 L248 188', T, 4.5);
+    s += part('bronchi', L('M180 96 C172 104 158 110 148 126 M180 96 C192 102 206 108 218 120', T, 9)) + part('trachea', L('M180 46 V96', T, 14)) + part('upper airway', S('M170 10 H190 L194 26 L188 44 H172 L166 26 Z', 'e5p-deep'));
+    for (k = 0; k < 4; k++) s += L('M175 ' + (54 + k * 10) + ' H185', 'e5p-wline', 1.8);
+    s += part('air sacs', [[122, 196], [113, 202], [126, 205], [146, 196], [140, 203], [228, 189], [222, 196], [234, 197], [248, 193], [243, 201], [254, 201]].map(function(q){ return D(q[0], q[1], 5.5, 'ddp-coralsoft'); }).join(''));
+    s = at(0, 24, s, 1);
+    s += csvText(14, 26, f.norm, {fs:15, c:'csv-th'}) + csvText(346, 26, f.add, {fs:15, a:'end', c:'ddp-ct'});
+    s += e5pIn(3, point(46, 80, f.n[0], 82, 76, 178, 94, 'trachea') + point(44, 132, f.n[1], 78, 138, 157, 138, 'bronchi') + point(42, 212, f.n[2], 76, 207, 108, 200, 'lung'));
+    s += e5pIn(5, point(312, 60, f.a[0], 282, 55, 186, 50, 'upper airway', C) + point(314, 122, f.a[1], 282, 118, 212, 137, 'bronchi', C) + point(314, 168, f.a[2], 282, 164, 236, 180, 'small airway', C) + point(314, 218, f.a[3], 282, 214, 250, 221, 'air sacs', C));
+    s = s.replace('<path d="M148 126 C140', '<path data-part="small airway" d="M148 126 C140');
+    var out = e5pOne(260, 0, s), y = 292, i;
+    function cut(i){ var w = '<g data-cut="' + i + '">';
+      if (i === 0) return w + D(0, 0, 18, 'e5p-deep') + D(0, 0, 14, 'ddp-coralsoft') + S('M0 -9 C4 -3 4 3 0 9 C-4 3 -4 -3 0 -9 Z', 'e5p-white') + '</g>';
+      if (i === 1) return w + D(0, 0, 18, 'e5p-deep') + D(0, 0, 14, 'e5p-white') + S('M-13.5 2 C-8 -2 -5 5 0 1 C5 -3 9 4 13.5 1 A13.7 13.7 0 0 1 -13.5 2 Z', 'ddp-coral') + '</g>';
+      if (i === 2) return w + D(0, 0, 18, 'e5p-deep') + D(0, 0, 14, 'ddp-coralsoft') + D(0, 0, 5, 'e5p-white') + '</g>';
+      return w + [[0, -9], [-10, 8], [10, 8]].map(function(q){ return D(q[0], q[1], 10, 'e5p-white') + S('M' + (q[0] - 10) + ' ' + q[1] + ' C' + (q[0] - 4) + ' ' + (q[1] - 3) + ' ' + (q[0] + 4) + ' ' + (q[1] + 3) + ' ' + (q[0] + 10) + ' ' + q[1] + ' A10 10 0 0 1 ' + (q[0] - 10) + ' ' + q[1] + ' Z', 'ddp-coral') + '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="10" class="e5p-line" style="stroke-width:2.6"/>'; }).join('') + '</g>'; }
+    f.rows.forEach(function(r, i){ var l = e5pFit(r[1], 232, 15); out.s += at(24, y + 12, cut(i), i + 4, i === 3 ? ' scale(.86)' : '') + csvText(50, y + 17, r[0], {fs:15, c:'ddp-ct'}) + csvText(122, y + 8, l, {fs:15, lh:18}); y += 46; });
+    return foot({h:y - 14, s:out.s}, f.foot);
+  };
+  CSV_DRAW['dd-assess-6'] = function(f){
+    var out = e5pTwo(f, 196, [1, 1], function(x, i, d){ var s, r;
+      if (!i) {
+        s = S('M72 56 V74 C60 84 32 82 22 104 L20 170 H152 L150 104 C140 82 112 84 100 74 V56 Z', 'ddp-body') + D(86, 39, 20, 'ddp-body') + D(79, 35, 2.4, 'e5p-deep') + D(93, 35, 2.4, 'e5p-deep') + part('mouth', '<ellipse cx="86" cy="46" rx="6" ry="4" class="e5p-deep"/>');
+        s += part('muscles', S('M74 60 L84 84 L79 86 C76 78 73 70 72 62 Z M98 60 L88 84 L93 86 C96 78 99 70 100 62 Z', 'ddp-coral') + S('M70 76 C58 86 42 84 30 94 C44 92 60 94 74 87 Z M102 76 C114 86 130 84 142 94 C128 92 112 94 98 87 Z', 'ddp-coralsoft'));
+        s += L('M86 94 V140', 'e5p-line', 5);
+        [0, 1, 2, 3].forEach(function(k){ var y = 98 + k * 12; s += L('M84 ' + y + ' C66 ' + (y + 4) + ' 52 ' + (y + 3) + ' 42 ' + (y - 4) + ' M88 ' + y + ' C106 ' + (y + 4) + ' 120 ' + (y + 3) + ' 130 ' + (y - 4), 'ddp-clav', 4); });
+        s += part('between ribs', [0, 1, 2].map(function(k){ var y = 104 + k * 12; return L('M76 ' + (y + 1) + ' C66 ' + (y + 3) + ' 56 ' + (y + 2) + ' 48 ' + (y - 2) + ' M96 ' + (y + 1) + ' C106 ' + (y + 3) + ' 116 ' + (y + 2) + ' 124 ' + (y - 2), 'ddp-cline', 3.4); }).join(''));
+        r = at(x + 6, 50, s, d) + e5pIn(d + 2, point(x + 35, 52, f.neck, x + 48, 93, x + 83, 122, 'muscles', C) + point(x + 141, 52, f.talk, x + 128, 75, x + 95, 96, 'mouth', C) + point(x + 92, 214, f.ribs, x + 82, 200, x + 68, 180, 'between ribs', C));
+      } else {
+        s = limb('M62 102 C48 106 42 116 48 130 M110 102 C124 106 130 116 124 130', 16) + limb('M72 148 C56 150 54 162 62 168 M100 148 C116 150 118 162 110 168', 17) + S('M62 90 C54 110 56 138 62 152 C76 160 96 160 110 152 C116 138 118 110 110 90 Z', 'ddp-body') + S('M60 138 C76 142 96 142 112 138 L110 152 C96 160 76 160 62 152 Z', 'e5p-teal');
+        s += D(86, 56, 35, 'ddp-body') + D(74, 52, 3, 'e5p-deep') + D(98, 52, 3, 'e5p-deep') + part('nostrils', S('M86 54 C88 60 94 60 94 65 C93 69 88 67 86 66 C84 67 79 69 78 65 C78 60 84 60 86 54 Z', 'ddp-coral')) + '<ellipse cx="86" cy="76" rx="5" ry="3.4" class="e5p-deep"/>';
+        s += part('chest', L('M80 102 C74 105 69 105 65 101 M92 102 C98 105 103 105 107 101 M80 112 C74 115 69 115 64 111 M92 112 C98 115 103 115 108 111 M70 126 C80 119 92 119 102 126', 'ddp-cline', 3.4));
+        r = at(x - 12, 46, s, d) + e5pIn(d + 2, point(x + 33, 48, f.nose, x + 36, 71, x + 67, 110, 'nostrils', C) + e5pLab(x + 148, 60, f.bob, C) + e5pArrow(x + 148, 100, x + 148, 84, 'ddp-coral', 4) + e5pArrow(x + 148, 100, x + 148, 116, 'ddp-coral', 4) + point(x + 147, 172, f.chest, x + 128, 164, x + 94, 158, 'chest', C)); }
+      return r;
+    });
+    var y = out.h + 4, s = out.s + e5pIn(4, csvRect(4, y, 352, 108, 'e5p-bg', 14) + csvRect(216, y, 140, 108, 'ddp-coralbg', 14) + csvRect(216, y, 20, 108, 'ddp-coralbg', 0));
+    s += e5pIn(5, '<path d="M14 ' + (y + 34) + ' H208 C244 ' + (y + 34) + ' 250 ' + (y + 96) + ' 340 ' + (y + 98) + '" class="e5p-tline" style="stroke-width:5" data-curve="spo2"/>' + '<path d="M14 ' + (y + 94) + ' C60 ' + (y + 92) + ' 80 ' + (y + 52) + ' 200 ' + (y + 48) + ' C240 ' + (y + 46) + ' 290 ' + (y + 54) + ' 340 ' + (y + 74) + '" class="ddp-cline" style="stroke-width:5" data-curve="effort"/>');
+    s += csvText(16, y + 24, f.spo2, {fs:15, c:'csv-th'}) + csvText(106, y + 82, f.effort, {fs:15, c:'ddp-ct'}) + csvText(348, y + 24, f.tires, {fs:15, a:'end', c:'ddp-ct'});
+    y += 128; var a = e5pFit(f.e, 176, 15), b = e5pFit(f.l, 176, 15);
+    s += csvText(90, y, f.early, {fs:16, a:'middle', c:'csv-th'}) + csvText(270, y, f.late, {fs:16, a:'middle', c:'ddp-ct'}) + csvText(90, y + 19, a, {fs:15, a:'middle', lh:18}) + csvText(270, y + 19, b, {fs:15, a:'middle', lh:18});
+    return foot({h:y + 8 + Math.max(a.length, b.length) * 18, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-assess-7'] = function(f){
+    var out = e5pTwo(f, 196, [1, 1], function(x, i, d){
+      var s = limb('M50 104 L46 170 L40 182 M70 104 L74 170 L80 182', 17) + S('M36 46 C44 38 76 38 84 46 C86 64 80 90 80 112 C72 118 48 118 40 112 C40 90 34 64 36 46 Z', 'ddp-body') + S('M53 30 H67 V42 H53 Z', 'ddp-body') + D(60, 20, 15, 'ddp-body') + L('M54 19 H57 M63 19 H66', 'e5p-line', 2);
+      var A = i ? 'M37 52 C32 74 28 92 27 112 M83 52 C88 74 92 92 93 112' : 'M37 52 C30 66 28 78 30 88 L53 68 M83 52 C90 66 92 78 90 88 L67 68';
+      s += L(A, 'e5p-line', 15) + '<g data-arms="' + i + '">' + L(A, 'ddp-cline', 10) + '</g>';
+      if (!i) s += D(54, 67, 7.5, 'e5p-line') + D(66, 67, 7.5, 'e5p-line') + D(54, 67, 7, 'ddp-coral') + D(66, 67, 7, 'ddp-coral');
+      else s += '<g data-thumbs="1">' + limb('M29 116 L36 124', 8, 'ddp-cline') + limb('M91 116 L84 124', 8, 'ddp-cline') + '</g>' + limb('M27 114 L26 128', 12, 'ddp-cline') + limb('M93 114 L94 128', 12, 'ddp-cline') + L('M12 122 C12 140 20 145 29 143 M108 122 C108 140 100 145 91 143', 'e5p-line', 2.6) + '<g data-turn="1">' + S('M28 137 L37 141 L29 148 Z', 'e5p-deep') + S('M92 137 L83 141 L91 148 Z', 'e5p-deep') + '</g>';
+      var b = part('stem' + i, S('M5 12 C7 20 10 26 9 38 H18 C19 26 20 18 20 10 Z', i ? 'ddp-coral' : 'ddp-mint')) + S('M16 14 C26 8 34 12 31 20 C28 27 19 24 16 20 Z', 'ddp-mint') + part('cerebrum' + i, S('M-24 8 C-32 2 -30 -12 -22 -16 C-16 -26 2 -28 12 -23 C26 -22 36 -10 33 2 C32 10 24 12 16 12 C8 14 2 12 -2 10 C-8 14 -18 14 -24 8 Z', i ? 'ddp-mint' : 'ddp-coralsoft')) + L('M-16 -8 C-10 -12 -6 -6 -1 -10 M4 -14 C10 -16 14 -10 20 -12 M-10 2 C-2 -2 8 2 16 -2', 'e5p-tline', 1.8);
+      var r = at(x - 4, 36, s, d, ' scale(.96)') + at(x + 131, 74, b, d + 1);
+      return r + e5pIn(d + 2, point(x + 133, 176, i ? f.stem : f.above, x + 138, 161, i ? x + 144 : x + 128, i ? 106 : 78, (i ? 'stem' : 'cerebrum') + i, C));
+    });
+    var y = out.h + 2, s = out.s;
+    function eye(x, y, r, n){ return '<g transform="translate(' + x + ' ' + y + ')">' + S('M-27 0 C-15 -19 15 -19 27 0 C15 19 -15 19 -27 0 Z', 'e5p-onblood') + D(0, 0, 13, 'e5p-teal') + '<circle r="' + r + '" class="e5p-onpus" data-pupil="' + n + '"/>' + L('M-27 0 C-15 -19 15 -19 27 0 C15 19 -15 19 -27 0 Z', 'e5p-line', 2.6) + '</g>'; }
+    [[4, f.eq, f.eqc, 5, 5], [184, f.un, f.unc, 5, 11]].forEach(function(q, i){ var l = e5pFit(q[2], 168, 15);
+      s += e5pIn(4 + i, csvRect(q[0], y, 172, 74, i ? 'ddp-coralbg' : 'e5p-bg', 14)) + csvText(q[0] + 86, y + 20, q[1], {fs:15.5, a:'middle', c:i ? 'ddp-ct' : 'csv-th'}) + eye(q[0] + 50, y + 48, q[3], i + 'a') + eye(q[0] + 122, y + 48, q[4], i + 'b') + csvText(q[0] + 86, y + 92, l, {fs:15, a:'middle', lh:18}); });
+    return foot({h:y + 80 + e5pFit(f.unc, 168, 15).length * 18, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-assess-8'] = function(f){
+    var FT = 'M76 8 C74 40 78 62 62 76 C48 86 34 88 27 94 C22 100 24 110 32 111 H92 C104 111 106 100 102 90 C98 78 100 40 101 8';
+    var out = e5pThree(f.cols, 128, [0, 0, 1], function(x, i, d){ var s;
+      if (!i) s = S('M58 118 C43 118 38 106 40 94 C42 80 31 70 29 56 C27 42 42 34 58 35 C76 32 91 38 89 54 C88 68 78 78 79 92 C80 108 73 118 58 118 Z', 'ddp-body') + [[78, 21, 9], [61, 22, 7], [48, 25, 6.3], [37, 31, 5.6], [28, 39, 5]].map(function(q, k){ return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + q[2] + '" class="ddp-body"' + (k ? '' : ' data-part="big toe"') + '/>'; }).join('')
+        + '<path d="M55 108 C46 98 50 84 42 68 C36 54 44 46 56 47 C62 47 66 47 70 47" class="e5p-tline" style="stroke-width:5" data-stroke="sole"/>' + S('M68 38 L82 47 L68 56 Z', 'e5p-teal');
+      else s = (i === 2 ? limb('M34 100 L10 86 M34 101 L7 97 M34 103 L8 108', 9) : limb('M36 100 C24 98 16 104 15 114', 9)) + S(FT, 'ddp-body') + '<g data-toe="' + i + '">' + limb(i === 2 ? 'M38 94 C28 90 22 78 20 60' : 'M38 99 C26 96 19 102 18 113', 14, i === 2 ? 'ddp-cline' : 'e5p-tline') + '</g>' + (i === 2 ? e5pArrow(40, 72, 36, 46, 'ddp-coral', 6) : e5pArrow(42, 76, 22, 92, 'e5p-teal', 6));
+      return at(x + (i ? 3 : 0), 32, s, d);
+    });
+    var y = out.h + 16, s = out.s + csvText(180, y, f.relay, {fs:16, a:'middle', c:'csv-th'});
+    y += 10; s += e5pIn(5, csvRect(4, y, 352, 82, 'e5p-bg', 14));
+    s += e5pIn(6, '<g data-relay="up">' + e5pArrow(72, y + 32, 154, y + 32, 'ddp-coral', 7) + '</g><g data-relay="low">' + e5pArrow(206, y + 32, 284, y + 32, 'e5p-teal', 7) + '</g>' + e5pPart('brain', 42, y + 32, .78) + part('cord', csvRect(166, y + 8, 28, 48, 'ddp-bone', 9) + L('M180 ' + (y + 11) + ' V' + (y + 53), 'e5p-sline e5p-teals', 8)) + S('M290 ' + (y + 32) + ' C300 ' + (y + 12) + ' 324 ' + (y + 12) + ' 346 ' + (y + 32) + ' C324 ' + (y + 52) + ' 300 ' + (y + 52) + ' 290 ' + (y + 32) + ' Z', 'ddp-musc') + L('M300 ' + (y + 32) + ' H336 M304 ' + (y + 25) + ' H330 M304 ' + (y + 39) + ' H330', 'ddp-fiber', 1.8));
+    s += csvText(42, y + 73, f.brain, {fs:15, a:'middle', c:'csv-tb'}) + csvText(180, y + 73, f.cord, {fs:15, a:'middle', c:'csv-tb'}) + csvText(318, y + 73, f.muscle, {fs:15, a:'middle', c:'csv-tb'}) + csvText(113, y + 21, f.up, {fs:15, a:'middle', c:'ddp-ct'}) + csvText(244, y + 21, f.low, {fs:15, a:'middle', c:'csv-th'});
+    y += 101; var a = e5pFit(f.upc, 172, 15), b = e5pFit(f.lowc, 172, 15);
+    s += csvText(90, y, f.upt, {fs:15.5, a:'middle', c:'ddp-ct'}) + csvText(90, y + 19, a, {fs:15, a:'middle', lh:18}) + csvText(270, y, f.lowt, {fs:15.5, a:'middle', c:'csv-th'}) + csvText(270, y + 19, b, {fs:15, a:'middle', lh:18});
+    y += 24 + Math.max(a.length, b.length) * 18 + 8; s += csvText(180, y, f.scale, {fs:16, a:'middle', c:'csv-th'}); y += 9;
+    f.g.forEach(function(g, i){ var x = 4 + i * 71, n = i === 2; s += e5pIn(7, csvRect(x, y, 68, 46, n ? 'e5p-teal' : i === 4 ? 'ddp-coralbg' : 'e5p-bg', 10)) + csvText(x + 34, y + 20, g[0], {fs:16.5, a:'middle', c:n ? 'csv-tw' : i === 4 ? 'ddp-ct' : 'csv-th'}) + csvText(x + 34, y + 38, g[1], {fs:15, a:'middle', c:n ? 'csv-tw' : 'csv-t'}); });
+    return foot({h:y + 48, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-assess-9'] = function(f){
+    var s = '';
+    s += S('M98 34 C92 70 98 100 101 126 C103 158 92 190 90 226 L88 292 H272 L270 226 C268 190 257 158 259 126 C262 100 268 70 262 34', 'ddp-body');
+    s += L('M118 238 V160 C118 146 128 146 140 150 C160 158 200 158 224 150 C238 144 245 146 245 160 V222', 'e5p-sline e5p-softs', 15) + part('sigmoid', L('M245 222 C247 244 232 254 218 244 C204 236 194 246 188 258 C184 268 181 274 181 284', 'e5p-sline e5p-softs', 15));
+    s += L('M142 188 C154 176 168 196 180 186 C194 176 206 196 218 186 M142 208 C154 196 168 216 180 206 C194 196 206 216 218 206 M148 228 C160 218 170 236 184 226', 'e5p-tline', 3);
+    s += part('appendix', L('M124 247 C134 250 138 258 136 268', 'ddp-cline', 7));
+    s += part('spleen', S('M245 76 C258 84 259 112 247 124 C238 114 236 90 245 76 Z', 'e5p-deep'));
+    s += part('stomach', S('M194 48 H202 C202 62 206 66 212 64 C228 60 238 76 236 96 C234 118 214 132 192 130 C186 130 182 126 183 118 C190 120 202 112 202 98 C202 84 194 66 194 48 Z', 'ddp-mint'));
+    s += part('gallbladder', S('M150 112 C158 114 164 128 162 138 C159 148 147 148 145 138 C143 128 145 114 150 112 Z', 'e5p-teal')) + part('liver', S('M106 78 C114 58 152 58 180 66 C198 70 208 74 206 79 C192 88 180 94 168 108 C152 126 126 136 109 130 C102 114 102 92 106 78 Z', 'ddp-plac'));
+    s += '<path d="M180 54 V288 M94 172 H266" class="e5p-ring" data-cross="navel"/>' + D(180, 172, 5, 'ddp-body');
+    s = e5pIn(1, s) + csvText(14, 26, f.right, {fs:15, c:'csv-tb'}) + csvText(346, 26, f.left, {fs:15, a:'end', c:'csv-tb'});
+    [[46, 54], [314, 54], [46, 200], [314, 200]].forEach(function(q, i){ s += e5pLab(q[0], q[1], f.q[i], {c:'csv-th'}); });
+    s += e5pIn(3, point(40, 108, f.o[0], 60, 103, 110, 100, 'liver') + point(46, 142, f.o[1], 87, 138, 152, 134, 'gallbladder') + point(44, 262, f.o[2], 76, 257, 135, 262, 'appendix', C) + point(314, 102, f.o[3], 284, 97, 224, 92, 'stomach') + point(312, 142, f.o[4], 286, 137, 250, 110, 'spleen') + point(314, 250, f.o[5], 284, 250, 222, 246, 'sigmoid'));
+    var out = e5pOne(292, 0, s), y = 320; s = out.s + csvText(180, y, f.order, {fs:16, a:'middle', c:'csv-th'}); y += 10;
+    f.steps.forEach(function(t, i){ var x = 4 + i * 91, cx = x + 44, cy = y + 31, p;
+      p = i === 0 ? e5pPart('eye', cx, cy, .8) : i === 1 ? L('M-14 -18 V-8 C-14 4 4 4 4 -8 V-18 M-5 1 V8 C-5 20 14 20 14 8 V2', 'e5p-line', 3) + D(14, -3, 7, 'e5p-teal') + D(-14, -18, 2.6, 'e5p-deep') + D(4, -18, 2.6, 'e5p-deep') : i === 2 ? limb('M-22 12 H14', 11) + limb('M20 -20 C8 -22 2 -14 1 -2', 11, 'e5p-tline') + L('M-10 -2 L-14 -8 M11 0 L16 -5', 'e5p-tline', 2.4) : e5pPart('hand', cx, cy, .7);
+      s += e5pIn(i + 4, csvRect(x, y, 79, 80, i === 1 ? 'ddp-mint' : 'e5p-bg', 12) + (i === 1 || i === 2 ? '<g transform="translate(' + cx + ' ' + cy + ')">' + p + '</g>' : p) + ddpBadge(x + 12, y + 13, f.n[i], 10)) + csvText(x + 39.5, y + 72, t, {fs:15, a:'middle', c:'csv-tb'}) + (i < 3 ? e5pArrow(x + 80, y + 44, x + 90, y + 44, 'e5p-deep', 4.5) : ''); });
+    return foot({h:y + 82, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-assess-10'] = function(f){
+    var N = ['epi', 'derm', 'fat', 'musc'], y = 34, s = '', wide = [6, 22, 28, 26, 24], t = y, ly = [];
+    function layers(x, y, w, hs, tag){ var q = y, r = ''; hs.forEach(function(h, i){ r += '<g data-layer="' + tag + i + '">' + (i < 4 ? csvRect(x, q, w, h + .5, 'ddp-' + N[i], 0) : csvRect(x + 1, q, w - 2, h, 'ddp-bone', 6)) + '</g>'; q += h; }); return r; }
+    s += e5pIn(0, layers(4, y, 352, wide, 'top'));
+    s += e5pIn(1, part('hard', S('M92 ' + (y + 82) + ' C100 ' + (y + 50) + ' 200 ' + (y + 50) + ' 208 ' + (y + 82) + ' Z', 'ddp-coral')) + S('M128 ' + (y + 82) + ' C134 ' + (y + 66) + ' 166 ' + (y + 66) + ' 172 ' + (y + 82) + ' Z', 'e5p-red')) + e5pIn(1, e5pArrow(150, 4, 150, 32, 'e5p-deep', 9));
+    s += csvText(138, 22, f.press, {fs:15, a:'end', c:'csv-tb'}) + csvText(84, y + 74, f.hard, {fs:15, a:'end', c:'ddp-on'}) + ddpLead('M330 ' + (y - 8) + ' V' + (y + 3)) + csvText(352, y - 13, f.layers[0], {fs:15, a:'end', c:'csv-tb'});
+    wide.forEach(function(h, i){ if (i) s += csvText(348, t + h / 2 + 5.4, f.layers[i], {fs:15, a:'end', c:i < 4 ? 'ddp-on' : 'csv-tb'}); t += h; });
+    y = t + 12; var top = y, SM = [6, 16, 24, 20, 18], W = 'e5p-white', low = 0;
+    f.st.forEach(function(c, i){ var x = 4 + (i % 3) * 120, k, a = '', l = e5pFit(c.cap, 116, 15);
+      if (i === 3) top = low + 8;
+      y = top; k = y + 24;
+      a = layers(0, 0, 112, SM, i);
+      if (i === 0) a += S('M26 0 H86 C84 10 72 14 56 14 C40 14 28 10 26 0 Z', 'ddp-coral');
+      if (i === 1) a += '<g data-wound="1">' + S('M28 -1 H84 C80 12 68 14 56 14 C44 14 32 12 28 -1 Z', W) + '</g>' + L('M30 4 C36 13 46 14.5 56 14.5 C66 14.5 76 13 82 4', 'ddp-cline', 2.6);
+      if (i === 2) a += '<g data-wound="2">' + S('M22 -1 H90 C88 24 80 38 56 38 C32 38 24 24 22 -1 Z', W) + '</g>' + L('M23 6 C26 28 34 38.5 56 38.5 C78 38.5 86 28 89 6', 'ddp-cline', 2.6);
+      if (i === 3) a += '<g data-wound="3">' + S('M18 -1 H94 C92 36 84 67 56 67 C28 67 20 36 18 -1 Z', W) + '</g>' + L('M18.5 6 C21 42 30 64 46 67 M93.5 6 C91 42 82 64 66 67', 'ddp-cline', 2.6);
+      if (i === 4) a += S('M20 -1 H92 C90 34 80 58 56 58 C32 58 22 34 20 -1 Z', 'e5p-gold') + '<g data-wound="4">' + S('M20 -.5 C34 -1.5 78 -1.5 92 -.5 C91 8 86 16 74 13 C62 18 50 10 38 15 C28 16 21 8 20 -2 Z', 'e5p-dark') + '</g>' + L('M36 26 C44 32 52 24 60 30 M46 42 C54 46 60 38 68 42', 'e5p-wline', 2);
+      if (i === 5) a += '<g data-wound="5">' + S('M26 66 C16 40 34 12 56 10 C78 12 96 40 86 66 Z', 'e5p-red') + '</g>' + S('M34 0 H78 L74 6 H38 Z', 'e5p-red');
+      s += csvText(x + 56, y + 16, c.t, {fs:15.5, a:'middle', c:'ddp-ct'}) + at(x, k, a, i + 2) + csvText(x + 56, k + 102, l, {fs:15, a:'middle', lh:18}); low = Math.max(low, k + 102 + l.length * 18 - 8); });
+    return foot({h:low - 2, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-found-1'] = function(f){
+    var s = '', HY = 102, k;
+    s += L('M104 70 V156 M104 156 H166 M108 158 V222 M160 158 V222', 'e5p-mline', 7) + part('chair back', L('M104 70 V150', 'e5p-mline', 8));
+    s += part('table', csvRect(176, 125, 96, 10, 'e5p-deep', 3)) + csvRect(256, 135, 6, 87, 'e5p-deep', 1) + L('M60 225 H300', 'e5p-mline', 3);
+    s += limb('M126 146 H186 V206', 24) + part('foot', S('M174 203 H198 C208 208 220 210 221 218 C221 222 218 223 214 223 H174 Z', 'ddp-body'));
+    s += S('M110 84 C112 74 140 74 144 86 C148 110 144 138 142 158 H112 C106 140 106 104 110 84 Z', 'ddp-body') + csvRect(120, 62, 15, 16, 'ddp-body', 0) + D(129, 46, 20, 'ddp-body') + D(139, 42, 2.4, 'e5p-deep') + L('M140 53 H145', 'e5p-line', 2.4);
+    s += limb('M134 88 L178 116 H226', 17) + part('heart', '<g transform="translate(122 ' + HY + ') scale(.34)">' + S('M0 28 C-19 15 -29 4 -29 -8 C-29 -19 -21 -26 -13 -26 C-7 -26 -2 -22 0 -17 C2 -22 7 -26 13 -26 C21 -26 29 -19 29 -8 C29 4 19 15 0 28 Z', 'ddp-coral') + '</g>');
+    s += '<path d="M132 ' + HY + ' H264" class="e5p-ring"/>' + '<g transform="translate(156 ' + HY + ') rotate(32.5)">' + part('cuff', csvRect(-13, -12, 26, 24, 'e5p-teal', 4)) + '</g>' + L('M168 112 C186 126 212 96 246 110', 'e5p-line', 2.4) + e5pPart('gauge', 256, 117, .6);
+    s += '<path d="M132 ' + HY + ' H148" class="e5p-ring"/>';
+    s = e5pIn(1, s) + e5pIn(3, point(46, 92, f.back, 84, 96, 103, 100, 'chair back') + point(190, 54, f.cuff, 184, 60, 160, 96, 'cuff', {c:'csv-th'}) + csvText(269, 107, f.heart, {fs:15, c:'ddp-ct'}) + point(316, 152, f.arm, 282, 152, 246, 132, 'table') + point(292, 210, f.feet, 260, 206, 212, 215, 'foot'));
+    var out = e5pOne(228, 0, s), y = out.h + 20; s = out.s + csvText(180, y, f.size, {fs:16, a:'middle', c:'csv-th'});
+    var c = e5pThree(f.cols, 84, [1, 0, 1], function(x, i, d){ var p = [.5, .8, 1][i], R = 31, a = Math.PI * p, x1 = R * Math.sin(a), y1 = -R * Math.cos(a);
+      return at(x + 56, 72, D(0, 0, 25, 'ddp-body') + D(0, 0, 7, 'ddp-bone') + D(0, -15, 3.6, 'ddp-coral') + '<circle r="38" class="e5p-line" style="stroke-width:2"/>' + '<path data-wrap="' + i + '" d="' + (p === 1 ? 'M0 -31 A31 31 0 1 1 -.01 -31' : 'M' + (-x1).toFixed(2) + ' ' + y1.toFixed(2) + ' A31 31 0 ' + (p > .5 ? 1 : 0) + ' 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2)) + '" class="' + (i === 1 ? 'e5p-tline' : 'ddp-cline') + '" style="stroke-width:9;stroke-linecap:butt"/>', d); });
+    s += '<g transform="translate(0 ' + (y + 6) + ')">' + c.s + '</g>';
+    return foot({h:y + 6 + c.h, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-found-2'] = function(f){
+    var s = '', H = 'translate(176 132) rotate(30)';
+    s += L('M60 168 H326 M176 136 V166 M300 136 V166', 'e5p-mline', 6) + D(76, 180, 8, 'e5p-deep') + D(310, 180, 8, 'e5p-deep');
+    s += part('frame', '<g transform="' + H + '">' + csvRect(-124, -4, 124, 8, 'e5p-deep', 3) + '</g>') + csvRect(172, 128, 158, 8, 'e5p-deep', 3);
+    s += '<g transform="' + H + '">' + csvRect(-124, -19, 126, 14, 'ddp-mint', 5) + '</g>' + csvRect(170, 113, 160, 14, 'ddp-mint', 5);
+    s += limb('M176 103 H306', 20) + L('M308 92 V104', 'e5p-line', 10) + '<g transform="' + H + '">' + csvRect(-122, -34, 34, 14, 'e5p-white', 6) + S('M-84 -42 C-60 -48 -20 -46 2 -36 L8 -19 H-84 Z', 'ddp-body') + D(-102, -40, 16, 'ddp-body') + '</g>';
+    s += limb('M110 66 L146 84 L172 88', 14) + part('cuff', '<g transform="translate(163 87) rotate(8)">' + csvRect(-7, -10, 14, 20, 'e5p-teal', 4) + '</g>') + limb('M176 89 H182', 12);
+    s += '<path data-strap="1" d="M161 96 C156 108 150 112 143 113" class="e5p-tline" style="stroke-width:5"/>' + L('M143 113 C132 126 128 134 136 136 C144 137 146 124 143 113 M143 113 L154 130', 'e5p-tline', 4);
+    s += part('rail', L('M214 126 V78 H306 V126 M214 94 H306 M237 78 V126 M260 78 V126 M283 78 V126', 'e5p-mline', 4.5)) + e5pIn(4, e5pPart('cross', 260, 88, .5, {c:'ddp-coral'}));
+    s = e5pIn(1, s) + e5pIn(3, point(54, 138, f.frame, 84, 128, 108, 94, 'frame', {c:'csv-th'}) + point(204, 32, f.wrist, 192, 54, 165, 80, 'cuff') + point(306, 32, f.rail, 300, 54, 290, 77, 'rail', C));
+    var out = e5pOne(188, 0, s), y = out.h + 4;
+    var t = e5pTwo(f, 110, [1, 0], function(x, i, d){ var r;
+      if (!i) { r = csvRect(x + 8, 88, 86, 24, 'ddp-mint', 6) + csvRect(x + 8, 113, 86, 7, 'e5p-deep', 2) + L('M' + (x + 118) + ' 42 V88', 'e5p-ring') + '<path d="M' + (x + 118) + ' 44 V86" class="e5p-ring" data-railup="1"/>' + D(x + 118, 48, 5, 'e5p-muted') + L('M' + (x + 118) + ' 90 V132', 'e5p-mline', 7);
+        r += D(x + 52, 72, 14, 'ddp-body') + '<circle cx="' + (x + 52) + '" cy="72" r="18" class="ddp-cline" style="stroke-width:5"/>' + '<path data-tight="1" d="M' + (x + 69) + ' 77 L' + (x + 118) + ' 96" class="ddp-cline" style="stroke-width:4.5"/>' + D(x + 118, 96, 6, 'ddp-coral') + e5pArrow(x + 138, 50, x + 138, 96, 'ddp-coral', 7);
+        return e5pIn(d, r) + e5pLab(x + 145, 114, f.down, C); }
+      r = D(x + 46, 76, 33, 'ddp-mint') + '<circle cx="' + (x + 46) + '" cy="76" r="33" class="e5p-tline" style="stroke-width:6" data-cuffring="1"/>' + D(x + 46, 84, 19, 'ddp-body') + '<g data-fingers="1">' + D(x + 38.6, 56.5, 6.6, 'e5p-deep') + D(x + 53.4, 56.5, 6.6, 'e5p-deep') + '</g>';
+      r += csvRect(x + 96, 78, 68, 9, 'e5p-deep', 3) + L('M' + (x + 128) + ' 38 V74 M' + (x + 122) + ' 76 V90 M' + (x + 134) + ' 76 V90', 'e5p-tline', 5) + L('M' + (x + 128) + ' 68 C' + (x + 112) + ' 48 ' + (x + 96) + ' 60 ' + (x + 110) + ' 68 C' + (x + 116) + ' 71 ' + (x + 122) + ' 70 ' + (x + 128) + ' 68 L' + (x + 150) + ' 58', 'e5p-tline', 4.5) + csvRect(x + 121, 62, 14, 12, 'e5p-teal', 4);
+      return e5pIn(d, r) + csvText(x + 46, 132, f.fit, {fs:15, a:'middle', c:'csv-tb'}) + csvText(x + 130, 132, f.knot, {fs:15, a:'middle', c:'csv-tb'});
+    });
+    return foot({h:y + t.h, s:out.s + '<g transform="translate(0 ' + y + ')">' + t.s + '</g>'}, f.foot);
+  };
+  CSV_DRAW['dd-found-5'] = function(f){
+    var out = e5pTwo(f, 126, [0, 1], function(x, i, d){
+      var k = i ? -30 : 0, X = x + 24, R = x + 148, s = '', v;
+      s += csvRect(x + 10, 130, 152, 20, 'ddp-bone', 4) + csvRect(X, 109, R - X, 21, 'ddp-derm', 0) + csvRect(X, 125, R - X, 5, 'ddp-epi', 0);
+      s += S('M' + (X - k * .5) + ' 78 H' + (R - k * .5) + ' L' + R + ' 109 H' + X + ' Z', 'ddp-fat') + S('M' + (X - k * .5) + ' 60 H' + (R - k * .5) + ' V78.5 H' + (X - k * .5) + ' Z', 'ddp-musc') + csvRect(X - k * .5, 38, R - X, 22, 'ddp-bone', 6);
+      [14, 50, 108].forEach(function(q, j){ v = X + q; var t = v - k;
+        if (!i) s += '<path data-vessel="0" d="M' + v + ' 62 V119" class="e5p-tline" style="stroke-width:6"/>';
+        else if (j === 1) s += '<path data-vessel="1" d="M' + t + ' 62 L' + v + ' 119" class="ddp-cline" style="stroke-width:3.4;stroke-dasharray:24 10 40"/>';
+        else s += '<path data-vessel="1" d="M' + t + ' 62 L' + v + ' 119" class="ddp-cline" style="stroke-width:3.4"/>'; });
+      if (i) s += e5pArrow(x + 104, 49, x + 154, 49, 'ddp-coral', 8);
+      return e5pIn(d, s) + csvText(i ? x + 70 : x + 86, 54.5, f.bone, {fs:15, a:'middle', c:'csv-tb'}) + csvText(x + 102, 120, f.skin, {fs:15, a:'middle', c:'ddp-on'}) + csvText(x + 86, 145.5, f.sheet, {fs:15, a:'middle', c:'csv-tb'});
+    });
+    var y = out.h + 18, s = out.s + csvText(180, y, f.risk, {fs:16, a:'middle', c:'csv-th'}), b = '', H = 'translate(176 132) rotate(30)'; y += 8;
+    b += '<g transform="' + H + '">' + part('head section', csvRect(-128, -4, 128, 7, 'e5p-deep', 3)) + csvRect(-128, -19, 130, 15, 'ddp-mint', 5) + '</g>' + csvRect(172, 128, 158, 7, 'e5p-deep', 3) + csvRect(170, 113, 160, 15, 'ddp-mint', 5);
+    b += part('pillow', csvRect(238, 100, 54, 13, 'e5p-teal', 6)) + part('heel', L('M304 76 V94', 'e5p-line', 12)) + limb('M180 102 L234 84 L302 92', 18);
+    b += '<g transform="' + H + '">' + csvRect(-124, -32, 32, 13, 'e5p-white', 6) + S('M-88 -42 C-60 -48 -18 -46 4 -36 L8 -19 H-88 Z', 'ddp-body') + D(-106, -39, 16, 'ddp-body') + limb('M-66 -36 L-34 -26 L-4 -34', 11);
+    b += part('back of head', D(-106, -23, 5, 'ddp-coral')) + part('blades', D(-70, -20, 5, 'ddp-coral')) + part('sacrum', D(-4, -20, 5, 'ddp-coral')) + '</g>';
+    b += '<path d="M176 132 H62" class="e5p-ring" data-flat="1"/>' + L('M96 132 A80 80 0 0 1 106.7 92', 'e5p-line', 2.4);
+    b = at(14, 0, b, 5) + point(42, 28, f.head, 72, 30, 107, 62, 'back of head', C) + point(37, 78, f.blades, 71, 75, 137, 78, 'blades', C) + point(214, 30, f.sacrum, 210, 36, 197, 112, 'sacrum', C) + point(326, 44, f.heels, 328, 67, 320, 84, 'heel', {c:'csv-th'}) + csvText(14, 154, f.ang, {fs:15, c:'csv-tb'}) + point(268, 160, f.pillow, 278, 146, 278, 108, 'pillow', {c:'csv-th'});
+    s += e5pIn(4, csvRect(4, y, 352, 172, 'e5p-bg', 18)) + at(0, y + 4, b, 4);
+    return foot({h:y + 174, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-found-7'] = function(f){
+    var out = e5pTwo(f, 224, [0, 1], function(x, i, d){
+      var s = S('M56 190 C58 176 60 164 54 154 C42 156 30 152 29 142 C29 136 32 133 28 130 C24 127 26 123 30 121 C24 119 23 114 26 110 C22 108 12 106 13 101 C15 95 24 88 25 78 C22 40 44 8 84 6 C128 4 150 38 146 76 C144 100 130 112 130 134 C130 154 132 174 136 190 Z', 'ddp-body');
+      s += S('M20 104 C34 94 60 86 84 90 C98 92 104 100 104 114 V146 H84 C86 134 84 126 78 122 C62 116 46 118 31 124 L31 119 C46 110 66 108 82 112 C84 108 84 106 80 105 C60 102 40 104 26 108 Z', 'e5p-bg');
+      s += part('airway', S('M66 148 H85 V190 H66 Z', i ? 'ddp-coralsoft' : 'e5p-bg')) + part('esophagus', S('M90 144 H104 V190 H91 Z', i ? 'ddp-mint' : 'e5p-teal'));
+      s += L('M66 148 V190 M87.5 150 V190', 'e5p-line', 2.6) + L('M62 154 V190', 'e5p-tline', 4).replace('/>', ' stroke-dasharray="6 4"/>') + S('M34 126 C46 119 68 119 77 126 C84 132 80 146 70 146 C58 146 42 142 36 136 C34 132 33 128 34 126 Z', 'ddp-musc');
+      s += part('epiglottis', '<g data-epi="' + i + '">' + (i ? L('M74 146 C78 140 80 134 84 127', 'ddp-cline', 6.5) : L('M68 145 C74 141 80 142 87 147', 'e5p-line', 6.5)) + '</g>');
+      s += '<g data-food="' + i + '">' + (i ? D(96, 128, 5, 'ddp-coral') + D(78, 160, 5.5, 'ddp-coral') + D(74, 174, 4.5, 'ddp-coral') : D(97, 130, 5.5, 'ddp-coral') + D(97, 156, 5.5, 'e5p-white') + D(97, 170, 4.5, 'e5p-white')) + '</g>';
+      s += i ? L('M94 134 C90 140 84 146 79 152', 'ddp-cline', 2.6) : e5pArrow(97, 174, 97, 189, 'e5p-white', 4);
+      return at(x + 6, 36, s, d) + e5pIn(d + 2, point(x + 94, 74, f.epi, x + 88, 80, i ? x + 89 : x + 83, i ? 165 : 179, 'epiglottis') + point(x + 52, 246, f.air, x + 62, 233, x + 79, 219, 'airway', i ? C : {}) + point(x + 126, 246, f.eso, x + 118, 233, x + 105, 219, 'esophagus', {c:'csv-th'}));
+    });
+    var y = out.h + 8;
+    var t = e5pTwo({a:f.m, b:f.n}, 110, [0, 0], function(x, i, d){ var a = i ? 40 : 90, s = '', r;
+      s += csvRect(-4, 0, 84, 7, 'e5p-deep', 3) + csvRect(-2, -11, 82, 11, 'ddp-mint', 4) + limb('M6 -21 H66', 15) + L('M70 -32 V-20', 'e5p-line', 8);
+      s += '<g transform="rotate(' + a + ')"><g data-back="' + i + '">' + csvRect(-66, 0, 66, 7, 'e5p-deep', 3) + '</g>' + csvRect(-66, -11, 64, 11, 'ddp-mint', 4) + S(i ? 'M-44 -28 C-28 -32 -10 -32 6 -30 L10 -11 H-44 Z' : 'M-44 -28 C-34 -33 -24 -33 -12 -32 V-11 H-44 Z', 'ddp-body') + D(-56, -22, 11, 'ddp-body') + '</g>';
+      s += '<path d="M-2 3.5 H-58" class="e5p-ring" data-flat2="' + i + '"/>';
+      s += i ? L('M-46 3.5 A46 46 0 0 1 -35.2 -26', 'e5p-tline', 2.6) : L('M-30 3.5 V-20 H-7', 'e5p-tline', 2.6);
+      r = at(x + 80, i ? 112 : 114, s, d);
+      if (i) r += e5pIn(d + 1, e5pPart('ivbag', x + 138, 56, .62) + L('M' + (x + 138) + ' 74 C' + (x + 138) + ' 92 ' + (x + 88) + ' 58 ' + (x + 58) + ' 51', 'e5p-tline', 2.2));
+      return r + csvText(i ? x + 46 : x + 32, i ? 132 : 104, f.ang[i], {fs:16, a:'middle', c:'csv-th'});
+    });
+    return foot({h:y + t.h, s:out.s + '<g transform="translate(0 ' + y + ')">' + t.s + '</g>'}, f.foot);
+  };
+  CSV_DRAW['dd-found-8'] = function(f){
+    var s = '', k, TUBE = 'M98 92 H148 C182 92 190 108 190 138 V182';
+    s += S('M132 12 C130 40 126 60 124 84 V100 C124 140 126 190 120 224 H276 C270 180 268 60 274 12 Z', 'ddp-body');
+    s += part('ties', L('M113 66 C150 52 230 50 271 62', 'e5p-mline', 6)) + part('esophagus', csvRect(217, 12, 15, 212, 'ddp-bone', 0));
+    s += part('trachea', csvRect(172, 12, 36, 212, 'e5p-bg', 0)) + L('M172 12 V82 M172 102 V224 M208 12 V224', 'e5p-line', 3);
+    for (k = 0; k < 9; k++) if (k !== 3) s += L('M166 ' + (20 + k * 24) + ' V' + (34 + k * 24), 'e5p-tline', 6);
+    s += csvRect(122, 82, 54, 20, 'e5p-bg', 0);
+    s += part('cuff', S('M181 146 C170 148 172.5 156 172.5 162 C172.5 170 170 174 181 176 Z M199 146 C210 148 207.5 156 207.5 162 C207.5 170 210 174 199 176 Z', 'e5p-teal'));
+    s += '<g data-tube="1">' + L(TUBE, 'e5p-line', 19) + '</g>' + L(TUBE, 'e5p-wline', 14) + part('inner', L(TUBE, 'e5p-sline e5p-teals', 9)) + L(TUBE, 'e5p-bgline e5p-wline', 3.4);
+    s += csvRect(82, 81, 18, 22, 'e5p-teal', 3) + part('flange', csvRect(109, 60, 8, 64, 'e5p-deep', 4));
+    s += L('M180 150 C178 122 168 106 146 105 H118 C96 108 88 124 80 138', 'e5p-line', 2) + part('pilot', '<ellipse cx="76" cy="148" rx="9" ry="13" class="e5p-teal"/>');
+    s = e5pIn(1, s) + e5pIn(3, point(40, 48, f.flange, 66, 46, 112, 66, 'flange') + point(38, 84, f.inner, 68, 88, 92, 92, 'inner hub') + point(34, 146, f.pilot, 62, 146, 72, 148, 'pilot') + point(312, 48, f.ties, 294, 45, 266, 60, 'ties') + point(312, 92, f.tr, 280, 88, 201, 76, 'trachea') + point(315, 136, f.eso, 277, 132, 225, 132, 'esophagus') + point(312, 182, f.cuff, 292, 178, 204, 164, 'cuff'));
+    s = s.replace('<rect x="82" y="81"', '<rect data-part="inner hub" x="82" y="81"');
+    var out = e5pOne(224, 0, s), y = out.h + 8;
+    var c = e5pThree(f.cols, 112, [0, 0, 0], function(x, i, d){ var r = '', P = 'M34 24 C62 22 66 40 66 62 V78';
+      if (!i) {
+        r += part('obturator', L('M14 30 H24 C44 30 50 42 50 62', 'e5p-line', 6) + L('M14 22 V38', 'e5p-line', 6) + D(50, 64, 5, 'e5p-deep'));
+        [[62, 34, 1], [70, 70, .78]].forEach(function(q){ r += '<g transform="translate(' + q[0] + ' ' + q[1] + ') scale(' + q[2] + ')">' + L('M0 6 H8 C24 6 28 14 28 32', 'e5p-line', 12) + L('M0 6 H8 C24 6 28 14 28 32', 'e5p-wline', 7) + csvRect(-2, -8, 6, 28, 'e5p-deep', 3) + '</g>'; });
+        return at(x, 36, r, d);
+      }
+      r += csvRect(48, 4, 36, 100, 'e5p-white', 0) + L('M48 4 V14 M48 34 V104 M84 4 V104', 'e5p-line', 3);
+      if (i === 2) r += D(56, 92, 4, 'ddp-coral') + D(77, 95, 4.5, 'ddp-coral') + D(75, 84, 3, 'ddp-coral');
+      else r += D(56, 96, 4, 'ddp-coral') + D(76, 98, 4.5, 'ddp-coral') + D(78, 88, 3, 'ddp-coral');
+      r += L(P, 'e5p-line', 15) + L(P, 'e5p-wline', 10) + csvRect(32, 8, 6, 32, 'e5p-deep', 3);
+      r += '<path data-cath="' + i + '" d="M10 24 H34 C62 22 66 40 66 62 V' + (i === 1 ? 92 : 84) + '" class="e5p-tline" style="stroke-width:4.5"/>';
+      r += i === 1 ? '<circle cx="16" cy="24" r="6.5" class="ddp-body"/>' : L('M16 24 V44', 'e5p-line', 13) + L('M16 24 V44', 'e5p-wline', 8.5);
+      r += '<g data-way="' + i + '">' + (i === 1 ? e5pArrow(99, 50, 99, 84, 'e5p-teal', 8) : e5pArrow(99, 84, 99, 50, 'e5p-teal', 8)) + '</g>';
+      return at(x, 34, r, d);
+    });
+    return foot({h:y + c.h, s:out.s + '<g transform="translate(0 ' + y + ')">' + c.s + '</g>'}, f.foot);
+  };
+  CSV_DRAW['dd-found-9'] = function(f){
+    var s = '', H = 58, G = 15, top = 48, ICON = {
+      hand:function(){ return e5pPart('hand', 0, 2, .62) + e5pPart('drop', 15, -15, .28, {c:'e5p-deep'}); },
+      gown:function(){ return e5pPart('gown', 0, 0, .72); },
+      mask:function(){ return e5pPart('mask', 0, 0, .72); },
+      eyes:function(){ return L('M-20 -2 L-24 -8 M20 -2 L24 -8', 'e5p-line', 3) + S('M-20 -9 H20 V3 C20 13 5 14 3 4 C2 1 -2 1 -3 4 C-5 14 -20 13 -20 3 Z', 'ddp-mint') + L('M-20 -9 H20 V3 C20 13 5 14 3 4 C2 1 -2 1 -3 4 C-5 14 -20 13 -20 3 Z', 'e5p-line', 3.4) + L('M-13 -3 L-8 -3 M8 -3 L13 -3', 'e5p-tline', 2.4); },
+      gloves:function(hot){ return csvRect(-9, 12, 18, 14, hot ? 'ddp-coralsoft' : 'ddp-bone', 2) + e5pPart('glove', 0, -3, .68, {c:hot ? 'ddp-coral' : 'e5p-teal'}); } };
+    [[4, f.on, f.onc, f.don], [184, f.off, f.offc, f.doff]].forEach(function(q, c){
+      s += csvText(q[0] + 86, 18, q[1], {fs:17, a:'middle', c:'csv-th'}) + csvText(q[0] + 86, 38, q[2], {fs:15, a:'middle', c:c ? 'ddp-ct' : 'csv-t'});
+      q[3].forEach(function(k, i){ var y = top + i * (H + G), hot = c === 1 && i === 0, l = f.names[k].split('\n');
+        s += '<g data-col="' + c + '" data-step="' + k + '">' + e5pIn(i + c * 5, csvRect(q[0], y, 172, H, hot ? 'ddp-coralbox' : 'e5p-bg', 12) + ddpBadge(q[0] + 15, y + H / 2, f.n[i], 11) + '<g transform="translate(' + (q[0] + 54) + ' ' + (y + H / 2) + ')' + (k === 'eyes' ? ' scale(.84)' : '') + '">' + ICON[k](hot) + '</g>') + csvText(q[0] + 84, y + H / 2 + 5.4 - (l.length - 1) * 9, l, {fs:15, c:hot ? 'ddp-ct' : 'csv-tb', lh:18}) + '</g>';
+        if (i < 4) s += e5pArrow(q[0] + 86, y + H + 1, q[0] + 86, y + H + G - 1, 'e5p-deep', 6); });
+    });
+    return foot({h:top + 5 * H + 4 * G, s:s}, f.foot);
+  };
+})();
+
+"use strict";
+(function(){
+  var at = ddpAt, foot = ddpFoot, part = ddpPart, point = ddpPoint;
+  function n(v){ return Math.round(v * 10) / 10; }
+  function two(a, b){ return {h:a.h + b.h + 12, s:a.s + '<g transform="translate(0 ' + (a.h + 12) + ')">' + b.s + '</g>'}; }
+  function spot(x, y, t, hot){ return e5pDot(x, y, 12, 'e5p-white') + e5pDot(x, y, 10.5, hot ? 'ddp-coralhead' : 'e5p-teal') + csvText(x, y + 5.3, t, {fs:15, a:'middle', c:'csv-tw'}); }
+  function bar(y, t, hot, h){ return csvRect(4, y, 352, h || 28, hot ? 'ddp-coralhead' : 'e5p-teal', 10) + csvText(180, y + 20, t, {fs:16, a:'middle', c:'csv-tw'}); }
+  function vt(w, b, r0){ var p = 'M-90 ' + b, x; for (x = r0 - 90; x < w + 40; x += 40) p += ' L' + x + ' ' + b + ' L' + (x + 5) + ' ' + (b - 16) + ' L' + (x + 7) + ' ' + (b - 17) + ' L' + (x + 10) + ' ' + (b - 33) + ' L' + (x + 16) + ' ' + (b + 3) + ' C' + (x + 20) + ' ' + (b + 6) + ' ' + (x + 22) + ' ' + (b + 13) + ' ' + (x + 27) + ' ' + (b + 13) + ' C' + (x + 32) + ' ' + (b + 13) + ' ' + (x + 33) + ' ' + b + ' ' + (x + 40) + ' ' + b; return p; }
+  CSV_DRAW['dd-crit-1'] = function(f){
+    function art(k){ return function(x, i, d){ var q = k + i, s = '', X = x + 36, T = x + 142, w = q === 2 ? 17 : 9;
+      var top = 'M' + X + ' 78 V54 H' + T + ' V74', bot = 'M' + T + ' 118 V134 H' + X + ' V100', full = [20, 4, 20, 6][q];
+      s += e5pLine(top, q === 2 ? 'ddp-cline' : 'e5p-line', w + 5) + e5pLine(bot, q === 2 ? 'ddp-cline' : 'e5p-line', w + 5) + part('pipe', e5pLine(top, 'e5p-wline', w)) + e5pLine(bot, 'e5p-wline', w);
+      s += e5pLine(top, 'e5p-sline e5p-teals', [3, 3, 6, 3][q]) + e5pLine(bot, 'e5p-sline e5p-teals', [3, 8, 6, 8][q]);
+      s += csvRect(T - 22, 72, 44, 48, 'e5p-white', 5) + '<g data-tank="' + q + '">' + csvRect(T - 20, 74 + (q === 0 ? 31 : full), 40, 44 - (q === 0 ? 31 : full), 'e5p-teal', 2) + '</g><rect x="' + (T - 22) + '" y="72" width="44" height="48" rx="5" class="' + (q ? 'e5p-line' : 'ddp-cline') + '"/>';
+      s += e5pPart('heart', X, 90, .78, {c:q === 1 ? 'ddp-coral' : 'e5p-deep'});
+      if (q === 3) s += part('plug', csvRect(X + 19, 46, 16, 16, 'ddp-coral', 3));
+      s += '<g data-m="go">' + e5pArrow(x + 76, 71, x + 104, 71, 'e5p-deep', 4) + '</g><g data-m="back">' + e5pArrow(x + 104, 117, x + 76, 117, 'e5p-deep', 4) + '</g>';
+      s += e5pLab(x + 90, 90, f.p[q].lab, {c:'ddp-ct'});
+      return e5pIn(d, s); }; }
+    function pair(k){ var o = e5pTwo({a:{t:f.p[k].t, cap:''}, b:{t:f.p[k + 1].t, cap:''}}, 122, [1, 1], art(k)), low = 0;
+      [0, 1].forEach(function(i){ var p = f.p[k + i], cx = i ? 270 : 90, l = e5pFit(p.why, 172, 15), y = 172; o.s += csvText(cx, y, l, {fs:15, a:'middle', lh:18}); y += l.length * 18 + 1; o.s += csvText(cx, y, p.num, {fs:15, a:'middle', c:'csv-tb'}) + csvText(cx, y + 19, p.fix, {fs:15, a:'middle', c:'csv-th'}); low = Math.max(low, y + 22); });
+      return {h:low, s:o.s}; }
+    return foot(two(pair(0), pair(2)), f.foot);
+  };
+  CSV_DRAW['dd-crit-4'] = function(f){
+    var s = '';
+    s += e5pIn(0, e5pShape('M97 78 V96 C92 106 62 106 46 116 C34 124 30 140 30 160 V252 H194 V160 C194 140 190 124 178 116 C162 106 132 106 127 96 V78 Z', 'ddp-body') + e5pDot(112, 54, 32, 'ddp-body'));
+    s += e5pIn(1, part('pleura', e5pShape('M128 128 C156 116 180 150 180 214 C180 232 158 228 130 216 Z', 'ddp-coral')) + e5pShape('M96 128 C68 116 44 150 44 214 C44 232 66 228 94 216 Z', 'ddp-mint') + e5pShape('M128 136 C146 132 156 160 155 194 C154 210 142 212 130 208 Z', 'ddp-mint'));
+    s += e5pIn(1, part('spasm', e5pLine('M142 174 L149 194 M142 174 L138 200', 'ddp-cline', 3.5)) + e5pLine('M80 174 L64 196 M80 174 L84 202', 'e5p-line', 11) + e5pLine('M112 70 V146 M112 146 L80 174 M112 146 L142 174', 'e5p-line', 19) + e5pLine('M80 174 L64 196 M80 174 L84 202', 'e5p-wline', 7) + '<g data-m="airway">' + e5pLine('M112 70 V146 M112 146 L80 174 M112 146 L142 174', 'e5p-wline', 15) + '</g>');
+    s += e5pIn(2, part('mucus', e5pDot(92, 163, 5, 'ddp-coral') + e5pDot(85, 170, 4, 'ddp-coral')));
+    s += e5pIn(2, part('cuff', '<ellipse cx="112" cy="112" rx="7.6" ry="9" class="ddp-fluid"/>') + '<g data-m="tube">' + part('tube', e5pLine('M112 130 V74 C112 62 118 60 128 60 H176', 'e5p-tline', 6)) + '</g>');
+    s += e5pIn(3, ['M190 60 C206 60 206 42 224 42 H258', 'M190 60 C206 60 206 84 224 84 H258'].map(function(p){ return e5pLine(p, 'e5p-line', 11) + e5pLine(p, 'e5p-wline', 7); }).join('') + part('joint', csvRect(174, 53, 18, 14, 'e5p-deep', 3)));
+    s += e5pIn(3, csvRect(256, 24, 88, 80, 'e5p-deep', 8) + csvRect(264, 32, 72, 42, 'e5p-white', 4) + e5pLine('M268 66 H276 C280 66 280 42 286 40 H294 C298 42 298 66 302 66 H308 C312 66 312 42 318 40 H326 C330 42 330 66 332 66', 'e5p-tline', 2.4) + e5pDot(276, 89, 5, 'e5p-white') + e5pDot(300, 89, 5, 'e5p-white') + e5pDot(324, 89, 5, 'e5p-white') + csvText(300, 124, f.vent, {fs:15, a:'middle', c:'csv-tb'}));
+    s += e5pIn(4, '<g data-m="in">' + e5pArrow(250, 28, 226, 28, 'e5p-teal', 5) + '</g>' + csvText(222, 33, f.into, {fs:15, a:'end', c:'csv-th'}) + '<g data-m="out">' + e5pArrow(226, 99, 250, 99, 'e5p-teal', 5) + '</g>' + csvText(222, 104, f.out, {fs:15, a:'end', c:'csv-th'}));
+    function pin(x, y, k, hot, tx, ty, to){ var a = Math.atan2(ty - y, tx - x); return '<path d="M' + n(x + 11 * Math.cos(a)) + ' ' + n(y + 11 * Math.sin(a)) + ' L' + tx + ' ' + ty + '" class="e5p-lead" data-to="' + to + '"/>' + spot(x, y, k, hot); }
+    s += e5pIn(5, pin(150, 18, f.his[0][0], 1, 124, 61, 'tube') + pin(20, 196, f.his[1][0], 1, 91, 164, 'mucus') + pin(212, 206, f.his[2][0], 1, 148, 191, 'spasm') + pin(212, 166, f.his[3][0], 1, 168, 166, 'pleura') +
+      pin(184, 26, f.los[0][0], 0, 183, 56, 'joint') + pin(212, 130, f.los[1][0], 0, 117, 113, 'cuff') + pin(26, 92, f.los[2][0], 0, 111, 129, 'tube'));
+    var o = e5pOne(248, 0, s), y = 266;
+    [[4, f.hi, f.his, 1], [184, f.lo, f.los, 0]].forEach(function(c){ o.s += e5pIn(6, csvRect(c[0], y, 172, 28, c[3] ? 'ddp-coralhead' : 'e5p-teal', 10) + csvText(c[0] + 86, y + 19.5, c[1], {fs:16, a:'middle', c:'csv-tw'}));
+      c[2].forEach(function(r, i){ o.s += e5pIn(6, spot(c[0] + 16, y + 44 + i * 25, r[0], c[3]) + csvText(c[0] + 34, y + 49 + i * 25, r[1], {fs:15})); }); });
+    y += 156;
+    f.peak.forEach(function(p, i){ o.s += csvText(8, y + i * 20, p[0], {fs:15, c:'csv-tb'}) + csvText(i ? 86 : 196, y + i * 20, p[1], {fs:15}); });
+    return foot({h:y + 24, s:o.s}, f.foot);
+  };
+  CSV_DRAW['dd-crit-5'] = function(f){
+    function rbc(x, y, full){ return '<ellipse cx="' + x + '" cy="' + y + '" rx="10" ry="7" class="' + (full ? 'e5p-teal' : 'ddp-body') + '"/>'; }
+    var A = e5pTwo({a:f.a, b:f.b}, 182, [0, 1], function(x, i, d){ var c = x + 86, s = '', y = 178;
+      var SAC = i ? 'M-9 -58 V-38 C-22 -42 -34 -30 -31 -18 C-46 -12 -44 8 -35 13 C-38 28 -20 38 -9 32 C2 40 20 36 26 27 C40 26 44 8 36 0 C42 -14 32 -30 21 -29 C20 -38 14 -40 9 -38 V-58' : 'M-9 -62 V-48 C-38 -46 -52 -24 -52 0 C-52 30 -28 49 0 49 C28 49 52 30 52 0 C52 -24 38 -46 9 -48 V-62';
+      s += e5pShape(SAC, 'ddp-body');
+      if (i) s += '<g data-m="fluid">' + e5pShape('M-41 -8 C-30 -13 -16 -3 0 -8 C14 -13 26 -4 38.5 -8 C39 -5 37 -2 34.5 0 C41.5 8 38 24 25 25 C18 34 3 38 -9 30 C-19 35.5 -35 26 -33 12.5 C-40 8 -43 0 -41 -8 Z', 'ddp-coral') + '</g>';
+      else s += '<path d="M-10 -45 C-35 -42 -48.5 -22 -48.5 0 C-48.5 28 -26 45.5 0 45.5 C26 45.5 48.5 28 48.5 0 C48.5 -22 35 -42 10 -45" class="e5p-tline"/>';
+      var r = at(c, 96, '<g data-m="sac' + i + '">' + s + '</g>', d);
+      r += e5pIn(d, csvRect(x, y - 14, 172, 30, i ? 'ddp-coralsoft' : 'e5p-soft', 0) + (i ? e5pLine('M' + (x + 1.5) + ' 163 H' + (x + 50) + ' M' + (x + 66) + ' 163 H' + (x + 106) + ' M' + (x + 122) + ' 163 H' + (x + 170.5) + ' M' + (x + 1.5) + ' 195 H' + (x + 170.5), 'e5p-line') : e5pLine('M' + (x + 1.5) + ' 163 H' + (x + 170.5) + ' M' + (x + 1.5) + ' 195 H' + (x + 170.5), 'e5p-line')));
+      r += e5pIn(d + 1, rbc(x + 20, 179, 0) + rbc(x + 54, 179, 0) + rbc(x + 88, 179, !i) + rbc(x + 120, 179, !i) + '<g data-m="flow">' + e5pArrow(x + 138, 179, x + 166, 179, i ? 'ddp-needle' : 'e5p-deep', 6) + '</g>');
+      if (i) r += e5pIn(d + 2, '<g data-m="leak">' + e5pArrow(x + 58, 172, x + 58, 138, 'ddp-coral', 7) + e5pArrow(x + 114, 172, x + 114, 138, 'ddp-coral', 7) + '</g>' + csvText(c, 110, f.fluid, {fs:15, a:'middle', c:'csv-tw'}) + csvText(x + 146, 152, f.leak, {fs:15, a:'middle', c:'ddp-ct'}));
+      else r += e5pIn(d + 2, csvText(c, 82, f.air, {fs:15, a:'middle', c:'csv-tb'}) + [[-24, 92], [24, 90], [-30, 112], [0, 100], [30, 112]].map(function(q){ return e5pDot(c + q[0], q[1], 5, 'e5p-teal'); }).join('') + '<g data-m="o2">' + e5pArrow(c, 116, c, 168, 'e5p-teal', 7) + '</g>');
+      return r; });
+    A.s += e5pDot(151, A.h + 11, 5, 'e5p-teal') + csvText(162, A.h + 16, f.dot, {fs:15, c:'csv-tm'}) + csvText(180, A.h + 42, f.end, {fs:16, a:'middle', c:'csv-th'}); A.h += 42;
+    var B = e5pTwo({a:f.c, b:f.d}, 90, [1, 0], function(x, i, d){ var c = x + 86, k = i ? 21 : 9, s = '';
+      s += e5pLine('M' + c + ' 36 V54 M' + c + ' 54 L' + (c - 48) + ' 78 M' + c + ' 54 V88 M' + c + ' 54 L' + (c + 48) + ' 78', 'e5p-line', 9) + e5pLine('M' + c + ' 32 V54 M' + c + ' 54 L' + (c - 48) + ' 78 M' + c + ' 54 V88 M' + c + ' 54 L' + (c + 48) + ' 78', 'e5p-wline', 4);
+      s += e5pDot(c - 50, 88, 22, 'ddp-body') + '<g data-m="peep' + i + '">' + [[0, 92], [50, 88]].map(function(q){ return i ? e5pDot(c + q[0], q[1], k, 'ddp-mint') : e5pShape('M' + (c + q[0] - 12) + ' ' + (q[1] - 4) + ' q5 -7 11 -2 q8 -5 12 3 q5 7 -2 10 q-4 6 -10 1 q-9 4 -11 -4 q-5 -4 0 -8 Z', 'ddp-coralsoft'); }).join('') + '</g>';
+      if (i) s += [[0, 92], [50, 88]].map(function(q){ return e5pArrow(c + q[0] + 2, q[1], c + q[0] + 15, q[1], 'e5p-teal', 4) + e5pArrow(c + q[0] - 2, q[1], c + q[0] - 15, q[1], 'e5p-teal', 4); }).join('');
+      return e5pIn(d, s); });
+    return foot(two(A, B), f.foot);
+  };
+  CSV_DRAW['dd-crit-6'] = function(f){
+    var R = [[7, 7.8, 7.35, 7.45], [10, 70, 35, 45], [10, 38, 22, 26]], V = [[7.22, 60, 24], [7.32, 60, 30], [7.36, 60, 33], [7.1, 60, 18]], HOT = [[1, 1, 0], [1, 1, 2], [0, 1, 2], [1, 1, 1]];
+    var s = '';
+    [[4, 'lungs', f.lung], [184, 'kidney', f.kid]].forEach(function(q, i){ s += e5pIn(i, csvRect(q[0], 4, 172, 76, 'e5p-bg', 14) + e5pPart(q[1], q[0] + 26, 42, .72)) + e5pLab(q[0] + 110, 27, q[2][0]) + csvText(q[0] + 110, 67, q[2][1], {fs:15, a:'middle', c:'csv-th'}); });
+    s += csvText(180, 102, f.head, {fs:16, a:'middle', c:'csv-th'});
+    function g(k, v, x, top, hot, id){ var r = R[k], H = 84; function Y(u){ return n(top + H - (u - r[0]) / (r[1] - r[0]) * H); } var m = Y((r[2] + r[3]) / 2), y = Y(v), up = y < m;
+      var z = csvRect(x - 11, top, 22, H, 'e5p-white', 6) + '<g data-band="' + id + '">' + csvRect(x - 11, Y(r[3]), 22, n(Y(r[2]) - Y(r[3])), 'ddp-bone', 0) + '</g><rect x="' + (x - 11) + '" y="' + top + '" width="22" height="' + H + '" rx="6" class="e5p-line" style="stroke-width:1.6"/>';
+      if (Math.abs(y - m) > 6) z += '<g data-shift="' + id + '">' + e5pArrow(x + 19, m, x + 19, y, hot === 1 ? 'ddp-coral' : 'e5p-teal', 4.5) + '</g>';
+      return z + '<g data-val="' + id + '" data-v="' + v + '">' + e5pDot(x, y, 6.5, hot === 1 ? 'ddp-coral' : 'e5p-deep') + '</g>'; }
+    f.p.forEach(function(p, i){ var x = i % 2 ? 184 : 4, y = 112 + (i > 1 ? 174 : 0), mix = i === 3;
+      s += e5pIn(i + 2, csvRect(x, y, 172, 164, i === 2 ? 'e5p-bg' : 'ddp-coralbg', 14)) + csvText(x + 86, y + 20, p.t, {fs:16, a:'middle', c:i === 2 ? 'csv-th' : 'ddp-ct'});
+      s += e5pIn(i + 3, [0, 1, 2].map(function(k){ return g(k, V[i][k], x + 28 + k * 54, y + 46, HOT[i][k], i + '-' + k); }).join(''));
+      f.cols.forEach(function(c, k){ s += csvText(x + 28 + k * 54, y + 41, c, {fs:15, a:'middle', c:'csv-tb'}); });
+      s += csvText(x + 86, y + 152, p.cap, {fs:15, a:'middle', c:'csv-t'}); });
+    var y = 474;
+    s += csvRect(14, y - 11, 14, 12, 'ddp-bone', 2) + csvText(33, y, f.band, {fs:15, c:'csv-tm'}) + e5pDot(144, y - 5, 6, 'ddp-coral') + csvText(155, y, f.prob, {fs:15, c:'csv-tm'}) + e5pArrow(236, y + 2, 236, y - 13, 'e5p-teal', 4.5) + csvText(247, y, f.help, {fs:15, c:'csv-tm'});
+    return foot({h:y + 4, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-crit-8'] = function(f){
+    var s = e5pIn(0, csvRect(4, 4, 352, 112, 'e5p-bg', 16)), b = 92, y = 143;
+    s += e5pIn(1, csvRect(196, 46, 56, 56, 'ddp-coralbox', 8)) + e5pIn(1, '<path data-m="beat" d="M100 ' + b + ' H112 Q123 68 134 ' + b + ' H146 L151 ' + (b + 7) + ' L160 30 L168 ' + (b + 12) + ' L173 ' + b + ' H198 C212 ' + b + ' 214 60 226 60 C238 60 240 ' + b + ' 252 ' + b + ' H262" class="ddp-trace" style="stroke-width:3"/>');
+    s += e5pIn(2, '<path data-m="mark" d="M152 12 H168 L160 27 Z" class="e5p-teal"/>') + e5pLab(14, 26, f.sync, {a:'start', c:'csv-th'}) + ddpLead('M112 20 H148') + e5pLab(262, 46, f.never, {a:'start', c:'ddp-ct'});
+    f.rows.forEach(function(r, i){
+      var path = i === 2 ? vt(340, 44, 20) : i ? ddpEcg(340, {b:46, r0:20, rr:40, p:0, q:7, seg:4, tw:15, t:6}) : ddpEcg(340, {b:46, r0:20, rr:140}), m = '', k;
+      if (i === 2) for (k = 20; k < 340; k += 40) m += '<path d="M' + (k - 5) + ' 1 H' + (k + 5) + ' L' + k + ' 9 Z" class="e5p-teal" data-m="sync"/>';
+      s += csvText(12, y, r.t, {fs:15.5, c:i === 1 ? 'csv-th' : 'ddp-ct'}) + e5pIn(i * 2 + 2, ddpStrip(10, y + 7, 340, 60, path, {name:i, rate:r.rate, over:m})) + ddpCount(10, y + 7, i ? 180 : 20 + 140, i ? 220 : 20 + 280, '').replace(/<text[\s\S]*<\/text>/, '') ;
+      s += csvText(i ? 237 : 194, i ? y - 1 : y - 7, r.count, {fs:15, c:'csv-tb', a:'start'}) + csvText(12, y + 85, r.act, {fs:15});
+      y += 111; });
+    return foot({h:y - 22, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-crit-9'] = function(f){
+    var SK = 'M-9 62 C-36 60 -66 42 -66 4 C-66 -36 -36 -56 0 -56 C36 -56 66 -36 66 4 C66 42 36 60 9 62';
+    function brain(k){ return '<g transform="scale(' + k[0] + ' ' + k[1] + ')">' + e5pShape('M0 -34 C10 -42 26 -38 30 -30 C42 -30 50 -18 46 -8 C54 2 50 18 40 22 C36 34 18 38 8 33 H-8 C-18 38 -36 34 -40 22 C-50 18 -54 2 -46 -8 C-50 -18 -42 -30 -30 -30 C-26 -38 -10 -42 0 -34 Z', k[2]) + e5pLine('M0 -32 V-14 M-28 -22 C-20 -24 -18 -14 -24 -12 M28 -22 C20 -24 18 -14 24 -12 M-38 6 C-30 2 -26 10 -32 14 M38 6 C30 2 26 10 32 14', 'e5p-wline', 2) + '</g>'; }
+    var A = e5pTwo({a:f.a, b:f.b}, 142, [0, 1], function(x, i, d){ var c = x + 86, s = '';
+      s += '<g data-m="skull' + i + '">' + e5pShape(SK + ' Z', 'ddp-fluid') + '</g>' + part('csf' + i, e5pShape(SK + ' Z', 'ddp-fluid')) + '<g data-m="brain' + i + '">' + part('brain' + i, brain(i ? [1.22, 1.36, 'ddp-coralsoft'] : [.98, .98, 'ddp-bone'])) + '</g>';
+      s += e5pLine(SK, 'e5p-line', 5);
+      s += '<g data-m="vessel' + i + '">' + part('blood' + i, e5pLine('M0 72 V10 M0 24 L-15 6 M0 24 L15 6', i ? 'ddp-cline' : 'e5p-line', i ? 2.5 : 8)) + '</g>';
+      if (i) s += [[-40, -4, -59, -6], [40, -4, 59, -6], [-24, -28, -34, -44], [24, -28, 34, -44]].map(function(q){ return e5pArrow(q[0], q[1], q[2], q[3], 'ddp-needle', 5); }).join('');
+      var r = at(c, 96, s, d);
+      if (!i) r += e5pIn(d + 2, point(x + 22, 46, f.csf, x + 30, 50, c - 46, 69, 'csf0') + point(x + 26, 166, f.brain, x + 38, 153, c - 30, 112, 'brain0') + point(x + 144, 166, f.blood, x + 124, 161, c + 1, 152, 'blood0'));
+      return r; });
+    var C = Math.cos(Math.PI / 6), S = .5, px = 168, py = 158;
+    function q(a, u){ return n(px - a * C + u * S) + ' ' + n(py - a * S - u * C); }
+    var b = '', body = ['M' + q(-2, 20) + ' L' + q(78, 21), 'M' + q(76, 21) + ' L' + q(104, 21), 'M' + q(-2, 20) + ' L332 138'];
+    b += '<path d="M' + px + ' ' + py + ' H40" class="e5p-ring"/>' + '<path d="M' + (px - 62) + ' ' + py + ' A62 62 0 0 1 ' + q(62, 0) + '" class="e5p-tline"/>';
+    b += e5pLine('M' + px + ' ' + py + ' H346', 'e5p-line', 8) .replace('<path', '<path data-m="flat"') + e5pLine('M' + px + ' ' + py + ' L' + q(146, 0), 'e5p-line', 8).replace('<path', '<path data-m="back"') + e5pLine('M196 162 V182 M334 162 V182', 'e5p-line', 5);
+    [34, 15, 22].forEach(function(w, i){ b += e5pLine(body[i], 'e5p-line', w + 5); });
+    b += e5pDot.apply(0, q(119, 23).split(' ').map(Number).concat([18, 'ddp-body'])) + e5pLine('M330 138 V131', 'e5p-line', 15) + e5pLine('M330 138 V131', 'e5p-wline', 10);
+    [34, 15, 22].forEach(function(w, i){ b += e5pLine(body[i], 'e5p-wline', w); });
+    var h = q(114, 26).split(' ').map(Number), t = q(58, 23).split(' ').map(Number);
+    b += part('vein', '<g data-m="drain">' + e5pArrow(h[0], h[1], t[0], t[1], 'e5p-teal', 6) + '</g>');
+    b += csvText(px - 84, py - 7, f.ang, {fs:16, a:'middle', c:'csv-th'}) + point(74, 26, f.vein, 84, 32, n((h[0] * 1.2 + t[0] * .8) / 2), n((h[1] * 1.2 + t[1] * .8) / 2), 'vein', {c:'csv-th'});
+    function neck(x, turn){ var z = e5pShape('M-11 8 V38 C-16 44 -34 44 -36 56 H36 C34 44 16 44 11 38 V8 Z', 'ddp-body') + '<g' + (turn ? ' transform="rotate(28 0 20)"' : '') + '>' + e5pDot(0, 2, 19, 'ddp-body') + e5pDot(-6, 0, 1.8, 'e5p-deep') + e5pDot(6, 0, 1.8, 'e5p-deep') + '</g>';
+      z += e5pLine('M-6 25 V54', 'e5p-tline', 4.5) + (turn ? e5pLine('M8 25 C3 32 11 36 6 42 V54', 'ddp-cline', 2.4) : e5pLine('M6 25 V54', 'e5p-tline', 4.5)); return '<g transform="translate(' + x + ' 30) scale(.9)">' + z + '</g>'; }
+    b += neck(214, 0) + neck(304, 1) + e5pLab(214, 96, f.mid, {c:'csv-th'}) + e5pLab(304, 96, f.turn, {c:'ddp-ct'});
+    var B = {h:194, s:e5pIn(4, csvRect(4, 0, 352, 190, 'e5p-bg', 18)) + e5pIn(5, b)}, o = two(A, B);
+    o.s += csvText(180, o.h + 20, f.cpp, {fs:16, a:'middle', c:'csv-th'}) + csvText(180, o.h + 40, f.cpp2, {fs:15, a:'middle'}); o.h += 46;
+    return foot(o, f.foot);
+  };
+  CSV_DRAW['dd-crit-10'] = function(f){
+    function seg(p, c, d){ return '<g data-pct="' + p + '">' + e5pShape(d, c) + '</g>'; }
+    var o = e5pTwo({a:{t:f.front, cap:''}, b:{t:f.back, cap:''}}, 250, [0, 0], function(x, i, d){ var A = 'e5p-soft', s = '', N = f.n;
+      s += seg(N.head, 'ddp-bone', 'M-7 38 C-16 34 -19 26 -19 17 C-19 5 -11 -4 0 -4 C11 -4 19 5 19 17 C19 26 16 34 7 38 V46 H-7 Z');
+      s += seg(N.trunk, 'ddp-mint', 'M-7 46 H7 C12 50 26 50 33 54 L30 92 C28 104 30 112 31 124 L' + (i ? '32 138 Q16 147 0 143 Q-16 147 -32 138 L-31 124' : '9 124 H-9 L-31 124') + ' C-30 112 -28 104 -30 92 L-33 54 C-26 50 -12 50 -7 46 Z');
+      s += [-1, 1].map(function(m){ return '<g transform="scale(' + m + ' 1)">' + seg(N.arm, 'ddp-bone', 'M34 54 C44 56 48 64 49 76 L55 112 C58 126 60 134 58 142 C56 150 48 149 47 141 L42 116 L32 84 Z') + seg(N.leg, 'ddp-bone', i ? 'M32 138 C32 154 30 168 29 182 L26 220 C30 226 30 231 24 231 H12 C8 231 8 226 11 220 L8 184 L0 143 Q16 147 32 138 Z' : 'M31 125 C34 146 30 166 29 182 L26 220 C30 226 30 231 24 231 H12 C8 231 8 226 11 220 L8 184 L2 144 L10 125 Z') + '</g>'; }).join('');
+      if (!i) s += part('per', seg(N.per, 'e5p-teal', 'M-9 125 H9 L1.5 143 H-1.5 Z'));
+      var c = x + 86, r = at(c, 40, s, d);
+      r += e5pIn(d + 2, [[c, 64, N.head, 'middle'], [c, 122, N.trunk, 'middle'], [x + 20, 128, N.arm, 'middle'], [x + 152, 128, N.arm, 'middle'], [c - 18, 206, N.leg, 'middle'], [c + 18, 206, N.leg, 'middle']].map(function(q){ return csvText(q[0], q[1], q[2], {fs:q[2] === N.trunk ? 18 : 15.5, a:q[3], c:'csv-tb'}); }).join('') + (i ? '' : point(c + 45, 219, N.per, c + 38, 207, c + 2, 173, 'per', {c:'csv-th'})));
+      r += csvText(x + 24, 268, i ? f.l : f.r, {fs:15, a:'middle', c:'csv-tm'}) + csvText(x + 148, 268, i ? f.r : f.l, {fs:15, a:'middle', c:'csv-tm'});
+      return r; });
+    var y = 302, s = o.s + csvText(180, y, f.sum, {fs:16, a:'middle', c:'csv-th'});
+    f.rows.forEach(function(r, i){ var x = 4 + i % 3 * 120, t = y + 12 + (i > 2 ? 54 : 0); s += e5pIn(i + 3, csvRect(x, t, 112, 47, 'e5p-bg', 10) + csvText(x + 56, t + 19, r[0], {fs:15, a:'middle', c:'csv-t'}) + csvText(x + 56, t + 39, r[1], {fs:17, a:'middle', c:'csv-tb'})); });
+    return foot({h:y + 116, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-medsurg-1'] = function(f){
+    var s = '', y = 4;
+    f.rows.forEach(function(r, i){ var H = i ? 142 : 124, a = y + (i ? 52 : 34), g = '';
+      s += e5pIn(i * 2, csvRect(4, y, 352, H, i ? 'ddp-coralbg' : 'e5p-bg', 16)) + csvText(14, y + 21, r.t, {fs:16, c:i ? 'ddp-ct' : 'csv-th'}) + (r.s ? csvText(14, y + 40, r.s, {fs:15, c:'csv-tb'}) : '');
+      g += csvRect(12, a, 160, 38, 'e5p-white', 0);
+      g += '<g data-m="blood' + i + '">' + e5pShape(i < 2 ? 'M12 2 H172 V36 H12 Z' : 'M12 2 H84 V36 H12 Z', 'e5p-teal').replace('<path', '<path transform="translate(0 ' + a + ')"') + '</g>';
+      if (i) { g += '<g transform="translate(0 ' + a + ')">' + part('plaque' + i, e5pShape('M48 36 C62 36 66 ' + (i === 1 ? 24 : 20) + ' 84 ' + (i === 1 ? 23 : 19) + ' C102 ' + (i === 1 ? 23 : 19) + ' 112 36 126 36 Z M48 2 C62 2 68 9 84 9 C100 9 112 2 126 2 Z', 'e5p-gold')) + '<g data-m="clot' + i + '">' + part('clot' + i, e5pShape(i === 1 ? 'M70 27 C72 18 78 14 86 15 C94 14 101 19 102 27 C94 23 78 23 70 27 Z' : 'M66 27 C62 18 64 10 70 6 C80 9 92 9 100 5 C107 11 107 20 103 28 C94 18 78 18 66 27 Z', 'ddp-coral')) + '</g></g>'; }
+      g += e5pLine('M12 ' + a + ' H172 M12 ' + (a + 38) + ' H172', 'e5p-line', 4);
+      g += '<g data-m="musc' + i + '">' + csvRect(12, a + 41, 160, 22, i ? 'e5p-white' : 'ddp-mint', 4) + (i ? csvRect(12, a + 41, 70, 22, 'ddp-mint', 4) + '<g data-m="sick' + i + '">' + csvRect(84, a + 41, 88, 22, i === 1 ? 'ddp-coralsoft' : 'ddp-coral', 4) + '</g>' : '') + '</g>';
+      g += i === 2 ? '' : e5pShape('M150 ' + (a + 12) + ' l8 7 l-8 7', 'e5p-flow'); g += e5pShape('M26 ' + (a + 12) + ' l8 7 l-8 7', 'e5p-flow');
+      s += e5pIn(i * 2 + 1, g) + csvText(92, a + 80, r.m, {fs:15, a:'middle'});
+      if (i === 2) s += point(128, y + 40, f.plaque, 112, y + 44, 104, a + 4.5, 'plaque2') + point(142, a + 24, f.clot, 124, a + 19, 102, a + 17, 'clot2');
+      s += e5pLab(266, a - 9 - (i === 1 ? 18 : 0), r.e, {c:i ? 'ddp-ct' : 'csv-th'}) + e5pIn(i * 2 + 1, '<g data-m="ecg' + i + '">' + ddpStrip(186, a, 160, 60, ddpEcg(160, {b:42, r0:20, rr:80, st:[0, -7, 11][i], t:[8, 6, 6][i], r:30, seg:12}), {name:i}) + '</g>');
+      y += H + 8; });
+    return foot({h:y - 8, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-medsurg-2'] = function(f){
+    var VF = [[-8, 12], [4, -15], [13, 9], [25, -4], [32, 15], [43, -21], [51, 3], [63, -8], [70, 19], [79, -23], [90, 6], [97, -3], [108, 17], [120, -18], [127, 11], [134, -11], [147, 4], [154, -20], [168, 14]], b = 31, p = 'M-8 43', i;
+    for (i = 1; i < VF.length; i++) { var A = VF[i - 1], B = VF[i], m = (A[0] + B[0]) / 2; p += ' C' + m + ' ' + (b + A[1]) + ' ' + m + ' ' + (b + B[1]) + ' ' + B[0] + ' ' + (b + B[1]); }
+    var s = e5pIn(0, csvRect(4, 4, 352, 262, 'ddp-coralbg', 16) + bar(4, f.no, 1));
+    function card(x, y, t, path, id, hot){ return csvText(x + 2, y + 15, t, {fs:15.5, c:hot ? 'ddp-ct' : 'csv-th'}) + e5pIn(2, ddpStrip(x, y + 21, 160, 60, path, {name:id})); }
+    function act(x, y, w, t, hot){ var l = t.split('\n'); return e5pIn(3, csvRect(x, y, w, l.length * 18 + 10, hot ? 'ddp-coralbox' : 'ddp-mint', 9) + csvText(x + w / 2, y + 20, l, {fs:15, a:'middle', c:'csv-tb', lh:18})); }
+    s += card(14, 34, f.vf, p, 'vf', 1) + card(186, 34, f.pvt, vt(160, 42, 20), 'pvt', 1) + act(14, 119, 332, f.shock, 1);
+    s += card(14, 150, f.asy, 'M0 30 C30 28.5 50 31.500 80 30 S130 29 160 30.5', 'asy') + card(186, 150, f.pea, ddpEcg(160, {b:44, r0:20, rr:80}), 'pea') + act(14, 235, 332, f.cpr);
+    s += e5pIn(4, csvRect(4, 274, 352, 274, 'e5p-bg', 16) + bar(274, f.yes, 0));
+    s += card(14, 304, f.vt, vt(160, 42, 20), 'vt', 1) + act(14, 389, 160, f.vta, 1) + card(186, 304, f.svt, ddpEcg(160, {b:46, r0:20, rr:40, p:0, q:7, seg:4, tw:15, t:6}), 'svt') + act(186, 389, 160, f.svta);
+    s += csvText(16, 456, f.slow, {fs:15.5, c:'ddp-ct'}) + e5pIn(5, ddpStrip(14, 462, 332, 40, ddpEcg(332, {b:32, r0:20, rr:140, r:26}), {name:'slow'})) + act(14, 510, 332, f.slowa);
+    return foot({h:544, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-medsurg-3'] = function(f){
+    function S(p){ return 100 / (1 + 23400 / (p * p * p + 150 * p)); } function X(p){ return n(56 + (p - 26.8) * 3.35); } function Y(v){ return n(30 + (100 - v) * 3.7); }
+    var s = '', d = '', p; for (p = 26.8; p <= 112; p += 1.2) d += (d ? ' L' : 'M') + X(p) + ' ' + Y(S(p));
+    s += e5pIn(0, csvRect(56, Y(90), 288, Y(50) - Y(90), 'ddp-coralbg', 0) + csvRect(56, Y(100), 288, Y(95) - Y(100), 'e5p-soft', 0).replace('<rect', '<rect data-m="norm"'));
+    s += csvText(68, 22, f.norm, {fs:15, c:'csv-th'});
+    s += e5pIn(1, '<path data-m="ninety" d="M56 ' + Y(90) + ' H344" class="e5p-ring"/>' + e5pLine('M56 26 V' + Y(50) + ' H346', 'e5p-line', 2.4));
+    [100, 90, 50].forEach(function(v, i){ s += csvText(51, Y(v) + 5, f.ticks[i], {fs:15, a:'end', c:'csv-tb'}); });
+    s += csvText(28, 130, f.y, {fs:15, a:'middle', c:'csv-tb'}) + csvText(200, Y(50) + 20, f.x, {fs:15, a:'middle', c:'csv-tb'});
+    function step(a, hot, id){ var b = a - 20, c = hot ? 'ddp-cline' : 'e5p-tline'; return '<path data-m="' + id + '" d="M' + X(a) + ' ' + Y(S(a)) + ' H' + X(b) + ' V' + Y(S(b)) + '" class="' + c + '" style="stroke-width:3.5"/>'; }
+    s += e5pIn(3, step(100, 0, 'flat') + step(60, 1, 'steep')) + e5pIn(2, '<path data-m="curve" d="' + d + '" class="ddp-trace" style="stroke-width:4"/>') + e5pIn(4, e5pDot(X(60), Y(S(60)), 5, 'ddp-coral') + e5pDot(X(40), Y(S(40)), 5, 'ddp-coral') + e5pDot(X(100), Y(S(100)), 5, 'e5p-teal') + e5pDot(X(80), Y(S(80)), 5, 'e5p-teal'));
+    s += csvText(130, 112, f.steep, {fs:15, c:'ddp-ct'}) + csvText(X(90) + 14, 64, f.flat, {fs:15, a:'middle', c:'csv-th'});
+    var q = Y(50) - 12; s += e5pIn(5, '<g data-m="d1">' + e5pArrow(X(60), q, X(40), q, 'ddp-coral', 6) + '</g><g data-m="d2">' + e5pArrow(X(100), q, X(80), q, 'e5p-teal', 6) + '</g>') + e5pLab((X(40) + X(100)) / 2 + 10, q - 42, f.same);
+    var y = Y(50) + 32;
+    [f.early, f.late].forEach(function(c, i){ var x = i ? 184 : 4; s += e5pIn(6 + i, csvRect(x, y, 172, 106, 'ddp-coralbox', 12)) + csvText(x + 86, y + 21, c.t, {fs:16, a:'middle', c:'ddp-ct'}) + csvText(x + 86, y + 42, c.l, {fs:15, a:'middle', lh:18.5}); });
+    return foot({h:y + 106, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-patho-1'] = function(f){
+    function ball(x, y, t, r){ return '<g data-ball="' + t + '">' + e5pDot(x, y, r, 'e5p-deep') + '</g>' + csvText(x, y + 5.5, t, {fs:15, a:'middle', c:'csv-tw'}); }
+    function art(k){ return function(x, i, d){ var c = x + 86, L = c - 46, R = c + 46, M = 88, g = i ? (k ? -32 : -24) : 24, s = '', yl = M + g, yr = k ? M + g : M - g;
+      s += '<path data-m="norm" d="M' + (x + 8) + ' ' + M + ' H' + (x + 164) + '" class="e5p-ring"/>';
+      if (!k) s += e5pShape('M' + c + ' ' + (M + 22) + ' L' + (c - 16) + ' 148 H' + (c + 16) + ' Z', 'e5p-teal') + e5pLine('M' + (L - 14) + ' ' + n(M + 20 + g * 1.3) + ' L' + (R + 14) + ' ' + n(M + 20 - g * 1.3), 'e5p-tline', 6);
+      else s += csvRect(c - 6, M + g + 22, 12, 148 - (M + g + 22), 'e5p-teal', 0) + csvRect(L - 24, M + g + 20, 140, 7, 'e5p-teal', 3) + csvRect(c - 30, 142, 60, 7, 'e5p-teal', 3);
+      s += ball(L, yl, f.ph, 20) + ball(R, yr, k ? f.hc : f.co, 21);
+      function arr(z, up){ return '<g data-m="arr">' + e5pArrow(z, up ? M + 14 : M - 14, z, up ? M - 20 : M + 20, 'ddp-coral', 7) + '</g>'; }
+      s += arr(x + 11, i) + arr(x + 161, k ? i : !i);
+      return e5pIn(d, '<g data-rome="' + (k * 2 + i) + '">' + s + '</g>'); }; }
+    function half(k, t){ var o = e5pTwo({a:f.p[k * 2], b:f.p[k * 2 + 1]}, 122, [1, 1], art(k)); return {h:o.h + 26, s:csvText(180, 18, t, {fs:17, a:'middle', c:'csv-th'}) + '<g transform="translate(0 24)">' + o.s + '</g>'}; }
+    var o = two(half(0, f.r), half(1, f.m)); o.s += csvText(180, o.h + 12, f.norm, {fs:15, a:'middle', c:'csv-tm'}); o.h += 16;
+    return foot(o, f.foot);
+  };
+  CSV_DRAW['dd-patho-2'] = function(f){
+    var s = csvText(58, 18, f.gap, {fs:15.5, a:'middle', c:'csv-th'}) + csvText(238, 18, f.ecg, {fs:15.5, a:'middle', c:'csv-th'}), y = 26;
+    var E = [{b:44, r0:20, rr:80, t:1.2, u:7, seg:7, tw:17}, {b:44, r0:20, rr:80}, {b:46, r0:20, rr:80, q:19, t:23, tw:17, seg:5, pr:17, tent:1}], G = [46, 32, 18], P = [[[120, 42.4], [133.6, 37]], [[101, 22], [121.5, 32.3]], [[107, 47], [122.9, 16.1]]];
+    f.rows.forEach(function(r, i){ var hot = i !== 1, t = y + 30;
+      s += e5pIn(i * 2, csvRect(4, y, 352, 124, hot ? 'ddp-coralbg' : 'e5p-bg', 16)) + csvText(14, y + 20, r.t, {fs:16, c:hot ? 'ddp-ct' : 'csv-th'});
+      s += e5pIn(i * 2 + 1, '<path data-m="fire' + i + '" d="M14 ' + (t + 8) + ' H60" class="e5p-ring"/>' + e5pLine('M14 ' + (t + 8 + G[i]) + ' H60', 'e5p-tline', 5).replace('<path', '<path data-m="rest' + i + '"') + e5pArrow(37, t + 4 + G[i], 37, t + 9, hot ? 'ddp-coral' : 'e5p-deep', 4)) + csvText(66, t + 13, f.fire, {fs:15, c:'csv-tb'}) + csvText(66, t + 13 + G[i], f.rest, {fs:15, c:'csv-t'}) + csvText(14, y + 113, r.why, {fs:15, c:'csv-tb'});
+      s += e5pIn(i * 2 + 1, '<g data-m="ecg' + i + '">' + ddpStrip(126, t, 220, 60, ddpEcg(220, E[i]), {name:i}) + '</g>');
+      s += P[i].map(function(q, k){ var lx = k ? [286, 297, 290][i] : [212, 209, 196][i]; return '<path data-m="p' + i + k + '" d="M' + lx + ' ' + (y + 99) + ' L' + n(126 + q[0]) + ' ' + n(t + q[1]) + '" class="e5p-lead"/>' + csvText(lx, y + 113, k ? r.b : r.a, {fs:15, a:'middle', c:hot ? 'ddp-ct' : 'csv-th'}); }).join('');
+      y += 132; });
+    return foot({h:y - 8, s:s}, f.foot);
+  };
+})();
+
+"use strict";
+(function(){
+  var at = ddpAt, foot = ddpFoot, part = ddpPart, point = ddpPoint, badge = ddpBadge;
+  function txt(x, y, t, c, a, lh){ return csvText(x, y, String(t).split('\n'), {fs:15, a:a || 'middle', c:c || 'csv-tb', lh:lh || 18}); }
+  function panel(x, y, w, h, hot){ return csvRect(x, y, w, h, hot ? 'ddp-coralbg' : 'e5p-bg', 16); }
+  function head(y, t, c){ return csvText(180, y, t, {fs:16, a:'middle', c:c || 'csv-th'}); }
+  function tube(d, w, inn){ return e5pLine(d, 'e5p-line', w) + e5pLine(d, inn || 'e5p-wline', w - 4); }
+  function chain(y, h, t, hot){ var s = ''; t.forEach(function(q, i){ var x = 4 + i * 124, n = q.split('\n').length; s += csvRect(x, y, 104, h, hot[i] ? 'ddp-coralbox' : 'ddp-mint', 10) + txt(x + 52, y + h / 2 + 5.5 - (n - 1) * 9, q); if (i < t.length - 1) s += e5pArrow(x + 106, y + h / 2, x + 122, y + h / 2, 'e5p-deep', 5); }); return e5pIn(7, s); }
+  function two(x, i, t, y, hot){ return csvText(x + 86, y, t, {fs:16.5, a:'middle', c:hot ? 'ddp-ct' : 'csv-th'}); }
+  function drop(x, y, k, c){ return '<path transform="translate(' + x + ' ' + y + ') scale(' + k + ')" d="M0 -10 C5 -3 7 0 7 4 C7 8 4 10.5 0 10.5 C-4 10.5 -7 8 -7 4 C-7 0 -5 -3 0 -10 Z" class="' + c + '"/>'; }
+  function cross(x, y, r){ return e5pDot(x, y, r, 'ddp-coral') + e5pLine('M' + (x - r * .42) + ' ' + (y - r * .42) + ' L' + (x + r * .42) + ' ' + (y + r * .42) + ' M' + (x + r * .42) + ' ' + (y - r * .42) + ' L' + (x - r * .42) + ' ' + (y + r * .42), 'e5p-wline', 2.8); }
+  CSV_DRAW['dd-medsurg-4'] = function(f){
+    var s = e5pIn(0, panel(4, 4, 352, 124)), A = 108, B = 236, y = 52;
+    s += e5pIn(1, part('zone-dka', csvRect(20, y, A - 20, 16, 'ddp-coral', 0)) + part('zone-hhs', csvRect(A, y, B - A, 16, 'ddp-coralsoft', 0)) + part('zone-ok', csvRect(B, y, 340 - B, 16, 'e5p-teal', 0)));
+    s += e5pLine('M' + A + ' ' + (y - 5) + ' V' + (y + 27) + ' M' + B + ' ' + (y - 5) + ' V' + (y + 27), 'e5p-line', 2.4);
+    s += txt(38, y + 42, f.none, 'csv-tm') + txt(A, y + 42, f.m1) + txt(B, y + 42, f.m2);
+    [[46, f.a, 'dka'], [172, f.b, 'hhs']].forEach(function(q){ s += e5pIn(3, '<path data-mark="' + q[2] + '" d="M' + (q[0] - 7) + ' ' + (y - 12) + ' H' + (q[0] + 7) + ' L' + q[0] + ' ' + (y - 1) + ' Z" class="e5p-deep"/>') + csvText(q[0], y - 18, q[1], {fs:17, a:'middle', c:'ddp-ct'}); });
+    [0, 1].forEach(function(i){ var x = i ? 184 : 4, t = 166, d = i * 2 + 3, g = '';
+      s += two(x, i, i ? f.b : f.a, 152, 1) + e5pIn(d, panel(x, t - 4, 172, 187, 1)) + txt(x + 86, t + 18, f.who[i], 'csv-t');
+      if (!i) { [[22, 40], [40, 52], [22, 64]].forEach(function(q){ g += e5pDot(x + q[0] + 8, t + q[1] + 4, 11, 'e5p-gold') + e5pDot(x + q[0] + 12, t + q[1] + 1, 2.5, 'e5p-deep'); });
+        g += e5pArrow(x + 66, t + 56, x + 96, t + 56, 'e5p-deep', 6); [[112, 44], [132, 42], [122, 58], [144, 58], [112, 72], [134, 74]].forEach(function(q){ g += e5pDot(x + q[0], t + q[1], 7, 'ddp-coral'); }); }
+      else { [[26, 44], [44, 50], [28, 66]].forEach(function(q){ g += '<path transform="translate(' + (x + q[0]) + ' ' + (t + q[1]) + ')" d="M0 -9 L8 -4.5 V4.5 L0 9 L-8 4.5 V-4.5 Z" class="e5p-gold"/>'; });
+        g += drop(x + 62, t + 62, 1, 'e5p-teal') + drop(x + 74, t + 44, 1, 'e5p-teal') + e5pArrow(x + 86, t + 56, x + 110, t + 56, 'e5p-deep', 6);
+        g += e5pShape('M' + (x + 118) + ' ' + (t + 34) + ' H' + (x + 156) + ' L' + (x + 152) + ' ' + (t + 78) + ' H' + (x + 122) + ' Z', 'ddp-body') + e5pShape('M' + (x + 120.5) + ' ' + (t + 46) + ' H' + (x + 153.5) + ' L' + (x + 150.6) + ' ' + (t + 76.5) + ' H' + (x + 123.4) + ' Z', 'e5p-gold'); }
+      s += e5pIn(d + 1, g) + txt(x + 86, t + 100, f.r1[i]) + e5pIn(d + 2, e5pPart(i ? 'brain' : 'lungs', x + 36, t + 156, 46 / 60, {c:'ddp-coral'})) + txt(x + 66, t + 143, f.r2[i], 'csv-tb', 'start'); });
+    function X(v){ return 24 + v * .39; }
+    var g0 = 372; s += head(g0 - 2, f.glu);
+    [200, 600].forEach(function(v, i){ var yy = g0 + 22 + i * 24; s += e5pIn(6, '<g data-from="' + v + '">' + e5pArrow(X(v), yy, 346, yy, 'ddp-coral', 9) + '</g>'); });
+    s += txt(X(200) - 6, g0 + 27, f.a, 'ddp-ct', 'end') + txt(X(600) - 6, g0 + 51, f.b, 'ddp-ct', 'end') + e5pLine('M24 ' + (g0 + 62) + ' H346', 'e5p-line', 2.4);
+    [0, 200, 600].forEach(function(v, i){ s += '<path data-tick="' + v + '" d="M' + X(v) + ' ' + (g0 + 56) + ' v12" class="e5p-line" style="stroke-width:2.4"/>' + txt(X(v), g0 + 84, f.ticks[i]); });
+    s += txt(180, g0 + 102, f.star, 'csv-t') + head(g0 + 125, f.order) + chain(g0 + 134, 42, f.steps, [0, 0, 0]);
+    return foot({h:g0 + 176, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-medsurg-5'] = function(f){
+    var s = e5pIn(0, panel(4, 4, 352, 396)), T = 'e5p-tline', x;
+    s += e5pIn(0, e5pShape('M350 296 C300 296 220 302 136 308 C116 308 104 300 92 292 C84 286 74 292 80 300 L90 312 C72 308 48 308 30 312 C20 315 20 324 28 325 C18 327 16 336 26 338 C18 341 19 350 29 351 C24 355 27 362 36 362 C62 366 100 364 136 360 C220 366 300 376 350 378 Z', 'ddp-body'));
+    s += e5pIn(1, part('artery', e5pLine('M347 356 C290 352 210 346 138 342 C110 340 80 338 50 337', 'e5p-line', 6)));
+    s += e5pIn(1, part('vein', e5pLine('M128 328 C150 324 160 322 180 322 C240 320 300 316 341 314.4', T, 15)));
+    s += e5pIn(1, part('fistula', e5pLine('M130 340 C122 338 120 331 128 328', 'ddp-cline', 8)));
+    s += e5pArrow(232, 348, 212, 346.6, 'e5p-white', 2.4) + e5pArrow(214, 320.6, 236, 319.8, 'e5p-white', 3.4) + e5pArrow(306, 316.6, 328, 315.4, 'e5p-white', 3.4);
+    s += e5pIn(2, '<path data-line="out" d="M176 322 L158 288 C154 280 150 278 140 278 H56 Q40 278 40 262 V42 Q40 26 56 26 H176 Q190 26 190 40 V54" class="e5p-line" style="stroke-width:6"/>');
+    s += e5pIn(4, '<path data-line="back" d="M190 232 V246 Q190 260 204 260 H252 C262 260 266 264 268 272 L282 317" class="e5p-line" style="stroke-width:6"/>');
+    s += e5pArrow(40, 236, 40, 216, 'e5p-white', 3) + e5pArrow(92, 26, 114, 26, 'e5p-white', 3) + e5pArrow(216, 260, 238, 260, 'e5p-white', 3);
+    s += e5pIn(2, e5pDot(40, 150, 23, 'ddp-body') + '<g transform="rotate(35 40 150)">' + csvRect(37, 132, 6, 36, 'e5p-teal', 3) + '</g>' + e5pDot(40, 133, 6, 'e5p-deep') + e5pDot(40, 167, 6, 'e5p-deep'));
+    s += e5pIn(3, '<path data-line="din" d="M334 198 H236" class="e5p-tline" style="stroke-width:7"/><path data-line="dout" d="M236 90 H334" class="e5p-tline" style="stroke-width:7"/>' + csvRect(174, 46, 32, 20, 'e5p-deep', 4) + csvRect(174, 222, 32, 18, 'e5p-deep', 4) + part('filter', csvRect(140, 60, 100, 168, 'ddp-body', 12)) + csvRect(143, 72, 94, 144, 'ddp-footbg', 0));
+    [159, 190, 221].forEach(function(q){ s += csvRect(q - 7, 64, 14, 160, 'e5p-deep', 3); });
+    s += csvRect(143, 63, 94, 9, 'e5p-deep', 4) + csvRect(143, 216, 94, 9, 'e5p-deep', 4);
+    [[159, 84], [190, 90], [221, 82], [159, 104], [190, 112], [221, 104], [159, 126], [190, 138], [221, 130], [159, 158]].forEach(function(q){ s += e5pDot(q[0], q[1], 3.6, 'ddp-coral'); });
+    [[175, 98], [206, 92], [175, 122], [206, 118], [206, 148]].forEach(function(q){ s += '<g data-cross="1">' + e5pArrow(q[0] - 7, q[1], q[0] + 4, q[1], 'ddp-coral', 2.6) + '</g>'; });
+    [159, 190, 221].forEach(function(q){ s += '<g data-dir="blood">' + e5pArrow(q, 176, q, 206, 'e5p-white', 3.4) + '</g>'; });
+    [174.5, 205.5].forEach(function(q){ s += '<g data-dir="dialysate">' + e5pArrow(q, 208, q, 166, 'e5p-teal', 4.4) + '</g>'; });
+    s += e5pArrow(326, 198, 296, 198, 'e5p-white', 3) + e5pArrow(290, 90, 320, 90, 'e5p-white', 3);
+    s += txt(68, 156, f.pump, 'csv-tb', 'start') + point(98, 106, f.filt, 124, 116, 146, 122, 'filter') + txt(298, 34, f.dout) + txt(298, 142, f.din);
+    s += txt(96, 268, f.out, 'csv-th') + txt(310, 262, f.back, 'csv-th');
+    s += point(112, 388, f.fis, 116, 374, 125, 337, 'fistula', {c:'ddp-ct'}) + point(222, 394, f.art, 232, 380, 246, 350, 'artery') + point(222, 289, f.vein, 222, 294, 222, 316, 'vein');
+    var y = 424;
+    f.key.forEach(function(k, i){ var l = e5pFit(k, 310, 15); s += i < 2 ? e5pArrow(20, i ? y + 3 : y - 13, 20, i ? y - 13 : y + 3, i ? 'e5p-teal' : 'e5p-deep', 6) : e5pDot(20, y - 5, 6, 'ddp-coral'); s += csvText(38, y, l, {fs:15, lh:19}); y += l.length * 19 + 5; });
+    return foot({h:y - 16, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-medsurg-6'] = function(f){
+    var HALF = 'M0 74 H-9 V84 C-10 92 -34 90 -43 99 C-49 105 -51 114 -52 126 L-56 168 C-57 177 -47 178 -45 170 L-37 128 L-33 164 L-31 238 C-35 246 -31 249 -24 249 H-11 C-7 249 -8 244 -8 238 L-3 176 L0 172 Z', LOBE = 'M-1.5 13 C-14 6 -25 14 -27 26 C-31 34 -28 44 -21 48 C-16 54 -7 54 -1.5 50 Z';
+    function flip(s, k){ return '<g transform="scale(' + k + ' 1)">' + s + '</g>'; }
+    var s = '';
+    [0, 1].forEach(function(i){ var x = i ? 184 : 4, k = i ? -1 : 1, d = i * 4, g;
+      s += two(x, i, (i ? f.b : f.a).t, 18, 1) + e5pIn(d, panel(x, 30, 172, 260));
+      g = flip('<g data-weak="' + (i ? 'left' : 'right') + '">' + part('weak' + i, e5pShape(HALF, 'ddp-coralsoft')) + '</g>', k) + flip(e5pShape(HALF, 'ddp-body'), -k);
+      g += e5pShape('M-34 34 C-34 10 -18 -2 0 -2 C18 -2 34 10 34 34 C34 56 20 74 0 74 C-20 74 -34 56 -34 34 Z', 'ddp-body');
+      g += flip(e5pShape(LOBE, 'ddp-bone') + e5pLine('M-20 22 C-14 20 -14 28 -8 26 M-22 36 C-16 32 -12 40 -6 36', 'e5p-tline', 1.8), k) + flip('<g data-hit="' + (i ? 'right' : 'left') + '">' + part('hit' + i, e5pShape(LOBE, 'ddp-coralsoft') + e5pShape('M-12 22 C-22 22 -24 34 -18 40 C-12 44 -7 38 -8 30 C-8 26 -8 23 -12 22 Z', 'ddp-coral')) + '</g>', -k);
+      g += csvRect(-4, 49, 8, 24, 'ddp-bone', 3);
+      g += flip('<path data-path="' + i + '" d="M14 34 C10 48 3 50 3 58 C3 64 -3 64 -3 72 L-3 98 C-6 108 -36 102 -44 118 L-50 166 M-3 98 V150 C-4 166 -19 168 -20 190 V238" class="ddp-cline" style="stroke-width:3.4"/>' + part('cross' + i, e5pDot(0, 62, 5, 'e5p-deep')), k);
+      s += at(x + 86, 40, g, d + 1, ' scale(.97)');
+      s += txt(x + 28, 48, f.R, 'csv-tb') + txt(x + 145, 48, f.L, 'csv-tb');
+      var m = function(q){ return x + 86 + k * q; };
+      s += point(m(58), 113, f.hit, m(48), 98, m(17), 73, 'hit' + i, {c:'ddp-ct'});
+      s += point(m(-58), 92, f.cross, m(-34), 96, m(-3), 100, 'cross' + i);
+      s += point(m(-58), 274, f.weak, m(-50), 260, m(-26), 240, 'weak' + i, {c:'ddp-ct'}); });
+    f.rows.forEach(function(r, i){ var t = 300 + i * 48; s += e5pIn(i + 5, panel(4, t, 172, 42) + panel(184, t, 172, 42)) + txt(90, t + 17, r[0], 'csv-tm') + txt(270, t + 17, r[0], 'csv-tm') + txt(90, t + 35, r[1]) + txt(270, t + 35, r[2]); });
+    return foot({h:442, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-medsurg-7'] = function(f){
+    var s = e5pIn(0, panel(4, 4, 352, 262)), g = '';
+    g += e5pShape('M178 26 C246 26 294 74 294 130 C294 190 244 236 178 236 C112 236 62 190 62 130 C62 74 110 26 178 26 Z', 'ddp-fat') + e5pLine('M178 26 C246 26 294 74 294 130 C294 190 244 236 178 236 C112 236 62 190 62 130 C62 74 110 26 178 26 Z', 'e5p-line', 2) + '<ellipse cx="178" cy="130" rx="104" ry="92" class="ddp-mint"/>';
+    g += part('ant', e5pShape('M188 40 L192 116 L120 132 L104 124 L81 97 A104 92 0 0 1 188 38.4 Z', 'ddp-coralsoft'));
+    g += part('lat', e5pShape('M81 97 L104 124 L98 144 L79.7 160 A104 92 0 0 1 81 97 Z', 'ddp-mint'));
+    g += part('deep', e5pShape('M114 142 L192 118 L262 106 C260 144 230 169 190 171 C150 173 124 164 112 148 Z', 'ddp-mint'));
+    g += part('sup', e5pShape('M79.7 160 L98 144 L112 148 C124 164 150 173 190 171 C230 169 260 144 262 106 L280 112 A104 92 0 0 1 79.7 160 Z', 'ddp-mint'));
+    g += part('fascia', '<ellipse cx="178" cy="130" rx="104" ry="92" class="e5p-line" style="stroke-width:3.6"/>' + e5pLine('M81 97 L104 124 M98 144 L79.7 160 M114 133 L190 117 M112 148 C124 164 150 173 190 171 C230 169 260 144 262 106', 'e5p-line', 3));
+    g += part('tibia', e5pShape('M190 42 Q250 52 264 104 Q230 112 192 120 Q196 84 190 42 Z', 'ddp-body')) + part('fibula', e5pShape('M108 122 C118 122 122 130 119 138 C116 148 104 150 98 144 C92 136 98 122 108 122 Z', 'ddp-body'));
+    g += part('artery', e5pDot(162, 112, 7.5, 'e5p-deep') + e5pDot(162, 112, 4, 'e5p-white'));
+    s += e5pIn(1, g);
+    s += e5pIn(3, '<g data-push="1">' + e5pArrow(120, 78, 107, 67, 'ddp-coral', 5) + '</g><g data-push="1">' + e5pArrow(153, 65, 150, 48, 'ddp-coral', 5) + '</g><g data-push="1">' + e5pArrow(109, 99, 92, 93, 'ddp-coral', 5) + '</g>');
+    s += txt(153, 94, f.ant, 'ddp-on') + txt(222, 88, f.tib) + txt(185, 154, f.deep) + txt(178, 195, f.sup);
+    s += txt(180, 20, f.front, 'csv-tm') + txt(180, 256, f.back, 'csv-tm') + txt(30, 128, f.outer, 'csv-tm') + txt(326, 128, f.inner, 'csv-tm');
+    s += point(36, 74, f.lat, 52, 80, 84, 126, 'lat') + point(38, 226, f.fib, 52, 212, 105, 140, 'fibula') + point(306, 30, f.fas, 282, 54, 262, 76, 'fascia');
+    [0, 1].forEach(function(i){ var x = i ? 184 : 4, t = 290, g = '';
+      s += two(x, i, i ? f.b : f.a, t, i) + e5pIn(4 + i, panel(x, t + 10, 172, 112, i));
+      g += '<g data-big="' + i + '">' + e5pDot(x + 46, t + 46, 19, 'e5p-deep') + e5pDot(x + 46, t + 46, 13, 'e5p-white') + '</g>';
+      [[112, 32], [134, 46], [112, 60]].forEach(function(q){ g += '<g data-small="' + i + '"><ellipse cx="' + (x + q[0]) + '" cy="' + (t + q[1]) + '" rx="' + (i ? 11 : 9) + '" ry="' + (i ? 2.2 : 9) + '" class="' + (i ? 'ddp-coral' : 'e5p-deep') + '"/>' + (i ? '' : '<ellipse cx="' + (x + q[0]) + '" cy="' + (t + q[1]) + '" rx="5.5" ry="5.5" class="e5p-white"/>') + '</g>'; });
+      if (i) [[112, 20, 27], [134, 32, 41], [112, 72, 65]].forEach(function(q){ g += e5pArrow(x + q[0], t + q[1] - (q[2] > q[1] ? 4 : -4), x + q[0], t + q[2], 'ddp-coral', 3); });
+      s += e5pIn(5 + i, g) + txt(x + 44, t + 92, i ? f.bigb : f.big) + txt(x + 126, t + 92, i ? f.smallb : f.small, i ? 'ddp-ct' : 'csv-tb'); });
+    s += chain(424, 64, f.steps, [1, 1, 1]);
+    return foot({h:488, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-medsurg-8'] = function(f){
+    var s = '';
+    function bag(x, y, blood, t, n){ return part(n, e5pLine('M' + x + ' ' + (y - 8) + ' V' + y, 'e5p-line', 2.4) + csvRect(x - 27, y, 54, 64, blood ? 'e5p-deep' : 'ddp-body', 9) + csvRect(x - 5, y + 63, 10, 10, 'e5p-deep', 2)) + txt(x, y + (blood ? 37 : 28), t, blood ? 'csv-tw' : 'csv-tb'); }
+    function clamp(x, y, open, n){ return '<g data-clamp="' + n + '" data-open="' + (open ? 1 : 0) + '">' + csvRect(x - 9, y - 6, 18, 12, open ? 'e5p-teal' : 'ddp-coral', 3) + e5pLine(open ? 'M' + x + ' ' + (y - 3.5) + ' V' + (y + 3.5) : 'M' + (x - 5) + ' ' + y + ' H' + (x + 5), 'e5p-wline', 2.6) + '</g>'; }
+    function chamber(x, y, n){ return part(n, csvRect(x - 12, y, 24, 46, 'ddp-body', 6) + csvRect(x - 7.5, y + 16, 15, 25, 'ddp-bone', 2) + e5pLine('M' + (x - 7) + ' ' + (y + 22) + ' L' + (x + 7) + ' ' + (y + 36) + ' M' + (x - 7) + ' ' + (y + 30) + ' L' + (x + 1) + ' ' + (y + 38) + ' M' + (x - 1) + ' ' + (y + 19) + ' L' + (x + 7) + ' ' + (y + 27) + ' M' + (x + 7) + ' ' + (y + 22) + ' L' + (x - 7) + ' ' + (y + 36) + ' M' + (x + 1) + ' ' + (y + 19) + ' L' + (x - 7) + ' ' + (y + 27) + ' M' + (x + 7) + ' ' + (y + 30) + ' L' + (x - 1) + ' ' + (y + 38), 'e5p-tline', 1.2)); }
+    function arm(x){ return e5pShape('M' + (x + 168) + ' 312 C' + (x + 120) + ' 308 ' + (x + 90) + ' 316 ' + (x + 62) + ' 320 L' + (x + 48) + ' 314 C' + (x + 38) + ' 312 ' + (x + 34) + ' 318 ' + (x + 40) + ' 322 C' + (x + 24) + ' 322 ' + (x + 8) + ' 326 ' + (x + 10) + ' 334 C' + (x + 12) + ' 344 ' + (x + 40) + ' 346 ' + (x + 62) + ' 342 C' + (x + 100) + ' 348 ' + (x + 130) + ' 354 ' + (x + 168) + ' 352 Z', 'ddp-body'); }
+    [0, 1].forEach(function(i){ var x = i ? 184 : 4, d = i * 4, g = '', c = x + 86;
+      s += two(x, i, (i ? f.b : f.a).t, 18, i) + e5pIn(d, panel(x, 30, 172, 334, i));
+      g += e5pLine('M' + (x + 12) + ' 42 H' + (x + 160), 'e5p-mline', 4);
+      if (!i) {
+        g += '<path data-tube="saline" d="M' + (x + 112) + ' 122 V150 C' + (x + 112) + ' 172 ' + c + ' 164 ' + c + ' 190" class="e5p-tline" style="stroke-width:5"/><path data-tube="blood" d="M' + (x + 52) + ' 122 V150 C' + (x + 52) + ' 172 ' + c + ' 164 ' + c + ' 190" class="e5p-line" style="stroke-width:5"/>';
+        g += '<path data-tube="line" d="M' + c + ' 232 V290 C' + c + ' 310 ' + (x + 92) + ' 318 ' + (x + 112) + ' 330" class="e5p-line" style="stroke-width:5"/>';
+        g = arm(x) + g + bag(x + 52, 50, 1, f.blood, 'bloodbag') + bag(x + 112, 50, 0, f.ns, 'salinebag') + clamp(x + 52, 142, 1, 'blood') + clamp(x + 112, 142, 0, 'saline') + chamber(c, 188, 'filter0') + part('roller', csvRect(c - 9, 252, 18, 24, 'e5p-teal', 4) + e5pDot(c, 264, 5, 'e5p-white'));
+        s += e5pIn(d + 1, g) + txt(x + 21, 147, f.open, 'csv-th') + txt(x + 146, 147, f.shut, 'ddp-ct');
+        s += point(x + 142, 216, f.filt, x + 120, 212, x + 91, 218, 'filter0') + point(x + 32, 250, f.roll, x + 58, 256, x + 80, 262, 'roller');
+      } else {
+        g = arm(x) + g + '<path data-tube="off" d="M' + (x + 48) + ' 122 V176 M' + (x + 48) + ' 212 V232 C' + (x + 48) + ' 242 ' + (x + 30) + ' 242 ' + (x + 24) + ' 236" class="e5p-line" style="stroke-width:5"/>' + csvRect(x + 16, 228, 12, 10, 'ddp-coral', 3) + '<path data-tube="new" d="M' + (x + 120) + ' 122 V296 C' + (x + 120) + ' 314 ' + (x + 112) + ' 318 ' + (x + 112) + ' 330" class="e5p-tline" style="stroke-width:5"/>';
+        g += bag(x + 48, 50, 1, f.blood, 'bloodbag') + bag(x + 120, 50, 0, f.ns, 'salinebag') + clamp(x + 48, 142, 0, 'blood') + chamber(x + 48, 172, 'filter1') + csvRect(x + 109, 178, 22, 34, 'ddp-body', 6) + e5pLine('M' + (x + 120) + ' 180 V190', 'e5p-tline', 3) + clamp(x + 120, 232, 1, 'new');
+        s += e5pIn(d + 1, g) + txt(x + 87, 147, f.stop, 'ddp-ct') + txt(x + 147, 257, f.nw, 'csv-th') + txt(x + 56, 262, f.save);
+      }
+      s += part('iv' + i, '<g data-iv="' + i + '">' + e5pDot(x + 112, 331, 6, 'e5p-teal') + '</g>') + point(x + 146, 300, f.iv, x + 139, 304, x + 115, 329, 'iv' + i); });
+    var y = 388, W = 312;
+    s += head(y, f.bar) + e5pIn(7, '<g data-bar="240">' + csvRect(24, y + 12, W, 16, 'ddp-mint', 0) + '</g><g data-bar="15">' + csvRect(24, y + 12, W * 15 / 240, 16, 'ddp-coral', 0) + '</g>');
+    s += txt(24, y + 48, f.t0, 'csv-tm', 'start') + txt(336, y + 48, f.t4, 'csv-tm', 'end') + txt(180, y + 70, f.first, 'ddp-ct');
+    return foot({h:y + 74, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-medsurg-9'] = function(f){
+    var s = e5pIn(0, panel(4, 4, 352, 112, 1)), X0 = 40, H = 12, B = 372, i;
+    s += e5pIn(1, part('vessel', csvRect(4, 30, 352, 30, 'ddp-footbg', 0)) + '<path d="M4 30 H356 M4 60 H60 M76 60 H128 M144 60 H214 M230 60 H286 M302 60 H356" class="e5p-line" style="stroke-linecap:butt;stroke-width:3.4"/>');
+    for (i = 0; i < 7; i++) s += e5pPart('rbc', 30 + i * 50, 45 + (i % 2 ? 3 : -3), .34, {c:'e5p-deep'});
+    [68, 136, 222, 294].forEach(function(x){ s += '<g data-leak="1">' + e5pArrow(x, 54, x, 76, 'ddp-coral', 4) + '</g>' + drop(x - 12, 84, .62, 'ddp-coral') + drop(x + 12, 82, .62, 'ddp-coral'); });
+    s += txt(180, 23, f.ves) + txt(180, 108, f.leak, 'ddp-ct');
+    s += head(140, f.amt);
+    [f.f1, f.f2].forEach(function(r, k){ var x = k ? 184 : 4; s += e5pIn(3, csvRect(x, 150, 172, 48, 'ddp-mint', 10)) + txt(x + 86, 169, r[0], 'csv-th') + txt(x + 86, 188, r[1]); });
+    s += e5pIn(4, '<g data-block="8">' + csvRect(X0, B - 128, 8 * H, 128, 'e5p-teal', 0) + '</g><g data-block="16">' + csvRect(X0 + 8 * H, B - 64, 16 * H, 64, 'ddp-bone', 0) + '</g>');
+    s += e5pLine('M' + X0 + ' ' + B + ' H' + (X0 + 24 * H), 'e5p-line', 2.6);
+    [0, 8, 24].forEach(function(h, k){ s += '<path data-hour="' + h + '" d="M' + (X0 + h * H) + ' ' + B + ' v7" class="e5p-line" style="stroke-width:2.4"/>' + txt(X0 + h * H, B + 23, f.ticks[k]); });
+    s += txt(180, B + 42, f.ax, 'csv-tm');
+    s += txt(X0 + 52, B - 84, f.h1, 'csv-tw').replace('font-size="15"', 'font-size="18"') + txt(X0 + 54, B - 62, f.h1b, 'csv-tw') + txt(X0 + 192, B - 36, f.h2, 'csv-tb').replace('font-size="15"', 'font-size="18"') + txt(X0 + 192, B - 15, f.h2b);
+    s += '<path data-late="1" d="M' + (X0 + 2 * H) + ' ' + B + ' V' + (B - 146) + '" class="e5p-ring"/>' + txt(X0 + 2 * H - 2, B - 152, f.late, 'csv-tb', 'start');
+    return foot({h:B + 46, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-medsurg-10'] = function(f){
+    var X0 = 116, D = 30, T = 52, L = 44, s = e5pIn(0, panel(4, 4, 104, 274)), i, g = '';
+    var BODY = 'M-7 34 V44 C-9 52 -36 50 -42 62 C-46 72 -47 110 -50 138 C-51 147 -42 148 -41 140 L-33 96 L-31 130 L-34 160 L-30 200 L-27 240 C-30 248 -28 250 -22 250 H-12 C-8 250 -9 244 -10 238 L-8 200 L0 164 L8 200 L10 238 C9 244 8 250 12 250 H22 C28 250 30 248 27 240 L30 200 L34 160 L31 130 L33 96 L41 140 C42 148 51 147 50 138 C47 110 46 72 42 62 C36 50 9 52 7 44 V34 Z';
+    g += e5pDot(0, 20, 16, 'ddp-body') + e5pShape(BODY, 'ddp-body') + e5pLine('M0 36 V68', 'e5p-mline', 4);
+    g += part('lungs', e5pShape('M-5 66 C-18 60 -27 76 -26 102 C-20 106 -10 104 -6 99 Z M5 66 C18 60 27 76 26 102 C20 106 10 104 6 99 Z', 'ddp-mint'));
+    g += part('cut', e5pLine('M0 112 V146 M-4 118 H4 M-4 126 H4 M-4 134 H4 M-4 142 H4', 'ddp-cline', 2.2)) + part('leg', e5pLine('M19 200 V232', 'e5p-tline', 5));
+    s += at(56, 14, g, 1);
+    [[56, 62, 'airway'], [40, 101, 'lungs'], [44, 138, 'cut'], [68, 152, 'cut'], [75, 228, 'leg']].forEach(function(q, k){ s += '<g data-spot="' + q[2] + '">' + e5pIn(k + 2, badge(q[0], q[1], f.n[k], 9)) + '</g>'; });
+    for (i = 0; i < 8; i++) s += csvRect(X0 + i * D, 28, D, 250, i % 2 ? 'e5p-white' : 'ddp-footbg', 0) + txt(X0 + i * D + 15, 44, f.days[i], 'csv-tb');
+    s += txt(X0 - 4, 20, f.day, 'csv-tm', 'start');
+    [[0, .5, 1], [1, 3, 0], [3, 8, 0], [5, 8, 0], [0, 8, 0]].forEach(function(q, k){ var y = T + k * L, x = X0 + q[0] * D, w = (q[1] - q[0]) * D;
+      s += csvText(X0 + 26, y + 17, f.lanes[k], {fs:15, c:'csv-tb'}) + badge(X0 + 11, y + 12, f.n[k], 9) + e5pIn(k + 3, '<g data-lane="' + (k + 1) + '" data-days="' + q[0] + ',' + q[1] + '">' + csvRect(x, y + 25, w, 13, k ? 'e5p-teal' : 'ddp-coral', 3) + '</g>');
+      if (!k) s += csvText(x + w + 7, y + 37, f.first, {fs:15, c:'ddp-ct'}); });
+    var y = 304; s += head(y, f.bleed) + e5pIn(7, panel(4, y + 10, 352, 122, 1));
+    s += e5pLine('M20 ' + (y + 112) + ' H340', 'e5p-mline', 2) + txt(340, y + 127, f.time, 'csv-tm', 'end');
+    s += e5pIn(8, '<path data-curve="hr" d="M20 ' + (y + 90) + ' H60 C110 ' + (y + 90) + ' 130 ' + (y + 46) + ' 200 ' + (y + 38) + ' S300 ' + (y + 30) + ' 340 ' + (y + 28) + '" class="ddp-cline" style="stroke-width:4"/><path data-curve="bp" d="M20 ' + (y + 60) + ' H215 C262 ' + (y + 60) + ' 272 ' + (y + 96) + ' 340 ' + (y + 104) + '" class="e5p-line" style="stroke-width:4"/>');
+    s += '<path data-act="1" d="M150 ' + (y + 40) + ' V' + (y + 112) + '" class="e5p-ring"/>' + txt(150, y + 127, f.act, 'ddp-ct') + txt(20, y + 30, f.hr, 'ddp-ct', 'start') + txt(250, y + 102, f.bp, 'csv-tb', 'end');
+    return foot({h:y + 130, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-complex-1'] = function(f){
+    var s = e5pIn(0, panel(4, 4, 352, 330)), g = '';
+    g += e5pShape('M163 82 V96 C160 108 92 104 78 124 C68 140 72 190 74 240 L70 334 H290 L286 240 C288 190 292 140 282 124 C268 104 200 108 197 96 V82 C214 76 222 62 222 46 C222 22 204 8 180 8 C156 8 138 22 138 46 C138 62 146 76 163 82 Z', 'ddp-body');
+    g += part('brain', '<g transform="translate(180 42)">' + e5pPart('brain', 0, 0, 1, {c:'ddp-coral'}) + '</g>');
+    g += part('esophagus', e5pLine('M180 84 V184 C180 192 184 196 192 198', 'e5p-tline', 12));
+    g += part('stomach', e5pShape('M188 192 C194 176 234 168 248 190 C260 214 244 248 214 252 C206 253 198 253 191 254 L189 242 C200 240 210 232 208 220 C206 210 186 212 188 192 Z', 'ddp-bone'));
+    g += part('liver', e5pShape('M82 190 C96 172 144 172 176 182 C186 186 184 194 172 200 C150 210 138 226 104 232 C84 234 76 208 82 190 Z', 'ddp-coralsoft'));
+    [[96, 198], [112, 190], [110, 212], [128, 202], [130, 188], [146, 192], [94, 216], [160, 190]].forEach(function(q){ g += e5pDot(q[0], q[1], 6, 'ddp-body'); });
+    g += part('gut', e5pLine('M118 286 H232 C246 286 246 302 232 302 H128 C114 302 114 318 128 318 H236', 'e5p-tline', 12));
+    s += e5pIn(1, g);
+    s += e5pIn(2, part('portal', '<path data-flow="portal" d="M158 286 C160 260 156 232 142 206" class="e5p-line" style="stroke-width:10"/>')) + e5pArrow(156.5, 256, 153, 235, 'e5p-white', 3);
+    s += e5pIn(3, '<g data-block="1">' + cross(145, 211, 10) + '</g>');
+    s += e5pIn(4, '<path data-flow="detour" d="M158 262 C178 256 188 238 184 220 C181 206 168 200 168 176 V136" class="ddp-cline" style="stroke-width:5"/>' + part('varices', e5pDot(168, 176, 7, 'ddp-coral') + e5pDot(192, 170, 7, 'ddp-coral') + e5pDot(167, 158, 8, 'ddp-coral') + e5pDot(193, 150, 7.5, 'ddp-coral') + e5pDot(168, 140, 6.5, 'ddp-coral') + e5pLine('M184 204 C196 196 192 180 192 168 C192 158 193 150 193 138', 'ddp-cline', 5)));
+    s += e5pIn(5, e5pLine('M168 122 V96', 'ddp-cline', 3.4).replace('/>', ' stroke-dasharray="5 5"/>') + '<g data-up="1">' + e5pArrow(168, 93, 168, 71, 'ddp-coral', 4) + '</g>');
+    s += txt(36, 30, f.right, 'csv-tm') + txt(324, 30, f.left, 'csv-tm');
+    s += point(276, 52, f.brain, 254, 48, 204, 44, 'brain', {c:'ddp-ct'}) + point(312, 98, f.eso, 274, 94, 184, 104, 'esophagus') + point(320, 156, f.varx, 292, 153, 196, 152, 'varices', {c:'ddp-ct'}) + point(322, 222, f.sto, 292, 216, 240, 208, 'stomach') + point(36, 196, f.liver, 60, 200, 88, 206, 'liver', {c:'ddp-ct'}) + point(36, 256, f.pv, 60, 268, 158, 276, 'portal') + point(320, 306, f.gut, 304, 302, 238, 300, 'gut');
+    [[128, 236, 1], [210, 172, 2], [150, 302, 3], [152, 96, 4]].forEach(function(q){ s += badge(q[0], q[1], f.n[q[2] - 1], 10); });
+    var y = 358;
+    f.steps.forEach(function(t, i){ var l = e5pFit(t, 310, 15); s += e5pIn(i + 5, badge(18, y - 5, f.n[i], 11) + csvText(38, y, l, {fs:15, lh:18})); y += l.length * 18 + 8; });
+    return foot({h:y - 18, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-complex-5'] = function(f){
+    var s = e5pIn(0, panel(4, 4, 352, 204, 1)), g = '';
+    g += '<path data-vessel="artery" d="M78 76 C100 30 210 30 262 86" class="e5p-line" style="stroke-width:5"/><path data-vessel="vein" d="M262 112 C210 124 150 122 92 112" class="ddp-cline" style="stroke-width:19"/>';
+    g += part('heart', e5pPart('heart', 62, 104, 1.25, {c:'ddp-coral'})) + part('kidney', e5pPart('kidney', 288, 100, 1.3, {c:'e5p-teal', flip:true}));
+    s += e5pIn(1, g) + '<g data-go="out">' + e5pArrow(156, 42.5, 182, 42.5, 'e5p-deep', 6) + '</g><g data-go="back">' + e5pArrow(194, 119.5, 158, 119, 'e5p-white', 5) + '</g>';
+    s += txt(180, 25, f.out) + txt(168, 80, f.vein, 'ddp-ct') + csvText(62, 104, f.heart, {fs:15, a:'middle', c:'csv-tw'}) + txt(304, 158, f.kid);
+    s += e5pIn(3, e5pLine('M272 164 C240 184 110 184 72 158', 'ddp-cline', 6) + '<g data-go="load">' + e5pArrow(84, 167, 64, 150, 'ddp-coral', 6) + '</g>') + txt(180, 200, f.hold, 'ddp-ct');
+    var P = 'M62 276 C84 276 78 300 94 296 C112 290 96 268 116 270 C132 272 130 290 130 304 V366 C130 388 158 388 158 366 V300 C158 278 176 268 190 280 C204 294 212 262 230 270 C250 276 284 268 284 296 V392';
+    s += head(230, f.tub) + e5pIn(4, panel(4, 240, 352, 166)) + e5pIn(4, '<path data-tubule="1" d="' + P + '" class="e5p-line" style="stroke-width:17"/>' + e5pLine(P, 'e5p-wline', 12) + part('filter', e5pShape('M62 262 C40 246 20 262 20 278 C20 294 40 306 62 290 C52 284 52 268 62 262 Z', 'ddp-body') + e5pDot(40, 276, 11, 'e5p-teal')));
+    s += e5pArrow(130, 330, 130, 356, 'e5p-teal', 4) + e5pArrow(284, 350, 284, 384, 'e5p-teal', 5);
+    s += '<g data-site="1">' + e5pIn(5, badge(158, 334, f.n[0], 12)) + '</g><g data-site="2">' + e5pIn(6, badge(212, 274, f.n[1], 12)) + '</g>';
+    s += txt(40, 322, f.filt) + txt(206, 348, f.d1) + txt(228, 304, f.d2) + txt(325, 326, f.ur, 'csv-th');
+    [0, 1].forEach(function(i){ var x = i ? 184 : 4, t = 416; s += e5pIn(7, csvRect(x, t, 172, 98, i ? 'ddp-coralbox' : 'ddp-mint', 12)) + two(x, i, i ? f.bad : f.good, t + 20, i) + csvText(x + 86, t + 39, (i ? f.bl : f.gl).join('\n').split('\n'), {fs:15, a:'middle', lh:17}); });
+    return foot({h:516, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-complex-6'] = function(f){
+    var s = '';
+    [0, 1].forEach(function(i){ var x = i ? 184 : 4, c = x + 86, d = i * 3, g = '', win = i ? 6 : 16, wout = i ? 17 : 9, k;
+      s += two(x, i, (i ? f.b : f.a).t, 18, i) + e5pIn(d, panel(x, 30, 172, 220, i));
+      g += e5pShape('M' + (c - 34) + ' 100 C' + (c - 48) + ' 130 ' + (c - 34) + ' 164 ' + (c - 9) + ' 166 V196 H' + (c + 9) + ' V166 C' + (c + 34) + ' 164 ' + (c + 48) + ' 130 ' + (c + 34) + ' 100 C' + (c + 24) + ' 154 ' + (c - 24) + ' 154 ' + (c - 34) + ' 100 Z', 'ddp-body');
+      g += '<path data-in="' + i + '" d="M' + (x + 4) + ' 92 H' + (c - 12) + '" class="e5p-line" style="stroke-linecap:butt;stroke-width:' + win + '"/><path data-out="' + i + '" d="M' + (c + 12) + ' 92 H' + (x + 168) + '" class="e5p-line" style="stroke-linecap:butt;stroke-width:' + wout + '"/>';
+      g += e5pLine('M' + (c - 14) + ' 92 C' + (c - 30) + ' 112 ' + (c - 18) + ' 136 ' + (c - 8) + ' 128 C' + (c + 2) + ' 118 ' + (c - 12) + ' 100 ' + c + ' 98 C' + (c + 12) + ' 100 ' + (c - 2) + ' 118 ' + (c + 8) + ' 128 C' + (c + 18) + ' 136 ' + (c + 30) + ' 112 ' + (c + 14) + ' 92', 'e5p-line', i ? 6 : 9);
+      g += e5pArrow(x + 14, 92, x + 42, 92, 'e5p-white', i ? 1.6 : 4) + e5pArrow(x + 130, 92, x + 158, 92, 'e5p-white', i ? 4 : 2.6);
+      for (k = 0; k < (i ? 1 : 4); k++) g += '<g data-drop="' + i + '">' + drop(c + (i ? 0 : k % 2 ? 4 : -4), 160 + k * 10, .5, 'e5p-gold') + '</g>';
+      s += e5pIn(d + 1, g, 'translate(0 14)') + txt(x + 34, 62, i ? f.n : f.inn, i ? 'ddp-ct' : 'csv-tb') + txt(x + 124, i ? 48 : 62, i ? f.w : f.out, i ? 'ddp-ct' : 'csv-tb') + txt(c, 226, f.p[i], i ? 'ddp-ct' : 'csv-th'); });
+    s += e5pIn(4, csvRect(184, 255, 172, 27, 'ddp-coralbox', 10)) + txt(270, 274, f.d);
+    s += head(303, f.k);
+    [0, 1].forEach(function(i){ var x = i ? 184 : 4, t = 332, c = x + 86, g, k, K = function(a, b, kind){ return '<g data-k="' + kind + i + '">' + e5pDot(a, b, 10, 'e5p-deep') + csvText(a, b + 5.2, f.K, {fs:15, a:'middle', c:'csv-tw'}) + '</g>'; };
+      s += two(x, i, (i ? f.e : f.c).t, t - 4, i);
+      g = panel(x, t + 4, 172, 122, i) + csvRect(x, t + 62, 64, 14, 'e5p-teal', 0) + csvRect(x + 108, t + 62, 64, 14, 'e5p-teal', 0) + e5pShape('M' + x + ' ' + (t + 76) + ' h172 v34 q0 16 -16 16 h-140 q-16 0 -16 -16 Z', 'e5p-gold');
+      if (i) { g += '<g data-gate="shut">' + csvRect(x + 64, t + 62, 17, 14, 'ddp-coral', 0) + csvRect(x + 91, t + 62, 17, 14, 'ddp-coral', 0) + e5pArrow(c, t + 56, c, t + 88, 'e5p-deep', 3) + '</g>' + K(c, t + 104, 'urine'); [[70, 22], [96, 22], [122, 24], [148, 20], [76, 46], [102, 46], [130, 48]].forEach(function(q){ g += K(x + q[0], t + q[1], 'blood'); }); }
+      else { g += '<g data-gate="open">' + e5pArrow(c, t + 42, c, t + 92, 'e5p-deep', 7) + '</g>'; [[78, 24], [114, 28]].forEach(function(q){ g += K(x + q[0], t + q[1], 'blood'); }); [[66, 104], [90, 110], [114, 102], [140, 110]].forEach(function(q){ g += K(x + q[0], t + q[1], 'urine'); }); }
+      s += e5pIn(5 + i, g) + txt(x + 28, t + 28, f.bl) + csvText(x + 28, t + 107, f.ur, {fs:15, a:'middle', c:'ddp-on'});
+      s += csvText(c, t + 146, e5pFit(f.cap[i], 172, 15), {fs:15, a:'middle', c:i ? 'ddp-ct' : 'csv-tb', lh:18}); });
+    return foot({h:518, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-complex-8'] = function(f){
+    var k = e5pThree(f.cols, 222, [0, 0, 1], function(x, i, d){ var c = x + 56, g = '', own = [1, 0, .1][i], tab = [0, 1, 0][i];
+      g += part('brain' + i, e5pPart('brain', c, 62, .78, {c:'e5p-teal'}));
+      if (!i) g += '<g data-sig="0">' + e5pArrow(c - 16, 90, c - 16, 132, 'e5p-deep', 6) + '</g>'; else g += e5pLine('M' + (c - 16) + ' 92 V128', 'e5p-ring') + cross(c - 16, 110, 9);
+      g += e5pPart('kidney', c - (i === 1 ? 10 : 0), 180, .8, {c:'ddp-bone', flip:true}) + '<g data-gland="' + i + '">' + part('adr' + i, '<g transform="translate(' + (c - (i === 1 ? 10 : 0)) + ' 150) scale(' + (i ? .62 : 1) + ')">' + e5pShape('M-20 9 C-16 -6 -8 -14 2 -14 C12 -12 18 -2 20 9 C10 4 -8 4 -20 9 Z', i ? 'e5p-muted' : 'e5p-teal') + '</g>') + '</g>';
+      g += '<g data-tank="' + i + '">' + csvRect(c - 44, 226, 88, 18, 'ddp-body', 5) + '</g>';
+      if (own) g += '<g data-own="' + i + '">' + csvRect(c - 42, 228, 84 * own, 14, i ? 'ddp-coral' : 'e5p-teal', 3) + '</g>';
+      if (tab) g += '<g data-tab="' + i + '">' + csvRect(c - 42, 228, 84, 14, 'e5p-deep', 3) + '</g>' + e5pPart('pill', c + 40, 148, .46, {c:'e5p-deep'}) + e5pPart('pill', c + 40, 168, .46, {c:'e5p-deep'}) + e5pArrow(c + 40, 182, c + 40, 204, 'e5p-deep', 5);
+      return e5pIn(d, g) + txt(c + 24, i ? 106 : 101, i ? f.off : f.sig, i ? 'ddp-ct' : 'csv-tb') + (i ? '' : point(c + 26, 125, f.adr, c + 20, 129, c + 9, 143, 'adr0')) + txt(c, 219, f.cor); });
+    var s = k.s, y = k.h + 24, B = y + 124, X = 16;
+    s += head(y, f.glu) + e5pIn(7, panel(4, y + 8, 352, 142));
+    [0, 1, 2].forEach(function(i){ s += '<g data-part-of-day="' + i + '">' + csvRect(X + i * 110, y + 16, 108, 108, i ? 'ddp-coralbg' : 'e5p-white', 0) + '</g>' + txt(X + 54 + i * 110, B + 19, f.day[i], 'csv-tb'); });
+    s += e5pIn(8, '<path data-glu="1" d="M' + X + ' ' + (B - 20) + ' C60 ' + (B - 20) + ' 96 ' + (B - 24) + ' 124 ' + (B - 42) + ' C160 ' + (B - 70) + ' 200 ' + (B - 84) + ' 238 ' + (B - 84) + ' C280 ' + (B - 84) + ' 310 ' + (B - 60) + ' 344 ' + (B - 34) + '" class="ddp-cline" style="stroke-width:4.5"/>');
+    s += e5pPart('pill', 36, B - 38, .5, {c:'e5p-deep'}) + txt(68, y + 42, f.fast) + txt(238, y + 32, f.high, 'ddp-ct');
+    return foot({h:y + 148, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-pharm-6'] = function(f){
+    var s = e5pIn(0, panel(4, 4, 352, 326)), C = 180, i;
+    function stop(n, to, x1, y1, x2, y2){ var a = Math.atan2(y2 - y1, x2 - x1), dx = -Math.sin(a) * 10, dy = Math.cos(a) * 10, r = function(v){ return Math.round(v * 10) / 10; }; return '<path data-stop="' + n + '" data-target="' + to + '" d="M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2 + '" class="ddp-cline" style="stroke-width:4"/>' + e5pLine('M' + r(x2 + dx) + ' ' + r(y2 + dy) + ' L' + r(x2 - dx) + ' ' + r(y2 - dy), 'ddp-cline', 5); }
+    function node(y, t, n, w, c){ return '<g data-node="' + n + '">' + csvRect(C - w / 2, y - 16, w, 32, c, 16) + '</g>' + txt(C, y + 5.5, t, c === 'ddp-coral' ? 'ddp-on' : 'csv-tw'); }
+    s += e5pIn(1, part('liver', '<g transform="translate(178 42) scale(2.3 1.75)">' + e5pShape('M-28 -8 C-24 -20 -4 -20 8 -18 C20 -16 30 -14 29 -8 C28 0 14 4 4 10 C-6 17 -18 20 -25 14 C-31 8 -31 0 -28 -8 Z', 'ddp-bone') + '</g>')) + txt(156, 36, f.liver) + txt(156, 55, f.vk, 'csv-th');
+    s += '<g data-flow="make">' + e5pArrow(C, 64, C, 93, 'e5p-deep', 7) + '</g>';
+    f.fac.forEach(function(t, k){ s += '<g data-factor="' + k + '">' + e5pIn(2, e5pDot(C - 63 + k * 42, 112, 17, 'ddp-body')) + '</g>' + txt(C - 63 + k * 42, 117.5, t); });
+    s += txt(C, 148, f.made, 'csv-t') + e5pArrow(C, 154, C, 174, 'e5p-deep', 7) + node(192, f.xa, 'xa', 92, 'e5p-deep') + e5pArrow(C, 210, C, 232, 'e5p-deep', 7) + node(250, f.th, 'th', 92, 'e5p-deep') + e5pArrow(C, 268, C, 288, 'e5p-deep', 7) + node(306, f.clot, 'clot', 76, 'ddp-coral');
+    s += e5pIn(4, stop('warfarin', 'make', 100, 84, 168, 76)) + txt(54, 82, f.war, 'ddp-ct') + txt(54, 100, f.slow, 'csv-t');
+    s += e5pIn(5, stop('heparin', 'xa', 108, 205, 127, 195) + stop('heparin', 'th', 108, 220, 127, 243)) + txt(56, 208, f.hep, 'ddp-ct');
+    s += e5pIn(6, stop('apixaban', 'xa', 252, 192, 234, 192)) + txt(304, 188, f.api, 'ddp-ct') + e5pIn(6, stop('dabigatran', 'th', 252, 250, 234, 250)) + txt(304, 255, f.dab, 'ddp-ct');
+    var y = 352, X = [12, 118, 246];
+    f.head.forEach(function(h, k){ s += csvText(X[k], y, h, {fs:15, c:'csv-th'}); });
+    y += 8;
+    f.rows.forEach(function(r, k){ var n = Math.max.apply(0, r.map(function(q){ return q.split('\n').length; })), h = n * 18 + 10; s += e5pIn(7, csvRect(4, y, 352, h, k % 2 ? 'e5p-white' : 'e5p-bg', 8)); r.forEach(function(q, j){ s += csvText(X[j], y + 20, q.split('\n'), {fs:15, lh:18, c:j ? 'csv-t' : 'csv-tb'}); }); y += h; });
+    return foot({h:y - 2, s:s}, f.foot);
+  };
+})();
+
+"use strict";
+(function(){
+  var at = ddpAt, foot = ddpFoot, part = ddpPart, point = ddpPoint, sh = e5pShape, ln = e5pLine, dot = e5pDot, arr = e5pArrow;
+  function pairs(y, rows){ return rows.map(function(r, i){ var t = y + i * 46; return e5pIn(i + 5, [4, 184].map(function(x, j){ return csvRect(x, t, 172, 41, 'e5p-bg', 10) + csvText(x + 86, t + 16, j && r[3] || r[0], {fs:15, a:'middle', c:'csv-tm'}) + csvText(x + 86, t + 34, r[j + 1], {fs:15.5, a:'middle', c:'csv-tb'}); }).join('')); }).join(''); }
+  function tiles(y, h, list, c){ return list.map(function(r, i){ var x = 4 + i * 120, a = e5pFit(r[0], 104, 15, true), b = e5pFit(r[1], 106, 15); return e5pIn(i + 6, csvRect(x, y, 112, h, c || 'ddp-mint', 12) + csvText(x + 56, y + 21, a, {fs:15, a:'middle', c:'csv-tb', lh:18}) + csvText(x + 56, y + 22 + a.length * 18, b, {fs:15, a:'middle', lh:18})); }).join(''); }
+  function tube(d, w, c){ return ln(d, 'e5p-line', w + 5) + ln(d, c || 'e5p-wline', w); }
+  function two(f, h, hot, art){ return e5pTwo({a:{t:f.a.t, cap:f.a.cap || ''}, b:{t:f.b.t, cap:f.b.cap || ''}}, h, hot, art); }
+  function gem(x, y){ return '<rect x="' + (x - 4.5) + '" y="' + (y - 4.5) + '" width="9" height="9" rx="1.5" transform="rotate(45 ' + x + ' ' + y + ')" class="e5p-deep" data-na="1"/>'; }
+  CSV_DRAW['dd-patho-4'] = function(f){
+    var k = two(f, 244, [1, 1], function(x, i, d){
+      var w = i ? 34 : 70, c = x + 46, s = csvText(x + 86, 51, f.adh[i].split('\n'), {fs:15, a:'middle', c:'ddp-ct', lh:18}) + csvText(c, 92, f.blood, {fs:15, a:'middle', c:'csv-tb'}) + csvText(x + 124, 92, f.tube, {fs:15, a:'middle', c:'csv-tb'}), P = [[-.3, 12], [.25, 30], [-.1, 50], [.32, 68], [-.32, 84], [.12, 104], [-.2, 124], [.28, 138]];
+      s += e5pIn(d, '<g data-blood="' + i + '">' + csvRect(c - w / 2, 100, w, 150, 'ddp-mint', 14) + '</g>' + P.map(function(p){ return gem(c + p[0] * (i ? 27 : w), 100 + p[1]); }).join(''));
+      s += e5pIn(d + 1, csvRect(x + 112, 100, 24, 86, i ? 'ddp-fat' : 'e5p-gold', 0) + ln('M' + (x + 112) + ' 100 V186 M' + (x + 136) + ' 100 V186', 'e5p-line', 3));
+      var H = i ? 52 : 13; s += e5pIn(d + 2, '<g data-urine="' + i + '">' + csvRect(x + 101, 250 - H, 46, H, i ? 'ddp-fat' : 'e5p-gold', 3) + '</g>' + ln('M' + (x + 100) + ' 194 V244 Q' + (x + 100) + ' 251 ' + (x + 107) + ' 251 H' + (x + 141) + ' Q' + (x + 148) + ' 251 ' + (x + 148) + ' 244 V194', 'e5p-line', 3));
+      s += e5pIn(d + 3, '<g data-water="' + i + '">' + (i ? arr(x + 124, 106, x + 124, 188, 'ddp-coral', 8) : [116, 142, 168].map(function(y){ return arr(x + 120, y, x + 83, y, 'e5p-teal', 8); }).join('')) + '</g>');
+      return s;
+    });
+    var y = 291, s = k.s + gem(14, y - 5) + csvText(25, y, f.na, {fs:15}) + arr(112, y - 5, 134, y - 5, 'e5p-teal', 7) + csvText(140, y, f.water, {fs:15}) + arr(244, y - 5, 266, y - 5, 'ddp-coral', 7) + csvText(272, y, f.lost, {fs:15});
+    return foot({h:y + 14 + 182, s:s + pairs(y + 12, f.rows)}, f.foot);
+  };
+  CSV_DRAW['dd-patho-5'] = function(f){
+    var k = e5pThree(f.cols, 124, [0, 0, 1], function(x, i, d){
+      var g = [0, 5, 7][i], v = [1, .55, .22][i], sh3 = [0, -2, -7][i], s = '';
+      s += part('skull', sh('M0 -50 C32 -50 48 -28 48 -4 C48 18 36 34 14 38 L13 58 H-13 L-14 38 C-36 34 -48 18 -48 -4 C-48 -28 -32 -50 0 -50 Z', 'ddp-bone'));
+      s += '<g data-box="' + i + '">' + sh('M0 -43 C27 -43 41 -24 41 -4 C41 15 30 29 8 32 L7 58 H-7 L-8 32 C-30 29 -41 15 -41 -4 C-41 -24 -27 -43 0 -43 Z', 'e5p-white') + '</g>';
+      var R = 33 + g, T = -36 - g * .8, B = 23 + g * .9;
+      s += '<g data-brain="' + i + '">' + sh('M0 ' + T + ' C' + R * .66 + ' ' + T + ' ' + R + ' -22 ' + R + ' -4 C' + R + ' 12 ' + R * .74 + ' ' + (B - 2) + ' ' + [6, 7, 9][i] + ' ' + B + ' L' + [4, 4.5, 6.4][i] + ' 57 H-' + [4, 4.5, 6.4][i] + ' L-' + [6, 7, 9][i] + ' ' + B + ' C-' + R * .74 + ' ' + (B - 2) + ' -' + R + ' 12 -' + R + ' -4 C-' + R + ' -22 -' + R * .66 + ' ' + T + ' 0 ' + T + ' Z', 'e5p-teal') + '</g>';
+      s += ln('M0 ' + (T + 4) + ' C' + sh3 + ' -22 ' + sh3 + ' -14 ' + sh3 + ' -8', 'e5p-wline', 1.6);
+      s += '<g data-csf="' + i + '">' + sh('M' + (sh3 - 2) + ' -4 C' + (sh3 - 4 - 8 * v) + ' ' + (-5 - 14 * v) + ' ' + (sh3 - 6 - 12 * v) + ' ' + (-4 - 12 * v) + ' ' + (sh3 - 5 - 9 * v) + ' ' + (4 * v) + ' C' + (sh3 - 7) + ' ' + 6 * v + ' ' + (sh3 - 4) + ' 2 ' + (sh3 - 2) + ' -4 Z M' + (sh3 + 2) + ' -4 C' + (sh3 + 4 + 8 * v) + ' ' + (-5 - 14 * v) + ' ' + (sh3 + 6 + 12 * v) + ' ' + (-4 - 12 * v) + ' ' + (sh3 + 5 + 9 * v) + ' ' + (4 * v) + ' C' + (sh3 + 7) + ' ' + 6 * v + ' ' + (sh3 + 4) + ' 2 ' + (sh3 + 2) + ' -4 Z', 'e5p-white') + '</g>';
+      var b = [1, .62, .4][i]; s += '<g data-vein="' + i + '">' + sh('M' + -10 * b + ' -43 H' + 10 * b + ' L0 ' + (-43 + 13 * b) + ' Z', 'ddp-plac') + [['e5p-wline', 3], ['e5p-line', 0]].map(function(c){ return ln('M-28 -14 C-24 -8 -26 2 -20 8 M28 ' + (i ? 8 : -14) + (i ? ' C26 12 24 14 20 16' : ' C24 -8 26 2 20 8'), c[0], 4.5 * b + c[1]); }).join('') + '</g>';
+      if (i) s += '<g data-mass="' + i + '">' + sh(i === 1 ? 'M20 -20 C27 -23 33 -16 31 -9 C29 -2 20 -2 16 -7 C13 -12 14 -18 20 -20 Z' : 'M18 -31 C32 -32 40 -18 38 -3 C36 9 22 12 13 5 C3 -3 2 -26 18 -31 Z', 'ddp-coral') + '</g>';
+      s = at(x + 57, 86, s, d, ' scale(.94)');
+      if (i === 2) s += '<g data-down="1">' + arr(x + 80, 128, x + 80, 149, 'ddp-coral', 7) + '</g>';
+      return s + ddpBadge(x + 13, 43, f.n[i], 9.5);
+    });
+    var y = k.h + 20, s = k.s, X = [6, 84, 166, 238], C = ['e5p-teal', 'e5p-deep', 'ddp-body', 'ddp-coral'];
+    f.key.forEach(function(t, i){ s += csvRect(X[i] + 4, y - 11, 13, 13, C[i], 3) + csvText(X[i] + 23, y, t, {fs:15}); });
+    var t = y + 12, B = t + 138; function cy(px){ return B - 6 - 104 * Math.exp((px - 322) / 42); }
+    s += e5pIn(4, csvRect(4, t, 352, 164, 'e5p-bg', 14)) + ln('M22 ' + (t + 28) + ' V' + B + ' H344', 'e5p-line', 2.4) + csvText(14, t + 19, f.press, {fs:15, c:'csv-tb'}) + csvText(150, B + 19, f.more, {fs:15, a:'middle', c:'csv-tb'}) + arr(204, B + 14, 236, B + 14, 'e5p-deep', 5);
+    for (var p = '', q = 24; q <= 322; q += 6) p += (p ? ' L' : 'M') + q + ' ' + Math.round(cy(q) * 10) / 10;
+    s += e5pIn(5, '<g data-part="curve"><path d="' + p + ' L322 ' + Math.round(cy(322) * 10) / 10 + '" class="ddp-cline" style="stroke-width:5"/></g>');
+    [60, 176, 316].forEach(function(q, i){ s += '<g data-stage="' + i + '">' + ddpBadge(q, Math.round(cy(q) * 10) / 10, f.n[i], 10) + '</g>'; });
+    s += point(132, t + 48, f.first, 168, t + 72, 240, cy(240) - .5, 'curve') + point(246, t + 21, f.late, 294, t + 24, 321, cy(321), 'curve', {c:'ddp-ct'});
+    y = t + 164 + 22; s += csvText(180, y, f.cpp, {fs:16.5, a:'middle', c:'csv-th'}) + csvText(180, y + 20, f.cap, {fs:15, a:'middle'});
+    return foot({h:y + 26, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-patho-6'] = function(f){
+    function air(l){ return l.map(function(q){ return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="4" class="e5p-teal" data-air="1"/>'; }).join(''); }
+    var k = two(f, 212, [0, 1], function(x, i, d){
+      var s = '', r;
+      if (!i) {
+        var S = [[-27, 88], [27, 88], [-36, 118], [36, 118], [-25, 147], [25, 147], [0, 158]];
+        s += S.map(function(q){ return dot(q[0], q[1], 18, 'e5p-deep'); }).join('') + csvRect(-14, 18, 28, 124, 'e5p-deep', 0) + part('wall', dot(36, 118, 18, 'e5p-deep'));
+        s += S.map(function(q){ return dot(q[0], q[1], 15, 'e5p-white') + ln('M0 ' + Math.min(q[1] - 2, 142) + ' L' + q[0] * .7 + ' ' + q[1], 'e5p-wline', 9); }).join('') + part('airA', csvRect(-11, 18, 22, 126, 'e5p-white', 0));
+        s += air([[-38, 122], [25, 90], [-4, 156], [2, 122]]) + '<g data-out="0">' + arr(0, 76, 0, 4, 'e5p-teal', 10) + '</g>';
+      } else {
+        s += part('bag', sh('M-7 82 C-46 76 -62 104 -56 136 C-50 168 -22 176 2 173 C34 176 58 158 57 128 C56 94 38 76 7 82 Z', 'ddp-body'));
+        s += ln('M-54 116 L-38 118 M-46 154 L-34 144 M0 172 L2 158 M55 118 L42 122 M44 158 L36 148 M-36 88 L-28 98 M34 88 L28 98', 'e5p-line', 3.4);
+        s += part('airB', sh('M-11 18 C-11 42 -4 48 -2.5 58 C-3 70 -8 74 -8 86 H8 C8 74 3 70 2.5 58 C4 48 11 42 11 18 Z', 'e5p-white')) + ln('M-12 18 C-12 42 -5 48 -3.5 58 C-4 70 -9 74 -9 83 M12 18 C12 42 5 48 3.5 58 C4 70 9 74 9 83', 'e5p-line', 3.4);
+        s += part('muc', sh('M-10.5 26 C-2 28 1 36 -3 41 C-5 44 -7 43 -8 42 C-10 36 -10.5 32 -10.5 26 Z M10 33 C3 36 3 43 5 46 C8 42 10 38 10 33 Z', 'ddp-coral'));
+        s += air([[-40, 104], [-22, 98], [-4, 102], [18, 96], [40, 108], [-44, 130], [-26, 122], [-8, 124], [12, 118], [30, 128], [44, 138], [-36, 148], [-16, 146], [4, 142], [22, 150], [-14, 164], [14, 164]]) + '<g data-out="1">' + arr(0, 16, 0, 4, 'ddp-coral', 4) + '</g>';
+      }
+      r = at(x + 86, 44, s, d); var P = f[i ? 'b' : 'a'];
+      if (!i) r += point(x + 34, 62, P.air, x + 60, 64, x + 79, 72, 'airA') + point(x + 144, 76, P.wall, x + 144, 98, x + 136.5, 153, 'wall');
+      else r += point(x + 138, 72, P.muc, x + 112, 72, x + 84, 78, 'muc', {c:'ddp-ct'}) + point(x + 35, 76, P.air, x + 60, 88, x + 86, 103, 'airB', {c:'ddp-ct'}) + csvText(x + 86, 236, P.trap, {fs:15, a:'middle', c:'ddp-ct'});
+      return r;
+    });
+    var y = k.h + 26, s = k.s + csvText(180, y, f.base, {fs:16, a:'middle', c:'csv-th'});
+    s += tiles(y + 10, 50, f.tiles, 'ddp-mint') + csvText(180, y + 81, f.why, {fs:15, a:'middle'});
+    return foot({h:y + 88, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-patho-7'] = function(f){
+    var KID = 'M2 -28 C16 -29 23 -18 20 -9 C18 -3 11 -2 11 3 C11 9 18 10 19 17 C20 25 11 30 0 29 C-14 28 -20 14 -20 0 C-20 -15 -12 -27 2 -28 Z', s = '', K = [[104, 92, 1.35], [256, 84, -1.35]];
+    s += e5pIn(0, part('aorta', ln('M180 20 V150', 'e5p-line', 17)));
+    s += e5pIn(1, part('art', '<path d="M172 74 C158 74 146 80 121 90" class="ddp-cline" style="stroke-width:10" data-art="0"/><path d="M188 66 C202 66 214 72 239 82" class="ddp-cline" style="stroke-width:10" data-art="1"/>'));
+    s += e5pIn(3, part('ur', ln('M122 100 C138 112 142 160 158 208', 'e5p-line', 9) + ln('M238 92 C222 104 218 160 202 208', 'e5p-line', 9)) + '<path d="M122 100 C138 112 142 160 158 208" class="e5p-sline e5p-golds" style="stroke-width:4.5" data-ureter="0"/><path d="M238 92 C222 104 218 160 202 208" class="e5p-sline e5p-golds" style="stroke-width:4.5" data-ureter="1"/>');
+    K.forEach(function(q, i){ s += e5pIn(2, '<g transform="translate(' + q[0] + ' ' + q[1] + ') scale(' + q[2] + ' 1.35)"><path d="' + KID + '" class="e5p-teal" data-kidney="' + i + '"/>' + part('tub' + i, ln('M-3 -19 L-1 -11 M-12 -9 L-5 -5 M-14 4 L-6 3 M-10 17 L-4 11 M3 21 L2 13', 'ddp-cline', 5)) + '</g>'); });
+    s += e5pIn(4, csvRect(173, 240, 14, 34, 'e5p-deep', 0) + csvRect(176.5, 238, 7, 36, 'e5p-gold', 0) + '<path d="M140 212 C140 184 220 184 220 212 C220 232 198 244 180 246 C162 244 140 232 140 212 Z" class="ddp-body" data-part="bl"/>' + sh('M145 212 C160 206 200 206 215 212 C213 229 194 239 180 241 C166 239 147 229 145 212 Z', 'e5p-gold') + part('plug', dot(180, 251, 9, 'ddp-coral')));
+    s += e5pIn(5, '<g data-in="0">' + arr(168, 97, 146, 105, 'e5p-deep', 5) + '</g><g data-in="1">' + arr(192, 89, 214, 97, 'e5p-deep', 5) + '</g><g data-dn="0">' + arr(122, 140, 132, 172, 'e5p-deep', 5) + '</g><g data-dn="1">' + arr(238, 140, 228, 172, 'e5p-deep', 5) + '</g>');
+    s += csvText(12, 24, f.right, {fs:15, c:'csv-tb'}) + csvText(348, 24, f.left, {fs:15, a:'end', c:'csv-tb'});
+    s += ddpBadge(100, 42, f.n[0]) + point(116, 47, f.spots[0], 142, 53, 149, 77, 'art', {c:'ddp-ct', a:'start'});
+    s += ddpBadge(276, 176, f.n[1]) + point(292, 181, f.spots[1], 306, 166, 272.5, 89, 'tub1', {c:'ddp-ct', a:'start'});
+    s += ddpBadge(242, 256, f.n[2]) + point(258, 261, f.spots[2], 230, 255, 186, 252, 'plug', {c:'ddp-ct', a:'start'});
+    s += point(222, 34, f.aorta, 199, 30, 183, 32, 'aorta') + point(84, 216, f.bl, 114, 212, 142, 213, 'bl') + point(262, 212, f.ur, 238, 204, 208.5, 190, 'ur');
+    var out = e5pOne(274, 0, s), y = 292;
+    f.rows.forEach(function(r, i){ var l = e5pFit(r.cap, 300, 15), c = e5pFit(r.clue, 335, 15, true), h = 33 + (l.length + c.length) * 18; out.s += e5pIn(i + 5, csvRect(4, y, 352, h, 'ddp-mint', 12) + ddpBadge(22, y + 19, f.n[i]) + csvText(40, y + 24, r.t, {fs:16, c:'csv-th'}) + csvText(40, y + 43, l, {fs:15, lh:18}) + csvText(40, y + 43 + l.length * 18, c, {fs:15, c:'csv-tb', lh:18})); y += h + 5; });
+    return foot({h:y - 5, s:out.s}, f.foot);
+  };
+  CSV_DRAW['dd-patho-8'] = function(f){
+    var s = '', BODY = 'M92 8 C84 40 70 60 68 100 C67 140 58 170 60 200 C61 226 68 244 76 258 H284 C292 244 299 226 300 200 C302 170 293 140 292 100 C290 60 276 40 268 8 Z';
+    s += e5pIn(0, '<path d="' + BODY + '" class="ddp-body" data-torso="1"/>');
+    s += e5pIn(1, part('asc', sh('M60.5 210 C90 204 120 214 150 209 C190 203 220 214 250 209 C270 206 286 208 299.5 210 C298 230 292 246 284 257 H76 C68 244 62 230 60.5 210 Z', 'ddp-fluid')));
+    s += e5pIn(2, '<path d="M138 232 C124 232 122 212 138 212 H214 C232 212 232 194 214 194 H150" class="e5p-line" style="stroke-width:17" data-gut="1" data-part="gut"/>' + ln('M138 232 C124 232 122 212 138 212 H214 C232 212 232 194 214 194 H150', 'e5p-softs e5p-sline', 12));
+    s += e5pIn(1, '<g data-part="spleen">' + sh('M262 74 C276 62 290 76 289 98 C288 120 276 134 265 126 C258 120 264 110 260 100 C256 90 256 80 262 74 Z', 'ddp-coral') + '</g>');
+    s += e5pIn(1, ln('M190 20 V62 C190 72 196 78 204 82', 'e5p-line', 19) + '<g data-stomach="1">' + sh('M196 70 C204 56 236 54 246 78 C256 104 240 138 214 146 C202 150 190 148 182 140 L186 130 C204 134 212 116 206 100 C202 90 194 84 196 70 Z', 'ddp-bone') + '</g>' + ln('M190 20 V62 C190 72 196 78 206 82', 'e5p-softs e5p-sline', 14));
+    s += e5pIn(3, ln('M192 196 V170 M262 122 C250 150 220 160 192 168', 'e5p-line', 9) + part('portal', '<path d="M192 172 C188 158 168 142 145 112" class="e5p-line" style="stroke-width:13" data-portal="1"/>'));
+    s += e5pIn(2, '<g data-part="liver">' + sh('M78 92 C78 70 104 58 126 58 C150 58 172 64 184 70 C184 82 172 90 164 100 C156 112 148 122 136 130 C122 138 104 146 90 142 C78 138 78 110 78 92 Z', 'ddp-coralsoft') + '</g>' + ln('M92 84 C102 78 108 90 118 82 C126 76 134 86 144 78 M88 104 C98 98 106 110 118 102 C128 96 136 106 148 98 M92 124 C102 118 110 128 122 120 M108 66 L106 82 M132 64 L130 80 M120 86 L116 102 M104 106 L102 122', 'ddp-cline', 2.6));
+    s += e5pIn(5, '<path d="M180 156 C176 130 184 108 186 88" class="ddp-cline" style="stroke-width:5" data-detour="1"/>' + part('varix', ln('M186 88 C176 80 198 74 186 66 C174 58 200 54 188 46 C180 40 194 36 189 30 M194 84 C204 74 184 66 196 58 C204 52 188 44 195 38', 'ddp-cline', 5)));
+    s += e5pIn(6, '<g data-flow="in">' + arr(168, 166, 146, 147, 'e5p-deep', 6) + '</g><g data-flow="up">' + arr(169, 134, 172, 104, 'ddp-coral', 6) + '</g>');
+    s += csvText(12, 24, f.right.split('\n'), {fs:15, c:'csv-tb', lh:18}) + csvText(348, 24, f.left.split('\n'), {fs:15, a:'end', c:'csv-tb', lh:18});
+    s += point(36, 92, f.liver, 62, 98, 86, 100, 'liver', {c:'ddp-ct'}) + point(324, 90, f.spleen, 297, 96, 282, 98, 'spleen', {c:'ddp-ct'}) + point(238, 34, f.varix, 210, 32, 191, 40, 'varix', {c:'ddp-ct'}) + point(100, 180, f.portal, 122, 182, 187, 164, 'portal') + point(32, 238, f.asc, 62, 236, 84, 240, 'asc', {c:'ddp-ct'}) + point(264, 192, f.gut, 249, 190, 229, 200, 'gut');
+    var out = e5pOne(262, 0, s), y = 292; out.s += csvText(180, y, f.jobs, {fs:16, a:'middle', c:'csv-th'}) + tiles(y + 10, 86, f.tiles, 'ddp-coralbox');
+    return foot({h:y + 98, s:out.s}, f.foot);
+  };
+  CSV_DRAW['dd-patho-9'] = function(f){
+    function ige(a){ return '<g transform="rotate(' + a + ')" data-ige="1"><path d="M0 -33 V-44 M0 -44 L-7 -54 M0 -44 L7 -54" class="e5p-line" style="stroke-width:3.6"/></g>'; }
+    function grains(l, c){ return l.map(function(q){ return dot(q[0], q[1], 3.6, c); }).join(''); }
+    var k = two(f, 166, [0, 1], function(x, i, d){
+      var A = i ? [-60, -20, 20, 60, 125, 180, 235] : [-75, -25, 25, 75, 130, 180, 230], s = '', r;
+      s += part('mast' + i, dot(0, 0, 33, 'ddp-body')) + part('ige' + i, A.map(ige).join(''));
+      s += grains(i ? [[-24, 5], [24, 6], [-6, 23]] : [[-25, -9], [-9, -25], [9, -25], [25, -9], [-25, 7], [-18, 20], [-2, 25], [15, 21], [25, 9]], i ? 'ddp-coral' : 'e5p-teal');
+      if (i) {
+        s += '<g data-part="trig">' + [-40, 0, 40].map(function(a){ return '<g transform="rotate(' + a + ')">' + sh('M0 -66 L10 -61 L14 -50 L8 -43 L-8 -43 L-14 -50 L-10 -61 Z', 'ddp-coral') + '</g>'; }).join('') + '</g>';
+        s += [155, 205].map(function(a){ return '<g transform="rotate(' + a + ')" data-burst="1">' + arr(0, -36, 0, -58, 'ddp-coral', 6) + '</g>'; }).join('') + part('hist', grains([[-44, 44], [-34, 58], [-14, 62], [0, 54], [14, 62], [34, 58], [45, 44], [-26, 66], [26, 67], [0, 68]], 'ddp-coral'));
+      }
+      r = at(x + 86, i ? 116 : 112, s, d) + csvText(x + 86, i ? 112 : 107, f.mast.split('\n'), {fs:15, a:'middle', c:'csv-tb', lh:17});
+      if (!i) r += point(x + 30, 186, f.ige, x + 38, 171, x + 55.4, 137.7, 'ige0');
+      else r += point(x + 34, 50, f.trig, x + 56, 54, x + 76, 62, 'trig', {c:'ddp-ct'});
+      return r;
+    });
+    var s = k.s, y = k.h + 8;
+    var g = e5pTwo({a:f.c, b:f.d}, 92, [1, 1], function(x, i, d){
+      var s = '', A = x + 38, B = x + 124, cy = 76;
+      if (!i) { s += '<g data-v="0">' + dot(A, cy, 20, 'e5p-deep') + '</g><g data-vin="0">' + dot(A, cy, 13, 'e5p-white') + '</g>';
+        s += '<circle cx="' + B + '" cy="' + cy + '" r="27" class="ddp-body" style="stroke:none"/><circle cx="' + B + '" cy="' + cy + '" r="27" class="ddp-cline" style="stroke-width:5;stroke-linecap:butt;stroke-dasharray:22 6.27" data-vin="1"/>';
+        s += '<g data-leak="1">' + [13, 73, 133, 193, 253, 313].map(function(a){ var q = a * Math.PI / 180; return arr(Math.round((B + 20 * Math.cos(q)) * 10) / 10, Math.round((cy + 20 * Math.sin(q)) * 10) / 10, Math.round((B + 39 * Math.cos(q)) * 10) / 10, Math.round((cy + 39 * Math.sin(q)) * 10) / 10, 'e5p-teal', 4); }).join('') + '</g>';
+      } else { s += dot(A, cy, 27, 'e5p-deep') + dot(A, cy, 23, 'ddp-mint') + '<g data-air="0">' + dot(A, cy, 18, 'e5p-white') + '</g>';
+        s += dot(B, cy, 27, 'e5p-deep') + dot(B, cy, 21, 'ddp-coralsoft') + '<g data-air="1">' + sh('M' + B + ' 69 C' + (B + 3) + ' 74 ' + (B + 9) + ' 74 ' + (B + 7) + ' 79 C' + (B + 4) + ' 83 ' + (B - 4) + ' 83 ' + (B - 7) + ' 79 C' + (B - 9) + ' 74 ' + (B - 3) + ' 74 ' + B + ' 69 Z', 'e5p-white') + '</g>'; }
+      return e5pIn(d, s + arr(x + 68, cy, x + 84, cy, 'e5p-deep', 6));
+    });
+    s += '<g transform="translate(0 ' + y + ')">' + g.s + '</g>'; y += g.h + 12;
+    s += e5pIn(8, csvRect(4, y, 352, 72, 'ddp-mint', 14)) + csvText(180, y + 22, f.epi, {fs:16, a:'middle', c:'csv-th'}) + f.does.map(function(t, i){ return csvText(64 + i * 116, y + 42, t.split('\n'), {fs:15, a:'middle', c:'csv-tb', lh:18}); }).join('');
+    return foot({h:y + 72, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-peds-3'] = function(f){
+    var k = two(f, 236, [1, 1], function(x, i, d){
+      var s = '', r;
+      s += sh('M60 2 C56 12 52 20 48 27 C43 34 36 42 35 48 C35 53 41 53 43 55 C43 58 38 60 39 65 C40 68 45 68 47 69 C42 71 40 74 42 78 C45 82 44 85 45 90 C48 100 62 100 78 101 C82 103 84 110 84 120 V232 H156 V120 C160 100 166 84 166 60 V2 Z', 'ddp-body');
+      s += sh('M40 50 C56 44 76 41 104 42 C118 43 125 50 125 62 V124 C125 130 120 130 119 124 L114 118 H108 V232 H96 V122 C96 118 100 116 104 114 C110 108 112 100 112 90 V64 C112 56 106 54 98 54 C76 53 58 54 44 53 Z', 'e5p-softs ddp-bone');
+      s += '<g data-air="' + i + '">' + csvRect(95, 118, 15, 114, 'ddp-bone', 0) + '</g>';
+      s += part('eso' + i, '<path d="M122 122 V232" class="e5p-line" style="stroke-width:7"/>') + ln('M122 124 V232', 'e5p-softs e5p-sline', 2);
+      s += ln('M47 69 C62 66 84 66 100 64', 'e5p-line', 2) + sh('M52 74 C58 66 88 64 100 72 C108 80 108 96 103 104 C94 98 80 96 66 94 C54 92 50 82 52 74 Z', 'ddp-mint');
+      s += ln('M91 156 V163 M91 171 V178 M91 186 V193 M91 201 V208 M91 216 V223', 'e5p-tline', 5);
+      s += '<g data-part="epi' + i + '">' + (i ? sh('M98 112 C93 98 99 80 111 76 C123 73 128 86 123 98 C119 108 108 116 98 112 Z', 'ddp-coral') : sh('M99 112 C100 102 105 92 113 85 C117 83 118 87 116 90 C111 98 108 106 104 113 Z', 'e5p-deep')) + '</g>';
+      s += '<g data-part="cord' + i + '">' + ln('M95 131 L101 134 M110 131 L105 134', 'e5p-line', 4) + '</g>';
+      if (!i) s += '<g data-part="sub">' + sh('M95 138 C101 140 101 150 100.5 156 C100 164 97 168 95 170 Z M110 138 C104 140 104 150 104.5 156 C105 164 108 168 110 170 Z', 'ddp-coral') + '</g>';
+      r = at(x, 32, s, d);
+      if (!i) r += point(x + 38, 154, f.cords, x + 60, 158, x + 97, 163.8, 'cord0') + point(x + 38, 202, f.sub, x + 70, 198, x + 98, 188, 'sub', {c:'ddp-ct'});
+      else r += point(x + 38, 152, f.epi, x + 72, 146, x + 106, 124, 'epi1', {c:'ddp-ct'}) + point(x + 38, 202, f.cords, x + 60, 194, x + 97, 164.5, 'cord1');
+      r += point(x + 41, 252, f.eso, x + 78, 247, x + 122, 236, 'eso' + i);
+      return r;
+    });
+    return foot({h:276 + 4 * 46 - 3, s:k.s + pairs(276, f.rows)}, f.foot);
+  };
+  CSV_DRAW['dd-peds-4'] = function(f){
+    var k = e5pThree(f.cols.map(function(c){ return {t:c.t, cap:''}; }), 212, [0, 1, 1], function(x, i, d){
+      var c = x + 56, y = 86, M = [44, 42, 40][i], L = [38, 30, 27][i], s = '';
+      s += '<g data-muscle="' + i + '">' + dot(c, y, M, i ? 'ddp-coral' : 'e5p-deep') + '</g><g data-lining="' + i + '">' + dot(c, y, L, i ? 'ddp-coralsoft' : 'ddp-mint') + '</g>';
+      var l = [dot(c, y, 31, 'e5p-white'), sh('M-11 -5 C-10 -14 -3 -10 0 -14 C5 -16 8 -9 12 -7 C17 -2 11 3 12 8 C9 15 3 10 -2 13 C-9 15 -10 8 -14 5 C-17 0 -12 0 -11 -5 Z', 'e5p-white'), sh('M-5 -2 C-3 -6 0 -3 3 -5 C7 -3 4 1 5 3 C2 6 -1 3 -4 4 C-7 2 -4 0 -5 -2 Z', 'e5p-white')][i];
+      s += '<g data-lumen="' + i + '"' + (i ? ' transform="translate(' + c + ' ' + y + ')"' : '') + '>' + l + '</g>';
+      if (i) s += '<g data-mucus="' + i + '">' + (i === 1 ? '<ellipse cx="' + (c + 3) + '" cy="' + (y + 7) + '" rx="7" ry="4" class="e5p-gold"/><circle cx="' + (c - 7) + '" cy="' + (y - 3) + '" r="3.4" class="e5p-gold"/>' : '<circle cx="' + (c + 1) + '" cy="' + (y + 1) + '" r="2.6" class="e5p-gold"/>') + '</g>';
+      return e5pIn(d, s) + csvText(c, 234, f.sound[i], {fs:15, a:'middle', c:i ? 'ddp-ct' : 'csv-th'});
+    });
+    var p = '', q, a; for (q = 12; q <= 348; q += 1) { a = q < 118 ? 1 : q < 182 ? 1 + 31 * Math.pow(Math.sin((q - 118) / 64 * Math.PI / 2), 2) : q < 300 ? 1 + 31 * Math.pow(Math.cos((q - 182) / 118 * Math.PI / 2), 2) : 1; p += (p ? ' L' : 'M') + q + ' ' + Math.round((176 + a * Math.sin(q * .62)) * 10) / 10; }
+    var s = k.s + e5pIn(7, '<path d="' + p + '" class="ddp-trace" style="stroke-width:2.2" data-sound="1"/>'), y = 264;
+    f.cols.forEach(function(c, i){ s += csvText(60 + i * 120, y, e5pFit(c.cap, 112, 15), {fs:15, a:'middle', lh:18}); });
+    y = 300; [['ddp-coral'], ['ddp-coralsoft'], ['e5p-gold']].forEach(function(c, i){ var r = f.key[i], t = y + i * 48; s += e5pIn(i + 6, csvRect(4, t, 352, 43, 'e5p-bg', 10) + csvRect(14, t + 11, 20, 20, c[0], 5) + csvText(44, t + 18, r[0], {fs:15, c:'csv-tb'}) + csvText(44, t + 36, r[1], {fs:15})); });
+    return foot({h:y + 139, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-peds-5'] = function(f){
+    var RICH = 'e5p-teal', POOR = 'ddp-bone';
+    var k = two(f, 242, [0, 1], function(x, i, d){
+      var s = '', r, AO = 'M92 134 C90 108 70 96 68 72 C66 44 96 34 116 40 C136 46 142 60 142 84', PA = 'M66 142 C66 112 86 100 92 84 C95 76 100 70 108 68 L154 62';
+      function tb(p, c, w, nm){ return ln(p, 'e5p-line', w + 4.5) + '<path d="' + p + '" class="e5p-sline ' + c + '" style="stroke-width:' + w + '"' + (nm ? ' data-vessel="' + nm + i + '"' : '') + '/>'; }
+      s += '<g data-ch="RA' + i + '">' + sh('M52 92 C34 88 20 102 20 118 C20 130 28 138 40 138 H60 V104 Z', POOR) + '</g><g data-ch="LA' + i + '">' + sh('M110 96 C128 86 150 96 151 114 C152 128 144 136 134 136 H106 V104 Z', RICH) + '</g>';
+      s += '<g data-ch="RV' + i + '">' + sh('M30 142 H82 L106 208 C92 210 72 200 56 184 C42 172 32 158 30 142 Z', i ? POOR : 'e5p-muted') + '</g><g data-ch="LV' + i + '">' + sh('M86 142 H144 C150 166 136 196 112 209 L108 207 Z', RICH) + '</g>';
+      s += '<path d="M90 165 L108 210" class="e5p-line" style="stroke-width:' + (i ? 7 : 7) + '" data-septum="' + i + '"/>';
+      s += ln('M24 140 H62 M106 139 H146', 'e5p-line', 3.4);
+      s += part('ao' + i, tb(AO, i ? 'e5p-mutes' : 'e5p-teals', 13, 'ao'));
+      s += i ? part('pa1', tb(PA, 'e5p-softs', 7, 'pa') ) + part('nar', sh('M56 126 C64 127 65 131 64.5 138 H54 Z M84 130 C74 128 70 131 69.5 138 H80 Z', 'ddp-coral')) : part('pa0', tb(PA, 'e5p-mutes', 15, 'pa'));
+      s += '<g data-shunt="' + i + '">' + (i ? arr(64, 166, 108, 152, 'ddp-coral', 8) : arr(116, 158, 70, 158, 'ddp-coral', 8)) + '</g>';
+      s += i ? '' : '<g data-lung="0">' + arr(118, 67, 150, 62, 'ddp-coral', 6) + '</g>';
+      r = at(x, 27, s, d);
+      [[34, 121, 0], [74, 184, 1], [131, 120, 2], [121, 184, 3]].forEach(function(q){ r += csvText(x + q[0], 27 + q[1] + 4, f.ch[q[2]], {fs:15, a:'middle', c:q[2] > 1 || (q[2] === 1 && !i) ? 'csv-tw' : 'csv-tb'}); });
+      r += csvText(x + 8, 247, f.right.split('\n'), {fs:15, c:'csv-t', lh:17}) + csvText(x + 164, 247, f.left.split('\n'), {fs:15, a:'end', c:'csv-t', lh:17});
+      r += point(x + 30, 58, f.ao, x + 42, 64, x + 69, 92, 'ao' + i);
+      r += i ? point(x + 30, 86, f.nar, x + 46, 108, x + 60, 160, 'nar', {c:'ddp-ct'}) : ''; r += csvText(x + 140, 50, f.pa, {fs:15, a:'middle', c:i ? 'csv-tb' : 'ddp-ct'});
+      return r;
+    });
+    var y = k.h + 24, s = k.s, X = [6, 118, 226, 298]; ['e5p-teal', 'ddp-bone', 'e5p-muted', 'ddp-coral'].forEach(function(c, i){ s += csvRect(X[i], y - 12, 14, 14, c, 3) + csvText(X[i] + 19, y, f.key[i], {fs:15}); });
+    return foot({h:y + 12 + 89, s:s + pairs(y + 12, f.rows)}, f.foot);
+  };
+  CSV_DRAW['dd-peds-6'] = function(f){
+    var s = '', V = 'M10 34 H120 C150 34 156 46 176 46 H210 C226 46 230 42 244 42 H252 V74 H244 C230 74 226 70 210 70 H176 C156 70 150 82 120 82 H10 Z', W = 'M10 34 H120 C150 34 156 46 176 46 H210 C226 46 230 42 252 42 M10 82 H120 C150 82 156 70 176 70 H210 C226 70 230 74 252 74';
+    function disc(x, y){ return '<g data-cell="0">' + dot(x, y, 9, 'e5p-teal') + dot(x, y, 3.6, 'e5p-dim') + '</g>'; }
+    function sick(q){ return '<g data-cell="1" transform="translate(' + q[0] + ' ' + q[1] + ') rotate(' + q[2] + ')">' + sh('M-12 4 C-8 -9 8 -9 12 4 C5 -2 -5 -2 -12 4 Z', 'ddp-coral') + '</g>'; }
+    [f.ok, f.bad].forEach(function(t, i){
+      var y = 4 + i * 136, a = '<path d="' + V + '" class="e5p-white" data-lumen="' + i + '"/>' + ln(W, 'e5p-line', 4);
+      a += i ? [[28, 46, 20], [30, 68, -30], [54, 54, 60], [56, 74, 0], [80, 50, -15], [80, 64, 40], [103, 52, 70], [103, 71, -20], [122, 50, 10], [124, 69, -15], [136, 58, 80], [147, 52, 25], [148, 68, -25], [160, 58, 85], [172, 54, 12], [174, 65, -8], [183, 57, 42]].map(sick).join('') : [[26, 48], [48, 68], [70, 47], [92, 66], [114, 50], [138, 62], [164, 57], [190, 58], [216, 57], [240, 58]].map(function(q){ return disc(q[0], q[1]); }).join('');
+      a += '<g data-go="' + i + '">' + (i ? '' : arr(150, 92, 206, 92, 'e5p-deep', 6)) + '</g>' + (i ? ln('M200 51 L210 65 M210 51 L200 65', 'ddp-cline', 4) : '');
+      a += '<g data-tissue="' + i + '">' + [0, 1, 2].map(function(c){ return [0, 1].map(function(r){ return csvRect(258 + c * 31, 30 + r * 29, 29, 27, i ? 'ddp-coralsoft' : 'ddp-mint', 7) + dot(272.5 + c * 31, 43.5 + r * 29, 4, i ? 'ddp-coral' : 'e5p-teal'); }).join(''); }).join('') + '</g>';
+      s += e5pIn(i * 3, csvRect(4, y, 352, 130, i ? 'ddp-coralbg' : 'e5p-bg', 16)) + at(0, y, a, i * 3 + 1) + csvText(14, y + 22, t, {fs:15.5, c:i ? 'ddp-ct' : 'csv-th'}) + csvText(304, y + 105, f.tis[i].split('\n'), {fs:15, a:'middle', c:i ? 'ddp-ct' : 'csv-tb', lh:18});
+    });
+    var y = 296; s += csvText(72, y, f.trig, {fs:16, a:'middle', c:'ddp-ct'}) + csvText(258, y, f.fix, {fs:16, a:'middle', c:'csv-th'});
+    f.rows.forEach(function(r, i){ var t = y + 10 + i * 37; s += e5pIn(i + 5, csvRect(5, t, 134, 31, 'ddp-coralbox', 10) + csvText(72, t + 21, r[0], {fs:15, a:'middle', c:'csv-tb'}) + arr(144, t + 15.5, 162, t + 15.5, 'e5p-deep', 6) + csvRect(167, t, 188, 31, 'ddp-mint', 10) + csvText(261, t + 21, r[1], {fs:15, a:'middle', c:'csv-tb'})); });
+    return foot({h:y + 10 + 142, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-peds-7'] = function(f){
+    var s = '', P = f.spots;
+    function limb(p, w){ return ln(p, 'e5p-line', w + 5) + ln(p, 'e5p-wline', w); }
+    s += e5pIn(0, limb('M156 142 C140 146 126 160 118 176', 17) + limb('M204 142 C220 146 234 160 242 176', 17) + limb('M162 206 C146 210 136 220 128 232', 20) + limb('M198 206 C214 210 224 220 232 232', 20));
+    s += e5pIn(0, '<g data-part="skin"><circle cx="116" cy="180" r="10" class="ddp-coralsoft"/><circle cx="244" cy="180" r="10" class="ddp-coralsoft"/><ellipse cx="123" cy="238" rx="13" ry="9" class="ddp-coralsoft"/><ellipse cx="237" cy="238" rx="13" ry="9" class="ddp-coralsoft"/></g>' + [[113, 178], [119, 183], [241, 183], [247, 178], [118, 237], [127, 240], [232, 240], [242, 237]].map(function(q){ return dot(q[0], q[1], 2.4, 'ddp-coral'); }).join(''));
+    s += e5pIn(1, '<path d="M152 130 C140 160 142 190 152 212 H208 C218 190 220 160 208 130 Z" class="ddp-body" data-body="1"/>' + part('diaper', sh('M145.5 184 H214.5 C214 198 211 206 208 212 C200 222 160 222 152 212 C149 206 146 198 145.5 184 Z', 'ddp-mint')) + ln('M146 192 H156 M204 192 H214', 'e5p-tline', 4));
+    s += e5pIn(2, '<g data-part="pulse" transform="translate(187 156) scale(.42)">' + sh('M0 28 C-19 15 -29 4 -29 -8 C-29 -19 -21 -26 -13 -26 C-7 -26 -2 -22 0 -17 C2 -22 7 -26 13 -26 C21 -26 29 -19 29 -8 C29 4 19 15 0 28 Z', 'ddp-coral') + '</g>');
+    s += e5pIn(1, dot(132, 86, 8, 'ddp-body') + dot(228, 86, 8, 'ddp-body') + '<ellipse cx="180" cy="78" rx="48" ry="52" class="ddp-body" data-head="1"/>');
+    s += e5pIn(2, part('font', sh('M180 31 L191 41 L180 54 L169 41 Z', 'ddp-coral')) + part('eyes', '<ellipse cx="162" cy="84" rx="9.5" ry="8.5" class="ddp-coralsoft"/><ellipse cx="198" cy="84" rx="9.5" ry="8.5" class="ddp-coralsoft"/>') + dot(162, 84, 4.2, 'e5p-onpus') + dot(198, 84, 4.2, 'e5p-onpus') + ln('M178 94 C178 97 182 97 182 94', 'e5p-line', 2) + part('mouth', ln('M170 109 C175 105 185 105 190 109', 'ddp-cline', 4)));
+    s += point(68, 30, P.font, 108, 32, 174, 41, 'font', {c:'ddp-ct'}) + point(296, 60, P.eyes, 244, 66, 204, 80, 'eyes', {c:'ddp-ct'}) + point(54, 116, P.mouth, 98, 111, 172, 108, 'mouth', {c:'ddp-ct'}) + point(304, 138, P.pulse, 262, 134, 191, 153, 'pulse', {c:'ddp-ct'}) + point(52, 200, P.diaper, 92, 206, 152, 202, 'diaper', {c:'ddp-ct'}) + point(304, 206, P.skin, 263, 202, 248, 186, 'skin', {c:'ddp-ct'});
+    var out = e5pOne(250, 0, s), y = 266;
+    f.cols.forEach(function(c, i){ var x = 4 + i * 120, l = e5pFit(c.cap, 102, 15); out.s += e5pIn(i + 5, csvRect(x, y, 112, 106, ['ddp-mint', 'ddp-coralbox', 'ddp-coralbox'][i], 12) + (i === 2 ? csvRect(x, y, 112, 28, 'ddp-coralhead', 12) + csvRect(x, y + 14, 112, 14, 'ddp-coralhead', 0) : '') + csvText(x + 56, y + 20, c.t, {fs:15.5, a:'middle', c:['csv-th', 'ddp-ct', 'csv-tw'][i]}) + csvText(x + 56, y + 44, l, {fs:15, a:'middle', lh:18})) + (i ? arr(x - 9, y + 53, x + 1, y + 53, 'e5p-deep', 5) : ''); });
+    out.s += csvText(180, y + 130, f.kg, {fs:15.5, a:'middle', c:'csv-th'});
+    return foot({h:y + 136, s:out.s}, f.foot);
+  };
+  CSV_DRAW['dd-peds-9'] = function(f){
+    var s = '', X = 92, T = 36, U = T + 240 + 72;
+    function bod(p, w){ return ln(p, 'e5p-tline', w || 6); }
+    var FIG = {
+      2:dot(44, -10, 8, 'e5p-teal') + bod('M38 0 L14 6 L4 7 M36 0 L38 10', 7),
+      9:dot(30, -17, 8, 'e5p-teal') + bod('M28 -6 L26 10 H44 M29 -2 L42 0', 7),
+      12:dot(28, -20, 8, 'e5p-teal') + bod('M28 -9 V4 L24 18 M28 4 L33 18 M28 -6 L44 -6', 6) + ln('M44 -6 V18 M44 -4 H56 V18', 'e5p-line', 3),
+      y2:dot(32, -11, 6.5, 'e5p-teal') + bod('M30 -3 L27 6 L36 10 L34 17 M27 6 L18 9 L12 4 M30 -1 L40 3 M29 -1 L20 -2', 4.6),
+      y5:dot(30, -12, 6.5, 'e5p-teal') + bod('M30 -4 V6 L30 15 M30 6 L38 9 L34 14 M30 -2 L20 -7 M30 -2 L40 -7', 4.6)
+    };
+    s += e5pIn(0, csvRect(4, 24, 352, 276, 'e5p-bg', 16) + csvRect(4, U - 20, 352, 136, 'e5p-bg', 16)) + csvText(180, 17, f.one, {fs:16, a:'middle', c:'csv-th'}) + csvText(180, U - 28, f.two, {fs:16, a:'middle', c:'csv-th'});
+    s += ln('M' + X + ' ' + T + ' V' + (T + 240), 'e5p-line', 4) + ln('M' + X + ' ' + U + ' V' + (U + 96), 'e5p-line', 4);
+    for (var m = 0, k = ''; m <= 12; m++) k += 'M' + (X - 5) + ' ' + (T + m * 20) + ' H' + (X + 5); s += '<path d="' + k + '" class="e5p-line" style="stroke-width:1.6" data-ticks="1"/>';
+    f.mo.forEach(function(r, i){ var y = T + r[0] * 20, l = r[1].split('\n'); s += '<g data-mo="' + r[0] + '">' + ddpBadge(X, y, String(r[0]), 12) + '</g>' + csvText(X + 22, y + 5 - (l.length - 1) * 9, l, {fs:15, lh:18}); if (FIG[r[0]]) s += '<g transform="translate(8 ' + (r[0] === 12 ? y - 6 : y) + ')">' + FIG[r[0]] + '</g>'; });
+    f.yr.forEach(function(r, i){ var y = U + (r[0] - 2) * 32; s += '<g data-yr="' + r[0] + '">' + ddpBadge(X, y, String(r[0]), 12) + '</g>' + csvText(X + 22, y + 5, r[1], {fs:15}); if (FIG['y' + r[0]]) s += '<g transform="translate(8 ' + y + ')">' + FIG['y' + r[0]] + '</g>'; });
+    s += csvText(180, U + 138, f.early, {fs:15, a:'middle', c:'csv-th'});
+    return foot({h:U + 143, s:s}, f.foot);
+  };
+})();
+
+"use strict";
+(function(){
+  var at = ddpAt, foot = ddpFoot, part = ddpPart, pt = ddpPoint, A = e5pArrow;
+  function T(x, y, t, c, a, lh){ return csvText(x, y, String(t).split('\n'), {fs:15, a:a || 'middle', c:c || 'csv-t', lh:lh || 18}); }
+  function n1(v){ return Math.round(v * 10) / 10; }
+  function curve(x0, x1, step, f){ var d = '', x; for (x = x0; x <= x1 + .001; x += step) d += (d ? ' L' : 'M') + n1(x) + ' ' + n1(f(x)); return d; }
+  function wob(x){ return .45 * Math.sin(1.9 * x) + .33 * Math.sin(.83 * x + 1) + .22 * Math.sin(3.1 * x + 2); }
+  function hill(t, half){ return Math.abs(t) >= half ? 0 : Math.pow(Math.cos(Math.PI * t / half / 2), 2); }
+  function gl(d, kind, v, big){ return '<path d="' + d + '" class="ddp-grid' + (big ? ' big' : '') + '" data-' + kind + '="' + v + '"/>'; }
+  function trace(name, d, c, w){ return '<path d="' + d + '" class="' + (c || 'ddp-trace') + '" style="stroke-width:' + (w || 2) + '" data-tr="' + name + '"/>'; }
+  function paper(o){
+    var s = csvRect(o.x, o.y, o.w, (o.hi - o.lo) * o.k + (o.more || 0), 'e5p-white', 0), b, i, H = o.y + (o.hi - o.lo) * o.k;
+    for (b = o.lo; b <= o.hi; b += 10) s += gl('M' + o.x + ' ' + n1(o.y + (o.hi - b) * o.k) + ' H' + (o.x + o.w), 'bpm', b, o.lab.indexOf('' + b) !== -1);
+    for (i = 0; i * o.m <= o.w + .01; i++) s += gl('M' + n1(o.x + i * o.m) + ' ' + o.y + ' V' + (H + (o.more || 0)), 'min', i, i % o.big === 0);
+    return s + o.lab.map(function(l){ return T(o.x - 5, o.y + (o.hi - l) * o.k + 5, l, 'csv-tm', 'end'); }).join('');
+  }
+  function limb(d, w){ return e5pLine(d, 'e5p-wline', w + 4) + e5pLine(d, 'e5p-sline e5p-teals', w); }
+  function baby(){ return e5pShape('M2 18 C24 16 36 -4 32 -24 C28 -44 6 -50 -6 -38 C-14 -28 -10 -12 -12 0 C-12 10 -8 16 2 18 Z', 'e5p-teal') + limb('M8 -34 C-4 -32 -16 -24 -22 -12 L-16 -38 L-23 -42', 9) + e5pDot(-4, 31, 19, 'e5p-white') + part('head', e5pDot(-4, 31, 17, 'e5p-teal')) + e5pShape('M-20 32 C-24 36 -23 39 -19 39 Z', 'e5p-teal') + limb('M8 6 L-10 2 L-20 14', 7); }
+  var DROP = 'M0 -6 C4 0 5 2 5 5 C5 8 3 10 0 10 C-3 10 -5 8 -5 5 C-5 2 -4 0 0 -6 Z';
+  function drop(x, y, c, k){ return '<g transform="translate(' + x + ' ' + y + ') scale(' + (k || 1) + ')">' + e5pShape(DROP, c) + '</g>'; }
+  CSV_DRAW['dd-ob-1'] = function(f){
+    var s = '', O = f.o;
+    s += e5pIn(0, e5pDot(180, 46, 27, 'ddp-body') + e5pShape('M169 71 V84 C166 94 124 92 118 116 L122 170 C124 200 116 240 118 300 L122 338 H238 L242 300 C244 240 236 200 238 170 L242 116 C236 92 194 94 191 84 V71 Z', 'ddp-body'));
+    s += e5pIn(1, part('brain', '<g transform="translate(180 43) scale(.68)">' + e5pShape('M-8 -25 C-1 -31 8 -28 11 -24 C20 -25 26 -17 24 -10 C31 -4 29 8 22 11 C20 20 11 22 6 19 C0 24 -6 22 -3 19 C-10 22 -20 19 -21 11 C-30 8 -31 -5 -24 -10 C-26 -19 -17 -27 -8 -25 Z', 'ddp-coralsoft') + '</g>') + e5pLine('M180 27 C175 34 184 38 180 45 C177 49 181 53 180 56 M166 40 C171 37 173 41 175 39 M194 42 C189 39 187 44 185 42', 'ddp-cline', 1.6));
+    s += e5pIn(1, part('lungs', e5pShape('M173 106 C156 98 138 122 138 160 C148 166 164 164 173 156 Z', 'ddp-coralsoft') + e5pShape('M187 106 C204 98 222 122 222 160 C212 166 206 162 200 150 L187 138 Z', 'ddp-coralsoft')));
+    s += e5pIn(2, part('kidney', e5pShape('M140 196 C130 198 129 224 140 227 C149 228 148 216 146 211 C149 204 149 196 140 196 Z', 'ddp-coralsoft') + e5pShape('M220 190 C230 192 231 218 220 221 C211 222 212 210 214 205 C211 198 211 190 220 190 Z', 'ddp-coralsoft')));
+    s += e5pIn(2, part('liver', e5pShape('M134 172 C146 162 176 164 196 170 C190 182 168 184 148 194 C136 198 130 184 134 172 Z', 'ddp-coralsoft')));
+    s += e5pIn(3, e5pShape('M180 206 C212 206 226 232 222 262 C219 290 200 310 189 318 L188 330 H172 L171 318 C160 310 141 290 138 262 C134 232 148 206 180 206 Z', 'ddp-wall') + e5pShape('M180 213 C208 213 219 234 215 261 C212 284 196 303 184 312 H176 C164 303 148 284 145 261 C141 234 152 213 180 213 Z', 'e5p-white') + '<g transform="translate(184 263) scale(.78)">' + baby() + '</g>' + part('placenta', e5pShape('M147 240 C150 222 164 212 184 213 C180 221 166 224 159 234 C154 242 150 246 147 240 Z', 'ddp-coral')));
+    function lab(x, y, k, lx, ly, tx, ty){ return pt(x, y, O[k][0], lx, ly, tx, ty, k, {c:'ddp-ct'}) + T(x, y + 18, O[k][1]); }
+    s += e5pIn(4, lab(64, 58, 'brain', 92, 53, 168, 42) + lab(299, 124, 'lungs', 272, 119, 212, 138) + lab(58, 150, 'liver', 78, 146, 142, 177) + lab(301, 200, 'kidney', 268, 196, 224, 206) + lab(58, 252, 'placenta', 92, 247, 154, 232));
+    s += T(12, 24, f.right, 'csv-tb', 'start') + T(348, 24, f.left, 'csv-tb', 'end');
+    var out = e5pOne(334, 0, s);
+    [f.a, f.b].forEach(function(p, i){
+      var x = i ? 184 : 4, y = 348, m = y + 51, r = i ? 6 : 13, g = '';
+      g += csvRect(x, y, 172, 88, i ? 'ddp-coralbg' : 'e5p-bg', 14) + csvText(x + 86, y + 23, p.t, {fs:15.5, a:'middle', c:i ? 'ddp-ct' : 'csv-th'});
+      g += csvRect(x + 14, m - 18, 144, 36, i ? 'ddp-coralsoft' : 'ddp-wall', 4) + '<g data-part="lumen' + i + '">' + csvRect(x + 14, m - r, 144, 2 * r, 'e5p-white', 0) + '</g>';
+      g += A(x + 30, m, x + (i ? 76 : 142), m, i ? 'ddp-coral' : 'e5p-teal', i ? 5 : 10);
+      if (i) g += A(x + 110, m - 20, x + 110, m - 7, 'ddp-needle', 5) + A(x + 110, m + 20, x + 110, m + 7, 'ddp-needle', 5) + drop(x + 52, m + 25, 'ddp-coral', .8) + drop(x + 138, m + 25, 'ddp-coral', .8) + drop(x + 84, m + 25, 'ddp-coral', .8);
+      out.s += e5pIn(5 + i, g) + T(x + 86, y + 108, e5pFit(p.cap, 168, 15).join('\n'));
+    });
+    return foot({h:348 + 88 + 42, s:out.s}, f.foot);
+  };
+  CSV_DRAW['dd-ob-3'] = function(f){
+    var X = 44, M = 15, K = .8, s = '', ACC = [[3.5, .38, 25], [9.2, .45, 28], [15.6, .35, 22]];
+    [f.a, f.b].forEach(function(p, i){
+      var y = i * 141, top = y + 33, base = 135, g = csvRect(4, y, 352, 134, i ? 'ddp-coralbg' : 'e5p-bg', 14) + csvText(12, y + 20, p.t, {fs:15.5, c:i ? 'ddp-ct' : 'csv-th'});
+      g += paper({x:X, y:top, w:300, lo:110, hi:180, k:K, m:M, big:5, lab:f.y});
+      g += trace('nst' + i, curve(X, X + 300, .5, function(x){ var t = (x - X) / M, up = 0; if (!i) ACC.forEach(function(a){ up = Math.max(up, hill(t - a[0], a[1]) * a[2]); }); return top + (180 - base - up - wob(x * 1.3) * (i ? 2.4 : 4.6) * (up ? .2 : 1)) * K; }), '', 1.7);
+      f.x.forEach(function(l, j){ g += T(X + j * 75, top + 73, l, 'csv-tm', j === 4 ? 'end' : 'middle'); });
+      if (!i) ACC.forEach(function(a){ var q = n1(X + a[0] * M); g += '<path data-tr="move" d="M' + q + ' ' + (top + 46) + ' l5 8 h-10 Z" class="e5p-teal"/>'; });
+      s += e5pIn(i * 2, g) + T(12, y + 126, p.cap, 'csv-t', 'start') + (i ? '' : '<path d="M262 ' + (y + 11) + ' l5 8 h-10 Z" class="e5p-teal"/>' + T(272, y + 20, f.move, 'csv-t', 'start'));
+    });
+    var y = 282, gx = 70, gy = y + 32, W = 128, H = 66, b0 = gy + 55, x0 = gx + 32, g = csvRect(4, y, 352, 150, 'e5p-bg', 14) + csvText(12, y + 21, f.zoom, {fs:15.5, c:'csv-th'}) + csvRect(gx, gy, W, H, 'e5p-white', 0), j;
+    for (j = 0; j <= 8; j++) g += gl('M' + (gx + j * 16) + ' ' + gy + ' V' + (gy + H), 'sec', j * 5, 0);
+    for (j = 0; j <= 6; j++) g += gl('M' + gx + ' ' + (gy + j * 11) + ' H' + (gx + W), 'up', 25 - j * 5, 0);
+    g += trace('close', curve(gx, gx + W, 1, function(x){ var t = x - x0 - 32; return b0 - 44 * Math.min(1, hill(t, 32)); }), '', 2.6);
+    g += '<path d="M' + gx + ' ' + (b0 - 33) + ' H' + (gx + W) + '" class="e5p-ring"/>';
+    g += '<g data-part="need-up">' + A(gx - 9, b0, gx - 9, b0 - 33, 'e5p-deep', 4) + '</g><g data-part="need-wide">' + A(x0, gy + H + 9, x0 + 48, gy + H + 9, 'e5p-deep', 4) + '</g>';
+    s += e5pIn(5, g) + T(33, b0 - 20, f.up.replace(' ', '\n'), 'csv-tb') + T(x0 + 24, gy + H + 29, f.wide, 'csv-tb') + T(212, gy + 12, f.here, 'csv-tb', 'start') + T(212, gy + 74, f.key, 'csv-t', 'start');
+    return foot({h:y + 150, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-ob-4'] = function(f){
+    var X = 58, W = 294, K = .6, PK = [42, 142, 242], s = '', BASE = 140;
+    var VAR = [[0, 0], [19, 0], [23, 40], [27, 36], [34, 0], [120, 0], [124, 48], [129, 22], [134, 44], [139, 0], [252, 0], [256, 34], [260, 30], [267, 0], [300, 0]];
+    function vdown(x){ for (var i = 1; i < VAR.length; i++) if (x <= VAR[i][0]) { var a = VAR[i - 1], b = VAR[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return 0; }
+    f.rows.forEach(function(r, i){
+      var y = i * 142, top = y + 28, ut = top + 84, g = csvRect(4, y, 352, 136, i ? 'ddp-coralbg' : 'e5p-bg', 14) + csvText(12, y + 19, r.t, {fs:15.5, c:i ? 'ddp-ct' : 'csv-th'});
+      g += paper({x:X, y:top, w:W, lo:80, hi:160, k:K, m:40, big:1, lab:f.y, more:36});
+      g += '<path d="' + curve(X, X + W, 1, function(x){ return ut - 3 - 25 * PK.reduce(function(a, p){ return a + hill(x - X - p, 20); }, 0); }) + ' V' + ut + ' H' + X + ' Z" class="ddp-bone" data-tr="ut' + i + '"/>';
+      g += PK.map(function(p){ return '<path d="M' + (X + p) + ' ' + top + ' V' + ut + '" class="e5p-ring"/>'; }).join('');
+      g += trace('fhr' + i, curve(X, X + W, .5, function(x){ var q = x - X, d = i === 1 ? vdown(q) : PK.reduce(function(a, p){ return a + hill(q - p - (i ? 25 : 0), i ? 23 : 20); }, 0) * (i ? 28 : 20);
+        return top + (160 - BASE + d - wob(x) * 4 * (d ? 0 : 1)) * K; }), '', 2);
+      s += e5pIn(i * 2, g) + T(X - 5, ut - 7, f.ut, 'csv-tm', 'end') + T(12, y + 129, r.cap, 'csv-t', 'start');
+    });
+    s += T(180, 440, f.key, 'csv-tm');
+    return foot({h:442, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-ob-5'] = function(f){
+    var X = 20, M = 32, s = '', ST = [[.5, 3, 5.5, 8], [.2, 1.6, 3, 4.4, 5.8, 7.2, 8.6]], H = [184, 196], y = 0;
+    [f.a, f.b].forEach(function(p, i){
+      var top = y + 54, b = top + 58, g = csvRect(4, y, 352, H[i], i ? 'ddp-coralbg' : 'e5p-bg', 14) + csvText(12, y + 21, p.t, {fs:15.5, c:i ? 'ddp-ct' : 'csv-th'}) + csvRect(X, top, 320, 58, 'e5p-white', 0), j;
+      for (j = 0; j <= 10; j++) g += gl('M' + (X + j * M) + ' ' + top + ' V' + b, 'min', j, j % 5 === 0);
+      g += '<path d="' + curve(X, X + 320, 1, function(x){ return b - 5 - 42 * ST[i].reduce(function(a, q){ return a + hill((x - X) / M - q - .5, .5); }, 0); }) + ' V' + b + ' H' + X + ' Z" class="' + (i ? 'ddp-coralsoft' : 'ddp-bone') + '" data-tr="toco' + i + '"/>';
+      ST[i].forEach(function(q, k){ g += ddpBadge(X + (q + .5) * M, top - 12, f.n[k], 10); });
+      g += '<g data-part="rest' + i + '">' + csvRect(X, b + 6, 320, 12, 'e5p-teal', 0) + '</g>' + ST[i].map(function(q){ return '<g data-part="squeeze' + i + '">' + csvRect(n1(X + q * M), b + 6, M, 12, 'ddp-coral', 0) + '</g>'; }).join('');
+      f.x.forEach(function(l, k){ g += T(X + k * 160, b + 35, l, 'csv-tm', k === 2 ? 'end' : k ? 'middle' : 'start'); });
+      if (!i) g += '<path d="M' + (X + .5 * M) + ' ' + (b + 22) + ' v8 H' + (X + 3 * M) + ' v-8" class="e5p-lead" data-tr="freq"/>';
+      s += e5pIn(i * 3, g) + T(12, b + 57, e5pFit(p.cap, 334, 15).join('\n'), 'csv-t', 'start');
+      y += H[i] + 8;
+    });
+    s += csvRect(14, y + 3, 14, 14, 'e5p-teal', 3) + T(34, y + 15, f.rest, 'csv-tb', 'start') + csvRect(232, y + 3, 14, 14, 'ddp-coral', 3) + T(252, y + 15, f.sq, 'csv-tb', 'start');
+    return foot({h:y + 18, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-ob-6'] = function(f){
+    var s = csvText(180, 17, f.a, {fs:17, a:'middle', c:'ddp-ct'}) + e5pIn(0, csvRect(4, 27, 352, 206, 'ddp-coralbg', 16)), w = '';
+    w += e5pShape('M0 -92 C46 -92 74 -62 74 -18 C74 24 50 48 34 64 L32 114 H-32 L-34 64 C-50 48 -74 24 -74 -18 C-74 -62 -46 -92 0 -92 Z', 'ddp-wall') + e5pShape('M0 -80 C39 -80 62 -54 62 -18 C62 18 38 42 23 60 L21 114 H-21 L-23 60 C-38 42 -62 18 -62 -18 C-62 -54 -39 -80 0 -80 Z', 'e5p-white');
+    w += e5pShape('M50 -50 C36 -74 14 -81 -8 -80 C-4 -68 14 -68 28 -58 C38 -50 44 -42 50 -50 Z', 'ddp-plac');
+    w += '<g transform="translate(-18 14) scale(-1 1)">' + baby() + '</g>';
+    var C = 'M34 -56 C60 -30 52 16 31 42 C20 58 18 76 17 88 C16 100 4 100 4 88 C4 74 6 58 10 46 C16 28 10 14 -4 9';
+    w += e5pLine(C, 'e5p-wline', 9) + part('cord', e5pLine(C, 'ddp-cline', 5.5));
+    w += part('lift', A(-11, 132, -11, 67, 'e5p-deep', 7));
+    s += at(104, 124, w, 1, ' scale(.84)');
+    s += e5pIn(3, pt(268, 62, f.squeezed, 216, 64, 126, 164, 'cord', {c:'ddp-ct'}) + pt(272, 120, f.cord, 212, 130, 118, 199, 'cord') + pt(272, 184, f.lift, 212, 196, 95, 228, 'lift', {c:'csv-th'}));
+    var y = 240;
+    s += csvText(180, y + 17, f.b, {fs:17, a:'middle', c:'ddp-ct'}) + e5pIn(4, csvRect(4, y + 27, 352, 184, 'e5p-bg', 16));
+    var m = '<g data-part="bedtop">' + csvRect(4, 92, 150, 9, 'e5p-deep', 3) + '</g>' + csvRect(8, 80, 40, 13, 'ddp-bone', 6) + e5pDot(28, 66, 14, 'ddp-body');
+    m += e5pShape('M44 60 C58 54 64 44 82 42 C104 40 118 56 130 66 C138 76 136 90 124 92 H50 C40 90 38 66 44 60 Z', 'ddp-mint') ;
+    m += e5pLine('M122 76 L66 34 L112 12', 'e5p-line', 25) + e5pLine('M66 34 L112 12', 'e5p-wline', 20) + part('thigh', e5pLine('M122 76 L66 34', 'e5p-wline', 20)) + '<ellipse cx="119" cy="5" rx="7" ry="15" transform="rotate(-26 119 5)" class="ddp-body"/>';
+    m += part('fold', A(134, 48, 106, 42, 'e5p-deep', 6));
+    s += at(10, y + 72, m, 5) + T(88, y + 196 - 8, f.mc, 'csv-tb');
+    var c = e5pShape('M0 46 C20 22 44 14 68 22 C92 30 104 48 118 54 C132 60 138 70 136 84 L130 106 H0 Z', 'ddp-body');
+    c += e5pShape('M12 68 C12 42 44 28 70 38 C90 46 108 62 130 70 L126 98 C96 102 60 106 36 100 C18 96 12 84 12 68 Z', 'ddp-wall') + e5pShape('M20 68 C22 50 46 38 68 46 C88 54 106 68 130 75 L128 92 C96 95 60 98 40 93 C24 90 20 80 20 68 Z', 'e5p-white');
+    c += e5pShape('M30 70 C32 54 54 50 74 56 C84 58 90 62 98 62 C106 64 108 70 106 76 L134 80 V88 L100 90 C80 94 50 92 40 88 C32 84 29 78 30 70 Z', 'e5p-teal') + part('born', e5pDot(146, 84, 15, 'e5p-teal')) + part('shoulder', e5pDot(100, 70, 9, 'ddp-coral'));
+    c += part('pubic', '<ellipse cx="115" cy="62" rx="9" ry="6.5" transform="rotate(30 115 62)" class="ddp-bone" style="stroke-width:2.4"/>');
+    c += part('press', A(98, -6, 98, 39, 'e5p-deep', 9)) + part('nofund', '<g transform="translate(26 22) scale(.52)">' + E5P_PART.cross('ddp-coral') + '</g>');
+    s += at(184, y + 80, c, 6);
+    s += e5pIn(7, T(282, y + 54, f.press, 'csv-th') + T(212, y + 53, f.no, 'ddp-ct') + pt(330, y + 89, f.bone, 322, y + 112, 302, y + 141, 'pubic') + pt(262, y + 204, f.stuck, 272, y + 190, 283, y + 155, 'shoulder', {c:'ddp-ct'}));
+    return foot({h:y + 211, s:s}, f.foot);
+  };
+  function newborn(){ return e5pShape('M-20 -6 C-8 -15 14 -13 21 -3 C25 6 18 13 8 13 H-14 C-22 11 -26 0 -20 -6 Z', 'e5p-teal') + e5pDot(-31, -1, 15, 'e5p-white') + part('nb', e5pDot(-31, -1, 13.5, 'e5p-teal')) + e5pShape('M-33 -13 C-31 -18 -27 -18 -27 -13 Z', 'e5p-teal') + e5pLine('M-38 -4 C-37 -2 -35 -2 -34 -4', 'e5p-wline', 1.8) + limb('M14 4 L29 -8 L36 10', 7.5) + limb('M-10 -4 L2 5 L10 -2', 6); }
+  CSV_DRAW['dd-ob-7'] = function(f){
+    var s = '';
+    f.t.forEach(function(r, i){
+      var x = i % 2 ? 182 : 4, y = i > 1 ? 146 : 0, g = csvRect(x, y, 174, 138, 'e5p-bg', 14), a = '', C = 'ddp-coral';
+      if (i === 0) a = [[-46, -14], [-15, -17], [3, -19], [19, -17], [38, -14]].map(function(q){ return drop(q[0] + 86, q[1] + 93, 'ddp-fluid', .8); }).join('') + [60, 86, 112].map(function(q){ return part('heat0', A(q, 60, q, 34, C, 6)); }).join('');
+      if (i === 1) a = '<g data-part="cold1">' + csvRect(26, 80, 122, 14, 'e5p-deep', 4) + '</g>' + [58, 84, 110].map(function(q){ return part('heat1', A(q, 83, q, 106, C, 6)); }).join('');
+      if (i === 2) a = e5pLine('M10 52 C18 44 24 60 32 52 M10 68 C18 60 24 76 32 68', 'e5p-line', 3) + [[1, 52], [2, 68]].map(function(q){ return part('heat2', A(124, q[1], 162, q[1], C, 6)); }).join('') + e5pLine('M44 52 C56 44 68 60 80 52 C90 46 100 57 114 52 M44 68 C56 60 68 76 80 68 C90 62 100 73 114 68', 'e5p-line', 3);
+      if (i === 3) a = '<g data-part="cold3">' + csvRect(142, 32, 20, 74, 'e5p-deep', 2) + '</g>' + e5pLine('M142 51 H162 M142 69 H162 M142 87 H162 M152 32 V51 M148 51 V69 M156 69 V87 M150 87 V106', 'e5p-wline', 1.6) + [46, 62, 78].map(function(q){ return part('heat3', A(114, q, 138, q, C, 6)); }).join('');
+      var bx = [86, 86, 80, 72][i], by = [92, 66, 90, 72][i];
+      a += '<g transform="translate(' + bx + ' ' + by + ')' + (i === 3 ? ' scale(.95)' : '') + '">' + newborn() + '</g>';
+      if (i !== 1) a += e5pLine(i === 3 ? 'M22 88 H114' : 'M30 108 H142', 'e5p-mline', 3);
+      s += e5pIn(i * 2, g) + at(x, y, a, i * 2) + csvText(x + 87, y + 22, r[0], {fs:16, a:'middle', c:'ddp-ct'}) + T(x + 87, y + 129, r[1], 'csv-tb');
+    });
+    s += csvText(180, 306, f.then, {fs:16, a:'middle', c:'csv-th'});
+    f.steps.forEach(function(t, i){ var x = 4 + i * 123, l = e5pFit(t, 98, 15, true);
+      s += e5pIn(i + 6, csvRect(x, 317, 106, 76, i ? 'ddp-coralbox' : 'ddp-mint', 12) + T(x + 53, 317 + 43 - (l.length - 1) * 9, l.join('\n'), 'csv-tb') + (i < 2 ? part('step', A(x + 108, 355, x + 121, 355, 'e5p-deep', 6)) : '')); });
+    return foot({h:393, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-ob-8'] = function(f){
+    var CX = [46, 138, 226, 316], s = e5pIn(0, csvRect(4, 4, 352, 168, 'e5p-bg', 16)), Y = 78, k = '';
+    function rbc(x, y, r){ return e5pDot(x, y, r, 'ddp-coralsoft') + e5pDot(x, y, r * .42, 'ddp-coral'); }
+    function gold(a){ return a.map(function(q){ return e5pDot(q[0], q[1], 4, 'e5p-gold'); }).join(''); }
+    s += e5pIn(1, part('s0', rbc(30, 62, 13) + rbc(62, 58, 13) + e5pShape('M34 84 C40 78 50 80 52 86 L46 90 L52 96 C46 104 34 102 32 94 L38 90 Z', 'ddp-coralsoft')) + gold([[60, 84], [66, 92], [58, 97]]));
+    s += e5pIn(2, part('s1', e5pShape('M104 62 H172 V96 H104 Z', 'ddp-coralsoft')) + gold([[114, 70], [126, 84], [137, 72], [148, 87], [159, 74], [114, 89], [164, 88]]));
+    s += e5pIn(3, part('s2', '<g transform="translate(226 78) scale(1.05)">' + e5pShape('M-28 -8 C-24 -20 -4 -20 8 -18 C20 -16 30 -14 29 -8 C26 2 14 4 6 8 C-2 14 -10 24 -20 22 C-29 19 -31 2 -28 -8 Z', 'ddp-bone') + '</g>') + gold([[207, 74], [219, 70], [212, 86]]));
+    s += e5pIn(4, part('s3', e5pLine('M284 60 H322 C334 60 334 74 322 74 H298 C286 74 286 88 298 88 H314 C322 88 322 94 322 102', 'e5p-sline e5p-teals', 11)) + e5pLine('M284 60 H322 C334 60 334 74 322 74 H298 C286 74 286 88 298 88 H314 C322 88 322 94 322 102', 'e5p-wline', 5) + gold([[296, 60], [315, 74], [302, 88], [322, 103]]));
+    s += e5pIn(3, part('go0', A(80, Y, 98, Y, 'e5p-deep', 6)) + part('go1', A(176, Y, 192, Y, 'e5p-deep', 6)) + part('go2', A(258, Y, 279, Y, 'e5p-deep', 6)));
+    s += e5pIn(5, e5pLine('M138 58 V42 H347 V98', 'e5p-tline', 3.4) + part('light', A(347, 90, 347, 108, 'e5p-teal', 4))) + T(226, 31, f.light, 'csv-th');
+    f.st.forEach(function(t, i){ s += T(CX[i], 127, t, 'csv-tb'); });
+    var X = 34, D = 22, B = 352, TOP = 216, g = csvRect(4, 180, 352, 212, 'e5p-bg', 16) + csvRect(X, TOP, 14 * D, B - TOP, 'e5p-white', 0);
+    g += '<g data-part="day1">' + csvRect(X, TOP, D, B - TOP, 'ddp-coral', 0) + '</g><g data-part="peak">' + csvRect(X + 3 * D, TOP + 40, 2 * D, B - TOP - 40, 'e5p-soft', 0) + '</g>';
+    g += trace('bili', curve(X + D, X + 14 * D, 1, function(x){ var d = (x - X) / D, v = d <= 4 ? Math.pow(Math.sin((d - 1) / 3 * Math.PI / 2), 2) : Math.pow(Math.cos((d - 4) / 10 * Math.PI / 2), 2); return B - v * 78; }), 'e5p-line', 3.6);
+    g += e5pLine('M' + X + ' ' + TOP + ' V' + B + ' H' + (X + 14 * D), 'e5p-line', 2.4);
+    f.x.forEach(function(l){ g += '<path d="M' + (X + l * D) + ' ' + B + ' v5" class="e5p-lead" data-day="' + l + '"/>' + T(X + l * D, B + 20, l, 'csv-t'); });
+    s += e5pIn(6, g) + csvText(180, 204, f.g, {fs:16, a:'middle', c:'csv-th'});
+    s += e5pIn(7, pt(62, 232, f.early, 60, 227, 48, 227, 'day1', {a:'start', c:'ddp-ct'}) + T(168, 234, f.peak, 'csv-tb', 'start') + T(232, 282, f.fade, 'csv-tb', 'start') + T(210, B + 35, f.age, 'csv-tm'));
+    return foot({h:392, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-ob-9'] = function(f){
+    function womb(w, t, h, hot){ function egg(a, top, low, neck){ return 'M0 ' + top + ' C' + a * .75 + ' ' + top + ' ' + a + ' ' + (top + (low - top) * .25) + ' ' + a + ' ' + (top + (low - top) * .42) + ' C' + a + ' ' + (low - 34) + ' ' + neck + ' ' + (low - 24) + ' ' + neck + ' ' + low + ' H' + -neck + ' C' + -neck + ' ' + (low - 24) + ' ' + -a + ' ' + (low - 34) + ' ' + -a + ' ' + (top + (low - top) * .42) + ' C' + -a + ' ' + (top + (low - top) * .25) + ' ' + -a * .75 + ' ' + top + ' 0 ' + top + ' Z'; }
+      return part('womb' + hot, e5pShape(egg(w, 0, h, 15), hot === 1 ? 'ddp-wall hot' : 'ddp-wall')) + part('room' + hot, e5pShape(egg(w - t, t, h, hot ? 6 : 2), 'e5p-white')); }
+    var out = e5pTwo(f, 196, [0, 1], function(x, i, d){
+      var U = 78, s = '', top = i ? 46 : 84, h = i ? 162 : 130;
+      s += e5pLine('M' + (x + 6) + ' ' + U + ' H' + (x + 166), 'e5p-ring').replace('<path', '<path data-tr="umb' + i + '"');
+      s += at(x + 86, top, womb(i ? 64 : 46, i ? 13 : 30, h, i), d);
+      var V = i ? [[-32, 12, -26, 22], [-11, 5, -10, 16], [11, 5, 10, 16], [32, 12, 26, 22]] : [[-22, 5, -12, 36], [-7, 1, -4, 34], [8, 1, 5, 34], [23, 5, 12, 36]];
+      s += at(x + 86, top, V.map(function(v){ var p = 'M' + v[0] + ' ' + v[1] + ' L' + v[2] + ' ' + v[3]; return part('ves' + i, e5pLine(p, 'ddp-cline', i ? 7 : 1.8)); }).join(''), d + 1);
+      if (i) s += at(x + 86, top, [[-27, 38], [-9, 34], [10, 35], [26, 40], [-18, 54], [2, 52], [19, 58], [-6, 72], [9, 78], [-14, 84], [2, 98], [-3, 116], [1, 134]].map(function(q){ return drop(q[0], q[1], 'ddp-coral', 1); }).join('') + e5pLine('M0 142 V160', 'ddp-cline', 7) + drop(0, 170, 'ddp-coral', 1), d + 2);
+      else s += at(x + 86, top, [54, 76].map(function(q){ return part('squeeze', A(-41, q, -21, q, 'e5p-deep', 6)) + part('squeeze', A(41, q, 21, q, 'e5p-deep', 6)); }).join(''), d + 2) + T(x + 86, U - 8, f.umb, 'csv-tm');
+      return s;
+    });
+    var y = out.h + 2, s = out.s, b = '';
+    s += e5pIn(6, csvRect(4, y, 352, 136, 'e5p-bg', 16));
+    b += e5pLine('M66 30 V130', 'e5p-ring').replace('<path', '<path data-tr="mid"') + e5pLine('M14 56 H132', 'e5p-ring').replace('<path', '<path data-tr="umb2"');
+    b += '<g transform="translate(46 32) rotate(-14) scale(.62)">' + womb(46, 30, 120, 2) + '</g>';
+    b += part('bladder', e5pShape('M44 104 C44 84 104 84 104 104 C104 120 88 128 78 130 L76 134 H72 L70 130 C60 128 44 120 44 104 Z', 'e5p-gold')) + part('pushed', A(74, 82, 58, 70, 'e5p-deep', 5));
+    s += at(4, y, b, 7) + T(12, y + 20, f.right, 'csv-tb', 'start');
+    s += e5pIn(8, csvText(154, y + 24, f.push, {fs:15.5, c:'ddp-ct'}) + pt(154, y + 46, f.bl, 152, y + 41, 100, y + 98, 'bladder', {a:'start'}) + T(154, y + 64, f.void, 'csv-t', 'start') + T(154, y + 102, f.trauma, 'ddp-ct', 'start'));
+    return foot({h:y + 136, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-nutr-4'] = function(f){
+    var CX = 116, CY = 118, R = 92, s = e5pIn(0, csvRect(4, 4, 352, 228, 'e5p-bg', 16));
+    s += e5pIn(0, part('dish', e5pDot(CX, CY, R + 13, 'ddp-body')));
+    s += e5pIn(1, part('veg', e5pShape('M' + CX + ' ' + (CY - R) + ' A' + R + ' ' + R + ' 0 0 0 ' + CX + ' ' + (CY + R) + ' Z', 'ddp-bone')));
+    s += e5pIn(2, part('pro', e5pShape('M' + CX + ' ' + CY + ' V' + (CY - R) + ' A' + R + ' ' + R + ' 0 0 1 ' + (CX + R) + ' ' + CY + ' Z', 'ddp-derm')) + part('carb', e5pShape('M' + CX + ' ' + CY + ' H' + (CX + R) + ' A' + R + ' ' + R + ' 0 0 1 ' + CX + ' ' + (CY + R) + ' Z', 'ddp-fat')) + e5pLine('M' + CX + ' ' + (CY - R) + ' V' + (CY + R) + ' M' + CX + ' ' + CY + ' H' + (CX + R), 'e5p-wline', 5));
+    function broc(x, y){ return at(x, y, e5pShape('M-4 4 H4 L5 17 H-5 Z', 'e5p-teal') + e5pDot(-9, 0, 8, 'e5p-deep') + e5pDot(9, 0, 8, 'e5p-deep') + e5pDot(0, -7, 10, 'e5p-deep'), 2); }
+    function leaf(x, y, a){ return '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ')">' + e5pShape('M0 -15 C12 -6 11 9 0 16 C-11 9 -12 -6 0 -15 Z', 'e5p-teal') + e5pLine('M0 -9 V15 M0 2 L5 -3 M0 8 L-5 3', 'e5p-wline', 1.6) + '</g>'; }
+    function slice(x, y){ return e5pDot(x, y, 8, 'ddp-coral') + e5pDot(x, y, 3.4, 'ddp-coralsoft'); }
+    s += e5pIn(3, broc(88, 56) + leaf(58, 74, -50) + leaf(54, 166, -130) + broc(92, 178) + slice(70, 186) + slice(66, 53) + slice(103, 78));
+    s += e5pIn(3, e5pShape('M128 84 C140 66 168 64 180 82 L194 70 C191 80 191 88 194 97 L180 86 C168 102 140 102 128 84 Z', 'ddp-coral') + e5pDot(140, 81, 2.6, 'e5p-white') + e5pLine('M153 74 C158 80 158 88 153 94 M164 74 C168 80 168 88 164 92', 'e5p-wline', 2));
+    s += e5pIn(3, e5pShape('M130 138 C124 130 134 124 150 125 C168 124 178 130 172 138 V164 H130 Z', 'ddp-epi') + e5pShape('M134 139 C130 133 138 129 150 129 C164 129 172 133 167 139 V160 H134 Z', 'ddp-fat'));
+    s += e5pIn(3, e5pDot(145, 186, 11, 'ddp-coral') + e5pLine('M145 177 C145 172 147 170 150 168', 'e5p-line', 2.4));
+    s += T(70, 112, f.veg, 'csv-tb');
+    s += e5pIn(4, e5pShape('M276 30 H316 L311 78 H281 Z', 'ddp-barrel') + e5pShape('M278.5 42 H313.5 L310 76 H282 Z', 'ddp-fluid')) + T(296, 97, f.water, 'csv-tb');
+    s += e5pIn(4, pt(296, 128, f.pro, 254, 123, 203, 101, 'pro') + pt(296, 178, f.carb, 254, 173, 200, 139, 'carb'));
+    var y = 240, X = 24, B = y + 128;
+    s += e5pIn(5, csvRect(4, y, 352, 156, 'e5p-bg', 16) + csvRect(X, y + 32, 316, 96, 'e5p-white', 0)) + csvText(180, y + 22, f.g, {fs:16, a:'middle', c:'csv-th'});
+    s += e5pIn(6, trace('alone', curve(X, X + 316, 2, function(x){ var t = (x - X) / 316, p = .2; return B - 16 - 70 * (t < p ? Math.pow(Math.sin(t / p * Math.PI / 2), 2) : Math.pow(Math.cos(Math.min(1, (t - p) / .42) * Math.PI / 2), 2)); }), 'ddp-cline', 4) + trace('mix', curve(X, X + 316, 2, function(x){ var t = (x - X) / 316, p = .42; return B - 16 - 30 * (t < p ? Math.pow(Math.sin(t / p * Math.PI / 2), 2) : Math.pow(Math.cos(Math.min(1, (t - p) / .5) * Math.PI / 2), 2)); }), 'e5p-tline', 4));
+    s += e5pIn(5, e5pLine('M' + X + ' ' + (y + 32) + ' V' + B + ' H' + (X + 316), 'e5p-line', 2.4));
+    s += T(128, y + 52, f.alone, 'ddp-ct', 'start') + T(176, y + 73, f.mix, 'csv-th', 'start') + T(340, B + 19, f.time, 'csv-tm', 'end');
+    return foot({h:y + 156, s:s}, f.foot);
+  };
+  function sagittal(o){
+    var s = e5pShape('M50 210 L50 164 C50 152 46 148 38 147 C28 147 22 141 22 132 L23 124 C18 121 18 118 21 115 C16 111 16 107 20 104 L21 97 L9 92 C5 89 7 85 11 81 L22 58 C20 46 24 32 34 22 C52 4 84 0 108 9 C138 20 152 48 146 80 C143 98 133 110 130 124 C127 138 132 160 136 210 Z', 'ddp-body');
+    s += e5pShape('M114 104 C118 130 116 170 122 210 H132 C128 170 126 136 128 118 Z', 'ddp-bone');
+    s += e5pShape('M13 92 C20 80 38 72 60 72 C86 72 103 82 103 104 L102 156 H62 C62 152 70 150 76 148 C84 142 86 124 84 110 C80 98 70 93 58 93 C42 93 30 97 22 96 Z', 'ddp-mint');
+    s += part('air', e5pShape('M62 153 H82 V210 H62 Z', 'ddp-mint')) + part('eso', e5pShape('M88 153 H103 V210 H88 Z', 'ddp-bone'));
+    s += e5pLine('M64 170 H74 M64 181 H74 M64 192 H74 M64 203 H74', 'e5p-tline', 2.4);
+    s += e5pShape('M29 116 C38 104 62 100 74 108 C84 116 82 134 72 143 C60 148 42 144 34 138 C28 132 26 122 29 116 Z', 'ddp-derm') + e5pLine('M24 100 C38 99 52 97 62 98 C72 99 79 104 82 114', 'e5p-line', 4);
+    s += part('flap', e5pLine(o.shut ? 'M63 147 C70 144 78 147 85 154' : 'M68 147 C72 140 74 132 79 127', 'e5p-line', 5));
+    return s;
+  }
+  function under(x, f, c){ return pt(x + 50, 243, f.air, x + 62, 230, x + 82, 213, 'air', {c:c}) + pt(x + 122, 243, f.eso, x + 120, 230, x + 110, 213, 'eso'); }
+  var TUBE = 'M12 90 C22 84 40 80 60 80 C84 80 95 90 95 108 V210';
+  CSV_DRAW['dd-nutr-5'] = function(f){
+    var k = e5pTwo({a:{t:f.a.t, cap:''}, b:{t:f.b.t, cap:''}}, 218, [0, 0], function(x, i, d){
+      var s = '', P = 32;
+      if (!i) {
+        s = sagittal({}) + part('tube', e5pLine('M-2 100 L12 90', 'e5p-line', 4) + e5pLine(TUBE, 'e5p-line', 4)) + part('mark', csvRect(-3, 89, 8, 11, 'ddp-coral', 1).replace('<rect', '<rect transform="rotate(-35 1 95)"'));
+        return at(x + 20, 34, s, d, ' scale(.9)') + e5pIn(d + 2, under(x, f) + pt(x + 32, 190, f.mark.replace(' ', '\n'), x + 21, 174, x + 21, 123, 'mark', {c:'ddp-ct'}));
+      }
+      s += e5pDot(0, 26, 22, 'ddp-body') + e5pShape('M-12 46 V60 C-16 70 -58 66 -62 92 L-60 198 H60 L62 92 C58 66 16 70 12 60 V46 Z', 'ddp-body');
+      s += e5pShape('M-9 84 C-24 76 -44 98 -44 138 C-34 144 -18 142 -9 136 Z', 'ddp-bone') + e5pShape('M14 84 C28 76 44 98 44 138 C36 144 30 140 24 128 L14 118 Z', 'ddp-bone');
+      s += part('stomach', e5pShape('M5 148 C5 140 14 140 14 148 C22 138 44 140 44 160 C44 184 24 198 2 194 C-8 192 -12 188 -18 190 L-20 180 C-10 176 0 180 8 174 C14 168 6 158 5 148 Z', 'ddp-coralsoft'));
+      s += part('esof', e5pLine('M7 50 V146', 'e5p-tline', 11) + e5pLine('M7 50 V146', 'e5p-wline', 7.5));
+      s += part('tubef', e5pLine('M3 29 C3 40 7 44 7 54 V146 C8 160 20 166 24 176', 'e5p-line', 3.6));
+      s += part('airf', e5pLine('M-3 52 V98 L-20 112 M-3 98 L12 108', 'e5p-tline', 9) + e5pLine('M-3 52 V98 L-20 112 M-3 98 L12 108', 'e5p-wline', 5.5));
+      s += e5pDot(-8, 22, 2, 'e5p-deep') + e5pDot(8, 22, 2, 'e5p-deep') + e5pShape('M0 22 L-4 31 H4 Z', 'e5p-deep') + e5pLine('M-6 38 H-1', 'e5p-line', 2);
+      return at(x + 86, P, s, d) + T(x + 8, 50, f.right, 'csv-tb', 'start') + T(x + 164, 50, f.left, 'csv-tb', 'end') + e5pIn(d + 2, pt(x + 112, 245, f.st, x + 112, 232, x + 112, 215, 'stomach'));
+    });
+    var y = 258, s = k.s, HX = 148, HY = y + 124, a = 37.5 * Math.PI / 180, g = '';
+    function ray(deg, r){ var q = deg * Math.PI / 180; return [n1(HX - Math.cos(q) * r), n1(HY - Math.sin(q) * r)]; }
+    var p30 = ray(30, 126), p45 = ray(45, 126);
+    g += csvRect(4, y, 352, 148, 'e5p-bg', 16);
+    g += '<path data-tr="range" d="M' + HX + ' ' + HY + ' L' + p30.join(' ') + ' A126 126 0 0 1 ' + p45.join(' ') + ' Z" class="ddp-bone"/>';
+    g += e5pLine('M' + (HX - 126) + ' ' + HY + ' H' + HX, 'e5p-ring').replace('<path', '<path data-tr="flat"');
+    g += '<g transform="translate(' + HX + ' ' + HY + ') rotate(37.5)">' + part('back', csvRect(-112, -4, 116, 8, 'e5p-deep', 3)) + csvRect(-106, -14, 30, 10, 'ddp-bone', 5) + e5pDot(-90, -24, 13, 'ddp-body') + e5pShape('M-76 -22 C-60 -30 -30 -28 -8 -26 L8 -14 L0 -5 H-74 C-80 -10 -80 -18 -76 -22 Z', 'ddp-mint') + '</g>';
+    g += csvRect(HX - 2, HY - 4, 92, 8, 'e5p-deep', 3) + e5pShape('M' + (HX - 2) + ' ' + (HY - 26) + ' C' + (HX + 20) + ' ' + (HY - 30) + ' ' + (HX + 50) + ' ' + (HY - 20) + ' ' + (HX + 80) + ' ' + (HY - 18) + ' L' + (HX + 84) + ' ' + (HY - 26) + ' H' + (HX + 89) + ' V' + (HY - 5) + ' H' + (HX - 6) + ' Z', 'ddp-mint');
+    g += e5pLine('M' + (HX + 84) + ' ' + (HY + 4) + ' V' + (HY + 16) + ' M' + (HX - 2) + ' ' + (HY + 4) + ' V' + (HY + 16), 'e5p-line', 4);
+    s += e5pIn(5, g) + csvText(48, HY - 12, f.ang, {fs:16.5, a:'middle', c:'csv-th'}) + T(14, y + 22, f.bed, 'csv-tb', 'start') + T(192, y + 22, f.during, 'csv-t', 'start') + T(248, y + 98, f.flat, 'ddp-ct', 'start');
+    return foot({h:y + 148, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-nutr-6'] = function(f){
+    function ions(list, where){ return list.map(function(q){ return '<g data-ion="' + q[2] + '" data-where="' + where + '">' + ddpBadge(q[0], q[1], f.i[q[2]], 13).replace(/ddp-badge/, q[2] ? 'ddp-badge' : 'ddp-plac') + '</g>'; }).join(''); }
+    var out = e5pTwo(f, 216, [0, 1], function(x, i, d){
+      var s = part('blood' + i, csvRect(1, 54, 170, 64, i ? 'ddp-coralbox' : 'ddp-mint', 0)), c = part('cell' + i, csvRect(10, 146, 152, 92, 'ddp-body', 22));
+      s += c + T(8, 48, f.blood, 'csv-tb', 'start');
+      if (!i) s += ions([[26, 72, 0], [74, 72, 1], [122, 72, 2], [50, 100, 2], [98, 100, 0], [146, 100, 1]], 'blood') + ions([[46, 165, 0], [86, 165, 1], [126, 165, 2], [46, 192, 1], [86, 192, 2], [126, 192, 0], [46, 219, 2], [86, 219, 0], [126, 219, 1]], 'cell');
+      else s += ions([[30, 86, 1], [90, 84, 0], [146, 86, 2]], 'blood') + [62, 98, 134].map(function(q){ return part('into', A(q, 114, q, 150, 'ddp-coral', 9)); }).join('') + ions([[32, 165, 0], [68, 165, 1], [104, 165, 2], [140, 165, 0], [32, 192, 1], [68, 192, 2], [104, 192, 0], [140, 192, 1], [32, 219, 2], [68, 219, 0], [104, 219, 1], [140, 219, 2]], 'cell');
+      s += T(10, 139, f.cell, 'csv-tb', 'start') + (i ? T(164, 48, f.ins, 'ddp-ct', 'end') : '');
+      return at(x, 0, s, d);
+    });
+    var y = out.h + 6, s = out.s;
+    [14, 126, 236].forEach(function(x, i){ s += (ddpBadge(x + 10, y + 12, f.i[i], 12.5)).replace(/ddp-badge/, i ? 'ddp-badge' : 'ddp-plac') + T(x + 27, y + 17, f.key[i], 'csv-tb', 'start'); });
+    y += 48; s += csvText(180, y, f.harm, {fs:16, a:'middle', c:'ddp-ct'});
+    f.h3.forEach(function(t, i){ var x = 4 + i * 120; s += e5pIn(i + 6, csvRect(x, y + 11, 112, 92, 'ddp-coralbg', 14) + at(x + 56, y + 38, i === 1 ? e5pLine('M-24 10 L2 12 L16 -12', 'e5p-line', 13) + e5pLine('M-24 10 L2 12 L16 -12', 'e5p-wline', 8) + e5pShape('M-18 4 C-10 -4 -4 0 0 7 Z', 'ddp-coral') : '<g transform="scale(.72)">' + E5P_PART[i ? 'lungs' : 'heart']('ddp-coral') + '</g>', i + 6) + T(x + 56, y + 76, t, 'csv-tb')); });
+    return foot({h:y + 103, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-nutr-7'] = function(f){
+    var out = e5pTwo(f, 218, [0, 1], function(x, i, d){
+      var s = sagittal({shut:!i}), c = i ? 'ddp-coral' : 'e5p-teal';
+      s += e5pLine(i ? 'M34 104 C54 98 80 100 88 116 C94 132 82 142 74 152' : 'M34 104 C54 98 80 100 92 116 C97 130 96 138 95.5 150', i ? 'ddp-cline' : 'e5p-tline', 3.4).replace('<path', '<path data-tr="way' + i + '"') + part('food' + i, A(i ? 73 : 95.5, 148, i ? 72 : 95.5, 170, c, 5));
+      s += part('bolus' + i, i ? drop(72, 179, c, 1) + drop(69, 194, c, .9) + drop(76, 202, c, .7) : '<ellipse cx="95.5" cy="186" rx="5.5" ry="9" class="' + c + '"/>');
+      return at(x + 20, 34, s, d, ' scale(.9)') + e5pIn(d + 2, under(x, f, i ? 'ddp-ct' : '') + pt(x + 32, 200, i ? f.open : f.lid, x + 44, 186, x + 83, 164.5, 'flap', {c:i ? 'ddp-ct' : 'csv-th'}));
+    });
+    var y = out.h + 26, s = out.s + csvText(180, y, f.two, {fs:16, a:'middle', c:'csv-th'});
+    [f.c, f.s].forEach(function(r, i){ var x = i ? 184 : 4, g = csvRect(x, y + 12, 172, 146, i ? 'ddp-coralbox' : 'ddp-mint', 14);
+      g += at(x + 62, y + 18, '<g transform="scale(.3)">' + e5pShape('M50 164 C50 152 46 148 38 147 C28 147 22 141 22 132 L23 124 L32 117 L20 104 L21 97 L9 92 C5 89 7 85 11 81 L22 58 C20 46 24 32 34 22 C52 4 84 0 108 9 C138 20 152 48 146 80 C143 98 133 110 130 124 L132 164 Z', i ? 'ddp-coral' : 'e5p-teal') + '</g>', 6);
+      if (!i) g += at(x + 62, y + 52, e5pLine('M0 -3 L-18 -10 M0 1 H-22 M0 5 L-18 12', 'e5p-line', 3.4), 7);
+      s += e5pIn(i + 5, g) + csvText(x + 86, y + 87, r[0], {fs:15.5, a:'middle', c:i ? 'ddp-ct' : 'csv-th'}) + T(x + 86, y + 106, e5pFit(r[1], 156, 15).join('\n'), 'csv-t');
+    });
+    return foot({h:y + 158, s:s}, f.foot);
+  };
+})();
+
+"use strict";
+(function(){
+  var at = ddpAt, foot = ddpFoot, lead = ddpLead, badge = ddpBadge;
+  function r1(n){ return Math.round(n * 10) / 10; }
+  function m(name, s){ return '<g data-m="' + name + '">' + s + '</g>'; }
+  function arr(name, a, b, c, d, cl, w){ return m(name, e5pArrow(a, b, c, d, cl || 'e5p-deep', w || 7)); }
+  function man(x, y, c, name, k){ return '<path data-m="' + (name || 'man') + '" transform="translate(' + r1(x) + ' ' + r1(y) + ')' + (k ? ' scale(' + k + ')' : '') + '" d="M0 -9 A3.6 3.6 0 1 1 -.01 -9 Z M-5.5 7 C-5.5 1 -3.5 -.6 0 -.6 C3.5 -.6 5.5 1 5.5 7 Z" class="' + c + '"' + (/body|mint/.test(c) ? ' style="stroke-width:1.5"' : '') + '/>'; }
+  function head(x, y, t, c){ return csvText(x, y, t, {fs:16, a:'middle', c:c || 'csv-th'}); }
+  function dot(x, y, r, c, name){ return m(name, e5pDot(r1(x), r1(y), r, c)); }
+  CSV_DRAW['dd-ebp-1'] = function(f){
+    var s = '';
+    function q(y, i){ return badge(16, y - 5, f.n[i]) + csvText(34, y, f.q[i], {fs:16, c:'csv-th'}); }
+    s += q(17, 0) + e5pIn(0, csvRect(4, 28, 172, 66, 'e5p-bg', 14) + csvRect(184, 28, 172, 66, 'e5p-bg', 14));
+    s += e5pPart('bubble', 34, 62, .68) + csvText(62, 48, f.a.t, {fs:15, c:'csv-th'}) + csvText(62, 67, f.a.cap.split('\n'), {fs:15, lh:18});
+    s += csvRect(194, 66, 9, 18, 'e5p-teal', 1) + csvRect(206, 54, 9, 30, 'e5p-teal', 1) + csvRect(218, 42, 9, 42, 'e5p-deep', 1) + csvText(238, 48, f.b.t, {fs:15, c:'csv-th'}) + csvText(238, 67, f.b.cap.split('\n'), {fs:15, lh:18});
+    s += e5pIn(1, arr('down1', 318, 96, 318, 120)) + q(123, 1);
+    f.two.forEach(function(p, i){ var x = 4 + i * 120, y = 134, c = x + 56, a = '', k;
+      s += e5pIn(i + 2, csvRect(x, y, 112, 146, 'e5p-bg', 14)) + e5pLab(c, y + 18, p.t) + e5pLab(c, y + 122, p.cap, {c:'csv-th'});
+      if (i < 2) { var F = [c - 36, c - 12, c + 12, c + 36], T = i ? F : [F[2], F[0], F[3], F[1]];
+        for (k = 0; k < 4; k++) a += '<path data-m="' + (i ? 'same' : 'mix') + '" d="M' + F[k] + ' ' + (y + 59) + ' L' + T[k] + ' ' + (y + 74) + '" class="e5p-lead"/>' + man(F[k], y + 50, k < 2 ? 'e5p-teal' : 'ddp-mint') + man(T[k], y + 86, k < 2 ? 'e5p-teal' : 'ddp-mint');
+        a += csvRect(c - 48, y + 75, 46, 21, 'e5p-ring', 5) + csvRect(c + 2, y + 75, 46, 21, 'e5p-ring', 5);
+      } else { for (k = 0; k < 4; k++) a += man(c - 30 + k * 20, y + 84, 'e5p-teal'); a += e5pPart('eye', c, y + 55, .6); }
+      s += e5pIn(i + 2, a); });
+    s += e5pIn(5, arr('down2', 318, 282, 318, 306)) + q(309, 2);
+    var Y = 320, A = 142, B = 312, M = (A + B) / 2;
+    s += e5pIn(5, csvRect(4, Y, 352, 174, 'e5p-bg', 16)) + csvText(A, Y + 20, f.ex, {fs:15, a:'middle', c:'csv-tb'}) + csvText(B, Y + 20, f.ou, {fs:15, a:'middle', c:'ddp-ct'});
+    function E(x, y, n){ return dot(x, y, 9, 'e5p-teal', n); } function O(x, y, n){ return dot(x, y, 9, 'ddp-coral', n); }
+    f.rows.forEach(function(t, i){ var y = Y + [42, 76, 116][i]; s += e5pLab(14, y + (i === 2 ? -3 : 5), t, {a:'start', c:'csv-th'});
+      if (i < 2) s += e5pIn(6 + i, E(A, y, 'e' + i) + O(B, y, 'o' + i) + (i ? arr('back', B - 15, y, A + 15, y, 'ddp-coral') : arr('fwd', A + 15, y, B - 15, y)));
+      else s += e5pIn(8, csvRect(M - 15, y - 21, 30, 43, 'e5p-ring', 15) + E(M, y - 10, 'e2') + O(M, y + 11, 'o2')) + csvText(M + 24, y + 5, f.one, {fs:15, c:'csv-t'}); });
+    s += arr('time', A - 9, Y + 156, B + 14, Y + 156, 'e5p-muted', 3.5) + csvText(14, Y + 161, f.time, {fs:15, c:'csv-tm'});
+    return foot({h:Y + 174, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-ebp-2'] = function(f){
+    var out = e5pOne(204, 0, ''), s = out.s;
+    s += e5pIn(1, m('conf', csvRect(152, 36, 38, 10, 'ddp-bone', 1) + csvRect(140, 36, 13, 10, 'e5p-gold', 1) + csvRect(189, 36, 6, 10, 'ddp-coral', 1)) + e5pLine('M198 34 C206 28 196 24 204 16', 'e5p-mline', 2.4)) + csvText(212, 40, f.conf, {fs:16, c:'ddp-ct'}) + csvText(212, 58, f.confs, {fs:15, c:'csv-t'});
+    s += e5pIn(2, m('ex', csvRect(44, 132, 26, 42, 'e5p-teal', 4) + csvRect(46, 121, 18, 11, 'e5p-deep', 2) + e5pDot(67, 126, 5, 'e5p-deep')) + e5pShape('M54 118 C46 110 54 106 54 96 C62 104 63 112 56 118 Z', 'ddp-coral')) + csvText(57, 194, f.ex, {fs:15, a:'middle', c:'csv-tb'});
+    s += e5pIn(2, m('ou', e5pPart('lungs', 300, 144, .98)) + e5pDot(284, 150, 6.5, 'ddp-coral')) + csvText(296, 194, f.ou, {fs:15, a:'middle', c:'csv-tb'});
+    s += e5pIn(3, arr('toEx', 150, 56, 82, 116, 'e5p-deep', 8) + arr('toOu', 184, 56, 260, 120, 'e5p-deep', 8));
+    s += e5pIn(4, '<path data-m="fake" d="M84 152 H258" class="ddp-cline" style="stroke-width:3;stroke-dasharray:7 8"/>' + csvText(171, 142, f.fake, {fs:15, a:'middle', c:'ddp-ct'}));
+    var y = 236; s += head(180, y, f.t2) + csvText(180, y + 21, f.iv, {fs:15, a:'middle'});
+    [0, 1].forEach(function(g){ var x = g ? 184 : 4, t = y + 30, k, a = '', HOT = g ? [1, 3, 6] : [0, 4, 7];
+      for (k = 0; k < 8; k++) a += man(x + 41 + (k % 4) * 30, t + 42 + (k > 3 ? 28 : 0), HOT.indexOf(k) < 0 ? 'e5p-teal' : 'ddp-coral', HOT.indexOf(k) < 0 ? 'ok' + g : 'hot' + g, 1.35);
+      s += e5pIn(5 + g, csvRect(x, t, 172, 86, 'ddp-mint', 14)) + csvText(x + 86, t + 20, f.g[g], {fs:15.5, a:'middle', c:'csv-th'}) + e5pIn(6 + g, a) + e5pIn(7, arr('meas' + g, x + 86, t + 90, g ? 226 : 134, t + 110)); });
+    y += 142; s += e5pIn(8, csvRect(104, y, 152, 32, 'e5p-deep', 10)) + csvText(180, y + 21, f.out, {fs:15.5, a:'middle', c:'csv-tw'}) + csvText(180, y + 52, f.dv, {fs:15, a:'middle'});
+    s += man(118, y + 74, 'ddp-coral', 'key') + csvText(130, y + 78, f.key, {fs:15, c:'csv-tm'});
+    return foot({h:y + 84, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-ebp-4'] = function(f){
+    var SH = [[[-33, -18], [12, -36], [36, 4], [20, 35], [-26, 28]], [[22, -28], [30, -24], [25, -19], [32, -32], [20, -21]], [[-5, -3], [4, -5], [5, 4], [-3, 5], [0, -1]]];
+    var out = e5pThree(f.cols, 104, [1, 1, 0], function(x, i, d){ var c = x + 56, y = 82, s = '';
+      [44, 30, 16].forEach(function(r, k){ s += '<circle cx="' + c + '" cy="' + y + '" r="' + r + '" class="' + (k === 2 ? 'ddp-bone' : 'ddp-body') + '" style="stroke-width:1.6"/>'; });
+      s += m('bull' + i, e5pDot(c, y, 3, 'e5p-deep'));
+      return e5pIn(d, s) + e5pIn(d + 1, SH[i].map(function(p){ return dot(c + p[0], y + p[1], 4.6, i < 2 ? 'ddp-coral' : 'e5p-teal', 'shot' + i); }).join('')); });
+    var y = out.h + 30, s = out.s + head(180, y, f.t2), low = 0;
+    [f.a, f.b].forEach(function(p, g){ var x = g ? 184 : 4, t = y + 12, r, k, a = '', PICK = g ? [[], [0, 1, 2, 3, 4, 5], [], [0, 1, 2, 3, 4, 5]] : [[1, 4], [0, 3], [2, 5], [1, 3]];
+      s += e5pIn(5, csvRect(x, t, 172, 144, 'e5p-bg', 14)) + csvText(x + 86, t + 20, p.t, {fs:15.5, a:'middle', c:'csv-th'});
+      for (r = 0; r < 4; r++) { var on = PICK[r]; a += '<rect x="' + (x + 14) + '" y="' + (t + 29 + r * 28) + '" width="144" height="24" rx="8" class="' + (g && on.length ? 'e5p-ring' : 'e5p-white') + '"/>';
+        for (k = 0; k < 6; k++) a += man(x + 31 + k * 22, t + 42 + r * 28, on.indexOf(k) < 0 ? 'e5p-muted' : 'e5p-teal', (on.indexOf(k) < 0 ? 'no' : 'pick') + g + r).replace('/>', on.indexOf(k) < 0 ? ' style="opacity:.45"/>' : '/>'); }
+      var l = e5pFit(p.cap, 168, 15); s += e5pIn(6 + g, a) + csvText(x + 86, t + 163, l, {fs:15, a:'middle', lh:18}); low = Math.max(low, t + 163 + l.length * 18); });
+    s += man(112, low + 4, 'e5p-teal', 'key') + csvText(123, low + 8, f.key[0], {fs:15, c:'csv-tm'}) + man(192, low + 4, 'e5p-muted', 'key').replace('/>', ' style="opacity:.45"/>') + csvText(203, low + 8, f.key[1], {fs:15, c:'csv-tm'});
+    return foot({h:low + 12, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-ebp-6'] = function(f){
+    var C = 108, H = 43, T = 6, s = '', N = 6;
+    function half(y){ return (y - T) * .372; }
+    function W(x, y){ return e5pDot(x, y, 3.2, 'e5p-white'); }
+    var out = e5pOne(T + N * H + 4, 0, '');
+    f.lv.forEach(function(t, i){ var a = T + i * H + (i ? 2 : 0), b = T + (i + 1) * H, l = t.split('\n'), mid = (a + b) / 2, e = half(mid);
+      s += e5pIn(i + 1, m('lv' + i, e5pShape('M' + r1(C - half(a)) + ' ' + a + ' H' + r1(C + half(a)) + ' L' + r1(C + half(b)) + ' ' + b + ' H' + r1(C - half(b)) + ' Z', i < 2 ? 'e5p-deep' : 'e5p-teal')));
+      s += m('lab' + i, csvText(r1(C + half(b) + 8), mid + 5.5 - (l.length - 1) * 9 + (i ? 0 : 3), l, {fs:15, c:i ? 'csv-t' : 'csv-tb', lh:18}));
+      var q = '';
+      if (i === 0) q = W(C, a + 20) + W(C - 5, a + 32) + W(C + 5, a + 32);
+      if (i === 1) q = e5pLine('M' + C + ' ' + (mid - 13) + ' V' + (mid - 4) + ' M' + C + ' ' + (mid - 4) + ' L' + (C - 10) + ' ' + (mid + 8) + ' M' + C + ' ' + (mid - 4) + ' L' + (C + 10) + ' ' + (mid + 8), 'e5p-wline', 2.4) + W(C - 10, mid + 12) + W(C + 10, mid + 12);
+      if (i === 2) q = man(C - 18, mid + 1, 'e5p-white') + man(C - 5, mid + 1, 'e5p-white') + e5pLine('M' + (C + 5) + ' ' + (mid - 12) + ' V' + (mid + 12), 'e5p-wline', 2) + man(C + 16, mid + 1, 'e5p-white');
+      if (i === 3) q = e5pArrow(C - 34, mid - 6, C + 34, mid - 6, 'e5p-white', 4) + e5pArrow(C + 34, mid + 8, C - 34, mid + 8, 'e5p-white', 4);
+      if (i === 4) q = '<g transform="translate(' + (C - 20) + ' ' + mid + ') scale(.46)">' + E5P_PART.bubble('e5p-white') + '</g>' + csvRect(C + 8, mid, 6, 12, 'e5p-white', 1) + csvRect(C + 17, mid - 6, 6, 18, 'e5p-white', 1) + csvRect(C + 26, mid - 12, 6, 24, 'e5p-white', 1);
+      if (i === 5) q = '<g transform="translate(' + C + ' ' + mid + ') scale(.5)">' + E5P_PART.person('e5p-white') + '</g>';
+      s += e5pIn(i + 1, q); });
+    s += e5pIn(8, arr('up', 20, 168, 68, 39, 'e5p-deep', 6)) + csvText(12, 27, f.up, {fs:15, c:'csv-th'});
+    var y = out.h + 26; s += head(180, y, f.t2);
+    var K = [[122, y + 62], [238, y + 62], [180, y + 122]], R = 52, RX = 78;
+    s += K.map(function(k, i){ return e5pIn(6 + i, '<ellipse data-m="c' + i + '" cx="' + k[0] + '" cy="' + k[1] + '" rx="' + RX + '" ry="' + R + '" class="ddp-mint" style="fill-opacity:.55;stroke-width:2.4"/>'); }).join('');
+    s += e5pLab(88, y + 46, f.c[0]) + e5pLab(272, y + 54, f.c[1]) + e5pLab(180, y + 140, f.c[2]);
+    s += e5pIn(9, m('ebp', csvRect(158, y + 76, 44, 25, 'e5p-deep', 12)) + csvText(180, y + 94, f.ebp, {fs:15, a:'middle', c:'csv-tw'}));
+    return foot({h:y + 172, s:out.s + s}, f.foot);
+  };
+  CSV_DRAW['dd-ebp-7'] = function(f){
+    var X0 = 256, s = '', y = 0;
+    function px(v){ return X0 + 120 * Math.log(v) / Math.LN2 * .7; }
+    [f.a, f.b].forEach(function(p, g){
+      var t = y + 28, h = g ? 150 : 162;
+      s += head(180, y + 18, p.t) + e5pIn(g * 3, csvRect(4, t, 352, h, 'e5p-bg', 16) + csvRect(166, t + 8, 182, g ? 134 : 124, 'e5p-white', 8));
+      s += e5pIn(g * 3, '<path data-m="line' + g + '" d="M' + X0 + ' ' + (t + 8) + ' V' + (t + (g ? 120 : 137)) + '" class="e5p-line" style="stroke-width:2.4"/>');
+      if (!g) p.ticks.forEach(function(k, i){ var x = px([.5, 1, 2][i]); s += (i === 1 ? '' : '<path data-m="tick' + i + '" d="M' + r1(x) + ' ' + (t + 127) + ' V' + (t + 137) + '" class="e5p-mline" style="stroke-width:2"/>') + csvText(r1(x), t + 153, k, {fs:15, a:'middle', c:i === 1 ? 'csv-tb' : 'csv-tm'}); });
+      else s += csvText(X0, t + 137, p.ticks[0], {fs:15, a:'middle', c:'csv-tb'});
+      p.rows.forEach(function(r, i){ var c = t + 36 + i * 60, lo, mid, hi, cl = i ? 'ddp-cline' : 'e5p-tline', q = i ? 5 : g ? 4.5 : 6;
+        if (g) { lo = i ? X0 - 52 : X0 + 5; mid = i ? X0 + 15 : X0 + 15; hi = i ? X0 + 82 : X0 + 25; } else { lo = px(r.lo); mid = px(r.mid); hi = px(r.hi); }
+        s += csvText(12, c - 12, r.t, {fs:15, c:'csv-tb'}) + csvText(12, c + 6, r.ci, {fs:15}) + csvText(12, c + 24, r.v, {fs:15, c:i ? 'ddp-ct' : 'csv-th'});
+        s += e5pIn(g * 3 + i + 1, '<path data-m="ci' + g + i + '" d="M' + r1(lo) + ' ' + c + ' H' + r1(hi) + '" class="' + cl + '" style="stroke-width:3.4;stroke-linecap:butt"/>' + e5pLine('M' + r1(lo) + ' ' + (c - 8) + ' V' + (c + 8) + ' M' + r1(hi) + ' ' + (c - 8) + ' V' + (c + 8), cl, 2.6) + m('est' + g + i, csvRect(r1(mid - q), c - q, q * 2, q * 2, i ? 'ddp-coral' : 'e5p-teal', 1))); });
+      y = t + h + 8;
+    });
+    return foot({h:y - 8, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-ebp-8'] = function(f){
+    var FALL = [[1, 1], [3, 2], [2, 4]], out = e5pTwo(f, 200, [1, 0], function(x, g, d){ var b, r, c, a = '', w = '';
+      for (b = 0; b < 4; b++) { var bx = x + (b % 2 ? 89 : 5), by = b > 1 ? 133 : 34; w += m('block' + g, csvRect(bx, by, 78, 94, 'e5p-white', 8));
+        for (r = 0; r < 5; r++) for (c = 0; c < 5; c++) { var k = -1; FALL.forEach(function(q, n){ if (q[0] === r && q[1] === c) k = n; }); var sp = g && k === 2;
+          a += man(bx + 9 + c * 15, by + 12.5 + r * 17.7, k < 0 ? 'e5p-teal' : sp ? 'ddp-body' : 'ddp-coral', (k < 0 ? 'ok' : sp ? 'spared' : 'fall') + g); } }
+      return e5pIn(d, w) + e5pIn(d + 1, a); });
+    var s = out.s, y = 250;
+    [[52, 'ddp-coral'], [122, 'ddp-body'], [248, 'e5p-teal']].forEach(function(q, i){ s += man(q[0], y - 4, q[1], 'key') + csvText(q[0] + 11, y, f.key[i], {fs:15, c:'csv-tm'}); });
+    y += 12; f.rows.forEach(function(r, i){ s += e5pIn(5 + i, csvRect(4, y, 352, 27, i === 2 ? 'ddp-mint' : 'e5p-bg', 8)) + csvText(14, y + 19, r[0], {fs:15}) + csvText(346, y + 19, r[1], {fs:15, a:'end', c:'csv-tb'}); y += 31; });
+    y += 22; s += head(180, y, f.t2) + e5pIn(8, csvRect(4, y + 9, 352, 76, 'e5p-bg', 14));
+    for (var k = 0; k < 40; k++) s += man(24 + (k % 20) * 16.4, y + 26 + (k > 19 ? 20 : 0), k < 36 ? 'e5p-teal' : 'ddp-coral', k < 36 ? 'found' : 'missed');
+    s += csvText(18, y + 75, f.s[0], {fs:15, c:'csv-th'}) + csvText(180, y + 75, f.eq, {fs:15, a:'middle', c:'csv-tb'}) + csvText(344, y + 75, f.s[1], {fs:15, a:'end', c:'ddp-ct'});
+    return foot({h:y + 85, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-ebp-9'] = function(f){
+    var s = '', y, k, SD = 46, C = 180, B = 124;
+    function bell(x){ return 70 * Math.exp(-Math.pow((x - C) / SD, 2) / 2); }
+    function area(a, b){ var p = 'M' + a + ' ' + B, x; for (x = a; x <= b; x += 2) p += ' L' + x + ' ' + r1(B - bell(x)); return p + ' L' + b + ' ' + B + ' Z'; }
+    function curve(name, d, base){ return e5pLine('M14 ' + base + ' H346', 'e5p-mline', 1.6) + '<path data-m="' + name + '" d="' + d + '" class="e5p-line" style="stroke-width:3"/>'; }
+    s += csvText(12, 20, f.t[0], {fs:16, c:'csv-th'}) + e5pIn(0, csvRect(4, 28, 352, 156, 'e5p-bg', 16));
+    s += e5pIn(1, m('sd2', e5pShape(area(C - 2 * SD, C + 2 * SD), 'ddp-bone')) + m('sd1', e5pShape(area(C - SD, C + SD), 'e5p-teal')));
+    for (k = 30, y = ''; k <= 330; k += 2) y += (y ? ' L' : 'M') + k + ' ' + r1(B - bell(k)); s += e5pIn(1, curve('bell', y, B));
+    s += e5pIn(2, '<path data-m="same" d="M' + C + ' ' + B + ' V34" class="ddp-cline" style="stroke-width:2.6"/>') + csvText(C + 8, 45, f.same, {fs:15, c:'csv-tb'});
+    f.b.forEach(function(t, i){ var w = SD * (i + 1), yy = B + 8 + i * 27; s += e5pIn(3, '<path data-m="br' + i + '" d="M' + (C - w) + ' ' + (yy - 4) + ' V' + (yy + 4) + ' M' + (C - w) + ' ' + yy + ' H' + (C + w) + ' M' + (C + w) + ' ' + (yy - 4) + ' V' + (yy + 4) + '" class="e5p-lead"/>'); });
+    s += csvText(C, B + 24, f.b[0], {fs:15, a:'middle'}) + csvText(C, B + 52, f.b[1], {fs:15, a:'middle'});
+    function skew(top, left, name, t){
+      var U = 88, S = .62, base = top + 116, P = [], i, sum = 0, sx = 0, run = 0, med = 0, mo = 0, hi = 0;
+      for (i = 0; i <= 312; i += 2) { var v = i / U, h = v ? Math.exp(-Math.pow(Math.log(v), 2) / (2 * S * S)) / v : 0; P.push([i, h]); sum += h; sx += h * i; if (h > hi) { hi = h; mo = i; } }
+      for (i = 0; i < P.length && !med; i++) { run += P[i][1]; if (run >= sum / 2) med = P[i][0]; }
+      function X(v){ return r1(left ? 338 - v : 22 + v); } function Y(v){ return r1(base - 60 * P[Math.round(v / 2)][1] / hi); }
+      var o = csvText(12, top + 16, t, {fs:16, c:'csv-th'}) + e5pIn(4, csvRect(4, top + 24, 352, 100, 'e5p-bg', 16)), me = sx / sum;
+      o += e5pIn(5, curve(name, P.map(function(p, n){ return (n ? 'L' : 'M') + X(p[0]) + ' ' + Y(p[0]); }).join(' '), base));
+      [[mo, top + 31, 'mode', 'e5p-tline'], [med, top + 31, 'med', 'e5p-tline'], [me, top + 49, 'mean', 'ddp-cline']].forEach(function(q, n){ o += e5pIn(6, '<path data-m="' + name + '-' + q[2] + '" d="M' + X(q[0]) + ' ' + base + ' V' + q[1] + '" class="' + q[3] + '" style="stroke-width:2.6"/>');
+        var side = n ? 1 : -1, end = (side > 0) === !left; o += csvText(X(q[0]) + (end ? 7 : -7), q[1] + 11, f[q[2]], {fs:15, a:end ? 'start' : 'end', c:n === 2 ? 'ddp-ct' : 'csv-th'}); });
+      o += csvText(left ? 88 : 272, base - 30, f.tail, {fs:15, a:'middle', c:'csv-tm'}) + arr(name + '-tail', left ? 112 : 248, base - 20, left ? 62 : 298, base - 20, 'e5p-muted', 3.5);
+      return o;
+    }
+    s += skew(190, 0, 'right', f.t[1]) + skew(320, 1, 'left', f.t[2]);
+    return foot({h:444, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-comm-2'] = function(f){
+    var s = '', X = [46, 156], W = 106, Y = [50, 145], H = [91, 98], N = [[36, 6], [4, 54]];
+    function dots(x, y, n, per, c, name){ for (var a = '', k = 0; k < n; k++) a += dot(x + (k % per) * 10.7, y + Math.floor(k / per) * 10.7, 4.3, c, name); return a; }
+    s += csvText(180, 17, f.ex, {fs:15, a:'middle', c:'csv-tm'}) + csvText(X[0] + W / 2, 42, f.cols[0], {fs:15.5, a:'middle', c:'csv-tb'}) + csvText(X[1] + W / 2, 42, f.cols[1], {fs:15.5, a:'middle', c:'csv-tb'});
+    [0, 1].forEach(function(r){ s += e5pLab(24, Y[r] + H[r] / 2 - 4, f.rows[r]);
+      [0, 1].forEach(function(c){ var ok = r === c, n = N[r][c]; s += e5pIn(r * 2 + c, m('cell' + r + c, csvRect(X[c], Y[r], W, H[r], ok ? 'ddp-mint' : 'ddp-coralbox', 8)) + dots(X[c] + 10.2, Y[r] + 30, n, 9, ok ? 'e5p-teal' : 'ddp-coral', 'd' + r + c)) + csvText(X[c] + W / 2, Y[r] + 18, f.cells[r * 2 + c], {fs:15, a:'middle', c:ok ? 'csv-th' : 'ddp-ct'}); });
+      var v = r ? f.np : f.pp, yy = Y[r] + H[r] / 2 - 29; s += m('row' + r, e5pArrow(266, Y[r] + H[r] / 2, 281, Y[r] + H[r] / 2, 'e5p-deep', 5)) + e5pLab(321, yy, v[0], {c:'csv-th'}) + e5pLab(321, yy + 54, v[1]); });
+    [f.se, f.sp].forEach(function(v, c){ var x = X[c] + W / 2; s += m('col' + c, e5pArrow(x, 246, x, 260, 'e5p-deep', 5)) + csvText(x, 277, v[0], {fs:15, a:'middle', c:'csv-th'}) + csvText(x, 296, v[1], {fs:15, a:'middle', c:'csv-tb'}); });
+    var y = 331; s += head(180, y, f.t2) + e5pIn(6, csvRect(4, y + 10, 262, 84, 'e5p-bg', 14)) + e5pLab(38, y + 48, f.pos);
+    s += e5pIn(7, csvRect(74, y + 17, 88, 70, 'ddp-mint', 8) + csvRect(170, y + 17, 88, 70, 'ddp-coralbox', 8)) + csvText(118, y + 36, f.tr, {fs:15, a:'middle', c:'csv-th'}) + csvText(214, y + 36, f.fa, {fs:15, a:'middle', c:'ddp-ct'});
+    s += e5pIn(8, dots(96, y + 50, 9, 5, 'e5p-teal', 'rt') + dots(192, y + 50, 9, 5, 'ddp-coral', 'rf')) + e5pArrow(268, y + 52, 282, y + 52, 'ddp-coral', 5) + e5pLab(321, y + 24, f.r[0], {c:'csv-th'}) + e5pLab(321, y + 78, f.r[1], {c:'ddp-ct'});
+    return foot({h:y + 98, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-comm-6'] = function(f){
+    var H = 50, G = 19, s = '', k;
+    function Y(i){ return 4 + i * (H + G); }
+    function tag(n, y, h, c, t, ink){ var x = 272; return m('tag' + n, e5pShape('M' + (x + 12) + ' ' + y + ' H' + (x + 72) + ' L' + (x + 84) + ' ' + (y + 12) + ' V' + (y + h - 6) + ' Q' + (x + 84) + ' ' + (y + h) + ' ' + (x + 78) + ' ' + (y + h) + ' H' + (x + 6) + ' Q' + x + ' ' + (y + h) + ' ' + x + ' ' + (y + h - 6) + ' V' + (y + 12) + ' Z', c)) + e5pShape('M' + (x + 12) + ' ' + y + ' H' + (x + 72) + ' L' + (x + 84) + ' ' + (y + 12) + ' V' + (y + h - 6) + ' Q' + (x + 84) + ' ' + (y + h) + ' ' + (x + 78) + ' ' + (y + h) + ' H' + (x + 6) + ' Q' + x + ' ' + (y + h) + ' ' + x + ' ' + (y + h - 6) + ' V' + (y + 12) + ' Z', 'e5p-tube') + e5pDot(x + 42, y + 8, 3.5, 'e5p-white') + csvText(x + 42, y + 27, t[0], {fs:16, a:'middle', c:ink}) + e5pLab(x + 42, y + 44, t[1], {c:ink}); }
+    var ART = [
+      function(){ return e5pDot(1, -15, 5.5, 'e5p-teal') + e5pLine('M1 -7 L0 5 M0 5 L8 18 M0 5 L-8 18 M1 -5 L10 2 M1 -5 L-8 1', 'e5p-tline', 4.5); },
+      function(){ return '<g transform="scale(.66)">' + E5P_PART.lungs('e5p-muted') + '</g>' + e5pLine('M-13 -13 L13 13 M13 -13 L-13 13', 'ddp-cline', 4); },
+      function(){ return '<g transform="translate(0 4) scale(.62)">' + E5P_PART.lungs('e5p-teal') + '</g>' + e5pArrow(13, -20, 13, -5, 'ddp-coral', 4); },
+      function(){ return '<g transform="translate(-6 0) scale(.5)">' + E5P_PART.lungs('e5p-teal') + '</g>' + e5pLine('M11 -11 Q15 0 11 11 M15.5 -14 Q20.5 0 15.5 14', 'ddp-cline', 2.6); },
+      function(){ return '<g transform="scale(.6)">' + E5P_PART.hand('e5p-teal') + csvRect(-5.5, -28, 5, 8, 'ddp-coral', 2) + csvRect(3.5, -26, 5, 8, 'ddp-coral', 2) + csvRect(-14.5, -19, 5, 7, 'ddp-coral', 2) + '</g>'; },
+      function(){ return '<g transform="scale(.66)">' + E5P_PART.brain('e5p-teal') + '</g>'; },
+      function(){ return '<g transform="scale(.62)">' + E5P_PART.check() + '</g>'; }];
+    s += e5pIn(0, csvRect(4, Y(2) - 5, 262, 4 * H + 3 * G + 10, 'ddp-coralbg', 14));
+    f.rows.forEach(function(t, i){ var y = Y(i), red = i > 1 && i < 6, l = t.split('\n');
+      s += e5pIn(i, m('row' + i, csvRect(8, y, 226, H, red || i === 1 ? 'e5p-white' : 'e5p-bg', 12)) + at(34, y + H / 2, ART[i](), i)) + csvText(60, y + (l.length > 1 ? 21 : 30), l, {fs:15, c:'csv-tb', lh:18});
+      s += e5pIn(i, arr('yes' + i, 236, y + H / 2 + 5, 269, y + H / 2 + 5, i < 6 && i ? 'ddp-coral' : 'e5p-deep', 6)) + (i < 6 ? csvText(250, y + H / 2 - 4, f.yes, {fs:15, a:'middle', c:'csv-tm'}) + e5pIn(i, arr('no' + i, 34, y + H + 1, 34, y + H + G - 1, 'e5p-deep', 6)) + csvText(46, y + H + 15, f.no, {fs:15, c:'csv-tm'}) : ''); });
+    s += e5pIn(1, csvRect(8, Y(1), 226, H, 'e5p-tube', 12));
+    s += e5pIn(1, tag(0, Y(0), H, 'e5p-teal', f.tags[0], 'csv-tw')) + e5pIn(2, tag(1, Y(1), H, 'e5p-dark', f.tags[1], 'e5p-onblood')) + e5pIn(4, tag(2, Y(2), 4 * H + 3 * G, 'e5p-redtag', f.tags[2], 'e5p-onblood')) + e5pIn(7, tag(3, Y(6), H, 'e5p-gold', f.tags[3], 'ddp-on'));
+    for (k = 0; k < 3; k++) s += csvText(314, Y(3 + k) + H / 2 + (k ? 10 : 14), f.tags[2][2 + k], {fs:k === 2 ? 19 : 26, a:'middle', c:'e5p-onblood'});
+    return foot({h:Y(6) + H, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-lead-9'] = function(f){
+    var out = e5pOne(232, 0, ''), s = out.s, y = 42;
+    s += e5pIn(1, e5pLine('M16 ' + y + ' H344', 'e5p-mline', 1.6) + '<g data-m="event">' + e5pPart('warn', 180, y - 6, .62) + '</g>') + e5pLab(180, 72, f.ev, {c:'ddp-ct'});
+    s += csvText(74, 26, f.a[0], {fs:15.5, a:'middle', c:'csv-th'}) + csvText(286, 26, f.b[0], {fs:15.5, a:'middle', c:'csv-th'}) + e5pLab(74, 67, f.a[1]) + e5pLab(286, 67, f.b[1]);
+    s += e5pIn(2, arr('fmea', 24, y, 148, y, 'e5p-teal', 8) + arr('rca', 336, y, 212, y, 'e5p-deep', 8));
+    var S = 164; s += e5pIn(3, m('spine', e5pLine('M40 ' + S + ' H258', 'e5p-line', 4)) + e5pShape('M40 ' + S + ' L16 ' + (S - 20) + ' V' + (S + 20) + ' Z', 'e5p-teal') + m('head', e5pShape('M256 ' + (S - 38) + ' C306 ' + (S - 38) + ' 340 ' + (S - 18) + ' 350 ' + S + ' C340 ' + (S + 18) + ' 306 ' + (S + 38) + ' 256 ' + (S + 38) + ' Z', 'ddp-coralsoft'))) + e5pLab(297, S - 3, f.head, {c:'ddp-on'});
+    f.bones.forEach(function(t, i){ var x = i % 2 ? 222 : 122, up = i < 2 ? -1 : 1; s += e5pIn(4 + i, '<path data-m="bone" d="M' + (x - 34) + ' ' + (S + up * 38) + ' L' + x + ' ' + S + '" class="e5p-tline" style="stroke-width:3.4"/>') + csvText(x - 44, S + (up < 0 ? -44 : 54), t, {fs:15, a:'middle', c:'csv-tb'}); });
+    y = out.h + 24; s += head(180, y, f.t2) + e5pIn(6, csvRect(4, y + 10, 352, 158, 'e5p-bg', 18));
+    var C = 180, D = y + 89, R = 48, Q = [-135, -45, 45, 135], TX = [[62, y + 42], [298, y + 42], [298, y + 118], [62, y + 118]];
+    function pt(a, r){ a *= Math.PI / 180; return [r1(C + r * Math.cos(a)), r1(D + r * Math.sin(a))]; }
+    f.steps.forEach(function(p, i){ var a = pt(Q[i] + 26, R), b = pt(Q[i] + 52, R), t = Q[i] + 64, e = pt(t, R), h1 = pt(t - 15, R - 9), h2 = pt(t - 15, R + 9), c = pt(Q[i], R);
+      s += e5pIn(7 + i, '<path data-m="arc' + i + '" d="M' + a + ' A' + R + ' ' + R + ' 0 0 1 ' + b + '" class="e5p-line" style="stroke-width:6;stroke-linecap:butt"/>' + m('tip' + i, e5pShape('M' + e + ' L' + h1 + ' L' + h2 + ' Z', 'e5p-deep')) + m('st' + i, badge(c[0], c[1], p[0], 16))) + csvText(TX[i][0], TX[i][1], p[1], {fs:16, a:'middle', c:'csv-th'}) + e5pLab(TX[i][0], TX[i][1] + 19, p[2], {c:'csv-t'}); });
+    return foot({h:y + 168, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-prof-8'] = function(f){
+    var out = e5pOne(292, 0, ''), s = out.s, X = [40, 320];
+    f.who.forEach(function(t, i){ s += e5pIn(0, m('who' + i, e5pPart(i ? 'nurse' : 'person', X[i], 44, .9, {c:i ? 'e5p-teal' : 'e5p-deep'})) + e5pLine('M' + X[i] + ' 76 V284', i ? 'e5p-tline' : 'e5p-line', 3)) + csvText(i ? 284 : 76, 50, t, {fs:16, a:i ? 'end' : 'start', c:'csv-th'}); });
+    f.msg.forEach(function(p, i){ var y = 82 + i * 51, h = 45, L = i % 2, a = L ? 314 : 46, b = L ? 46 : 314, k = L ? 1 : -1, done = i === 3;
+      s += e5pIn(1 + i * 2, m('msg' + i, e5pShape('M' + a + ' ' + y + ' H' + (b + k * 20) + ' L' + b + ' ' + (y + h / 2) + ' L' + (b + k * 20) + ' ' + (y + h) + ' H' + a + ' Z', done ? 'e5p-deep' : L ? 'ddp-mint' : 'ddp-body'))) + csvText(180, y + 18, p[0], {fs:15, a:'middle', c:done ? 'csv-tw' : 'csv-th'}) + csvText(180, y + 37, p[1], {fs:15, a:'middle', c:done ? 'csv-tw' : 'csv-t'}) + badge(a + (L ? -18 : 18), y + h / 2, f.n[i], 10); });
+    var y = out.h + 24, B = y + 146, T = [50, 78, 106]; s += head(180, y, f.t2, 'ddp-ct');
+    f.st.forEach(function(t, i){ var x = 4 + i * 117.5, top = B - T[i], l = t.split('\n'); s += e5pIn(8 + i, m('step' + i, csvRect(x, top, 117, T[i], i < 2 ? 'ddp-mint' : 'e5p-teal', 8))) + e5pLab(x + 58, top + (i === 1 ? 44 : i ? 41 : 21), t, {c:i < 2 ? 'csv-tb' : 'csv-tw'}); });
+    s += e5pIn(8, e5pPart('nurse', 62, B - 76, .72)) + e5pIn(9, e5pPart('nurse', 180, B - 104, .72)) + e5pIn(10, arr('climb1', 92, B - 72, 120, B - 92, 'ddp-coral', 6) + arr('climb2', 210, B - 100, 238, B - 120, 'ddp-coral', 6));
+    return foot({h:B, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-gero-4'] = function(f){
+    var s = '', W = 77, G = 14;
+    function legs(){ return [-1, 1].map(function(k){ return '<g transform="scale(' + k + ' 1)">' + e5pShape('M5 -30 C4 -14 6 -4 7 4 C2 10 2 20 5 24 C4 30 8 32 14 32 C22 32 27 30 25 26 C27 18 27 10 22 4 C25 -8 24 -20 23 -30 Z', 'ddp-body') + e5pShape('M7 0 C6 8 1 12 3 20 C1 29 5 33 14 33 C25 33 30 30 27 24 C30 14 24 8 23 0 C18 3 12 3 7 0 Z', 'ddp-coralsoft') + e5pLine('M8 26 V30 M13 27 V31 M18 27 V31 M23 26 V30', 'ddp-cline', 1.4) + '</g>'; }).join(''); }
+    f.ch.forEach(function(t, i){ var x = 4 + i * (W + G), c = x + W / 2, hot = i % 2;
+      s += e5pIn(i * 2, m('link' + i, csvRect(x, 4, W, 84, hot ? 'ddp-coralbox' : 'ddp-mint', 12)) + (i === 1 ? at(c, 45, legs(), i * 2) : i === 3 ? e5pPart('stand', c, 52, .95, {c:'e5p-deep', rot:14}) + e5pLine('M' + (c - 12) + ' 20 C' + (c - 6) + ' 9 ' + (c + 26) + ' 9 ' + (c + 27) + ' 21 C' + (c + 27) + ' 28 ' + (c + 20) + ' 30 ' + (c + 16) + ' 29', 'ddp-cline', 2.6) : e5pPart('bottle', c, 46, .98, {c:i ? 'e5p-deep' : 'e5p-teal'})));
+      s += e5pLab(c, 106, t, {c:hot ? 'ddp-ct' : 'csv-th'}) + (i < 3 ? e5pIn(i * 2 + 1, arr('to' + i, x + W + 1, 46, x + W + G - 1, 46, 'e5p-deep', 5)) : ''); });
+    var l = e5pFit(f.ask, 320, 15, true), q = 148; s += e5pIn(7, arr('ask', 133, q, 133, 128, 'e5p-teal', 8) + csvRect(4, q, 352, l.length * 18 + 14, 'e5p-teal', 10)) + csvText(180, q + 20, l, {fs:15, a:'middle', c:'csv-tw', lh:18});
+    var y = q + l.length * 18 + 38; s += head(180, y, f.t2, 'ddp-ct') + e5pIn(8, csvRect(4, y + 10, 352, 196, 'e5p-bg', 18));
+    var T = y + 64; f.d.forEach(function(t, i){ s += e5pIn(11 - i, m('load', csvRect(12, T + i * 38, 132, 35, 'ddp-coralbox', 8))) + csvText(78, T + 23 + i * 38, t, {fs:15, a:'middle', c:'csv-tb'}); });
+    s += csvText(78, T - 13, f.load, {fs:15.5, a:'middle', c:'ddp-ct'}) + e5pIn(12, arr('toBody', 147, T + 56, 163, T + 56, 'ddp-coral', 7));
+    var C = 208, Z = y + 16, b = '';
+    b += ddpPart('body', e5pShape('M196 ' + (Z + 50) + ' V' + (Z + 62) + ' C192 ' + (Z + 70) + ' 168 ' + (Z + 68) + ' 167 ' + (Z + 88) + ' L166 ' + (Z + 186) + ' H250 L249 ' + (Z + 88) + ' C248 ' + (Z + 68) + ' 224 ' + (Z + 70) + ' 220 ' + (Z + 62) + ' V' + (Z + 50) + ' Z', 'ddp-body') + '<ellipse cx="208" cy="' + (Z + 31) + '" rx="22" ry="27" class="ddp-body"/>');
+    b += ddpPart('brain', e5pShape('M190 ' + (Z + 23) + ' C188 ' + (Z + 2) + ' 228 ' + (Z + 2) + ' 226 ' + (Z + 23) + ' C218 ' + (Z + 27) + ' 198 ' + (Z + 27) + ' 190 ' + (Z + 23) + ' Z', 'ddp-coralsoft')) + e5pLine('M208 ' + (Z + 9) + ' V' + (Z + 24) + ' M197 ' + (Z + 17) + ' Q202 ' + (Z + 13) + ' 204 ' + (Z + 19) + ' M219 ' + (Z + 17) + ' Q214 ' + (Z + 13) + ' 212 ' + (Z + 19), 'ddp-cline', 1.5);
+    b += ddpPart('eyes', e5pDot(200, Z + 34, 3.2, 'ddp-coral') + e5pDot(216, Z + 34, 3.2, 'ddp-coral')) + ddpPart('mouth', '<ellipse cx="208" cy="' + (Z + 47) + '" rx="7" ry="3" class="ddp-coral"/>');
+    b += ddpPart('bowel', e5pLine('M186 ' + (Z + 152) + ' V' + (Z + 122) + ' C194 ' + (Z + 126) + ' 222 ' + (Z + 126) + ' 230 ' + (Z + 120) + ' V' + (Z + 148) + ' C230 ' + (Z + 158) + ' 216 ' + (Z + 152) + ' 210 ' + (Z + 158), 'ddp-cline', 9)) + ddpPart('bladder', e5pShape('M194 ' + (Z + 170) + ' C194 ' + (Z + 161) + ' 222 ' + (Z + 161) + ' 222 ' + (Z + 170) + ' C222 ' + (Z + 178) + ' 214 ' + (Z + 183) + ' 208 ' + (Z + 184) + ' C202 ' + (Z + 183) + ' 194 ' + (Z + 178) + ' 194 ' + (Z + 170) + ' Z', 'e5p-gold'));
+    s += e5pIn(9, b);
+    [[f.br, 15, 16, 222, 'brain'], [f.ey, 39, 34, 217, 'eyes'], [f.mo, 63, 48, 213, 'mouth'], [f.bo, 131, 131, 231, 'bowel'], [f.bl, 162, 172, 218, 'bladder']].forEach(function(p, i){ s += e5pIn(12 + i, ddpPoint(256, Z + p[1] + 5, p[0], 253, Z + p[1], p[3], Z + p[2], p[4], {a:'start', c:'ddp-ct'})); });
+    return foot({h:y + 206, s:s}, f.foot);
+  };
+})();
+
+"use strict";
+(function(){
+  var at = ddpAt, foot = ddpFoot, lead = ddpLead, badge = ddpBadge, part = ddpPart;
+  function n1(v){ return Math.round(v * 10) / 10; }
+  function T(x, y, t, c, a){ return e5pLab(x, y, t, {c:c || 'csv-t', a:a || 'start'}); }
+  function mark(k, v, s){ return '<g data-' + k + '="' + v + '">' + s + '</g>'; }
+  function limb(d, w, c){ return e5pLine(d, 'e5p-sline ' + (c || 'e5p-teals'), w || 7); }
+  CSV_DRAW['dd-mental-4'] = function(f){
+    var L = function(v){ return n1(346 - 130 * v); }, s = '', i, d = '';
+    function wave(x, y, n, w, a){ var p = 'M' + x + ' ' + y; for (var k = 0; k < n; k++) p += ' q' + w / 4 + ' ' + -a * 2 + ' ' + w / 2 + ' 0 q' + w / 4 + ' ' + a * 2 + ' ' + w / 2 + ' 0'; return p; }
+    s += e5pIn(1, csvRect(84, 12, 272, L(1.5) - 12, 'ddp-coralbox', 10) + csvRect(84, L(1.2), 272, L(.6) - L(1.2), 'ddp-mint', 10));
+    s += e5pIn(0, mark('zone', 'toxic', csvRect(46, 12, 24, L(1.5) - 12, 'ddp-coral', 0)) + mark('zone', 'gap', csvRect(46, L(1.5), 24, L(1.2) - L(1.5), 'ddp-coralsoft', 0)) + mark('zone', 'usual', csvRect(46, L(1.2), 24, L(.6) - L(1.2), 'e5p-teal', 0)) + e5pShape('M46 ' + L(.6) + ' H70 V346 C70 362 46 362 46 346 Z', 'ddp-mint') + e5pLine('M46 12 V346 C46 362 70 362 70 346 V12 M41 12 H75', 'e5p-line', 3));
+    for (i = 0; i <= 25; i++) d += 'M' + (i % 5 ? 42 : 39) + ' ' + L(i / 10) + ' H46 ';
+    s += e5pLine(d, 'e5p-line', 1.4);
+    f.ticks.forEach(function(t){ s += '<g data-tick="' + t + '">' + e5pLine('M37 ' + L(+t) + ' H46', 'e5p-line', 2.4) + '</g>' + T(34, L(+t) + 5.5, t, 'csv-tb', 'end'); });
+    s += T(4, 376, f.unit, 'csv-tm');
+    s += T(94, 32, f.tox, 'ddp-ct') + mark('tremor', 'coarse', e5pLine(wave(272, 132, 5, 15, 9), 'ddp-cline', 2.6)) + T(94, 54, f.severe) + T(94, 119, f.early);
+    s += T(94, (L(1.5) + L(1.2)) / 2 + 5, f.gap, 'csv-tb') + e5pArrow(80, L(1.2) - 1, 80, L(1.5) + 1, 'ddp-coral', 5);
+    s += T(94, L(1.2) + 19, f.ok, 'csv-th') + mark('tremor', 'fine', e5pLine(wave(252, L(1.2) + 14, 12, 8, 2.5), 'e5p-tline', 2.2)) + T(94, L(1.2) + 41, f.exp);
+    s += T(94, L(.6) + 20, f.low, 'csv-tm');
+    s += e5pIn(5, csvRect(84, 300, 272, 72, 'ddp-coralbox', 10) + e5pArrow(104, 362, 104, 310, 'ddp-coral', 10)) + T(124, 321, f.up, 'ddp-ct') + T(124, 342, f.ups);
+    return foot({h:380, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-mental-7'] = function(f){
+    var X = 76, W = 55, s = '', y = 30;
+    var FIG = [
+      function(){ return e5pShape('M-25 29 C-24 15 -12 12 -5 11 L-3 2 H8 L8 11 C14 12 24 16 25 29 Z', 'e5p-deep') + '<g transform="translate(7 -9) rotate(38)">' + e5pDot(0, 0, 16, 'e5p-teal') + e5pDot(-6, -3, 4.6, 'e5p-white') + e5pDot(6, -3, 4.6, 'e5p-white') + e5pDot(-6, -5.8, 2, 'e5p-deep') + e5pDot(6, -5.8, 2, 'e5p-deep') + e5pLine('M-5 8 Q0 5 5 8', 'e5p-wline', 2.4) + '</g>' + e5pLine('M-22 -12 C-22 -24 -12 -30 -2 -29 M-8 -33 L-1 -29 L-7 -23', 'ddp-cline', 2.6); },
+      function(){ return e5pDot(1, -21, 7.5, 'e5p-teal') + limb('M0 -11 L-1 5 M-1 5 L9 14 L11 25 M-1 5 L-8 15 L-16 22') + limb('M0 -8 L9 -2 L16 -6 M0 -8 L-8 -1 L-12 6', 5) + e5pLine('M-27 -6 H-18 M-23 -10 L-27 -6 L-23 -2 M27 6 H18 M23 2 L27 6 L23 10', 'ddp-cline', 2.6); },
+      function(){ return e5pDot(12, -17, 7.5, 'e5p-teal') + limb('M6 -9 C-3 -6 -7 0 -8 7 M-8 7 L-1 16 L-5 26 M-8 7 L-6 17 L-14 25') + e5pLine('M3 -5 L2 5 L12 4', 'e5p-sline e5p-teals', 5) + e5pLine('M-7 28 H0 M-18 28 H-12', 'e5p-line', 3) + e5pLine('M18 -2 q3 2 0 4 q-3 2 0 4 M24 -3 q3 2 0 5 q-3 2 0 5', 'ddp-cline', 2.2); },
+      function(){ return e5pDot(0, -2, 22, 'e5p-teal') + e5pDot(-8, -9, 2.6, 'e5p-white') + e5pDot(8, -9, 2.6, 'e5p-white') + '<ellipse cx="0" cy="6" rx="9" ry="5.5" class="e5p-white"/>' + e5pShape('M-5.5 6 H5.5 V14 C5.5 21 -5.5 21 -5.5 14 Z', 'ddp-coral') + e5pLine('M-13 1 C-16 5 -16 9 -13 13 M13 1 C16 5 16 9 13 13', 'e5p-wline', 2.2); }
+    ];
+    f.cols.forEach(function(c, i){ s += '<g data-col="' + i + '">' + T(X + W * (i + .5), 19, c, 'csv-tb', 'middle') + '</g>'; });
+    f.rows.forEach(function(r, i){ var hot = i === 3, k, g = '';
+      s += e5pIn(i, csvRect(4, y, 352, 74, 'e5p-bg', 12)) + at(38, y + 38, FIG[i](), i + 1, ' scale(.95)');
+      s += csvRect(X, y + 9, W * 5, 14, 'e5p-white', 4) + e5pIn(i + 1, '<g data-bar="' + i + '">' + csvRect(X + W * r.from, y + 9, W * (r.to - r.from + 1), 14, hot ? 'ddp-coral' : 'e5p-teal', 4) + '</g>');
+      for (k = 1; k < 5; k++) g += 'M' + (X + W * k) + ' ' + (y + 9) + ' V' + (y + 23);
+      s += e5pLine(g, 'e5p-mline', .9) + T(X, y + 44, r.t, hot ? 'ddp-ct' : 'csv-th') + T(X, y + 63, r.cap); y += 80; });
+    s += T(180, y + 14, f.note, 'csv-tm', 'middle'); y += 26;
+    s += e5pIn(6, csvRect(4, y, 352, 76, 'ddp-coralbox', 12) + e5pPart('thermo', 36, y + 38, .95, {c:'ddp-coral'})) + T(66, y + 23, f.nms, 'ddp-ct') + T(66, y + 44, f.nmst);
+    return foot({h:y + 76, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-mental-9'] = function(f){
+    var k = e5pTwo({a:f.a, b:f.b}, 122, [0, 1], function(x, i, d){
+      var g = csvRect(-66, -3, 132, 6, 'e5p-deep', 3) + mark('load', 'brake', csvRect(-66, -19, 60, 16, 'e5p-teal', 3)) + mark('load', 'acc', csvRect(6, -45, 60, 42, 'ddp-coral', 3));
+      if (!i) g += mark('load', 'alcohol', csvRect(-66, -45, 60, 26, 'ddp-mint', 3)) + T(-36, -27, f.alc, 'csv-tb', 'middle');
+      return e5pIn(d, e5pShape('M' + (x + 86) + ' 92 L' + (x + 99) + ' 126 H' + (x + 73) + ' Z', 'e5p-deep')) + '<g data-beam="' + i + '">' + at(x + 86, 90, g, d + 1, i ? ' rotate(13)' : '') + '</g>' + T(x + 40, 144, f.brake, 'csv-th', 'middle') + T(x + 124, 144, f.acc, 'ddp-ct', 'middle');
+    });
+    var X = function(h){ return n1(16 + 3.4 * h); }, y = k.h + 10, top = y, s = '', R = '';
+    f.rows.forEach(function(r, i){ var t = top + 42 + i * 42, g = '';
+      f.ticks.forEach(function(h){ if (h && h < 96) g += 'M' + X(h) + ' ' + (t + 7) + ' V' + (t + 20); });
+      R += T(16, t, r.t, i === 3 ? 'ddp-ct' : 'csv-tb') + T(X(96), t, r.w, i === 3 ? 'ddp-ct' : 'csv-tb', 'end') + csvRect(X(0), t + 7, X(96) - X(0), 13, 'e5p-white', 3) + e5pIn(i + 5, '<g data-bar="' + i + '">' + csvRect(X(r.from), t + 7, n1(X(r.to) - X(r.from)), 13, i === 3 ? 'ddp-coral' : 'e5p-teal', 3) + '</g>') + e5pLine(g, 'e5p-mline', .9); });
+    y = top + 42 + 4 * 42 - 16;
+    s += csvRect(4, top, 352, y + 26 - top, 'e5p-bg', 14) + T(180, top + 20, f.axis, 'csv-th', 'middle') + R + e5pLine('M' + X(0) + ' ' + y + ' H' + X(96), 'e5p-line', 1.8);
+    f.ticks.forEach(function(h){ s += '<g data-tick="' + h + '">' + e5pLine('M' + X(h) + ' ' + (y - 4) + ' V' + (y + 3), 'e5p-line', 1.8) + '</g>' + T(X(h), y + 19, String(h), 'csv-t', 'middle'); });
+    return foot({h:y + 28, s:k.s + s}, f.foot);
+  };
+  CSV_DRAW['dd-nclex-3'] = function(f){
+    var s = '', P = 82, H = 70, G = 17, end = P + 4 * H + 3 * G, IC = ['lens', 'bed', 'phone', 'clock'];
+    s += e5pIn(1, e5pLine('M100 29 H80 V60 M244 29 H263 V60', 'e5p-line', 5) + '<g data-go="yes">' + e5pArrow(80, 52, 80, P - 2, 'ddp-coral', 8) + '</g><g data-go="no">' + e5pArrow(263, 52, 263, P - 2, 'e5p-deep', 8) + '</g>');
+    s += e5pIn(0, csvRect(98, 4, 148, 50, 'ddp-body', 14)) + T(172, 24, f.q, 'csv-tb', 'middle') + T(54, 46, f.yes, 'ddp-ct', 'middle') + T(290, 46, f.no, 'csv-th', 'middle');
+    s += e5pIn(2, '<g data-box="yes">' + csvRect(4, P, 154, end - P, 'ddp-coralbox', 14) + '</g>') + csvText(81, P + 25, f.act, {fs:16.5, a:'middle', c:'ddp-ct'});
+    ['heart', 'lungs', 'drop'].forEach(function(p, i){ var t = P + 66 + i * 58; s += e5pPart(p, 23, t, .54, {c:'ddp-coral', d:3 + i}) + T(43, t - 4, f.danger[i], 'csv-t'); });
+    s += e5pIn(6, csvRect(12, P + 212, 138, 48, 'ddp-coralhead', 10)) + T(81, P + 232, f.help, 'csv-tw', 'middle') + T(81, P + 283, f.stay, 'csv-tb', 'middle');
+    f.steps.forEach(function(r, i){ var t = P + i * (H + G);
+      s += e5pIn(i + 3, '<g data-box="' + (i + 1) + '">' + csvRect(170, t, 186, H, 'ddp-mint', 12) + '</g>' + e5pPart(IC[i], 334, t + 19, .44)) + T(180, t + 21, r[0], 'csv-th') + T(180, t + 41, r[1]);
+      if (i < 3) s += e5pIn(i + 4, '<g data-go="' + (i + 1) + '">' + e5pArrow(263, t + H + 1, 263, t + H + G - 1, 'e5p-deep', 7) + '</g>'); });
+    return foot({h:end, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-nclex-4'] = function(f){
+    var AY = 10, s = '', E = [[AY, 60], [64, 104], [108, 148], [152, 192], [196, 236], [240, 290]], C = ['ddp-bone', 'ddp-bone', 'ddp-bone', 'e5p-teal', 'e5p-teal', 'e5p-deep'];
+    function hw(y){ return n1(172 * (y - AY) / 280); }
+    E.forEach(function(e, i){ var a = hw(e[0]), b = hw(e[1]); s += e5pIn(5 - i, '<g data-level="' + i + '">' + part('level' + i, e5pShape('M' + (180 - a) + ' ' + e[0] + ' H' + (180 + a) + ' L' + (180 + b) + ' ' + e[1] + ' H' + (180 - b) + ' Z', C[i])) + '</g>'); });
+    s += ddpPoint(68, 34, f.top, 134, 30, 176, 44, 'level0', {});
+    f.levels.forEach(function(t, i){ var e = E[i + 1]; s += T(180, (e[0] + e[1]) / 2 + (i ? 6 : 11), t, i > 1 ? 'csv-tw' : 'csv-tb', 'middle'); });
+    [[74, 0], [172, 1], [281, 2]].forEach(function(q){ s += csvText(q[0], 271, f.abc[q[1]], {fs:16, a:'middle', c:'csv-tw'}); });
+    s += e5pIn(6, e5pArrow(108, 265.5, 129, 265.5, 'e5p-white', 5) + e5pArrow(212, 265.5, 233, 265.5, 'e5p-white', 5));
+    s += e5pIn(6, '<g data-go="up">' + e5pArrow(336, 216, 274, 115, 'e5p-deep', 9) + '</g>') + T(304, 70, f.dir, 'csv-tb', 'middle');
+    s += csvText(180, 317, f.ex, {fs:16, a:'middle', c:'ddp-ct'});
+    [f.a, f.b].forEach(function(p, i){ var x = i ? 184 : 4; s += e5pIn(7, csvRect(x, 327, 172, 89, 'ddp-coralbox', 12)) + T(x + 86, 348, p.t, 'csv-tb', 'middle') + csvText(x + 86, 368, e5pFit(p.cap, 156, 15), {fs:15, a:'middle', lh:18}); });
+    return foot({h:416, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-nclex-6'] = function(f){
+    var H = 62, s = '', Y = function(i){ return 30 + i * (H + 5); };
+    var D = [[-16, -14], [2, -17], [17, -10], [-19, 3], [-3, -2], [13, 5], [-12, 17], [4, 15], [19, 18]], HOT = [1, 3, 5, 7];
+    function dots(o){ return D.map(function(q, i){ return HOT.indexOf(i) < 0 ? o === 1 ? '' : e5pDot(q[0], q[1], 3.6, 'e5p-muted') : e5pDot(q[0], q[1], 5, 'ddp-coral'); }).join(''); }
+    var ART = [
+      function(){ return dots() + HOT.map(function(i){ return '<circle cx="' + D[i][0] + '" cy="' + D[i][1] + '" r="8.5" class="e5p-line" style="stroke-width:1.8"/>'; }).join(''); },
+      function(){ return e5pLine('M2 -17 L-19 3 L4 15 L13 5 Z M-19 3 L13 5', 'ddp-cline', 2.4) + dots(1); },
+      function(){ return csvRect(-9, -20, 18, 40, 'ddp-coral', 3) + csvRect(-28, -2, 17, 22, 'e5p-teal', 3) + csvRect(11, 7, 17, 13, 'e5p-teal', 3) + e5pLine('M-28 23 H28', 'e5p-line', 3); },
+      function(){ return csvRect(-19, -22, 38, 45, 'ddp-body', 4) + e5pLine('M-13 -11 L-10 -8 L-5 -14 M-13 2 L-10 5 L-5 -1 M-13 15 L-10 18 L-5 12', 'e5p-tline', 2.6) + e5pLine('M1 -11 H13 M1 2 H13 M1 15 H13', 'e5p-mline', 2.6); },
+      function(){ return '<circle r="21" class="ddp-body"/>' + e5pDot(0, 0, 12, 'ddp-mint') + e5pDot(0, 0, 4.5, 'e5p-deep') + e5pArrow(-27, -22, -1, -1, 'e5p-teal', 6); },
+      function(){ return '<g transform="scale(.85)">' + E5P_PART.check('e5p-teal') + '</g>'; }];
+    s += csvText(354, 18, f.np, {fs:15, a:'end', c:'csv-tm'});
+    f.steps.forEach(function(r, i){ var y = Y(i), two = r[1].indexOf('\n') > 0;
+      s += e5pIn(i, '<g data-step="' + (i + 1) + '">' + csvRect(30, y, 209, H, 'e5p-bg', 12) + '</g>') + at(60, y + H / 2, ART[i](), i + 1, i === 2 ? ' scale(.82)' : '') + T(91, y + (two ? 20 : 27), r[0], 'csv-th') + T(91, y + (two ? 38 : 46), r[1]);
+      if (i < 5) s += lead('M60 ' + (y + H) + ' V' + (y + H + 5)); });
+    [[0, 0], [1, 2], [3, 3], [4, 4], [5, 5]].forEach(function(q, i){ var a = Y(q[0]), b = Y(q[1]) + H; s += e5pIn(i + 2, '<g data-proc="' + i + '">' + csvRect(243, a, 113, b - a, 'ddp-mint', 10) + '</g>') + T(299.5, (a + b) / 2 + 5, f.proc[i], 'csv-t', 'middle'); });
+    s += e5pIn(7, e5pLine('M28 ' + (Y(5) + H / 2) + ' H9 V' + (Y(2) + H / 2) + ' H16', 'ddp-cline', 5) + '<g data-go="back">' + e5pArrow(9, Y(2) + H / 2, 29, Y(2) + H / 2, 'ddp-coral', 5) + '</g>');
+    return foot({h:Y(5) + H, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-nclex-7'] = function(f){
+    var X = function(h){ return 150 + h * 30; }, s = '', H = 70, TOP = 52, bot = TOP + 4 * H;
+    s += T(4, 18, f.ex, 'csv-tb') + e5pIn(0, csvRect(X(2) - 25, 28, 110, bot - 26, 'ddp-footbg', 10) + csvRect(X(6) - 25, 28, 50, bot - 26, 'ddp-coralbg', 10)) + T(X(3), 45, f.act, 'csv-th', 'middle') + T(X(6), 45, f.late, 'ddp-ct', 'middle');
+    f.rows.forEach(function(r, i){ var t = TOP + i * H + 22, b = t + 34, a = +r.ax[0], z = +r.ax[1], Y = function(v){ return n1(b - (v - a) / (z - a) * (b - t)); }, p = '', g = '', up = i < 2;
+      s += T(4, t + 8 - (r.t.indexOf('\n') > 0 ? 0 : -9), r.t, 'csv-tb');
+      r.ax.forEach(function(v){ g += '<g data-ax="' + i + '" data-v="' + v + '">' + e5pLine('M128 ' + Y(+v) + ' H136', 'e5p-mline', 1.6) + '</g>' + T(124, Y(+v) + 5, String(v), 'csv-tm', 'end'); });
+      s += g + e5pLine('M132 ' + t + ' V' + b, 'e5p-mline', 1.6) + (r.trig ? '<g data-trig="' + i + '"><path d="M138 ' + Y(r.trig) + ' H352" class="ddp-cline" style="stroke-width:1.8;stroke-dasharray:5 5"/></g>' : '');
+      r.v.forEach(function(v, j){ p += (j ? ' L' : 'M') + X(f.hours[j]) + ' ' + Y(+v); });
+      s += e5pIn(i + 1, e5pLine(p, 'e5p-line', 3)) + r.v.map(function(v, j){ var q = j === 3, below = up && (j < 2 || i === 1 && j === 2); return e5pIn(i + 1, '<g data-pt="' + i + '" data-h="' + f.hours[j] + '" data-v="' + v + '">' + e5pDot(X(f.hours[j]), Y(+v), 5, q ? 'ddp-coral' : 'e5p-teal') + '</g>') + T(X(f.hours[j]), Y(+v) + (below ? 19 : -9), String(v), q ? 'ddp-ct' : 'csv-tb', 'middle'); }).join('');
+      if (i < 3) s += e5pLine('M4 ' + (b + 7) + ' H118', 'e5p-mline', .5); });
+    s += T(124, bot + 19, f.x, 'csv-tm', 'end') + f.hours.map(function(h){ return T(X(h), bot + 19, String(h), 'csv-t', 'middle'); }).join('');
+    s += '<path d="M62 ' + (bot + 40) + ' H94" class="ddp-cline" style="stroke-width:1.8;stroke-dasharray:5 5"/>' + T(102, bot + 45, f.key);
+    return foot({h:bot + 52, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-nclex-8'] = function(f){
+    var s = '', k;
+    s += e5pIn(0, csvRect(30, 4, 300, 64, 'ddp-body', 12)) + T(180, 23, f.cues, 'csv-th', 'middle') + T(180, 42, f.cue, 'csv-t', 'middle');
+    s += e5pIn(1, '<g data-go="cues">' + e5pArrow(180, 70, 180, 96, 'e5p-deep', 8) + '</g>');
+    [0, 1].forEach(function(i){ var m = i ? 'translate(360 0) scale(-1 1)' : '', nm = i ? 'mon' : 'act', words = i ? f.mon : f.act;
+      s += e5pIn(3 + i, '<g data-wing="' + nm + '" transform="' + (m || 'translate(0 0)') + '">' + e5pShape('M12 124 L122 150 V182 H4 V134 C4 127 6 123 12 124 Z', 'ddp-mint') + e5pShape('M4 188 H122 V220 L12 246 C6 247 4 243 4 236 Z', 'ddp-mint') + '</g>');
+      s += T(i ? 300 : 60, 158, words[0], 'csv-t', 'middle') + T(i ? 300 : 60, 207, words[1], 'csv-t', 'middle') + badge(i ? 250 : 20, 110, f.n[i + 1]) + T(i ? 266 : 36, 115, i ? f.lc : f.la, 'csv-th'); });
+    s += e5pIn(2, '<g data-knot="1">' + csvRect(126, 126, 108, 118, 'e5p-teal', 16) + '</g>') + T(180, 172, f.knot, 'csv-tw', 'middle') + badge(126 + 12, 110, f.n[0]) + T(154, 115, f.lb, 'csv-th');
+    s += e5pIn(3, '<g data-go="left">' + e5pArrow(132, 260, 78, 260, 'e5p-deep', 7) + '</g><g data-go="right">' + e5pArrow(228, 260, 282, 260, 'e5p-deep', 7) + '</g>');
+    k = e5pTwo({a:f.a, b:f.b}, 84, [0, 0], function(x, i, d){ var r = '', j;
+      if (!i) { r += csvRect(x + 20, 40, 132, 64, 'ddp-body', 6) + csvRect(x + 22, 62, 128, 20, 'ddp-mint', 0) + e5pLine('M' + (x + 20) + ' 61.5 H' + (x + 152) + ' M' + (x + 20) + ' 82.5 H' + (x + 152) + ' M' + (x + 86) + ' 40 V104', 'e5p-mline', 1);
+        [0, 1, 0].forEach(function(on, j){ r += e5pLine('M' + (x + 30) + ' ' + (51 + j * 21) + ' h44', 'e5p-mline', 4) + [0, 1].map(function(c){ var X = x + 104 + c * 28, Y = 51 + j * 21; return '<circle cx="' + X + '" cy="' + Y + '" r="6.5" class="ddp-body" style="stroke-width:1.8"/>' + (c === on ? mark('pick', j, e5pDot(X, Y, 4, 'e5p-teal')) : ''); }).join(''); }); }
+      else { r += csvRect(x + 20, 38, 132, 68, 'ddp-body', 6) + [[32, 52, 0], [90, 50, 1], [32, 40, 1], [78, 62, 0], [32, 64, 0], [102, 38, 0], [32, 84, 0]].map(function(q, j){ var Y = 52 + [0, 0, 1, 1, 2, 2, 3][j] * 14; return (q[2] ? csvRect(x + q[0] - 4, Y - 6, q[1] + 8, 12, 'ddp-coralsoft', 3) : '') + e5pLine('M' + (x + q[0]) + ' ' + Y + ' h' + q[1], q[2] ? 'e5p-line' : 'e5p-mline', 3.4); }).join(''); }
+      return e5pIn(d + 1, r); });
+    s += '<g transform="translate(0 276)">' + k.s + '</g>';
+    return foot({h:k.h + 276, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-nclex-10'] = function(f){
+    var s = '', y = 0, r = Math.PI / 180;
+    function frame(y0){ return e5pLine('M14 ' + y0 + ' V' + (y0 + 12) + ' M146 ' + y0 + ' V' + (y0 + 12), 'e5p-line', 4) + e5pDot(14, y0 + 14, 4, 'e5p-deep') + e5pDot(146, y0 + 14, 4, 'e5p-deep') + e5pLine('M10 ' + (y0 + 3) + ' H150', 'e5p-line', 4); }
+    function bed(back, legs){ var PX = 74, PY = 64, c = Math.cos(back * r), n = Math.sin(back * r), lc = Math.cos(legs * r), ln = Math.sin(legs * r);
+      function b(u, v){ return n1(PX - u * c + v * n) + ' ' + n1(PY - u * n - v * c); } function l(u, v){ return n1(PX + u * lc - v * ln) + ' ' + n1(PY - u * ln - v * lc); }
+      var h = b(51, 13).split(' ');
+      return frame(72) + e5pLine('M' + PX + ' ' + PY + ' H150', 'e5p-mline', 7) + '<g data-hob="' + back + '">' + e5pLine('M' + PX + ' ' + PY + ' L' + b(62, 0), 'e5p-mline', 7) + '</g>' + (legs ? e5pShape('M92 60 L146 60 V' + n1(PY - 64 * ln) + ' Z', 'ddp-bone') : '') +
+        '<g data-legs="' + legs + '">' + limb('M' + l(2, 10) + ' L' + l(70, 10), 11) + '</g>' + limb('M' + l(69, 12) + ' L' + l(69, 19), 8) + limb('M' + b(-2, 11) + ' L' + b(34, 11), 15) + e5pDot(h[0], h[1], 10, 'e5p-teal') + limb('M' + b(30, 20) + ' L' + b(8, 21), 5, 'e5p-softs'); }
+    function side(k){ return '<g transform="scale(' + k + ' 1)">' + e5pLine('M-66 15 H66', 'e5p-mline', 7) + limb('M-16 2 L-38 -4 L-62 6', 11) + limb('M-16 6 L-36 8 L-60 8', 10) + csvRect(-20, -17, 56, 28, 'e5p-teal', 12) + e5pDot(50, -2, 12.5, 'e5p-teal') + '</g>' + e5pDot(k * 51, -7, 1.9, 'e5p-white') + e5pDot(k * 51, 3, 1.9, 'e5p-white') + e5pLine('M' + k * 44 + ' -5 V1', 'e5p-wline', 1.8); }
+    var ART = [
+      function(){ var a = 30 * r, x = n1(74 - 62 * Math.cos(a)), t = n1(64 - 62 * Math.sin(a)); return bed(0, 0) + '<g data-limit="30"><path d="M74 64 L' + x + ' ' + t + '" class="e5p-ring"/></g>' + e5pLine('M14 50 A62 62 0 0 1 ' + n1(x + 1) + ' ' + n1(t + 3), 'e5p-line', 0.01) + part('groin', e5pDot(80, 52, 4.5, 'ddp-coral')) + T(38, 26, f.deg, 'csv-tb', 'middle'); },
+      function(){ return bed(30, 0) + e5pLine('M43 64 A31 31 0 0 1 ' + n1(74 - 31 * Math.cos(30 * r)) + ' ' + n1(64 - 31 * Math.sin(30 * r)), 'ddp-cline', 2.4) + T(22, 64, f.deg, 'csv-tb', 'middle') + '<g transform="translate(122 26)">' + e5pDot(0, 0, 14, 'e5p-teal') + e5pDot(-5, -3, 2, 'e5p-white') + e5pDot(5, -3, 2, 'e5p-white') + e5pLine('M-4 6 H4', 'e5p-wline', 2) + e5pLine('M0 -20 V20', 'e5p-ring') + '</g>'; },
+      function(){ return e5pLine('M14 58 H72', 'e5p-mline', 9) + e5pLine('M20 62 V86 M66 62 V86', 'e5p-line', 4) + e5pLine('M92 44 H144 M134 46 V86 M116 86 H146', 'e5p-line', 5) + csvRect(96, 33, 40, 9, 'ddp-bone', 4) + '<g data-torso="1">' + limb('M54 46 L79 16', 16) + '</g>' + limb('M54 48 H80 L81 78 L90 79', 10) + limb('M78 22 L94 30 L118 29', 6.5) + e5pDot(96, 12, 10, 'e5p-teal') + part('fluid', e5pLine('M60 39 L65.5 32.5', 'ddp-cline', 11)) + ddpPoint(28, 26, f.fluid, 46, 24, 61, 35, 'fluid', {c:'ddp-ct'}); },
+      function(){ return '<g data-tilt="1" transform="translate(82 48) rotate(13)">' + side(1) + '<g data-heart="1">' + e5pDot(17, -3, 10, 'e5p-white') + e5pLine('M7 -3 H27', 'e5p-tline', 2) + part('air', e5pDot(17, -8, 3.6, 'ddp-coral')) + '</g></g>' + e5pLine('M24 50 V84 M140 76 V84 M14 86 H150', 'e5p-line', 4) + ddpPoint(112, 14, f.air, 110, 20, 101.5, 43, 'air', {c:'ddp-ct'}); },
+      function(){ return '<g transform="translate(82 48)">' + side(-1) + part('liver', e5pShape('M-28 9 C-29 -2 -14 -6 -6 -2 C0 2 -2 9 -6 11 H-26 Z', 'e5p-white')) + part('site', e5pDot(-17, 8.5, 4, 'ddp-coral')) + '</g>' + frame(70) + ddpPoint(108, 20, f.site, 93, 24, 66, 55, 'site', {c:'ddp-ct'}); },
+      function(){ return bed(0, 28); }];
+    for (var row = 0; row < 3; row++) { var low = 0;
+      [0, 1].forEach(function(j){ var i = row * 2 + j, x = j ? 184 : 4, c = f.cells[i], l = e5pFit(c[1], 170, 15);
+        s += csvText(x + 86, y + 17, c[0], {fs:16, a:'middle', c:'csv-th'}) + e5pIn(i, csvRect(x, y + 24, 172, 97, 'e5p-bg', 14)) + '<g data-pos="' + i + '">' + at(x + 6, y + 27, ART[i](), i + 1) + '</g>' + csvText(x + 86, y + 138, l, {fs:15, a:'middle', lh:18});
+        low = Math.max(low, y + 138 + l.length * 18); });
+      y = low - 3; }
+    return foot({h:y - 12, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-gero-5'] = function(f){
+    function sq(x, y){ return '<rect x="' + (x - 4) + '" y="' + (y - 4) + '" width="8" height="8" rx="1.5" class="ddp-needle" data-drug="fat"/>'; }
+    function dot(x, y){ return '<circle cx="' + x + '" cy="' + y + '" r="4" class="ddp-needle" data-drug="water"/>'; }
+    var k = e5pTwo({a:f.a, b:f.b}, 172, [0, 1], function(x, i, d){
+      var X = x + 22, W = 84, T0 = 72, fat = i ? 46 : 22, oth = 18, bot = 188, fy = T0 + oth, wy = fy + fat, s = '', p;
+      s += limb('M' + (x + 14) + ' 84 V140 M' + (x + 114) + ' 84 V140', 11, 'e5p-softs') + e5pDot(x + 64, 53, 15, 'ddp-body');
+      s += csvRect(X, T0, W, 40, 'ddp-body', 14) + part('fat', csvRect(X, fy, W, fat, 'e5p-gold', 0)) + part('water', e5pShape('M' + X + ' ' + wy + ' H' + (X + W) + ' V' + (bot - 12) + ' Q' + (X + W) + ' ' + bot + ' ' + (X + W - 12) + ' ' + bot + ' H' + (X + 12) + ' Q' + X + ' ' + bot + ' ' + X + ' ' + (bot - 12) + ' Z', 'ddp-fluid'));
+      s += '<rect x="' + X + '" y="' + T0 + '" width="' + W + '" height="' + (bot - T0) + '" rx="14" class="e5p-line" style="stroke-width:2.6"/>';
+      p = i ? [[16, 12], [42, 12], [68, 12], [16, 33], [42, 33], [68, 33]] : [[20, 11], [62, 11]];
+      s += p.map(function(q){ return sq(X + q[0], fy + q[1]); }).join('');
+      var dh = bot - wy, q; for (q = 0; q < 6; q++) s += dot(X + 16 + (q % 3) * 26, n1(wy + dh * (q < 3 ? .3 : .7)));
+      return e5pIn(d + 1, '<g data-body="' + i + '">' + s + '</g>') + e5pIn(d + 2, ddpPoint(x + 147, fy + 2, f.fat, x + 132, fy + 1, X + W - 5, fy + 11, 'fat') + ddpPoint(x + 146, 166, f.water, x + 124, 160, X + W - 6, 156, 'water'));
+    });
+    var y = k.h + 20, s = k.s;
+    s += T(180, y, f.note, 'csv-tm', 'middle'); y += 12;
+    [f.k1, f.k2].forEach(function(q, i){ s += csvRect(4, y, 34, 36, i ? 'ddp-fluid' : 'e5p-gold', 8) + (i ? '<circle cx="21" cy="' + (y + 18) + '" r="5" class="ddp-needle"/>' : '<rect x="16" y="' + (y + 13) + '" width="10" height="10" rx="2" class="ddp-needle"/>') + T(48, y + 15, q[0], 'csv-tb') + T(48, y + 33, q[1]); y += 44; });
+    var o = e5pThree(f.organs, 66, [0, 0, 0], function(x, i, d){ return i === 1 ? e5pPart('kidney', x + 38, 63, .72, {d:d, flip:true}) + e5pPart('kidney', x + 74, 63, .72, {d:d}) : e5pPart(i ? 'brain' : 'liver', x + 56, i ? 64 : 62, .9, {d:d}); });
+    s += '<g transform="translate(0 ' + (y + 4) + ')">' + o.s + '</g>';
+    return foot({h:y + 4 + o.h, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-gero-8'] = function(f){
+    var s = '', H = 102, C = ['M16 34 H40 C46 34 46 70 53 70 C60 70 60 44 68 44 C76 44 76 73 85 73 C94 73 93 48 102 48 C111 48 110 70 120 70 C128 70 130 52 142 54', 'M16 34 C60 40 110 58 142 72', 'M16 34 C30 36 38 66 54 67 C90 69 120 66 142 67', 'M16 34 C50 39 74 46 90 51 C96 53 96 74 103 74 C110 74 110 62 117 62 C125 62 126 76 142 74'];
+    f.rows.forEach(function(r, i){ var y = 4 + i * (H + 6), hot = i === 0 || i === 3;
+      s += e5pIn(i * 2, csvRect(4, y, 352, H, hot ? 'ddp-coralbg' : 'e5p-bg', 14)) + T(14, y + 20, i === 2 ? f.mood : f.think, 'csv-tb');
+      s += at(0, y, csvRect(14, 26, 134, 54, 'e5p-white', 4) + '<path d="M14 34 H148" class="e5p-ring"/>' + '<g data-curve="' + i + '">' + e5pLine(C[i], hot ? 'ddp-cline' : 'e5p-tline', 3.4) + '</g>' + e5pLine('M14 26 V80 H148', 'e5p-line', 2.2), i * 2 + 1);
+      if (r.x) s += T(81, y + 96, r.x, 'csv-t', 'middle');
+      s += csvText(166, y + 23, r.t, {fs:16, c:hot ? 'ddp-ct' : 'csv-th'}) + T(166, y + 45, r.cap); });
+    return foot({h:4 + 4 * (H + 6) - 6, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-pharm-9'] = function(f){
+    function dot(x, y, w){ return '<circle cx="' + x + '" cy="' + y + '" r="4" class="e5p-oxy" data-ser="' + w + '"/>'; }
+    var k = e5pTwo({a:f.a, b:f.b}, 222, [0, 0], function(x, i, d){
+      var s = '', g = i ? [[46, 134], [62, 145], [70, 131], [88, 146], [96, 131], [56, 158], [88, 160], [102, 152]] : [[58, 136], [80, 148], [98, 134]];
+      s += part('send' + i, e5pShape('M66 12 H98 V30 C98 54 106 58 128 64 C154 70 158 86 156 102 C155 116 146 119 136 119 H28 C14 119 8 112 8 100 C8 82 16 70 36 64 C58 58 66 54 66 30 Z', 'ddp-body'));
+      s += [[38, 88], [66, 78], [84, 99]].map(function(q){ return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="12.5" class="ddp-mint"/>' + dot(q[0] - 4, q[1] - 4, 'in') + dot(q[0] + 5, q[1] - 2, 'in') + dot(q[0] - 1, q[1] + 6, 'in'); }).join('');
+      s += e5pShape('M47 119 C41 104 69 104 63 119 Z', 'ddp-mint') + dot(55, 114, 'out') + '<g data-go="release' + i + '">' + e5pArrow(40, 109, 40, 131, 'e5p-deep', 5) + '</g>';
+      s += part('recv' + i, e5pShape('M8 180 C8 174 14 172 20 172 H150 C158 172 162 176 162 184 V220 C162 228 158 230 150 230 H20 C12 230 8 228 8 220 Z', 'ddp-body'));
+      s += [34, 70, 106, 140].map(function(q, j){ var c = '<g transform="translate(' + q + ' 172)">' + part('rec' + i, e5pShape('M-9 -8 L-4 -2 H4 L9 -8 L9 3 C9 9 -9 9 -9 3 Z', 'e5p-deep')) + '</g>'; return c + (i || j === 1 ? dot(q, 164, 'bound') : ''); }).join('');
+      s += g.map(function(q){ return dot(q[0], q[1], 'gap'); }).join('');
+      s += part('pump' + i, e5pShape('M117 106 H124 V126 H117 Z M138 106 H145 V126 H138 Z', 'e5p-teal'));
+      if (i) s += part('drug', csvRect(109, 127, 44, 21, 'e5p-deep', 6)) + T(131, 143, f.drug, 'csv-tw', 'middle');
+      else s += '<g data-go="reuptake">' + e5pArrow(131, 146, 131, 92, 'e5p-deep', 6) + '</g>' + dot(131, 153, 'gap');
+      var r = at(x + 2, 20, s, d + 1);
+      r += T(x + 88, 229, f.recv, 'csv-tb', 'middle') + T(x + 20, 169, f.gap, 'csv-tm', 'middle');
+      r += ddpPoint(x + 30, 50, f.send, x + 52, 66, x + 76, 84, 'send' + i, {}) + ddpPoint(x + 138, 46, f.pump, x + 145, 69, x + 143.5, 130, 'pump' + i, {});
+      return r; });
+    var y = k.h + 16, s = k.s, m = e5pFit(f.mix, 326, 15), g = e5pFit(f.signs, 326, 15), h = 30 + (m.length + g.length) * 18 + 36;
+    s += e5pIn(6, csvRect(4, y, 352, h, 'ddp-coralbox', 12)) + csvText(180, y + 22, f.bad, {fs:16, a:'middle', c:'ddp-ct'}) + T(180, y + 43, m.join('\n'), 'csv-tb', 'middle') + T(180, y + 45 + m.length * 18, g.join('\n'), 'csv-t', 'middle') + T(180, y + 48 + (m.length + g.length) * 18, f.do, 'ddp-ct', 'middle');
+    return foot({h:y + h, s:s}, f.foot);
+  };
+  CSV_DRAW['dd-pharm-10'] = function(f){
+    function air(nm, R, m, l, tight, sw){ return '<g data-air="' + nm + '">' + part('muscle-' + nm, '<circle r="' + R + '" class="' + (tight ? 'ddp-coral' : 'e5p-teal') + '" data-ring="muscle"/>') + part('lining-' + nm, '<circle r="' + (R - m) + '" class="' + (sw ? 'ddp-coralsoft' : 'ddp-bone') + '" data-ring="lining"/>') + '<circle r="' + (R - m - l) + '" class="e5p-white" data-ring="air"/></g>'; }
+    var s = e5pIn(0, csvRect(4, 4, 352, 112, 'ddp-coralbg', 16)) + at(62, 60, air('asthma', 46, 12, 18, 1, 1), 1), k, y;
+    s += csvText(140, 27, f.as, {fs:17, c:'ddp-ct'}) + '<path d="M134 48 L98 41" class="e5p-lead" data-to="muscle-asthma"/>' + T(140, 53, f.muscle, 'csv-tb') + '<path d="M134 73 L88 66" class="e5p-lead" data-to="lining-asthma"/>' + T(140, 78, f.lining, 'csv-tb') + T(140, 103, f.open);
+    k = e5pTwo({a:f.a, b:f.b}, 128, [0, 0], function(x, i, d){ return at(x + 86, 94, i ? air('steroid', 46, 12, 6, 1, 0) : air('rescue', 58, 8, 18, 0, 1), d + 1) + (i ? '' : e5pIn(d + 2, [45, 135, 225, 315].map(function(a){ var c = Math.cos(a * Math.PI / 180), n = Math.sin(a * Math.PI / 180); return e5pArrow(n1(x + 86 + 61 * c), n1(94 + 61 * n), n1(x + 86 + 78 * c), n1(94 + 78 * n), 'e5p-deep', 6); }).join(''))); });
+    s += '<g transform="translate(0 122)">' + k.s + '</g>'; y = 122 + k.h + 22;
+    s += csvText(180, y, f.both, {fs:16, a:'middle', c:'csv-th'}); y += 10;
+    f.order.forEach(function(t, i){ var x = 4 + i * 125; s += e5pIn(5 + i, '<g data-tile="' + i + '">' + csvRect(x, y, 102, 84, 'ddp-mint', 12) + '</g>' + e5pPart(i === 1 ? 'clock' : 'inhaler', x + 51, y + 23, .6)) + T(x + 51, y + 57, t, 'csv-tb', 'middle'); if (i < 2) s += e5pIn(6 + i, '<g data-go="' + i + '">' + e5pArrow(x + 104, y + 42, x + 123, y + 42, 'e5p-deep', 7) + '</g>'); });
+    return foot({h:y + 84, s:s}, f.foot);
   };
 })();

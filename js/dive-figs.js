@@ -3,11 +3,39 @@
  * follows light and dark mode. Colors (css/cheat-visuals.css, .ddp-*): evergreen outlines, teal and mint = normal, coral = the problem (asked for by Kwame, January 2027).
  * The client's right side is always on the viewer's left. Uses the kit in js/eli5-figs.js. */
 "use strict";
+/* ---------- the kit (guide: DIVE-DIAGRAMS-GUIDE.md) ---------- */
+/* a piece moved to x,y; d = its place in the draw-in order; tf = more transforms, e.g. ' scale(.9)' */
+function ddpAt(x, y, s, d, tf){ return e5pIn(d, s, 'translate(' + x + ' ' + y + ')' + (tf || '')); }
+/* the line at the bottom. out: {h, s} */
+function ddpFoot(out, t){ var l = e5pFit(t, 326, 15), y = out.h + 8; return {h:y + l.length * 19 + 20, s:out.s + e5pIn(9, csvRect(4, y, 352, l.length * 19 + 16, 'ddp-footbg', 12) + csvText(180, y + 23, l, {fs:15, a:'middle', c:'csv-tb', lh:19}))}; }
+function ddpLead(d){ return e5pLine(d, 'e5p-lead'); }
+function ddpBadge(x, y, t, r){ return e5pDot(x, y, r || 11, 'ddp-badge') + csvText(x, y + 5.4, t, {fs:15, a:'middle', c:'csv-tw'}); }
+/* names a shape, so tests/dive-measure.py can check that a pointer ends on it */
+function ddpPart(name, s){ return '<g data-part="' + name + '">' + s + '</g>'; }
+/* a label at x,y with a pointer from lx,ly to tx,ty, which must end on the shape called part */
+function ddpPoint(x, y, t, lx, ly, tx, ty, part, o){ return '<path d="M' + lx + ' ' + ly + ' L' + tx + ' ' + ty + '" class="e5p-lead" data-to="' + part + '"/>' + e5pLab(x, y, t, o); }
+/* ECG paper, w x h: small boxes 4 = 0.04 second, large boxes 20 = 0.2 second */
+function ddpPaper(w, h){ var a = '', b = '', k; for (k = 0; k <= w / 4; k++) if (k % 5) a += 'M' + k * 4 + ' 0V' + h; for (k = 0; k <= h / 4; k++) if (k % 5) a += 'M0 ' + k * 4 + 'H' + w; for (k = 0; k <= w / 20; k++) b += 'M' + k * 20 + ' 0V' + h; for (k = 0; k <= h / 20; k++) b += 'M0 ' + k * 20 + 'H' + w; return csvRect(0, 0, w, h, 'e5p-white', 0) + e5pLine(a, 'ddp-grid', .5) + '<path d="' + b + '" class="ddp-grid big" data-box="20"/>'; }
+/* a strip in an svg of its own, so beats are cut at the paper's edge. o: {rate: beats a minute, measured by the test, name, over: more svg on top} */
+function ddpStrip(x, top, w, h, path, o){ o = o || {}; return '<svg class="ddp-strip" x="' + x + '" y="' + top + '" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"' + (o.name != null ? ' data-strip="' + o.name + '"' : '') + '>' + ddpPaper(w, h) + '<path d="' + path + '" class="ddp-trace" style="stroke-width:2.2"' + (o.rate ? ' data-rate="' + o.rate + '"' : '') + '/>' + (o.over || '') + '</svg>'; }
+/* an ECG path for a strip w wide. R peaks at r0, r0 + rr, ... (rr: 20 = one large box, so 300 a minute / rr * 20). b: baseline y. Widths: 4 = 0.04 second. 10 high = 0.25 mV.
+ * p, r, t: heights (t below 0 = upside down; p 0 = no P wave); pr: start of P to start of QRS; q: QRS width; st: ST segment up (+) or down (-); tw: T width; u: U wave */
+function ddpEcg(w, o){
+  var b = o.b, q = o.q || 8, pr = o.pr || 16, st = o.st || 0, R = o.r || 33, T = o.t == null ? 9 : o.t, tw = o.tw || 18, P = o.p == null ? 5 : o.p, x = o.r0 - 2 * o.rr, d = 'M' + (x - 40) + ' ' + b;
+  function n(v){ return Math.round(v * 10) / 10; }
+  for (; x < w + 2 * o.rr; x += o.rr) { var a = x - q * .55, z = a + q, t0 = z + (o.seg == null ? 8 : o.seg);
+    if (P) d += ' L' + n(a - pr) + ' ' + b + ' Q' + n(a - pr + 5) + ' ' + n(b - P * 2) + ' ' + n(a - pr + 10) + ' ' + b;
+    d += ' L' + n(a) + ' ' + b + ' L' + n(a + q * .22) + ' ' + n(b + 3) + ' L' + n(x) + ' ' + n(b - R) + ' L' + n(x + q * .28) + ' ' + n(b + (st > 0 ? -st : 6)) + ' L' + n(z) + ' ' + n(b - st) + ' L' + n(t0) + ' ' + n(b - st);
+    if (o.tent) d += ' C' + n(t0 + tw * .3) + ' ' + n(b - T * .1) + ' ' + n(t0 + tw * .46) + ' ' + n(b - T * .7) + ' ' + n(t0 + tw * .55) + ' ' + n(b - T * 1.3) + ' C' + n(t0 + tw * .64) + ' ' + n(b - T * .7) + ' ' + n(t0 + tw * .8) + ' ' + n(b - T * .1) + ' ' + n(t0 + tw) + ' ' + b;
+    else d += ' C' + n(t0 + tw * .35) + ' ' + n(b - st - T * .2) + ' ' + n(t0 + tw * .35) + ' ' + n(b - st - T * 1.3) + ' ' + n(t0 + tw * .55) + ' ' + n(b - st - T * 1.3) + ' C' + n(t0 + tw * .75) + ' ' + n(b - st - T * 1.3) + ' ' + n(t0 + tw * .8) + ' ' + b + ' ' + n(t0 + tw) + ' ' + b;
+    if (o.u) d += ' Q' + n(t0 + tw + 6) + ' ' + n(b - o.u * 2) + ' ' + n(t0 + tw + 12) + ' ' + b; }
+  return d + ' H' + n(x + 200);
+}
+/* marks the gap between two peaks over a strip and names the count: from, to in strip units */
+function ddpCount(x, top, from, to, t){ return ddpLead('M' + (x + from) + ' ' + (top - 1) + ' V' + (top - 8) + ' H' + (x + to) + ' V' + (top - 1)) + csvText(x + to + 7, top - 5, t, {fs:15, c:'csv-tb'}); }
+
 (function(){
-  function at(x, y, s, d, tf){ return e5pIn(d, s, 'translate(' + x + ' ' + y + ')' + (tf || '')); }
-  function foot(out, t){ var l = e5pFit(t, 326, 15), y = out.h + 8; return {h:y + l.length * 19 + 20, s:out.s + e5pIn(9, csvRect(4, y, 352, l.length * 19 + 16, 'ddp-footbg', 12) + csvText(180, y + 23, l, {fs:15, a:'middle', c:'csv-tb', lh:19}))}; }
-  function lead(d){ return e5pLine(d, 'e5p-lead'); }
-  function badge(x, y, t, r){ return e5pDot(x, y, r || 11, 'ddp-badge') + csvText(x, y + 5.4, t, {fs:15, a:'middle', c:'csv-tw'}); }
+  var at = ddpAt, foot = ddpFoot, lead = ddpLead, badge = ddpBadge;
 
   /* Heart failure: two bodies, then the cycle */
   CSV_DRAW['dd-patho-3'] = function(f){
@@ -61,9 +89,7 @@
 
   /* Cardiac arrest strips. ECG paper: one large box is 20 wide = 0.2 second, so 1 second = 100 */
   CSV_DRAW['dd-crit-7'] = function(f){
-    var X = 10, N = 17, s = '', y = 0, k, GR;
-    /* ECG paper: small boxes 4 = 0.04 second, large boxes 20 = 0.2 second */
-    function grid(){ var a = '', b = ''; for (k = 0; k <= 85; k++) if (k % 5) a += 'M' + k * 4 + ' 0V60'; for (k = 0; k <= 15; k++) if (k % 5) a += 'M0 ' + k * 4 + 'H340'; for (k = 0; k <= N; k++) b += 'M' + k * 20 + ' 0V60'; for (k = 0; k <= 3; k++) b += 'M0 ' + k * 20 + 'H340'; return csvRect(0, 0, 340, 60, 'e5p-white', 0) + e5pLine(a, 'ddp-grid', .5) + '<path d="' + b + '" class="ddp-grid big" data-box="20"/>'; }
+    var X = 10, s = '', y = 0, GR;
     /* VF: every wave has its own height and width, so nothing repeats */
     var VF = [[-6.0,-19.4],[8.9,21.2],[20.7,-11.1],[32.9,6.7],[44.3,-0.5],[50.4,12.3],[58.3,-10.2],[69.3,7.3],[80.0,-18.3],[93.3,12.7],[101.6,-17.6],[113.1,7.7],[119.1,-4.2],[127.0,5.6],[133.4,-2.4],[139.4,6.2],[150.9,-26.7],[157.8,4.2],[167.1,-21.1],[179.4,1.8],[190.8,-17.7],[203.8,0.3],[215.4,-10.5],[227.3,17.0],[239.7,-24.3],[245.2,6.0],[253.6,-28.2],[262.4,18.0],[273.9,-13.6],[281.0,21.3],[288.9,-22.3],[296.5,25.6],[303.3,-6.2],[310.1,26.2],[315.3,-9.0],[326.4,24.9],[333.3,-3.4],[342.4,14.0]];
     function trace(i, b){
@@ -78,10 +104,8 @@
         p += ' L' + x + ' ' + b + ' Q' + (x + 5) + ' ' + (b - 8) + ' ' + (x + 10) + ' ' + b + ' L' + (x + 16) + ' ' + b + ' L' + (x + 18) + ' ' + (b + 3) + ' L' + (x + 20.5) + ' ' + (b - 33) + ' L' + (x + 23) + ' ' + (b + 7) + ' L' + (x + 25) + ' ' + b + ' L' + (x + 33) + ' ' + b + ' Q' + (x + 42) + ' ' + (b - 17) + ' ' + (x + 51) + ' ' + b; }
       return p;
     }
-    /* the strip: an svg of its own, so beats are cut at the paper's edge like on a real strip */
-    function strip(i, top){ return '<svg x="' + X + '" y="' + top + '" width="340" height="60" viewBox="0 0 340 60" class="ddp-strip" data-strip="' + i + '">' + grid() + '<path d="' + trace(i, [30, 40, 30, 42][i]) + '" class="ddp-trace" style="stroke-width:2.2"' + (f.rows[i].rate ? ' data-rate="' + f.rows[i].rate + '"' : '') + '/></svg>'; }
-    /* from one peak to the next, over the strip: count the boxes here */
-    function count(i, top, from, to, t){ return e5pLine('M' + (X + from) + ' ' + (top - 1) + ' V' + (top - 8) + ' H' + (X + to) + ' V' + (top - 1), 'e5p-lead') + csvText(X + to + 7, top - 5, t, {fs:15, c:'csv-tb'}); }
+    function strip(i, top){ return ddpStrip(X, top, 340, 60, trace(i, [30, 40, 30, 42][i]), {name:i, rate:f.rows[i].rate}); }
+    function count(i, top, from, to, t){ return ddpCount(X, top, from, to, t); }
     [f.yes, f.no].forEach(function(t, g){
       var top = y + 4;
       GR = e5pIn(g * 4, csvRect(4, top, 352, 256, g ? 'e5p-bg' : 'ddp-coralbg', 16) + csvRect(4, top, 352, 32, g ? 'e5p-teal' : 'ddp-coralhead', 16) + csvRect(4, top + 16, 352, 16, g ? 'e5p-teal' : 'ddp-coralhead', 0)) + csvText(180, top + 22, t, {fs:16.5, a:'middle', c:'csv-tw'});
