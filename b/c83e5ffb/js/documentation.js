@@ -3,6 +3,7 @@ var LESSONS = RNJOY.LESSONS;
 var NOTES = RNJOY.NOTES;
 var SBAR = RNJOY.SBAR;
 var SBAR_PARTS = RNJOY.SBAR_PARTS;
+function sbarReady(c){ var m = c && SBAR[c.id]; return !!(m && m.s && m.b && m.a && m.r && c.vitals); }
 function LessonView(props){
   var l = LESSONS[props.index];
   var next = LESSONS[props.index + 1];
@@ -175,7 +176,7 @@ function Documentation(props){
   function go(view, i){ setSt({view:view, i:i || 0, run:st.run + 1}); try { window.scrollTo(0, 0); } catch (err) {} }
   if (st.view === 'lesson') return e(LessonView, {key:'l' + st.i, index:st.i, onBack:function(){ go('lessons'); }, onOpen:function(i){ go('lesson', i); }});
   if (st.view === 'note') return e(DetectiveGame, {key:'n' + st.i + '-' + st.run, index:st.i, onPerfect:props.onDetectivePerfect, onBack:function(){ go('detective'); }, onOpen:function(i){ go('note', i); }, onRestart:function(){ go('note', st.i); }});
-  if (st.view === 'sbarcase') return e(SbarGame, {key:'c' + st.i + '-' + st.run, caseId:CASES[st.i].id, onBack:function(){ go('sbar'); }, onRestart:function(){ go('sbarcase', st.i); }});
+  if (st.view === 'sbarcase' && sbarReady(CASES[st.i])) return e(SbarGame, {key:'c' + st.i + '-' + st.run, caseId:CASES[st.i].id, onBack:function(){ go('sbar'); }, onRestart:function(){ go('sbarcase', st.i); }});
   if (st.view === 'lessons') return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ go('home'); }, label:'Document'}),
     e(Heading, {eyebrow:'Document · Learn to chart', title:'Lessons', sub:'Short lessons with real-style examples. All clients are fictional.'}),
@@ -191,10 +192,11 @@ function Documentation(props){
       return e('button', {key:n.id, className:'li', onClick:function(){ go('note', i); }},
         e('span', {className:'grow'}, e('span', {className:'row between'}, e('b', null, n.title), e('span', {className:'pill'}, n.format)), e('span', {className:'small muted'}, n.client + ' · ' + count + ' mistakes')));
     })));
-  if (st.view === 'sbar') return e(React.Fragment, null,
+  if (st.view === 'sbar' || st.view === 'sbarcase') return e(React.Fragment, null,
     e(BackBtn, {onClick:function(){ go('home'); }, label:'Document'}),
     e(Heading, {eyebrow:'Document · SBAR challenge', title:'Pick a patient', sub:'Build an SBAR call to the provider by choosing the best statement for each part. These are the same fictional patients as in Simulate.'}),
     e('div', {className:'list'}, CASES.map(function(c, i){
+      if (!sbarReady(c)) return null;
       return e('button', {key:c.id, className:'li', onClick:function(){ go('sbarcase', i); }},
         e('span', {className:'grow'}, e('span', {className:'row between'}, e('b', null, c.patient), e('span', {className:'pill'}, c.topic)), e('span', {className:'small muted'}, c.title + ' · ' + c.blurb)));
     })));
@@ -207,6 +209,6 @@ function Documentation(props){
       e('button', {className:'li', onClick:function(){ go('detective'); }},
         e('span', {className:'grow'}, e('b', null, 'Chart Detective'), e('span', {className:'small muted'}, 'Find the hidden mistakes in ' + NOTES.length + ' sample nursing notes'))),
       e('button', {className:'li', onClick:function(){ go('sbar'); }},
-        e('span', {className:'grow'}, e('b', null, 'SBAR challenge'), e('span', {className:'small muted'}, 'Build a handoff for any of the ' + CASES.length + ' simulator patients')))),
+        e('span', {className:'grow'}, e('b', null, 'SBAR challenge'), e('span', {className:'small muted'}, 'Build a handoff for any of the ' + CASES.filter(sbarReady).length + ' simulator patients')))),
     e('p', {className:'note'}, 'All clients are fictional. Follow your facility’s own documentation policies and approved abbreviation list.'));
 }
