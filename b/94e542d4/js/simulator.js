@@ -185,7 +185,11 @@ function CaseRun(props){
       var pts = hist.reduce(function(s, h){ return s + h.p; }, 0);
       props.onDone(c.id, pct(pts, c.steps.length * 2));
       setPhase('end');
-    } else { setIdx(idx + 1); setPicked(-1); }
+    } else {
+      var now = c.steps[idx + 1].now;
+      if (now) { setVitals(Object.assign({}, vitals, now.v)); setStatus(now.s); }
+      setIdx(idx + 1); setPicked(-1);
+    }
     try { window.scrollTo(0, 0); } catch (err) {}
   }
   if (phase === 'intro') {
