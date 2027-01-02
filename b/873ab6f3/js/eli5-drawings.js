@@ -3374,49 +3374,50 @@ CSV_DRAW['e5-safe-handling'] = function(f){
     return foot({h:m + 26 + H, s:s}, f.foot);
   };
   CSV_DRAW['dd-assess-3'] = function(f){
-    var CX = 180, W = [0, 50, 82, 98, 107, 112, 114, 112], A = [0, 70, 84, 110, 136, 161, 184, 204], D = [0, 2, 3, 6, 11, 17, 24, 30];
+    var CX = 180, W = [0, 50, 82, 98, 107, 112, 114, 112], A = [0, 69, 88, 121, 154, 187, 219, 246], D = [0, 2, 3, 5, 9, 14, 20, 26];
     function ribY(n, x){ var t = Math.max(0, (Math.abs(x - CX) - 11) / (W[n] - 11)); return A[n] + D[n] * Math.sin(Math.PI * Math.min(1, t * 1.05)) - (n === 1 ? 2 : 16) * t * t; }
     function rib(n, side){ var p = '', k; for (k = 0; k <= 12; k++) { var x = CX + side * (11 + (W[n] - 11) * k / 12); p += (k ? ' L' : 'M') + (Math.round(x * 10) / 10) + ' ' + (Math.round(ribY(n, x) * 10) / 10); } return p; }
+    function ribLine(n, side){ return '<path d="' + rib(n, side) + '" class="ddp-rib" style="stroke-width:6" data-rib="' + n + '"/>'; }
     function gap(n, x){ return (ribY(n, x) + ribY(n + 1, x)) / 2; }
     var s = '', n, MCL = CX + 62;
-    s += e5pIn(0, e5pShape('M150 8 C150 34 138 38 96 46 C58 53 38 64 32 96 L30 250 H330 L328 96 C322 64 302 53 264 46 C222 38 210 34 210 8 Z', 'ddp-body'));
-    s += e5pIn(1, e5pShape('M160 92 C154 112 154 146 161 172 C186 190 222 202 244 197 C254 190 246 160 228 132 C218 112 206 94 190 88 C178 84 166 84 160 92 Z', 'ddp-coralsoft'));
-    for (n = 1; n <= 7; n++) s += e5pIn(1, e5pLine(rib(n, -1), 'ddp-rib', 7) + e5pLine(rib(n, 1), 'ddp-rib', 7));
+    s += e5pIn(0, e5pShape('M150 8 C150 34 138 38 96 46 C58 53 38 64 32 96 L30 296 H330 L328 96 C322 64 302 53 264 46 C222 38 210 34 210 8 Z', 'ddp-body'));
+    s += e5pIn(1, e5pShape('M160 100 C152 124 152 170 160 202 C186 220 222 236 246 231 C257 222 248 186 230 152 C219 128 207 106 191 98 C178 92 166 92 160 100 Z', 'ddp-coralsoft'));
+    for (n = 1; n <= 7; n++) s += e5pIn(1, ribLine(n, -1) + ribLine(n, 1));
     s += e5pIn(1, e5pLine('M166 55 C140 47 112 56 80 50 M194 55 C220 47 248 56 280 50', 'ddp-clav', 8));
-    s += e5pIn(1, e5pShape('M165 50 H195 L192 78 L190 84 L191 196 L184 208 L180 222 L176 208 L169 196 L170 84 L168 78 Z', 'ddp-bone'));
-    s += e5pIn(2, '<path d="M' + MCL + ' 40 V232" class="e5p-ring"/>') + csvText(MCL, 246, f.mcl, {fs:15, a:'middle', c:'csv-t'});
+    s += e5pIn(1, e5pShape('M165 50 H195 L192 80 L190 87 L191 234 L184 246 L180 262 L176 246 L169 234 L170 87 L168 80 Z', 'ddp-bone'));
+    s += e5pIn(2, '<path d="M' + MCL + ' 40 V272" class="e5p-ring"/>') + csvText(MCL, 290, f.mcl, {fs:15, a:'middle', c:'csv-t'});
     s += csvText(12, 24, f.right, {fs:15, c:'csv-tb'}) + csvText(348, 24, f.left, {fs:15, a:'end', c:'csv-tb'});
     f.ribs.forEach(function(r, i){ var q = i + 2; s += csvText(CX - W[q] - 8, ribY(q, CX - W[q]) + 6, r, {fs:15, a:'end', c:'csv-tm'}); });
-    var P = [[CX - 21, 2], [CX + 21, 2], [CX + 21, 3], [CX + 21, 4], [MCL, 5]];
-    P.forEach(function(p, i){ s += e5pIn(i + 3, badge(p[0], Math.round(gap(p[1], p[0]) * 10) / 10, f.spots[i][0], 10.5)); });
-    var out = e5pOne(250, 0, s), y = 284;
+    var P = [[CX - 24, 2], [CX + 24, 2], [CX + 24, 3], [CX + 24, 4], [MCL, 5]];
+    P.forEach(function(p, i){ s += '<g data-space="' + p[1] + '">' + e5pIn(i + 3, badge(p[0], Math.round(gap(p[1], p[0]) * 10) / 10, f.spots[i][0], 9.5)) + '</g>'; });
+    var out = e5pOne(294, 0, s), y = 328;
     f.spots.forEach(function(r, i){ out.s += e5pIn(i + 3, badge(18, y - 5, r[0], 11) + csvText(36, y, r[1], {fs:15, c:'csv-th'}) + csvText(122, y, r[2], {fs:15})); y += 27; });
     return foot({h:y - 16, s:out.s}, f.foot);
   };
   CSV_DRAW['dd-crit-7'] = function(f){
     var X = 10, N = 17, s = '', y = 0, k, GR;
-    function grid(top){ var p = ''; for (k = 0; k <= N; k++) p += 'M' + (X + k * 20) + ' ' + top + ' v60 '; for (k = 0; k <= 3; k++) p += 'M' + X + ' ' + (top + k * 20) + ' h340 '; return csvRect(X, top, 340, 60, 'e5p-white', 0) + e5pLine(p, 'ddp-grid', 1); }
+    function grid(){ var a = '', b = ''; for (k = 0; k <= 85; k++) if (k % 5) a += 'M' + k * 4 + ' 0V60'; for (k = 0; k <= 15; k++) if (k % 5) a += 'M0 ' + k * 4 + 'H340'; for (k = 0; k <= N; k++) b += 'M' + k * 20 + ' 0V60'; for (k = 0; k <= 3; k++) b += 'M0 ' + k * 20 + 'H340'; return csvRect(0, 0, 340, 60, 'e5p-white', 0) + e5pLine(a, 'ddp-grid', .5) + '<path d="' + b + '" class="ddp-grid big" data-box="20"/>'; }
+    var VF = [[-6.0,-19.4],[8.9,21.2],[20.7,-11.1],[32.9,6.7],[44.3,-0.5],[50.4,12.3],[58.3,-10.2],[69.3,7.3],[80.0,-18.3],[93.3,12.7],[101.6,-17.6],[113.1,7.7],[119.1,-4.2],[127.0,5.6],[133.4,-2.4],[139.4,6.2],[150.9,-26.7],[157.8,4.2],[167.1,-21.1],[179.4,1.8],[190.8,-17.7],[203.8,0.3],[215.4,-10.5],[227.3,17.0],[239.7,-24.3],[245.2,6.0],[253.6,-28.2],[262.4,18.0],[273.9,-13.6],[281.0,21.3],[288.9,-22.3],[296.5,25.6],[303.3,-6.2],[310.1,26.2],[315.3,-9.0],[326.4,24.9],[333.3,-3.4],[342.4,14.0]];
     function trace(i, b){
-      var p = 'M' + X + ' ' + b, x = X, j;
-      if (i === 0) {
-        [[9, -13], [8, 11], [6, -7], [10, 16], [9, -18], [7, 6], [8, -9], [11, 14], [8, -15], [6, 9], [10, -6], [9, 17], [7, -12], [8, 5], [11, -17], [9, 12], [6, -5], [8, 10], [10, -14], [7, 15], [9, -8], [8, 7], [11, -16], [7, 13], [6, -4], [9, 9], [10, -12], [8, 16], [7, -10], [9, 6], [11, -15], [8, 11], [6, -7], [10, 13], [9, -11], [8, 8], [7, -13], [9, 10], [10, -6], [8, 12], [9, -9]].forEach(function(q){ if (x >= X + 340) return; if (x + q[0] > X + 334) q = [X + 340 - x, q[1]]; p += ' Q' + (x + q[0] / 2) + ' ' + (b + q[1] * 1.35) + ' ' + (x + q[0]) + ' ' + b; x += q[0]; });
+      var p, x, j;
+      if (i === 0) { p = 'M' + VF[0][0] + ' ' + (b + VF[0][1]); for (j = 1; j < VF.length; j++) { var A = VF[j - 1], B = VF[j], m = Math.round((A[0] + B[0]) * 5) / 10; p += ' C' + m + ' ' + (b + A[1]) + ' ' + m + ' ' + (b + B[1]) + ' ' + B[0] + ' ' + (b + B[1]); } return p; }
+      if (i === 1) {
+        for (p = 'M-30 ' + b, j = -1; j < 9; j++) { x = 10 + j * 40; p += ' L' + x + ' ' + b + ' L' + (x + 5) + ' ' + (b - 16) + ' L' + (x + 7) + ' ' + (b - 17) + ' L' + (x + 10) + ' ' + (b - 33) + ' L' + (x + 16) + ' ' + (b + 3) + ' C' + (x + 20) + ' ' + (b + 7) + ' ' + (x + 22) + ' ' + (b + 17) + ' ' + (x + 27) + ' ' + (b + 17) + ' C' + (x + 32) + ' ' + (b + 17) + ' ' + (x + 33) + ' ' + b + ' ' + (x + 40) + ' ' + b; }
         return p;
       }
-      if (i === 1) {
-        for (j = 0; j < 8; j++) { x = X + j * 40; p += ' L' + x + ' ' + b + ' L' + (x + 5) + ' ' + (b - 16) + ' L' + (x + 7) + ' ' + (b - 17) + ' L' + (x + 10) + ' ' + (b - 33) + ' L' + (x + 16) + ' ' + (b + 3) + ' C' + (x + 20) + ' ' + (b + 7) + ' ' + (x + 22) + ' ' + (b + 17) + ' ' + (x + 27) + ' ' + (b + 17) + ' C' + (x + 32) + ' ' + (b + 17) + ' ' + (x + 33) + ' ' + b + ' ' + (x + 40) + ' ' + b; }
-        x = X + 320; return p + ' L' + (x + 5) + ' ' + (b - 16) + ' L' + (x + 7) + ' ' + (b - 17) + ' L' + (x + 10) + ' ' + (b - 33) + ' L' + (x + 16) + ' ' + (b + 3) + ' L' + (x + 20) + ' ' + (b + 8);
-      }
-      if (i === 2) return p + ' C60 ' + (b - 1.5) + ' 90 ' + (b + 1.5) + ' 140 ' + b + ' S230 ' + (b - 1.5) + ' 270 ' + (b + .5) + ' S330 ' + (b + 1) + ' 350 ' + b;
-      for (j = 0; j < 4; j++) { x = X + 8 + j * 80;
+      if (i === 2) return 'M0 ' + b + ' C50 ' + (b - 1.5) + ' 80 ' + (b + 1.5) + ' 130 ' + b + ' S220 ' + (b - 1.5) + ' 260 ' + (b + .5) + ' S320 ' + (b + 1) + ' 340 ' + b;
+      for (p = 'M-70 ' + b, j = -1; j < 5; j++) { x = -.5 + j * 80;
         p += ' L' + x + ' ' + b + ' Q' + (x + 5) + ' ' + (b - 8) + ' ' + (x + 10) + ' ' + b + ' L' + (x + 16) + ' ' + b + ' L' + (x + 18) + ' ' + (b + 3) + ' L' + (x + 20.5) + ' ' + (b - 33) + ' L' + (x + 23) + ' ' + (b + 7) + ' L' + (x + 25) + ' ' + b + ' L' + (x + 33) + ' ' + b + ' Q' + (x + 42) + ' ' + (b - 17) + ' ' + (x + 51) + ' ' + b; }
-      return p + ' L' + (X + 328) + ' ' + b + ' Q' + (X + 333) + ' ' + (b - 8) + ' ' + (X + 338) + ' ' + b + ' H' + (X + 340);
+      return p;
     }
+    function strip(i, top){ return '<svg x="' + X + '" y="' + top + '" width="340" height="60" viewBox="0 0 340 60" class="ddp-strip" data-strip="' + i + '">' + grid() + '<path d="' + trace(i, [30, 40, 30, 42][i]) + '" class="ddp-trace" style="stroke-width:2.2"' + (f.rows[i].rate ? ' data-rate="' + f.rows[i].rate + '"' : '') + '/></svg>'; }
+    function count(i, top, from, to, t){ return e5pLine('M' + (X + from) + ' ' + (top - 1) + ' V' + (top - 8) + ' H' + (X + to) + ' V' + (top - 1), 'e5p-lead') + csvText(X + to + 7, top - 5, t, {fs:15, c:'csv-tb'}); }
     [f.yes, f.no].forEach(function(t, g){
       var top = y + 4;
       GR = e5pIn(g * 4, csvRect(4, top, 352, 256, g ? 'e5p-bg' : 'ddp-coralbg', 16) + csvRect(4, top, 352, 32, g ? 'e5p-teal' : 'ddp-coralhead', 16) + csvRect(4, top + 16, 352, 16, g ? 'e5p-teal' : 'ddp-coralhead', 0)) + csvText(180, top + 22, t, {fs:16.5, a:'middle', c:'csv-tw'});
       s += GR;
       [0, 1].forEach(function(j){ var i = g * 2 + j, r = f.rows[i], ty = top + 53 + j * 107;
-        s += csvText(12, ty, r.t, {fs:15.5, c:g ? 'csv-th' : 'ddp-ct'}) + e5pIn(i * 2, grid(ty + 7)) + e5pIn(i * 2 + 1, e5pLine(trace(i, ty + 7 + (i === 3 ? 42 : i === 1 ? 38 : 30)), 'ddp-trace', 2.4)) + csvText(12, ty + 84, r.cap, {fs:15});
+        s += csvText(12, ty, r.t, {fs:15.5, c:g ? 'csv-th' : 'ddp-ct'}) + e5pIn(i * 2, strip(i, ty + 7)) + (r.count ? count(i, ty + 7, 140 - (i === 3 ? 40 : 0), 180, r.count) : '') + csvText(12, ty + 84, r.cap, {fs:15});
       });
       y = top + 256 + 4;
     });

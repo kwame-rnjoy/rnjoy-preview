@@ -204,7 +204,7 @@
 .csv-svg .ddp-badge{fill:var(--v-teal);stroke:var(--v-surface);stroke-width:2}
 .csv-svg .ddp-rib{fill:none;stroke:var(--v-teal);stroke-opacity:.38;stroke-linecap:round;stroke-linejoin:round}
 .csv-svg .ddp-bone{fill:var(--v-soft);stroke:var(--v-teal);stroke-width:1.5;stroke-linejoin:round}
-.csv-svg .ddp-grid{fill:none;stroke:var(--v-coral);stroke-opacity:.38}
+.csv-svg .ddp-grid{fill:none;stroke:var(--v-coral);stroke-opacity:.3} .csv-svg .ddp-grid.big{stroke-opacity:.75;stroke-width:1.2}
 .csv-svg .ddp-trace{fill:none;stroke:var(--v-ink);stroke-linejoin:round;stroke-linecap:round}
 .csv-svg .ddp-wall{fill:var(--v-soft);stroke:var(--v-deep);stroke-width:2.4;stroke-linejoin:round} .csv-svg .ddp-wall.hot{fill:#F7A793}
 .csv-svg .ddp-plac{fill:var(--v-deep);stroke:var(--v-surface);stroke-width:1.5}
@@ -212,3 +212,4 @@
 .csv-svg .ddp-epi{fill:#D98E78} .csv-svg .ddp-derm{fill:#F3C2B2} .csv-svg .ddp-fat{fill:#FBE9C0} .csv-svg .ddp-musc{fill:#E58A74}
 .csv-svg .ddp-fatcell{fill:#F5D98F} .csv-svg .ddp-fiber{fill:none;stroke:#B8543E;stroke-opacity:.5} .csv-svg .ddp-on{fill:#0C2B2C;font-weight:700}
 .csv-svg .ddp-needle{fill:#3E5654} .csv-svg .ddp-barrel{fill:#F3FAF7;stroke:#0E7470;stroke-width:1.5} .csv-svg .ddp-fluid{fill:#4FC7B4}
+.csv-svg .ddp-strip{overflow:hidden}
