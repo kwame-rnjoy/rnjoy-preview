@@ -41,6 +41,7 @@ function DeepDiveBody(props){
   var d = props.dive;
   return e('div', {className:'stack dd-body'},
     e('p', {className:'dd-summary'}, d.summary),
+    d.fig ? e(TopicFig, {kind:'d', id:d.id, fig:d.fig}) : null,
     e('section', null, e('h3', null, 'Why it happens'), d.why.map(function(p, i){ return e('p', {key:'w' + i}, p); })),
     e('section', null, e('h3', null, 'How it shows up'), e('ul', null, d.shows.map(function(p, i){ return e('li', {key:'s' + i}, p); }))),
     e('section', null, e('h3', null, 'What the nurse does'), e('ol', null, d.nurse.map(function(p, i){ return e('li', {key:'n' + i}, p); }))),
